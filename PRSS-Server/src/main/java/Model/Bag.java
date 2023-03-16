@@ -27,4 +27,3 @@ public class Bag {
 //Tolto l'init per instanziare le tessere nel costruttore
 //Parametro passato per inizializzare Tile = tipo di tessera (enum)
 //tolto array Tile come return da pickTiles, il parametro in ingresso non serve, verrà scelto randomicamente
-//prova
