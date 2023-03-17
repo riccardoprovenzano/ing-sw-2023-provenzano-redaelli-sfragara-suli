@@ -6,5 +6,12 @@ public class Shelf {
     private Tile[][] grill;
 
     public void insert(int columnIndex, Tile...TileType) {};
-    public boolean isFull() {};
+    public boolean isFull() {
+        return true;
+    };
+
+    public Tile getTile(int row, int column) {
+        return grill[row][column];
+    };
 }
+//aggiunto metodo get

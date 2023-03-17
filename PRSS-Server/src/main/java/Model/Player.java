@@ -11,9 +11,16 @@ public class Player {
 
     };
     public int getPoints() {
-
+        return 0;
     };
     public Personal getPGoal() {
-
+        return pGoal;
     };
+
+    public Shelf getPlayerShelf(){
+        return pShelf;
+    }
 }
+
+//creato metodo getPlayerShelf
+
