@@ -1,26 +1,49 @@
 package Model;
 
+//crediamo di averla finita (potremmo aggiungere metodi)
+
 public class Player {
-    private String nickname;
-    private boolean firstPlayer;
+    private final String nickname;
+    private final boolean firstPlayer;
     private int points;
-    private Shelf pShelf;
-    private Personal pGoal;
+    private final Shelf pShelf;
+    private final Personal pGoal;
 
-    public void addPoints(int p) {
+    public Player(String name, boolean first)
+    {
+        this.nickname = name;
+        this.firstPlayer = first;
+        this.points = 0;
+        this.pShelf = new Shelf();
+        this.pGoal = new Personal();
+    }
 
-    };
-    public int getPoints() {
-        return 0;
-    };
-    public Personal getPGoal() {
-        return pGoal;
-    };
+
+    public String getNickname()
+    {
+        return this.nickname;
+    }
+
+    public boolean getFirstPlayer()
+    {
+        return this.firstPlayer;
+    }
+
+    public Personal getPersonalGoal(){
+        return this.pGoal;
+    }
 
     public Shelf getPlayerShelf(){
-        return pShelf;
+        return this.pShelf;
     }
-}
 
-//creato metodo getPlayerShelf
+    public int getPoints() {
+        return this.points;
+    }
+
+    public void addPoints(int p) {
+        this.points = this.points+p;
+    }
+
+}
 

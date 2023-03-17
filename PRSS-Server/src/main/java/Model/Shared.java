@@ -2,7 +2,7 @@ package Model;
 
 import java.util.*;
 
-public class Shared extends Goal {
+public abstract class Shared extends Goal {
     private ArrayList<Integer> points;
     private List<Player> done;
 }
