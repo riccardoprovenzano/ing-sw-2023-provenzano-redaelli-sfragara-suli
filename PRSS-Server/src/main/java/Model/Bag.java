@@ -10,7 +10,7 @@ public class Bag {
         unplacedTiles = new ArrayList<Tile>();
         for(int i = 0; i < TileType.values().length; i++){ //ciclo sul numero di tipi di tessere
             for(int j = 0; j < MAX_TYPE; j++){ //ciclo sul numero di tessere massime
-                unplacedTiles.add(new Tile(TileType.values()[i], "")); // creazione nuova tessera
+                unplacedTiles.add(new Tile(TileType.values()[i], "", true)); // creazione nuova tessera
             }
         }
     }
