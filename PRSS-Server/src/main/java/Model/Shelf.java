@@ -31,7 +31,6 @@ public class Shelf {
 
             for (int j = 0; j < chosenTile.length; j++) {
                 this.grill[i - j][columnIndex] = chosenTile[j];
-                chosenTile[j].setIsSettable(false); //in attesa di chiarimenti da richard
             }
 
         }

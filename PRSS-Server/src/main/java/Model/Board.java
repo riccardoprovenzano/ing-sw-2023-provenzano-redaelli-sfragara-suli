@@ -10,7 +10,7 @@ public class Board {
         spaces = new Tile[dim][dim];
 
         //placeholder per identificare una cella non utilizzabile
-        Tile placeholder = new Tile(TileType.CAT, "", false);
+        Tile placeholder = new Tile(TileType.CAT, "");
         try{
             reader = new BufferedReader(new FileReader("PRSS-Server\\src\\main\\board_init.config"));
             String coords = reader.readLine();
@@ -38,7 +38,7 @@ public class Board {
         return null;
     };
     public Tile getTile(int x, int y) {
-        return new Tile(spaces[x][y].getType(), spaces[x][y].getImage(), spaces[x][y].isSettable());
+        return new Tile(spaces[x][y].getType(), spaces[x][y].getImage());
     };
     public boolean checkEmptiness() {
         return true;

@@ -5,10 +5,10 @@ public class Tile {
     private final String image; //secondo noi, non necessario
     private boolean isSettable;
 
-    public Tile(TileType type, String image, boolean isSettable){
+    public Tile(TileType type, String image){
         this.type = type;
         this.image = image;
-        this.isSettable = isSettable;
+        this.isSettable = true;
     }
 
     public TileType getType() {
