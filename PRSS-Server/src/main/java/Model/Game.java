@@ -1,5 +1,4 @@
 package Model;
-
 import java.util.*;
 
 public class Game {
@@ -24,6 +23,4 @@ public class Game {
     public void update() {
 
     };
-
-
 }
