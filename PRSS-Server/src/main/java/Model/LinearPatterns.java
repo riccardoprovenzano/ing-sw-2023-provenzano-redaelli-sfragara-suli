@@ -21,7 +21,7 @@ public class LinearPatterns extends Shared{
     }
 
     @Override
-    public boolean checkPattern(Shelf check) {
+    public boolean checkPattern(Shelf check) throws IllegalArgumentException{
         int countLines = 0;
         Tile[][] toBeChecked= check.getGrill();
 
