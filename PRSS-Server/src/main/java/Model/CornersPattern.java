@@ -1,7 +1,7 @@
 package Model;
 
-public class Corners extends Shared {
-    public Corners() {
+public class CornersPattern extends Shared {
+    public CornersPattern() {
 
     }
 

@@ -1,12 +1,12 @@
 package Model;
 
-public class Square extends Shared {
+public class SquarePattern extends Shared {
     private final int DIMENSION = 2;
     private final int TOT_CHECK = 2;
     private boolean alreadyChecked[][]; //array per capire quali tessere mi hanno già dato corrispondenze
     private int count;
 
-    public Square() {
+    public SquarePattern() {
         alreadyChecked = new boolean[ROWS][COLUMNS];
         count = 0;
     }

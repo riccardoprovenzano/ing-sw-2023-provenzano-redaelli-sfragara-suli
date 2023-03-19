@@ -1,10 +1,10 @@
 package Model;
 
-public class EightTiles extends Shared {
+public class EightTilesPattern extends Shared {
     private final int NUM_TILE = 8;
     private int count;
 
-    public EightTiles() {
+    public EightTilesPattern() {
         count = 0;
     }
 

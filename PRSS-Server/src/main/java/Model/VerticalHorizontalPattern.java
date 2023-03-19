@@ -1,6 +1,6 @@
 package Model;
 
-public class VerticalHorizontal extends Shared {
+public class VerticalHorizontalPattern extends Shared {
     private final int PATTERN1 = 2;
     private final int PATTERN2 = 4;
     private final int PATTERN1_TOT = 5;
@@ -9,7 +9,7 @@ public class VerticalHorizontal extends Shared {
     private int length, count;
     private boolean skip;
 
-    public VerticalHorizontal(int length) {
+    public VerticalHorizontalPattern(int length) {
         this.length = length; //variabile per capire se il pattern si riferisce al controllo di 2 o 4 tessere contemporanee
         alreadyChecked = new boolean[ROWS][COLUMNS];
         count = 0; // variabile per il conteggio di occorrenze
