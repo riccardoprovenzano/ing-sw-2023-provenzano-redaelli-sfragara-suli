@@ -29,25 +29,23 @@ public class DiagonalPattern extends Shared{
     }
     @Override
     public boolean checkPattern(Shelf check) {
-        if(!check.getTile(0,0).equals(null)){ //se è vuota non faccio nessun check su quella diagonale
+        if(check.getTile(0, 0) != null){ //se è vuota non faccio nessun check su quella diagonale
             if (checkDiagonalDec(check, check.getTile(0,0).getType(), 0)){
                 return true;
             } //se ritorna false, provo con un'altra diagonale
         }
-        if(!check.getTile(1,0).equals(null)){
+        if(check.getTile(1, 0) != null){
             if(checkDiagonalDec(check, check.getTile(1,0).getType(), 1)){
                 return true;
             }
         }
-        if(!check.getTile(4,0).equals(null)){
+        if(check.getTile(4, 0) != null){
             if(checkDiagonalAsc(check, check.getTile(4,0).getType(), 4)){
                 return true;
             }
         }
-        if(!check.getTile(5,0).equals(null)){
-            if(checkDiagonalAsc(check, check.getTile(5,0).getType(), 5)){
-                return true;
-            }
+        if(check.getTile(5, 0) != null) {
+            return checkDiagonalAsc(check, check.getTile(5, 0).getType(), 5);
         }
         return false;
     }
