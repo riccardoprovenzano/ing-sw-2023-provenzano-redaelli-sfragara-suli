@@ -1,21 +1,20 @@
 package Model;
 
-public class Corners extends Shared{
-    private final int COLUMNS = 5;
-    private final int ROWS = 6;
-    public Corners(){
+public class Corners extends Shared {
+    public Corners() {
 
     }
 
     @Override
-    public boolean checkPattern(Shelf check){
-        TileType reference = check.getTile(0,0).getType(); // prendo il tipo di tessera in posizione 0
-        if(reference == null){
+    public boolean checkPattern(Shelf check) {
+        Tile reference = check.getTile(0, 0); // prendo il tipo di tessera in posizione 0
+        if (reference == null) {
             return false;
         }
-        if(check.getTile(ROWS, COLUMNS).getType().equals(reference)){ //controllo che la tessera in posizione 5,6 sia uguale a quella in 0,0
-            if(check.getTile(ROWS, 0).getType().equals(reference)){//controllo che la tessera in posizione 0,6 sia uguale a quella in 0,0
-                if(check.getTile(0, COLUMNS).getType().equals(reference)){ //controllo che la tessera in posizione 5,0 sia uguale a quella in 0,0
+        TileType referenceType = check.getTile(ROWS - 1, COLUMNS - 1).getType();
+        if (check.getTile(ROWS - 1, COLUMNS - 1) != null && check.getTile(ROWS - 1, COLUMNS - 1).getType().equals(referenceType)) { //controllo che la tessera in posizione 5,6 sia uguale a quella in 0,0
+            if (check.getTile(ROWS - 1, 0) != null && check.getTile(ROWS - 1, 0).getType().equals(referenceType)) {//controllo che la tessera in posizione 0,6 sia uguale a quella in 0,0
+                if (check.getTile(0, COLUMNS - 1) != null && check.getTile(0, COLUMNS - 1).getType().equals(referenceType)) {//controllo che la tessera in posizione 5,0 sia uguale a quella in 0,0
                     return true;
                 }
             }
