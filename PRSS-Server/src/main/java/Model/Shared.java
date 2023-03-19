@@ -10,6 +10,3 @@ public abstract class Shared {
     public abstract boolean checkPattern(Shelf check);
 }
 
-/*sono da creare le classi per gli obiettivi comuni (chiunque farà questa parte, penso sia molto carino
-    cercare di mettere nella stessa classe gli obiettivi che si assomigliano) εїз
- */
