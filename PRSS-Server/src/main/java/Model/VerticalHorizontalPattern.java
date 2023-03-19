@@ -16,15 +16,14 @@ public class VerticalHorizontalPattern extends Shared {
         skip = false; // variabile per saltare un controllo in caso di corrispondenza già trovata (per evitare che si trovi corrispondenza verticale e orizzontale dalla stessa cella
     }
 
-    public boolean checkPattern(Shelf check) {
+    public boolean checkPattern(Shelf check) throws IllegalArgumentException {
         if (length == PATTERN1) { //controllo pattern con 2 tessere
             return runPattern(check, PATTERN1_TOT);
         } else if (length == PATTERN2) { //controllo pattern con 4 tessere
             return runPattern(check, PATTERN2_TOT);
         } else {
-            //eccezione
+            throw new IllegalArgumentException("Type of goal not supported");
         }
-        return false;
     }
 
     private boolean checkSameType_Columns(Shelf check, int length, int row, int column) {//controllo su celle adiacenti (sulla colonna)
