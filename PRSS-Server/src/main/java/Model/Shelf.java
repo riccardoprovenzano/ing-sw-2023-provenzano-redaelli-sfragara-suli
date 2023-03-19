@@ -14,7 +14,7 @@ public class Shelf {
         grill = new Tile [ROWS][COLUMNS];
     }
 
-    public int getFirstFree(int column)
+    public int getFirstFree(int column) //caso limite: colonna piena ritorna -1
     {
         for(int i=0;i<ROWS;i++)
         {
