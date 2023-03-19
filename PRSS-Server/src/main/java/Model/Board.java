@@ -195,15 +195,8 @@ public class Board {
     public boolean checkEmptiness() {
         for(int i=0; i<dim; i++){
             for(int j=0; j<dim; j++){
-                if(spaces[i][j] != null && spaces[i][j].isSettable())
-                {
-                    if(!isLeftEmpty(i,j))
-                        return false;
-                    if(!isRightEmpty(i,j))
-                        return false;
-                    if(!isTopEmpty(i,j))
-                        return false;
-                    if(!isBottomEmpty(i,j))
+                if(spaces[i][j] != null && spaces[i][j].isSettable()){
+                    if(atLeastOneSideOcc(i,j))
                         return false;
                 }
             }
