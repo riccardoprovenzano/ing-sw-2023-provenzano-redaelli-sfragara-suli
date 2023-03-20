@@ -18,6 +18,8 @@ public class Player {
         this.pGoal = new Personal();
     }
 
+
+
     public int countAdjacent(Tile[][] checkAdj,int i,int j) {
         int countNearBy = 0;
         int totPoints = 0;
