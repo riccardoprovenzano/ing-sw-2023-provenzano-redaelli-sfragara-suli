@@ -21,7 +21,7 @@ public class Shelf {
             if(this.getTile(i,column) != null)
                 return i-1;
         }
-        return -1;
+        return 5;
     }
 
     //inserts an array of tiles in a specific column selected by the player, the order was already established
