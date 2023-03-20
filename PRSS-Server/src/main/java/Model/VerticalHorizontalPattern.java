@@ -66,7 +66,6 @@ public class VerticalHorizontalPattern extends Shared {
                             if (count == TOT_CHECK) {
                                 count = 0;
                                 resetAlreadyChecked();
-                                System.out.println("DAJE ROMA");
                                 return true;
                             }
                             setChecked_column(j, i);
