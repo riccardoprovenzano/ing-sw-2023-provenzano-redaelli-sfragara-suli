@@ -3,7 +3,7 @@ package Model;
 public class VerticalHorizontalPattern extends Shared {
     private final int PATTERN1 = 2;
     private final int PATTERN2 = 4;
-    private final int PATTERN1_TOT = 5;
+    private final int PATTERN1_TOT = 6;
     private final int PATTERN2_TOT = 4;
     private boolean alreadyChecked[][]; //array per capire quali tessere mi hanno già dato corrispondenze
     private int length, count;
@@ -61,7 +61,7 @@ public class VerticalHorizontalPattern extends Shared {
                         skip = true;
                     }
                     if (!skip) {
-                        if (i < COLUMNS - length && checkSameType_Rows(check, length, j, i)) {
+                        if (i <= (COLUMNS - length) && checkSameType_Rows(check, length, j, i)) {
                             count++;
                             if (count == TOT_CHECK) {
                                 count = 0;
