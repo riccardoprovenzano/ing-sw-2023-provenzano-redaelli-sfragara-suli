@@ -9,9 +9,15 @@ public class Game {
     private Shared[] allCGoal;
     private Shared[] cGoal;
 
-    public Game(Board gameBoard, Bag bag, List<Player> players){
+    public Game(Board gameBoard, List<Player> players){
         this.gameBoard = gameBoard;
         this.players = players;
+        for(int i=0; i<players.size(); i++){
+            if(players.get(i).getFirstPlayer()){
+                turn = players.get(i);
+                break;
+            }
+        }
         cGoal = new Shared[2];
         allCGoal = new Shared[9]; //da verificare che siano 9
         allCGoal[0] = new CornersPattern();
@@ -30,6 +36,7 @@ public class Game {
         }while(index1 != index2);
         cGoal[0] = allCGoal[index1];
         cGoal[1] = allCGoal[index2];
+
     }
     public Player getTurn() {
         return turn;

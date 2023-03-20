@@ -10,13 +10,14 @@ public class Board {
     private Bag bag;
 
     public Board(int numOfPlayers){
+
         spaces = new Tile[dim][dim];
         bag = null;
 
         //placeholder per identificare una cella non utilizzabile
         placeholder = new TileSet(TileType.CAT, "");
         try{
-            reader = new BufferedReader(new FileReader("PRSS-Server\\src\\main\\board_init.config"));
+            reader = new BufferedReader(new FileReader(getClass().getResource("/board_init.config").getPath()));
             //lettura coordinate da eliminare in base al numero di giocatori
             String coords = reader.readLine();
             String twoPlayers = reader.readLine();
