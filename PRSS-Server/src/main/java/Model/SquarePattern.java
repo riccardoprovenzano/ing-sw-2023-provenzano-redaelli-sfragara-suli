@@ -36,7 +36,7 @@ public class SquarePattern extends Shared {
         TileType reference = check.getTile(row, column).getType();
         for (int j = 0; j < DIMENSION; j++) {
             for (int i = 0; i < DIMENSION - 1; i++) {
-                if (check.getTile(row - j, column + i + 1) == null ||
+                if (check.getTile(row - j, column + i + 1) == null || check.getTile(row - j, column + i) == null ||
                         !check.getTile(row - j, column + i).getType().equals(check.getTile(row - j, column + i + 1).getType()) ||
                         !reference.equals(check.getTile(row - j, column + i).getType()) ||
                         alreadyChecked[row - j][column + i] || alreadyChecked[row - j][column + i + 1]) {
