@@ -1,4 +1,6 @@
 package Model;
+//observable
+
 import java.util.*;
 
 public class Game {
