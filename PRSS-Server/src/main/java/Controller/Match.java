@@ -1,6 +1,5 @@
 package Controller;
-//observer
-//controller  skeleton
+
 import java.util.*;
 
 import Model.Board;
@@ -46,7 +45,7 @@ public class Match {
             }
             case INSERTTILES:
             {
-                insertInShelf();
+                insertInShelf(argumen);
             }
             case ENDTURN:
             {
