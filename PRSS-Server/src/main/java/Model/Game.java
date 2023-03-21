@@ -8,8 +8,8 @@ public class Game {
     private List<Player> players;
     private Board gameBoard;
     private Player turn;
-    private Shared[] allCGoal;
-    private Shared[] cGoal;
+    private final Shared[] allCGoal;
+    private final Shared[] cGoal;
 
     public Game(Board gameBoard, List<Player> players){
         this.gameBoard = gameBoard;
@@ -44,6 +44,20 @@ public class Game {
         return turn;
     }
 
+
+
+    public void popBoard(int...coord){
+
+        this.gameBoard.pop(coord);
+    }
+
+    public Shared getFirstOne(){
+        return this.cGoal[0];
+    }
+
+    public Shared getSecondOne(){
+        return this.cGoal[1];
+    }
     public void advanceTurn(){
         //se è l'ultimo giocatore della lista ricomincio dal primo
         if(players.indexOf(getTurn()) == numPlayers()-1)

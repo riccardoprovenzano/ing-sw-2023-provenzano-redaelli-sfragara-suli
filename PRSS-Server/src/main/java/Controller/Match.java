@@ -26,11 +26,14 @@ public class Match {
         return true;
     }
 
+
     public boolean setupMatch(int numberOfPlayer, List<Player> players){
 
         Board rug = new Board(numberOfPlayer);
          //model.Game match = new Model.Game(rug, players);
         //per ogni player controllo i personal e board goals
+
+        return true;
     }
 
     public boolean turn(Move move){
@@ -58,9 +61,10 @@ public class Match {
         return true;
    }
 
-   public boolean insertShelf(Player ,int ,Model.Tile[] ){
-        //show shelf
-        //insert tile
+   public boolean insertInShelf(int column,Model.Tile[] toBeInserted) throws InsufficientResourcesException {
+        model.getTurn().getPlayerShelf().insert(column, toBeInserted);
+        model.getFirstOne().checkPattern(model.getTurn().getPlayerShelf());
+        return true;
    }
 
 
