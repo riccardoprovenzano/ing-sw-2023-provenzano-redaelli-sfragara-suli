@@ -33,7 +33,7 @@ public class LinearPatterns extends Shared{
                 for(int i=ROWS-1;i>0;i--) {
                     for(int j=0;j<COLUMNS;j++)
                     {
-                        if(toBeChecked[i][j].equals(null))
+                        if(toBeChecked[i][j] == null)
                             return false;
                     }
 
@@ -47,7 +47,7 @@ public class LinearPatterns extends Shared{
             }
 
             //vertical case
-            case 'o':
+            case 'v':
             {
                 for(int i=0;i<COLUMNS;i++)
                 {
@@ -81,7 +81,7 @@ public class LinearPatterns extends Shared{
     {
         //counts different tile types
         long countDiff = Arrays.stream(matrixRow)
-                .map(x -> x.getType())
+                .map(Tile::getType)
                 .distinct()
                 .count();
 
