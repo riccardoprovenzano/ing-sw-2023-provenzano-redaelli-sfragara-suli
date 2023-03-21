@@ -5,7 +5,6 @@ import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
 
-import static org.junit.jupiter.api.Assertions.*;
 
 class DiagonalPatternTest {
     private final Shelf shelfTest = new Shelf();

@@ -54,6 +54,10 @@ public class Game {
     public int numPlayers() {
         return players.size();
     }
+
+    public void addPlayer(Player player){
+        this.players.add(player);
+    }
     public void update() {
 
     }
