@@ -1,103 +1,127 @@
 package Model;
 
+import java.util.ArrayList;
+
 public class VerticalHorizontalPattern extends Shared {
-    private final int PATTERN1 = 2;
-    private final int PATTERN2 = 4;
+    private PatternType type;
     private final int PATTERN1_TOT = 6;
     private final int PATTERN2_TOT = 4;
-    private boolean alreadyChecked[][]; //array per capire quali tessere mi hanno già dato corrispondenze
     private int length, count;
-    private boolean skip;
+    private ArrayList<PairCoordinates> pairTrack[];
 
-    public VerticalHorizontalPattern(int length) {
-        this.length = length; //variabile per capire se il pattern si riferisce al controllo di 2 o 4 tessere contemporanee
-        alreadyChecked = new boolean[ROWS][COLUMNS];
+
+    public VerticalHorizontalPattern(PatternType type) {
+        pairTrack = new ArrayList[TileType.values().length];
+        for (int i = 0; i < TileType.values().length; i++) {
+            pairTrack[i] = new ArrayList<PairCoordinates>();
+        }
+        this.type = type; //variabile per capire se il pattern si riferisce al controllo di 2 o 4 tessere contemporanee
         count = 0; // variabile per il conteggio di occorrenze
-        skip = false; // variabile per saltare un controllo in caso di corrispondenza già trovata (per evitare che si trovi corrispondenza verticale e orizzontale dalla stessa cella
+        if (type.equals(PatternType.VH_2TILES)) {
+            length = 2;
+        } else if (type.equals(PatternType.VH_4TILES)) {
+            length = 4;
+        }
     }
 
     public boolean checkPattern(Shelf check) throws IllegalArgumentException {
-        if (length == PATTERN1) { //controllo pattern con 2 tessere
-            return runPattern(check, PATTERN1_TOT);
-        } else if (length == PATTERN2) { //controllo pattern con 4 tessere
-            return runPattern(check, PATTERN2_TOT);
+        if (type == PatternType.VH_2TILES) { //controllo pattern con 2 tessere
+            runPattern(check, PATTERN1_TOT);
+            printList();
+            System.out.println("DELETE------------------");
+            deleteIntersection();
+            printList();
+            return true;
+        } else if (type == PatternType.VH_4TILES) { //controllo pattern con 4 tessere
+            runPattern(check, PATTERN2_TOT);
+            printList();
+            System.out.println("DELETE------------------");
+            deleteIntersection();
+            return true;
         } else {
             throw new IllegalArgumentException("Type of goal not supported");
         }
     }
 
-    private boolean checkSameType_Columns(Shelf check, int length, int row, int column) {//controllo su celle adiacenti (sulla colonna)
-        for (int i = 1; i < length; i++) {
-            if (check.getTile(row - i, column) == null || !check.getTile(row, column).getType().equals(check.getTile(row - i, column).getType())
-                    || alreadyChecked[row][column] || alreadyChecked[row - 1][column]) {
-                return false;
-            }
+    private void checkSameType_Columns(Shelf check, int row, int column) {//controllo su celle adiacenti (sulla colonna)
+        TileType reference = check.getTile(row, column).getType();
+        if (check.getTile(row - 1, column) == null || !reference.equals(check.getTile(row - 1, column).getType())) {
+        } else {
+            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new PairCoordinates(new Coordinate(row, column), new Coordinate(row - 1, column)));
         }
-        return true;
     }
 
-    private boolean checkSameType_Rows(Shelf check, int length, int row, int column) { //controllo su celle adiacenti (sulla riga)
-        for (int i = 1; i < length; i++) {
-            if (check.getTile(row, column + i) == null || !check.getTile(row, column).getType().equals(check.getTile(row, column + i).getType()) ||
-                    alreadyChecked[row][column] || alreadyChecked[row][i + column]) {
-                return false;
-            }
+    private void checkSameType_Rows(Shelf check, int row, int column) { //controllo su celle adiacenti (sulla riga)
+        TileType reference = check.getTile(row, column).getType();
+        if (check.getTile(row, column + 1) == null || !reference.equals(check.getTile(row, column + 1).getType())) {
+        } else {
+            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new PairCoordinates(new Coordinate(row, column), new Coordinate(row, column + 1)));
         }
-        return true;
+
     }
 
-    private boolean runPattern(Shelf check, int TOT_CHECK) { //pattern parametrico, in funzione di quale dei due Goal si vuole usare
+    private void runPattern(Shelf check, int TOT_CHECK) { //pattern parametrico, in funzione di quale dei due Goal si vuole usare
         for (int j = ROWS - 1; j >= 0; j--) { //ottimizzazione (le tessere si inseriscono prima in fondo)
             for (int i = 0; i < COLUMNS; i++) {
                 if (check.getTile(j, i) != null) { //controllo che in tale posizione sia presente una tessera
-                    if (j >= length - 1 && checkSameType_Columns(check, length, j, i)) { //controllo che la tessera si uguale a quella adiacente (sopra) ad essa, e che non siano già state usate
-                        count++; //aumento il numero di occorrenze
-                        if (count == TOT_CHECK) {
-                            count = 0;//reset variabili
-                            resetAlreadyChecked();
-                            return true;
-                        }
-                        setChecked_row(j, i);
-                        skip = true;
+                    if (j >= length - 1) { //controllo che la tessera si uguale a quella adiacente (sopra) ad essa, e che non siano già state usate
+                        checkSameType_Columns(check, j, i);
                     }
-                    if (!skip) {
-                        if (i <= (COLUMNS - length) && checkSameType_Rows(check, length, j, i)) {
-                            count++;
-                            if (count == TOT_CHECK) {
-                                count = 0;
-                                resetAlreadyChecked();
-                                return true;
-                            }
-                            setChecked_column(j, i);
-                        }
+                    if (i <= (COLUMNS - length)) {
+                        checkSameType_Rows(check, j, i);
                     }
                 }
-                skip = false;
-            }
-        }
-        count = 0;
-        resetAlreadyChecked();
-        return false;
-    }
-
-    private void setChecked_row(int row, int column) { //setto le celle come già usate
-        for (int i = 0; i < length; i++) {
-            alreadyChecked[row - i][column] = true;
-        }
-    }
-
-    private void setChecked_column(int row, int column) { //setto le celle come già usate
-        for (int i = 0; i < length; i++) {
-            alreadyChecked[row][column + i] = true;
-        }
-    }
-
-    private void resetAlreadyChecked() { //reinizializza la matrice a false
-        for (int i = 0; i < COLUMNS; i++) {
-            for (int j = 0; j < ROWS; j++) {
-                alreadyChecked[j][i] = false;
             }
         }
     }
+
+    private void printList() {
+        for (int i = 0; i < 6; i++) {
+            System.out.print(TileType.values()[i] + " ");
+            for (int j = 0; j < pairTrack[i].size(); j++) {
+
+                System.out.print("[(" + pairTrack[i].get(j).getC1().getX() + "," + pairTrack[i].get(j).getC1().getY() + "),(" + pairTrack[i].get(j).getC2().getX() + "," + pairTrack[i].get(j).getC2().getY() + ")]");
+            }
+            System.out.println("");
+
+        }
+    }
+
+    private void deleteIntersection() {
+        int count = 0;
+        ArrayList<Integer> toRemove[] = new ArrayList[TileType.values().length];
+        for (int i = 0; i < TileType.values().length; i++) {
+            toRemove[i] = new ArrayList<>();
+        }
+        for (int i = 0; i < TileType.values().length; i++) {
+            for (int j = 0; j < pairTrack[i].size(); j++) {
+                for (int z = 0; z < pairTrack[i].size(); z++) {
+                    if (z != j) {
+                        if (pairTrack[i].get(j).contains(pairTrack[i].get(z).getC1())) {
+                            count++;
+                            if (count == 2) {
+                                toRemove[i].add(j);
+                            }
+                        }
+                        if (pairTrack[i].get(j).contains(pairTrack[i].get(z).getC2())) {
+                            if (count == 2) {
+                                toRemove[i].add(j);
+                            }
+                        }
+
+                    }
+                }
+                count = 0;
+            }
+        }
+
+        for (int i = 0; i < TileType.values().length; i++) {
+            for (int j = 0; j < toRemove[i].size(); j++) {
+                pairTrack[i].remove((int) toRemove[i].get(j));
+            }
+        }
+
+    }
+
 
 }
