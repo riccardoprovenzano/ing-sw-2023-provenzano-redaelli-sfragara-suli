@@ -86,7 +86,7 @@ public class LinearPatterns extends Shared{
                 .count();
 
         //confronts the counter with game's condition and returns true if respected
-        if(maxDiffTiles==5 && countDiff==maxDiffTiles)
+        if((maxDiffTiles==5 || maxDiffTiles==6) && countDiff==maxDiffTiles)
             return true;
         else return maxDiffTiles == 3 && countDiff <= maxDiffTiles;
         }
