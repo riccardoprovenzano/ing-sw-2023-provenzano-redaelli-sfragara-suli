@@ -30,35 +30,40 @@ public class VerticalHorizontalTest {
         column1[0] = new Tile(TileType.TOY, "");
         column1[1] = new Tile(TileType.TOY, "");
         column1[2] = new Tile(TileType.TOY, "");
+        column1[3] = new Tile(TileType.TOY, "");
+        column1[4] = new Tile(TileType.TOY, "");
+        column1[5] = new Tile(TileType.TOY, "");
 
 
         Tile column2[] = new Tile[6];
-        column2[0] = new Tile(TileType.BOOK, "");
+        column2[0] = new Tile(TileType.TOY, "");
         column2[1] = new Tile(TileType.TOY, "");
-        column2[2] = new Tile(TileType.PLANT, "");
-        column2[3] = new Tile(TileType.CAT, "");
-        column2[4] = new Tile(TileType.BOOK, "");
+        column2[2] = new Tile(TileType.BOOK, "");
+        column2[3] = new Tile(TileType.PLANT, "");
+        column2[4] = new Tile(TileType.PLANT, "");
+        column2[5] = new Tile(TileType.PLANT, "");
 
         Tile column3[] = new Tile[6];
         column3[0] = new Tile(TileType.TOY, "");
         column3[1] = new Tile(TileType.BOOK, "");
-        column3[2] = new Tile(TileType.TOY, "");
-        column3[3] = new Tile(TileType.TOY, "");
-        column3[4] = new Tile(TileType.TOY, "");
-        column3[5] = new Tile(TileType.BOOK, "");
+        column3[2] = new Tile(TileType.BOOK, "");
+        column3[3] = new Tile(TileType.PLANT, "");
+        column3[4] = new Tile(TileType.PLANT, "");
 
         Tile column4[] = new Tile[6];
-        column4[0] = new Tile(TileType.BOOK, "");
-        column4[1] = new Tile(TileType.BOOK, "");
-        column4[2] = new Tile(TileType.TOY, "");
+        column4[0] = new Tile(TileType.TOY, "");
+        column4[1] = new Tile(TileType.FRAME, "");
+        column4[2] = new Tile(TileType.FRAME, "");
+        column4[3] = new Tile(TileType.PRIZE, "");
+        column4[4] = new Tile(TileType.PLANT, "");
 
         Tile column5[] = new Tile[6];
-        column5[0] = new Tile(TileType.BOOK, "");
-        column5[1] = new Tile(TileType.BOOK, "");
-        column5[2] = new Tile(TileType.TOY, "");
-        column5[3] = new Tile(TileType.FRAME, "");
-        column5[4] = new Tile(TileType.TOY, "");
-        column5[5] = new Tile(TileType.BOOK, "");
+        column5[0] = new Tile(TileType.TOY, "");
+        column5[1] = new Tile(TileType.PLANT, "");
+        column5[2] = new Tile(TileType.FRAME, "");
+        column5[3] = new Tile(TileType.PRIZE, "");
+        column5[4] = new Tile(TileType.PRIZE, "");
+        column5[5] = new Tile(TileType.PRIZE, "");
 
 
         s.insert(0, column1);
@@ -78,6 +83,7 @@ public class VerticalHorizontalTest {
         Tile column13[] = new Tile[6];
         column13[0] = new Tile(TileType.TOY, "");
         column13[1] = new Tile(TileType.FRAME, "");
+        column13[2] = new Tile(TileType.BOOK, "");
 
         Tile column14[] = new Tile[6];
         column14[0] = new Tile(TileType.BOOK, "");
@@ -101,9 +107,9 @@ public class VerticalHorizontalTest {
 
     @Test
     public void runPattern() {
-        // assertFalse(vh.checkPattern(s));
+        assertTrue(vh.checkPattern(s));
         // assertFalse(vh1.checkPattern(s));
-        assertTrue(vh2.checkPattern(s1));
+        //assertTrue(vh2.checkPattern(s1));
         //assertTrue(vh3.checkPattern(s1));
     }
 
