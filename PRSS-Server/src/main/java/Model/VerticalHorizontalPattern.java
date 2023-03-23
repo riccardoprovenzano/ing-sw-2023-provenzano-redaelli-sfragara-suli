@@ -7,13 +7,13 @@ public class VerticalHorizontalPattern extends Shared {
     private final int PATTERN1_TOT = 6;
     private final int PATTERN2_TOT = 4;
     private int length, countOccurrency, countMatch;
-    private ArrayList<PairCoordinates> pairTrack[];
+    private ArrayList<CoordinateSet> pairTrack[];
 
 
     public VerticalHorizontalPattern(PatternType type) {
         pairTrack = new ArrayList[TileType.values().length];
         for (int i = 0; i < TileType.values().length; i++) {
-            pairTrack[i] = new ArrayList<PairCoordinates>();
+            pairTrack[i] = new ArrayList<CoordinateSet>();
         }
         this.type = type; //variabile per capire se il pattern si riferisce al controllo di 2 o 4 tessere contemporanee
         countOccurrency = 0; // variabile per il conteggio di occorrenze
@@ -26,7 +26,7 @@ public class VerticalHorizontalPattern extends Shared {
 
     public boolean checkPattern(Shelf check) throws IllegalArgumentException {
         if (type == PatternType.VH_2TILES) { //controllo pattern con 2 tessere
-            runPattern(check, PATTERN1_TOT);
+            runPattern(check);
             delete();
             for (int i = 0; i < TileType.values().length; i++) {
                 countOccurrency += pairTrack[i].size();
@@ -37,7 +37,7 @@ public class VerticalHorizontalPattern extends Shared {
                 return false;
 
         } else if (type == PatternType.VH_4TILES) { //controllo pattern con 4 tessere
-            runPattern(check, PATTERN2_TOT);
+            runPattern(check);
             delete();
             return true;
         } else {
@@ -49,7 +49,7 @@ public class VerticalHorizontalPattern extends Shared {
         TileType reference = check.getTile(row, column).getType();
         if (check.getTile(row - 1, column) == null || !reference.equals(check.getTile(row - 1, column).getType())) {
         } else {
-            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new PairCoordinates(new Coordinate(row, column), new Coordinate(row - 1, column)));
+            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new CoordinateSet(new Coordinate(row, column), new Coordinate(row - 1, column)));
         }
     }
 
@@ -57,12 +57,12 @@ public class VerticalHorizontalPattern extends Shared {
         TileType reference = check.getTile(row, column).getType();
         if (check.getTile(row, column + 1) == null || !reference.equals(check.getTile(row, column + 1).getType())) {
         } else {
-            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new PairCoordinates(new Coordinate(row, column), new Coordinate(row, column + 1)));
+            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new CoordinateSet(new Coordinate(row, column), new Coordinate(row, column + 1)));
         }
 
     }
 
-    private void runPattern(Shelf check, int TOT_CHECK) { //pattern parametrico, in funzione di quale dei due Goal si vuole usare
+    private void runPattern(Shelf check) { //pattern parametrico, in funzione di quale dei due Goal si vuole usare
         for (int j = ROWS - 1; j >= 0; j--) { //ottimizzazione (le tessere si inseriscono prima in fondo)
             for (int i = 0; i < COLUMNS; i++) {
                 if (check.getTile(j, i) != null) { //controllo che in tale posizione sia presente una tessera
@@ -162,5 +162,6 @@ public class VerticalHorizontalPattern extends Shared {
         }
 
     }
+
 }
 
