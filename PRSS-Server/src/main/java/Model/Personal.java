@@ -10,7 +10,7 @@ public class Personal {
 
     //They will be created from a file in early game
     public Personal() {
-        pattern = new ArrayList<Cell>();
+        pattern = new ArrayList<>();
     }
 
     public ArrayList<Cell> getPersonalGoal(){
@@ -32,5 +32,9 @@ public class Personal {
                 countMatching++;
         }
         return getPoints(countMatching);
+    }
+
+    public void add(Cell cell) {
+        pattern.add(cell);
     }
 }

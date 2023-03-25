@@ -6,7 +6,7 @@ import javax.naming.InsufficientResourcesException;
 public class Shelf {
     private final int COLUMNS = 5;
     private final int ROWS = 6;
-    private Tile[][] grill;
+    private final Tile[][] grill;
 
     public Shelf (){
 
@@ -46,9 +46,9 @@ public class Shelf {
     //returns true if the shelf is full
     public boolean isFull() {
         int i,j;
-        for(i=ROWS-1;i>0;i--)
+        for(i=ROWS-1; i>0; i--)
         {
-            for(j=0;j<COLUMNS-1;i++)
+            for(j=0 ;j<COLUMNS ; j++)
             {
                 if (this.getTile(i,j)==null)
                     return false;
