@@ -1,3 +1,4 @@
+/*
 package Controller;
 
 import java.util.*;
@@ -35,22 +36,12 @@ public class Match {
         return true;
     }
 
-    public boolean turn(Move move) {
-        //gli argomenti sono ricevuti dalla view
-
-        switch (move) {
-
-            case PICKTILES: {
-                pickTiles();
-            }
-            case INSERTTILES: {
-                // insertInShelf(argumen);
-            }
-            case ENDTURN: {
-                model.advanceTurn();
-            }
-        }
-        return true;
+    public boolean turn(Player pTurn) {
+        //fa cose
+        //fa altre cose
+        //fa ancora cose
+        //cose fa
+        // :D
     }
 
     public boolean pickTiles(int... coord) {
@@ -66,3 +57,4 @@ public class Match {
 
 
 }
+*/

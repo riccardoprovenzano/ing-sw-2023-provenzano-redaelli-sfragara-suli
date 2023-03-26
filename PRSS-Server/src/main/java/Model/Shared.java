@@ -7,6 +7,6 @@ public abstract class Shared {
     private List<Player> done;
     protected final int ROWS = 6;
     protected final int COLUMNS = 5;
-    public abstract boolean checkPattern(Shelf check);
+    public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;
 }
 
