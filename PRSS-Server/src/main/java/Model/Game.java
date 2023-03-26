@@ -5,7 +5,7 @@ import java.util.*;
 
 public class Game {
     public final int MAX_PLAYERS = 4;
-    private List<Player> players;
+    private final List<Player> players;
     private Board gameBoard;
     private Player turn;
     private final Shared[] allCGoal;
@@ -14,23 +14,26 @@ public class Game {
     public Game(Board gameBoard, List<Player> players){
         this.gameBoard = gameBoard;
         this.players = players;
-        for(int i=0; i<players.size(); i++){
-            if(players.get(i).getFirstPlayer()){
-                turn = players.get(i);
+        for (Player player : players) {
+            if (player.getFirstPlayer()) {
+                turn = player;
                 break;
             }
         }
         cGoal = new Shared[2];
-        allCGoal = new Shared[9]; //da verificare che siano 9
+        allCGoal = new Shared[12];
         allCGoal[0] = new CornersPattern();
         allCGoal[1] = new DiagonalPattern();
         allCGoal[2] = new EightTilesPattern();
         allCGoal[3] = new ScalePattern();
         allCGoal[4] = new SquarePattern();
-        allCGoal[5] = new VerticalHorizontalPattern(2);
-        allCGoal[6] = new VerticalHorizontalPattern(4);
-        //cGoal[7] = ;
-        //cGoal[8] = ;
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES);
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES);
+        allCGoal[7] = new LinearPatterns(3,3,'v');
+        allCGoal[8] = new LinearPatterns(6,2,'v');
+        allCGoal[9] = new LinearPatterns(3,4,'h');
+        allCGoal[10] = new LinearPatterns(5,2,'h');
+        allCGoal[11] = new ChessBoardPattern();
         int index1 = (int) (Math.random() * cGoal.length);
         int index2;
         do{
@@ -46,9 +49,9 @@ public class Game {
 
 
 
-    public void popBoard(int...coord){
+    public void popBoard(int...coordinates){
 
-        this.gameBoard.pop(coord);
+        this.gameBoard.pop(coordinates);
     }
 
     public Shared getFirstOne(){

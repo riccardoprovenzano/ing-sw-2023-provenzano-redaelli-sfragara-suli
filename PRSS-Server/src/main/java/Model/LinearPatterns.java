@@ -5,13 +5,13 @@ import java.lang.IllegalArgumentException;
 
 public class LinearPatterns extends Shared{
     //maximum number of different tiles for each line
-    private int maxDiffTiles;
+    private final int maxDiffTiles;
 
     //minimum number of distinct lines
-    private int minLines;
+    private final int minLines;
 
     //Lines orientation's indicator
-    private char direction;
+    private final char direction;
 
     //constructor
     public LinearPatterns(int maxDiffTiles,int minLines, char direction){
@@ -21,44 +21,41 @@ public class LinearPatterns extends Shared{
     }
 
     @Override
-    public boolean checkPattern(Shelf check) throws IllegalArgumentException{
+    public boolean checkPattern(Shelf check) throws IllegalArgumentException {
         int countLines = 0;
         Tile[][] toBeChecked= check.getGrill();
 
-        switch (direction){
             //horizontal case
-            case 'h':
-            {
+        switch (direction) {
+            case 'h' -> {
                 //watching for null, if row incomplete the algorithm stops
-                for(int i=ROWS-1;i>0;i--) {
-                    for(int j=0;j<COLUMNS;j++)
-                    {
-                        if(toBeChecked[i][j] == null)
+                for (int i = ROWS - 1; i > 0; i--) {
+                    for (int j = 0; j < COLUMNS; j++) {
+                        if (toBeChecked[i][j] == null)
                             return false;
                     }
 
-                //row complete confirmed and checking if we respect the maximum different tile types condition, and if so increases lines counter
-                if(areMaxDiff(Arrays.copyOfRange(toBeChecked[i], 0, COLUMNS)))
-                    countLines++;
-                //goal scored
-                if (countLines >= minLines)
-                    return true;
+                    //row complete confirmed and checking if we respect the maximum different tile types condition, and if so increases lines counter
+                    if (areMaxDiff(Arrays.copyOfRange(toBeChecked[i], 0, COLUMNS)))
+                        countLines++;
+                    //goal scored
+                    if (countLines >= minLines)
+                        return true;
                 }
             }
 
+
             //vertical case
-            case 'v':
-            {
-                for(int i=0;i<COLUMNS;i++)
-                {
+            case 'v' -> {
+                for (int i = 0; i < COLUMNS; i++) {
                     //check if column is complete and valid to be checked, if not goes on with the others columns
-                    if(check.getFirstFree(i)==-1) {
+                    if (check.getFirstFree(i) == -1) {
 
                         //info: apparently .map... needs a not mutable variable in the context
                         int finalI = i;
 
                         //checks if maximum different tiles condition is respected, if so increases lines counter
-                        if(areMaxDiff(Arrays.stream(toBeChecked).map(column -> column[finalI]).toArray(Tile[]::new)))
+                        if (areMaxDiff(Arrays.stream(toBeChecked).map(column -> column[finalI]).toArray(Tile[]::new)))
                             countLines++;
 
                         //goal scored
@@ -66,13 +63,9 @@ public class LinearPatterns extends Shared{
                             return true;
                     }
                 }
-
             }
-            default:
-                throw new IllegalArgumentException();
-
         }
-
+        return false;
     }
 
     //method to check different tiles, if maximum different type tiles is respected, return true
