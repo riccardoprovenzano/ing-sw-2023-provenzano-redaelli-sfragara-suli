@@ -1,74 +1,126 @@
 package Model;
 
+import org.junit.After;
+import org.junit.Before;
+import org.junit.Test;
+
 import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
 
-import static org.junit.jupiter.api.Assertions.*;
 
-class ScalePatternTest {
+public class ScalePatternTest {
+        Shelf s;
+        Shelf s1;
+        Shelf s2;
+        ScalePattern sp;
 
-    private final Shelf shelfTest = new Shelf();
+        @Before
+        public void setUp() throws InsufficientResourcesException {
+            sp = new ScalePattern();
+            s = new Shelf();
 
-    private final ScalePattern test = new ScalePattern();
-    private final Tile[] tiles0 = new Tile[5];
-    private final Tile[] tiles1 = new Tile[4];
-    private final Tile[] tiles2 = new Tile[3];
-    private final Tile[] tiles3 = new Tile[2];
-    private final Tile tiles4 = new Tile(TileType.CAT, "xx");
+            s1 = new Shelf();
+            Tile[] column1 = new Tile[6];
+            column1[0] = new Tile(TileType.TOY, "");
+            column1[1] = new Tile(TileType.TOY, "");
 
-    //test per libreria con scala decrescente
-    @Test
-    void checkPatternTrue() throws InsufficientResourcesException {
-        for(int i=0; i<5; i++){
-            tiles0[i]= new Tile(TileType.BOOK, "bb");
+            Tile[] column2 = new Tile[6];
+            column2[0] = new Tile(TileType.TOY, "");
+            column2[1] = new Tile(TileType.TOY, "");
+            column2[2] = new Tile(TileType.TOY, "");
+
+            Tile[] column3 = new Tile[6];
+            column3[0] = new Tile(TileType.TOY, "");
+            column3[1] = new Tile(TileType.BOOK, "");
+            column3[2] = new Tile(TileType.CAT, "");
+            column3[3] = new Tile(TileType.PLANT, "");
+
+            Tile[] column4 = new Tile[6];
+            column4[0] = new Tile(TileType.TOY, "");
+            column4[1] = new Tile(TileType.CAT, "");
+            column4[2] = new Tile(TileType.FRAME, "");
+            column4[3] = new Tile(TileType.FRAME, "");
+            column4[4] = new Tile(TileType.FRAME, "");
+
+            Tile[] column5 = new Tile[6];
+            column5[0] = new Tile(TileType.CAT, "");
+            column5[1] = new Tile(TileType.PLANT, "");
+            column5[2] = new Tile(TileType.FRAME, "");
+            column5[3] = new Tile(TileType.FRAME, "");
+            column5[4] = new Tile(TileType.FRAME, "");
+            column5[5] = new Tile(TileType.FRAME, "");
+
+            s1.insert(0, column1);
+            s1.insert(1, column2);
+            s1.insert(2, column3);
+            s1.insert(3, column4);
+            s1.insert(4, column5);
+
+            s2 = new Shelf();
+
+            Tile[] column11 = new Tile[6];
+            column11[0] = new Tile(TileType.CAT, "");
+            column11[1] = new Tile(TileType.TOY, "");
+            column11[2] = new Tile(TileType.TOY, "");
+            column11[3] = new Tile(TileType.TOY, "");
+            column11[4] = new Tile(TileType.TOY, "");
+
+            Tile[] column12 = new Tile[6];
+            column12[0] = new Tile(TileType.FRAME, "");
+            column12[1] = new Tile(TileType.TOY, "");
+            column12[2] = new Tile(TileType.TOY, "");
+            column12[3] = new Tile(TileType.TOY, "");
+
+            Tile[] column13 = new Tile[6];
+            column13[0] = new Tile(TileType.TOY, "");
+            column13[1] = new Tile(TileType.FRAME, "");
+            column13[2] = new Tile(TileType.TOY, "");
+
+            Tile[] column14 = new Tile[6];
+            column14[0] = new Tile(TileType.BOOK, "");
+            column14[1] = new Tile(TileType.BOOK, "");
+
+            Tile[] column15 = new Tile[6];
+            column15[0] = new Tile(TileType.BOOK, "");
+            column15[1] = new Tile(TileType.PLANT, "");
+            column15[2] = new Tile(TileType.PLANT, "");
+            column15[3] = new Tile(TileType.PLANT, "");
+            column15[4] = new Tile(TileType.TOY, "");
+
+
+            s2.insert(0, column11);
+            s2.insert(1, column12);
+            s2.insert(2, column13);
+            s2.insert(3, column14);
+            s2.insert(4, column15);
         }
-        shelfTest.insert(0,tiles0);
-        for(int i=0; i<4; i++){
-            tiles1[i]= new Tile(TileType.PRIZE, "pp");
-        }
-        shelfTest.insert(1,tiles1);
-        for(int i=0; i<3; i++){
-            tiles2[i]= new Tile(TileType.PLANT, "cc");
-        }
-        shelfTest.insert(2,tiles2);
-        for(int i=0; i<2; i++){
-            tiles3[i]= new Tile(TileType.TOY, "tt");
-        }
-        shelfTest.insert(3,tiles3);
-        shelfTest.insert(4,tiles4);
+        @After
+        public void tearDown(){
+            sp = null;
 
-        Assertions.assertTrue(test.checkPattern(shelfTest));
+            s = null;
+            s1 = null;
+            s2 = null;
+
+        }
+        @Test
+        public void shelfIsEmpty(){
+
+            Assertions.assertFalse(sp.checkPattern(s));
+        }
+        @Test
+        public void shelfIsCorrect() {
+
+
+            Assertions.assertEquals(TileType.TOY, s1.getTile(5,0).getType());
+            Assertions.assertTrue(sp.checkPattern(s1));
+        }
+        @Test
+        public void shelfIsWrong() {
+            Assertions.assertEquals(TileType.CAT, s2.getTile(5,0).getType());
+            Assertions.assertFalse(sp.checkPattern(s2));
+        }
+
 
     }
-    //test per libreria vuota
-    @Test
-    void checkPatternEmpty(){
-        Assertions.assertFalse(test.checkPattern(shelfTest));
-    }
-
-    @Test
-    void checkPatternFalse() throws InsufficientResourcesException {
-        for(int i=0; i<5; i++){
-            tiles0[i]= new Tile(TileType.BOOK, "bb");
-        }
-        shelfTest.insert(0,tiles0);
-        for(int i=0; i<4; i++){
-            tiles1[i]= new Tile(TileType.PRIZE, "pp");
-        }
-        shelfTest.insert(1,tiles1);
-        for(int i=0; i<2; i++){                     //sulla terza colonna ci sono solo 2 tessere
-            tiles2[i]= new Tile(TileType.PLANT, "cc");
-        }
-        shelfTest.insert(2,tiles2);
-        for(int i=0; i<2; i++){
-            tiles3[i]= new Tile(TileType.TOY, "tt");
-        }
-        shelfTest.insert(3,tiles3);
-        shelfTest.insert(4,tiles4);
-
-        Assertions.assertFalse(test.checkPattern(shelfTest));
-    }
-
-}

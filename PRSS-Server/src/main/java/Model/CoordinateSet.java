@@ -1,19 +1,14 @@
 package Model;
 
 public class CoordinateSet {
-    private Coordinate c1, c2, c3, c4;
+    private Coordinate c[];
+    int length;
 
-    public CoordinateSet(Coordinate c1, Coordinate c2) {
-        this.c1 = c1;
-        this.c2 = c2;
+    public CoordinateSet(int length) {
+        this.length = length;
+        c = new Coordinate[this.length];
     }
 
-    public CoordinateSet(Coordinate c1, Coordinate c2, Coordinate c3, Coordinate c4){
-        this.c1 = c1;
-        this.c2 = c2;
-        this.c3 = c3;
-        this.c4 = c4;
-    }
 
     public boolean contains(Coordinate check) {
         if ((check.getX() == c1.getX() && check.getY() == c1.getY()) || (check.getX() == c2.getX() && check.getY() == c2.getY()))
@@ -29,5 +24,21 @@ public class CoordinateSet {
         return c2;
     }
 
+    public int lastFree() {
+        for (int i = 0; i < length; i++) {
+            if (c[i] == null) {
+                return i;
+            }
+        }
+        return -1;
+    }
 
+    public void addCoordinate(Coordinate add) throws IndexOutOfBoundsException {
+        int index = lastFree();
+        if (index == -1) {
+            throw new IndexOutOfBoundsException();
+        } else {
+            c[index] = add;
+        }
+    }
 }

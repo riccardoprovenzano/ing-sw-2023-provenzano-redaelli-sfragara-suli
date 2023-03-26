@@ -1,5 +1,7 @@
 package Model;
 
+import java.lang.reflect.Type;
+import java.security.InvalidParameterException;
 import java.util.ArrayList;
 
 public class VerticalHorizontalPattern extends Shared {
@@ -53,12 +55,31 @@ public class VerticalHorizontalPattern extends Shared {
         }
     }
 
-    private void checkSameType_Rows(Shelf check, int row, int column) { //controllo su celle adiacenti (sulla riga)
+    private boolean checkSameType(Shelf check, int row, int column, TypeOfSearch type) throws InvalidParameterException { //controllo su celle adiacenti (sulla riga)
+        Coordinate tempCoord[] = new Coordinate[length];
         TileType reference = check.getTile(row, column).getType();
-        if (check.getTile(row, column + 1) == null || !reference.equals(check.getTile(row, column + 1).getType())) {
-        } else {
-            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new CoordinateSet(new Coordinate(row, column), new Coordinate(row, column + 1)));
+        tempCoord[0] = new Coordinate(row, column);
+        int w = 0, j = 0;
+        for (int i = 1; i < length; i++) {
+            if (type.equals(TypeOfSearch.CHECK_COLUMNS))
+                w = i;
+            else if (type.equals(TypeOfSearch.CHECK_ROWS))
+                j = i;
+            else {
+                throw new InvalidParameterException("Not passed the right Type");
+            }
+            if (check.getTile(row + w, column + j) == null || !reference.equals(check.getTile(row + w, column + j).getType())) {
+                return false;
+            } else {
+                tempCoord[i] = new Coordinate(row + w, column + j);
+            }
         }
+        CoordinateSet tempCoordSet = new CoordinateSet(length);
+        for (int i = 0; i < tempCoord.length; i++) {
+            tempCoordSet.addCoordinate(tempCoord[i]);
+        }
+        pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(tempCoordSet);
+        return true;
 
     }
 
@@ -105,7 +126,6 @@ public class VerticalHorizontalPattern extends Shared {
                     }
 
                 }
-
                 countMatch = 0;
             }
         }
