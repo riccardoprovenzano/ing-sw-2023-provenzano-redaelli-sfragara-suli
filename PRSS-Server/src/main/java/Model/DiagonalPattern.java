@@ -2,9 +2,8 @@ package Model;
 
 public class DiagonalPattern extends Shared{
     //Pattern: cinque tessere dello stesso tipo che formano una diagonale
-    private final int ROWS = 6;
 
-    //controllo le diagonali descrescenti: da (1,0) a (5,4) e da (0,0) a (4,4)
+    //controllo le diagonali decrescenti: da (1,0) a (5,4) e da (0,0) a (4,4)
     public boolean checkDiagonalDec(Shelf check, TileType type, int x){
         int j =0;
         for(int i= x; i< ROWS -1 +x; i++){ //scorri la diagonale decrescente

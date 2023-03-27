@@ -2,11 +2,9 @@ package Model;
 
 import java.util.*;
 
-
-
 public class Personal {
     private final ArrayList<Cell> pattern;
-    private final int[] pCell={0,1,2,4,6,9,12};
+    private final int[] PCELL={0,1,2,4,6,9,12};
 
     //They will be created from a file in early game
     public Personal() {
@@ -18,7 +16,7 @@ public class Personal {
     }
 
     public int getPoints(int counter){
-        return this.pCell[counter];
+        return this.PCELL[counter];
     }
 
     //checks if the player matched the personal goal

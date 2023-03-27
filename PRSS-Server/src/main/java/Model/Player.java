@@ -20,9 +20,10 @@ public class Player {
 
 
 
-    public int assign(Tile[][] checkAdj) {
+    public int assign(Shelf toBeChecked) {
         int countNearBy = 0;
         int totPoints = 0;
+        Tile[][] checkAdj = toBeChecked.getGrill();
 
         for(int k = ROWS-1; k > 0; k--){
             for(int n = 0;n < COLUMNS; n++){

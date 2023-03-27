@@ -2,7 +2,7 @@ package Model;
 
 public class CoordinateSet {
     private Coordinate c[];
-    int length;
+    private int length;
 
     public CoordinateSet(int length) {
         this.length = length;

@@ -87,13 +87,13 @@ public class Game {
 
     }
 
-    public ArrayList getPlayersFirstShared(){
+    public ArrayList<Player> getPlayersFirstShared(){
         return this.playersFirstShared;
     }
     public void addPlayersFirstShared(Player player){
         this.playersFirstShared.add(player);
     }
-    public ArrayList getPlayersSecondShared(){
+    public ArrayList<Player> getPlayersSecondShared(){
         return this.playersSecondShared;
     }
     public void addPlayersSecondShared(Player player){
