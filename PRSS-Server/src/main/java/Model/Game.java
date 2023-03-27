@@ -31,8 +31,8 @@ public class Game {
         allCGoal[2] = new EightTilesPattern();
         allCGoal[3] = new ScalePattern();
         allCGoal[4] = new SquarePattern();
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES);
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES);
+       // allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES);
+       // allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES);
         allCGoal[7] = new LinearPatterns(3,3,'v');
         allCGoal[8] = new LinearPatterns(6,2,'v');
         allCGoal[9] = new LinearPatterns(3,4,'h');

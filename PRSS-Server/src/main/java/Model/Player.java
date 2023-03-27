@@ -20,33 +20,15 @@ public class Player {
 
 
 
-    public int countAdjacent(Tile[][] checkAdj,int i,int j) {
+    public int assign(Tile[][] checkAdj) {
         int countNearBy = 0;
         int totPoints = 0;
-        for (; i > 0; i--) {
-            for (; j < COLUMNS; j++) {
 
-                if (checkAdj[i][j] != null) {
+        for(int k = ROWS-1; k > 0; k--){
+            for(int n = 0;n < COLUMNS; n++){
+                if(checkAdj[k][n]!= null)
+                    countNearBy=countAdjacent(checkAdj,k,n,checkAdj[k][n].getType()) + 1;
 
-                    if (checkAdj[i][j] == checkAdj[i - 1][j]) {
-                        countNearBy = countAdjacent(checkAdj, i - 1, j) + 1;
-                    }
-
-                    if (i>ROWS-1 && checkAdj[i][j] == checkAdj[i + 1][j]) {
-                        countNearBy = countAdjacent(checkAdj, i + 1, j) + 1;
-                    }
-
-                    if (j>0 && checkAdj[i][j] == checkAdj[i][j - 1]) {
-                        countNearBy = countAdjacent(checkAdj, i, j - 1) + 1;
-                    }
-
-                    if (j<COLUMNS-1 && checkAdj[i][j] == checkAdj[i][j + 1]) {
-                        countNearBy = countAdjacent(checkAdj, i, j + 1) + 1;
-                    }
-
-                    checkAdj[i][j] = null;
-
-                }
                 if (countNearBy >= 6)
                     totPoints += 8;
                 else if (countNearBy == 5)
@@ -61,6 +43,34 @@ public class Player {
         }
 
         return totPoints;
+    }
+
+    public int countAdjacent(Tile[][] checkAdj, int i, int j,TileType type){
+        int counter = 0;
+
+            if (checkAdj[i][j] == checkAdj[i - 1][j]) {
+                counter = countAdjacent(checkAdj, i - 1, j,type);
+                counter++;
+            }
+
+            if (i>ROWS-1 && checkAdj[i][j] == checkAdj[i + 1][j]) {
+                counter = countAdjacent(checkAdj, i + 1, j,type);
+                counter++;
+            }
+
+            if (j>0 && checkAdj[i][j] == checkAdj[i][j - 1]) {
+                counter = countAdjacent(checkAdj, i, j - 1,type);
+                counter++;
+            }
+
+            if (j<COLUMNS-1 && checkAdj[i][j] == checkAdj[i][j + 1]) {
+                counter = countAdjacent(checkAdj, i, j + 1,type);
+                counter++;
+            }
+
+            checkAdj[i][j] = null;
+
+        return counter;
     }
 
 
