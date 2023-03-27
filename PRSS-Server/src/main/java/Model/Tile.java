@@ -1,8 +1,8 @@
 package Model;
 
 public class Tile {
-    private final TileType type;
-    private final String image; //secondo noi, non necessario
+    private TileType type;
+    private String image; //secondo noi, non necessario
     private boolean isSettable;
 
     public Tile(TileType type, String image){
@@ -11,6 +11,11 @@ public class Tile {
         this.isSettable = true;
     }
 
+    public void setTile(TileType type, String image)
+    {
+        this.type=type;
+        this.image=image;
+    }
     public TileType getType() {
         return this.type;
     }
