@@ -41,7 +41,13 @@ public class VerticalHorizontalPattern extends Shared {
         } else if (type == PatternType.VH_4TILES) { //controllo pattern con 4 tessere
             runPattern(check);
             delete();
-            return true;
+            for (int i = 0; i < TileType.values().length; i++) {
+                countOccurrency += pairTrack[i].size();
+            }
+            if (countOccurrency >= PATTERN2_TOT)
+                return true;
+            else
+                return false;
         } else {
             throw new IllegalArgumentException("Type of goal not supported");
         }
@@ -68,10 +74,10 @@ public class VerticalHorizontalPattern extends Shared {
             else {
                 throw new InvalidParameterException("Not passed the right Type");
             }
-            if (check.getTile(row + w, column + j) == null || !reference.equals(check.getTile(row + w, column + j).getType())) {
+            if (check.getTile(row - w, column + j) == null || !reference.equals(check.getTile(row - w, column + j).getType())) {
                 return false;
             } else {
-                tempCoord[i] = new Coordinate(row + w, column + j);
+                tempCoord[i] = new Coordinate(row - w, column + j);
             }
         }
         CoordinateSet tempCoordSet = new CoordinateSet(length);
@@ -156,12 +162,7 @@ public class VerticalHorizontalPattern extends Shared {
     }
 
     private boolean deleteDuplicate(int i, int j, int z, ArrayList<Integer> toRemove[]) {
-        if (pairTrack[i].get(j).contains(pairTrack[i].get(z).getC1())) {
-            if (!toRemove[i].contains(j) && !toRemove[i].contains(z)) {
-                return true;
-            }
-        }
-        if (pairTrack[i].get(j).contains(pairTrack[i].get(z).getC2())) {
+        if (pairTrack[i].get(j).containsOneOf(pairTrack[i].get(z))) {
             if (!toRemove[i].contains(j) && !toRemove[i].contains(z)) {
                 return true;
             }
@@ -170,14 +171,9 @@ public class VerticalHorizontalPattern extends Shared {
     }
 
     private void deleteIntersection(int i, int j, int z, ArrayList<Integer> toRemove[]) {
-        if (pairTrack[i].get(j).contains(pairTrack[i].get(z).getC1())) {
+        if (pairTrack[i].get(j).containsOneOf(pairTrack[i].get(z))) {
             countMatch++;
-            if (countMatch == 2)
-                toRemove[i].add(j);
-        }
-        if (pairTrack[i].get(j).contains(pairTrack[i].get(z).getC2())) {
-            countMatch++;
-            if (countMatch == 2)
+            if (countMatch == length)
                 toRemove[i].add(j);
         }
 

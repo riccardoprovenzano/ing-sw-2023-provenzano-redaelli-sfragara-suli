@@ -38,7 +38,7 @@ public class VerticalHorizontalTest {
         Tile column2[] = new Tile[6];
         column2[0] = new Tile(TileType.TOY, "");
         column2[1] = new Tile(TileType.TOY, "");
-        column2[2] = new Tile(TileType.BOOK, "");
+        column2[2] = new Tile(TileType.TOY, "");
         column2[3] = new Tile(TileType.PLANT, "");
         column2[4] = new Tile(TileType.PLANT, "");
         column2[5] = new Tile(TileType.PLANT, "");
@@ -46,21 +46,21 @@ public class VerticalHorizontalTest {
         Tile column3[] = new Tile[6];
         column3[0] = new Tile(TileType.TOY, "");
         column3[1] = new Tile(TileType.BOOK, "");
-        column3[2] = new Tile(TileType.BOOK, "");
+        column3[2] = new Tile(TileType.TOY, "");
         column3[3] = new Tile(TileType.PLANT, "");
         column3[4] = new Tile(TileType.PLANT, "");
 
         Tile column4[] = new Tile[6];
         column4[0] = new Tile(TileType.TOY, "");
         column4[1] = new Tile(TileType.FRAME, "");
-        column4[2] = new Tile(TileType.FRAME, "");
+        column4[2] = new Tile(TileType.TOY, "");
         column4[3] = new Tile(TileType.PRIZE, "");
         column4[4] = new Tile(TileType.PLANT, "");
 
         Tile column5[] = new Tile[6];
         column5[0] = new Tile(TileType.TOY, "");
         column5[1] = new Tile(TileType.PLANT, "");
-        column5[2] = new Tile(TileType.FRAME, "");
+        column5[2] = new Tile(TileType.PRIZE, "");
         column5[3] = new Tile(TileType.PRIZE, "");
         column5[4] = new Tile(TileType.PRIZE, "");
         column5[5] = new Tile(TileType.PRIZE, "");
@@ -108,7 +108,7 @@ public class VerticalHorizontalTest {
     @Test
     public void runPattern() {
         assertTrue(vh.checkPattern(s));
-        // assertFalse(vh1.checkPattern(s));
+        assertFalse(vh1.checkPattern(s));
         //assertTrue(vh2.checkPattern(s1));
         //assertTrue(vh3.checkPattern(s1));
     }

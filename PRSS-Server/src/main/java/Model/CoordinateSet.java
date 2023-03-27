@@ -10,18 +10,18 @@ public class CoordinateSet {
     }
 
 
-    public boolean contains(Coordinate check) {
-        if ((check.getX() == c1.getX() && check.getY() == c1.getY()) || (check.getX() == c2.getX() && check.getY() == c2.getY()))
-            return true;
+    public boolean containsOneOf(CoordinateSet check) {
+        for (int i = 0; i < length; i++) {
+            for (int j = 0; j < check.length; j++) {
+                if (check.getCoordinate(j).getX() == c[i].getX() && check.getCoordinate(j).getY() == c[i].getY())
+                    return true;
+            }
+        }
         return false;
     }
 
-    public Coordinate getC1() {
-        return c1;
-    }
-
-    public Coordinate getC2() {
-        return c2;
+    public Coordinate getCoordinate(int index) {
+        return c[index];
     }
 
     public int lastFree() {
