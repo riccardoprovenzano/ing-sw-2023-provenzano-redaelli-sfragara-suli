@@ -1,4 +1,3 @@
-/*
 
 package Model;
 
@@ -182,5 +181,3 @@ public class VerticalHorizontalPattern extends Shared {
     }
 
 }
-
-*/
