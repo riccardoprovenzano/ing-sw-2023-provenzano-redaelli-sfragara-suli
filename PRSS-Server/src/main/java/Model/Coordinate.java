@@ -1,7 +1,7 @@
 package Model;
 
 public class Coordinate {
-    private int x, y;
+    private final int x, y;
 
     public Coordinate(int x, int y) {
         this.x = x;

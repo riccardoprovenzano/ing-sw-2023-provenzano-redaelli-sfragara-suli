@@ -1,3 +1,5 @@
+/*
+
 package Model;
 
 import java.lang.reflect.Type;
@@ -181,3 +183,4 @@ public class VerticalHorizontalPattern extends Shared {
 
 }
 
+*/

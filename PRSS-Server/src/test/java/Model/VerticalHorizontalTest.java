@@ -1,3 +1,4 @@
+/*
 package Model;
 
 import Model.CornersPattern;
@@ -115,3 +116,4 @@ public class VerticalHorizontalTest {
 
 }
 
+*/

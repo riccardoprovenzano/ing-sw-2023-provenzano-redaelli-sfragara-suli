@@ -28,45 +28,36 @@ public class Player {
 
                 if (checkAdj[i][j] != null) {
 
-                    if (i > 0 && checkAdj[i][j] == checkAdj[i - 1][j]) {
-                        countNearBy++;
-                        checkAdj[i][j] = null;
-                        countNearBy = countAdjacent(checkAdj, i - 1, j);
+                    if (checkAdj[i][j] == checkAdj[i - 1][j]) {
+                        countNearBy = countAdjacent(checkAdj, i - 1, j) + 1;
                     }
 
-                    if (i < ROWS && checkAdj[i][j] == checkAdj[i + 1][j]) {
-                        countNearBy++;
-                        checkAdj[i][j] = null;
-                        countNearBy = countAdjacent(checkAdj, i + 1, j);
+                    if (i>ROWS-1 && checkAdj[i][j] == checkAdj[i + 1][j]) {
+                        countNearBy = countAdjacent(checkAdj, i + 1, j) + 1;
                     }
 
-                    if (j > 0 && checkAdj[i][j] == checkAdj[i][j-1]) {
-                        countNearBy++;
-                        checkAdj[i][j] = null;
-                        countNearBy = countAdjacent(checkAdj, i , j - 1);
+                    if (j>0 && checkAdj[i][j] == checkAdj[i][j - 1]) {
+                        countNearBy = countAdjacent(checkAdj, i, j - 1) + 1;
                     }
 
-                    if (j < COLUMNS && checkAdj[i][j] == checkAdj[i][j + 1]) {
-                        countNearBy++;
-                        checkAdj[i][j] = null;
-                        countNearBy = countAdjacent(checkAdj, i, j + 1);
+                    if (j<COLUMNS-1 && checkAdj[i][j] == checkAdj[i][j + 1]) {
+                        countNearBy = countAdjacent(checkAdj, i, j + 1) + 1;
                     }
 
-                    //brutto brutto lo so, sono aperta a migliorie varia
-                    if (countNearBy >= 6)
-                        totPoints += 8;
-                    else if (countNearBy == 5)
-                        totPoints += 5;
-                    else if (countNearBy == 4)
-                        totPoints += 3;
-                    else if (countNearBy == 3)
-                        totPoints += 2;
-                    else
-                        totPoints+= 0;
+                    checkAdj[i][j] = null;
 
-                    }
-
-             }
+                }
+                if (countNearBy >= 6)
+                    totPoints += 8;
+                else if (countNearBy == 5)
+                    totPoints += 5;
+                else if (countNearBy == 4)
+                    totPoints += 3;
+                else if (countNearBy == 3)
+                    totPoints += 2;
+                else
+                    totPoints += 0;
+            }
         }
 
         return totPoints;

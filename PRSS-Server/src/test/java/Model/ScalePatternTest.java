@@ -13,6 +13,8 @@ public class ScalePatternTest {
         Shelf s;
         Shelf s1;
         Shelf s2;
+        Shelf s3;
+        Shelf s4;
         ScalePattern sp;
 
         @Before
@@ -57,6 +59,16 @@ public class ScalePatternTest {
             s1.insert(3, column4);
             s1.insert(4, column5);
 
+            s3 = new Shelf();
+            Tile[] column22 = new Tile[6];
+            column22[0] = new Tile(TileType.TOY, "");
+            column22[1] = new Tile(TileType.TOY, "");
+            s3.insert(0, column1);
+            s3.insert(1, column22);
+            s3.insert(2, column3);
+            s3.insert(3, column4);
+            s3.insert(4, column5);
+
             s2 = new Shelf();
 
             Tile[] column11 = new Tile[6];
@@ -94,6 +106,15 @@ public class ScalePatternTest {
             s2.insert(2, column13);
             s2.insert(3, column14);
             s2.insert(4, column15);
+
+            s4 =new Shelf();
+            Tile[] column35 = new Tile[6];
+            column35[0] = new Tile(TileType.BOOK, "");
+            s4.insert(0, column11);
+            s4.insert(1, column12);
+            s4.insert(2, column13);
+            s4.insert(3, column14);
+            s4.insert(4, column35);
         }
         @After
         public void tearDown(){
@@ -102,6 +123,8 @@ public class ScalePatternTest {
             s = null;
             s1 = null;
             s2 = null;
+            s3 = null;
+            s4 = null;
 
         }
         @Test
@@ -115,11 +138,13 @@ public class ScalePatternTest {
 
             Assertions.assertEquals(TileType.TOY, s1.getTile(5,0).getType());
             Assertions.assertTrue(sp.checkPattern(s1));
+            Assertions.assertTrue(sp.checkPattern(s4));
         }
         @Test
         public void shelfIsWrong() {
             Assertions.assertEquals(TileType.CAT, s2.getTile(5,0).getType());
             Assertions.assertFalse(sp.checkPattern(s2));
+            Assertions.assertFalse(sp.checkPattern(s3));
         }
 
 

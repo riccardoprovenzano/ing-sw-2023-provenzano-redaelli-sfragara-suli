@@ -91,8 +91,8 @@ public class Board {
 
         //se ho più di una tessera controllo che siano adiacenti
         if(coord.length > 2){
-            int x[] = new int[coord.length/2];
-            int y[] = new int[coord.length/2];
+            int[] x = new int[coord.length/2];
+            int[] y = new int[coord.length/2];
             boolean xChanged = false;
             boolean yChanged = false;
             for(int i=0; i<coord.length; i=i+2){
