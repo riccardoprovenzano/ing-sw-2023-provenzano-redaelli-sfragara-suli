@@ -54,13 +54,6 @@ public class VerticalHorizontalPattern extends Shared {
         }
     }
 
-    private void checkSameType_Columns(Shelf check, int row, int column) {//controllo su celle adiacenti (sulla colonna)
-        TileType reference = check.getTile(row, column).getType();
-        if (check.getTile(row - 1, column) == null || !reference.equals(check.getTile(row - 1, column).getType())) {
-        } else {
-            pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(new CoordinateSet(new Coordinate(row, column), new Coordinate(row - 1, column)));
-        }
-    }
 
     private boolean checkSameType(Shelf check, int row, int column, TypeOfSearch type) throws InvalidParameterException { //controllo su celle adiacenti (sulla riga)
         Coordinate tempCoord[] = new Coordinate[length];
@@ -95,10 +88,10 @@ public class VerticalHorizontalPattern extends Shared {
             for (int i = 0; i < COLUMNS; i++) {
                 if (check.getTile(j, i) != null) { //controllo che in tale posizione sia presente una tessera
                     if (j >= length - 1) { //controllo che la tessera si uguale a quella adiacente (sopra) ad essa, e che non siano già state usate
-                        checkSameType_Columns(check, j, i);
+                        checkSameType(check, j, i, TypeOfSearch.CHECK_COLUMNS);
                     }
                     if (i <= (COLUMNS - length)) {
-                        checkSameType_Rows(check, j, i);
+                        checkSameType(check, j, i, TypeOfSearch.CHECK_ROWS);
                     }
                 }
             }
@@ -108,10 +101,17 @@ public class VerticalHorizontalPattern extends Shared {
     private void printList() {
         for (int i = 0; i < 6; i++) {
             System.out.print(TileType.values()[i] + " ");
-            for (int j = 0; j < pairTrack[i].size(); j++) {
-
-                System.out.print("[(" + pairTrack[i].get(j).getC1().getX() + "," + pairTrack[i].get(j).getC1().getY() + "),(" + pairTrack[i].get(j).getC2().getX() + "," + pairTrack[i].get(j).getC2().getY() + ")]");
+            if (length == 2) {
+                for (int j = 0; j < pairTrack[i].size(); j++) {
+                    System.out.print("[(" + pairTrack[i].get(j).getCoordinate(0).getX() + "," + pairTrack[i].get(j).getCoordinate(0).getY() + "),(" + pairTrack[i].get(j).getCoordinate(1).getX() + "," + pairTrack[i].get(j).getCoordinate(1).getY() + ")]");
+                }
+            } else if (length == 4) {
+                for (int j = 0; j < pairTrack[i].size(); j++) {
+                    System.out.print("[(" + pairTrack[i].get(j).getCoordinate(0).getX() + "," + pairTrack[i].get(j).getCoordinate(0).getY() + "),(" + pairTrack[i].get(j).getCoordinate(1).getX() + "," + pairTrack[i].get(j).getCoordinate(1).getY() + ")," +
+                            "(" + pairTrack[i].get(j).getCoordinate(2).getX() + "," + pairTrack[i].get(j).getCoordinate(2).getY() + "),(" + pairTrack[i].get(j).getCoordinate(3).getX() + "," + pairTrack[i].get(j).getCoordinate(3).getY() + ")]");
+                }
             }
+
             System.out.println("");
 
         }
@@ -179,5 +179,6 @@ public class VerticalHorizontalPattern extends Shared {
         }
 
     }
+    
 
 }
