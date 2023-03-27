@@ -12,6 +12,9 @@ public class DiagonalPatternTest {
     Shelf s;
     Shelf s1;
     Shelf s2;
+    Shelf s3;
+    Shelf s4;
+    Shelf s5;
     DiagonalPattern dp;
 
     @Before
@@ -21,6 +24,9 @@ public class DiagonalPatternTest {
         s = new Shelf();
         s1 = new Shelf();
         s2 = new Shelf();
+        s3 = new Shelf();
+        s4= new Shelf();
+        s5 = new Shelf();
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.TOY, "");
@@ -47,13 +53,25 @@ public class DiagonalPatternTest {
         Tile[] column4 = new Tile[6];
         column4[0] = new Tile(TileType.TOY, "");
         column4[1] = new Tile(TileType.CAT, "");
-        column4[2] = new Tile(TileType.FRAME, "");
+        column4[2] = new Tile(TileType.PLANT, "");
 
         Tile[] column5 = new Tile[6];
         column5[0] = new Tile(TileType.CAT, "");
         column5[1] = new Tile(TileType.PLANT, "");
         column5[2] = new Tile(TileType.FRAME, "");
 
+        Tile[] column12 = new Tile[6];
+        column12[0] = new Tile(TileType.TOY, "");
+        column12[1] = new Tile(TileType.FRAME, "");
+        column12[2] = new Tile(TileType.TOY, "");
+
+        Tile[] column31 = new Tile[6];
+        column31[0] = new Tile(TileType.TOY, "");
+        column31[1] = new Tile(TileType.TOY, "");
+        column31[2] = new Tile(TileType.TOY, "");
+        column31[3] = new Tile(TileType.TOY, "");
+        column31[4] = new Tile(TileType.BOOK, "");
+        column31[5] = new Tile(TileType.PLANT, "");
 
         s1.insert(0, column1);
         s1.insert(1, column2);
@@ -61,38 +79,28 @@ public class DiagonalPatternTest {
         s1.insert(3, column4);
         s1.insert(4, column5);
 
-        Tile[] column11 = new Tile[6];
-        column11[0] = new Tile(TileType.TOY, "");
-        column11[1] = new Tile(TileType.TOY, "");
+        s2.insert(0, column5);
+        s2.insert(1, column4);
+        s2.insert(2, column3);
+        s2.insert(3, column12);
+        s2.insert(4, column5);
 
-        Tile[] column12 = new Tile[6];
-        column12[0] = new Tile(TileType.FRAME, "");
-        column12[1] = new Tile(TileType.TOY, "");
+        s3.insert(0, column31);
+        s3.insert(1, column2);
+        s3.insert(2, column3);
+        s3.insert(3, column4);
+        s3.insert(4, column5);
 
-        Tile[] column13 = new Tile[6];
-        column13[0] = new Tile(TileType.TOY, "");
-        column13[1] = new Tile(TileType.FRAME, "");
-        column13[2] = new Tile(TileType.TOY, "");
+        s4.insert(0, column31);
+        s4.insert(1, column2);
+        s4.insert(2, column3);
+        s4.insert(3, column4);
 
-        Tile[] column14 = new Tile[6];
-        column14[0] = new Tile(TileType.BOOK, "");
-        column14[1] = new Tile(TileType.BOOK, "");
-        column14[2] = new Tile(TileType.BOOK, "");
-        column14[3] = new Tile(TileType.BOOK, "");
-
-        Tile[] column15 = new Tile[6];
-        column15[0] = new Tile(TileType.BOOK, "");
-        column15[1] = new Tile(TileType.PLANT, "");
-        column15[2] = new Tile(TileType.PLANT, "");
-        column15[3] = new Tile(TileType.PLANT, "");
-        column15[4] = new Tile(TileType.TOY, "");
-
-
-        s2.insert(0, column11);
-        s2.insert(1, column12);
-        s2.insert(2, column13);
-        s2.insert(3, column14);
-        s2.insert(4, column15);
+        s5.insert(0, column5);
+        s5.insert(1, column4);
+        s5.insert(2, column3);
+        s5.insert(3, column2);
+        s5.insert(4, column31);
 
 
     }
@@ -104,21 +112,27 @@ public class DiagonalPatternTest {
         s = null;
         s1 = null;
         s2 = null;
+        s3 = null;
+        s4 = null;
+        s5 = null;
 
     }
     @Test
     public void shelfIsEmpty(){
+
         Assertions.assertFalse(dp.checkPattern(s));
     }
     @Test
     public void shelfIsCorrect() {
         Assertions.assertEquals(TileType.TOY, s1.getTile(5,0).getType());
         Assertions.assertTrue(dp.checkPattern(s1));
-
+        Assertions.assertTrue(dp.checkPattern(s3));
+        Assertions.assertTrue(dp.checkPattern(s5));
     }
     @Test
     public void shelfIsWrong(){
         Assertions.assertFalse(dp.checkPattern(s2));
+        Assertions.assertFalse(dp.checkPattern(s4));
     }
 
-    }
+}

@@ -1,60 +1,74 @@
-/*
+
 package Controller;
 
-import java.util.*;
-
-import Model.Board;
+import Model.Game;
 import Model.Player;
+import Model.Shared;
 
 import javax.naming.InsufficientResourcesException;
 
 public class Match {
     //attributes
-    public final Model.Game model;
+    public final Game model;
 
     //constructor
-    public Match(Model.Game model) {
+    public Match(Game model) {
         this.model = model;
     }
 
     //methods
-
-    //Okay-ish
-    public boolean setupPlayer(String nickname) {
+    public boolean turn(Events evt) {
+        return true;
+    }
+    //fasi del gioco
+    public void setupPlayer(String nickname) {
         Player player = new Player(nickname, false);
         model.addPlayer(player);
-        return true;
     }
-
-
-    public boolean setupMatch(int numberOfPlayer, List<Player> players) {
-
-        Board rug = new Board(numberOfPlayer);
-        //model.Game match = new Model.Game(rug, players);
-        //per ogni player controllo i personal e board goals
-
-        return true;
+    public void setupMatch(int numberOfPlayer) {
+        model.startGame(numberOfPlayer);
     }
-
-    public boolean turn(Player pTurn) {
-        //fa cose
-        //fa altre cose
-        //fa ancora cose
-        //cose fa
-        // :D
-    }
-
-    public boolean pickTiles(int... coord) {
+    public void pickTiles(int... coord) {
         model.popBoard(coord);
-        return true;
     }
 
     public boolean insertInShelf(int column, Model.Tile[] toBeInserted) throws InsufficientResourcesException {
-        model.getTurn().getPlayerShelf().insert(column, toBeInserted);
-        model.getFirstOne().checkPattern(model.getTurn().getPlayerShelf());
+        Player turn = model.getTurn();
+        Shared firstShared = model.getFirstOne();
+        Shared secondShared = model.getSecondOne();
+
+        turn.getPlayerShelf().insert(column, toBeInserted); //inserire tessere nella shelf
+        if(!model.getPlayersFirstShared().contains(turn)){ //controlla il primo obiettivo comune e aggiorna punteggio
+            if(firstShared.checkPattern(turn.getPlayerShelf())){
+                model.addPlayersFirstShared(turn);
+                turn.addPoints(model.getPoints()); //gestire punteggio obiettivi comuni
+            }
+        }
+
+        if(!model.getPlayersSecondShared().contains(turn)){ //controlla secondo obiettivo comune e aggiorna punteggio
+            if(secondShared.checkPattern(turn.getPlayerShelf())){
+                model.addPlayersSecondShared(turn);
+                turn.addPoints(model.getPoints());
+            }
+        }
+        if(turn.getPlayerShelf().isFull() && !model.getWinner()){ //vincitore trovato
+            model.getTurn().addPoints(1);
+            model.setWinner(true);
+        }
+        if(!model.getWinner() || !model.advanceTurn().getFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
+            model.setTurn(model.advanceTurn());
+        }else{
+            for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
+                int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
+                player.addPoints(points);
+            }
+            model.endGame(); //termina gioco
+        }
         return true;
     }
 
+    public Game getModel(){
+        return this.model;
+    }
 
 }
-*/

@@ -1,4 +1,3 @@
-/*
 
 package Model;
 //observable
@@ -12,6 +11,9 @@ public class Game {
     private Player turn;
     private final Shared[] allCGoal;
     private final Shared[] cGoal;
+    private ArrayList<Player> playersFirstShared;
+    private ArrayList<Player> playersSecondShared;
+    private boolean winner;
 
     public Game(Board gameBoard, List<Player> players){
         this.gameBoard = gameBoard;
@@ -43,13 +45,17 @@ public class Game {
         }while(index1 != index2);
         cGoal[0] = allCGoal[index1];
         cGoal[1] = allCGoal[index2];
-
+        playersFirstShared = new ArrayList<>();
+        playersSecondShared = new ArrayList<>();
+        winner = false;
     }
     public Player getTurn() {
         return turn;
     }
 
-
+    public List<Player> getPlayers(){
+        return players;
+    }
 
     public void popBoard(int...coordinates){
 
@@ -63,7 +69,7 @@ public class Game {
     public Shared getSecondOne(){
         return this.cGoal[1];
     }
-    public void advanceTurn(){
+    public void advanceTurn(){ //proposta: ritorna il giocatore successivo
         //se è l'ultimo giocatore della lista ricomincio dal primo
         if(players.indexOf(getTurn()) == numPlayers()-1)
             turn = players.get(0);
@@ -80,5 +86,23 @@ public class Game {
     public void update() {
 
     }
+
+    public ArrayList getPlayersFirstShared(){
+        return this.playersFirstShared;
+    }
+    public void addPlayersFirstShared(Player player){
+        this.playersFirstShared.add(player);
+    }
+    public ArrayList getPlayersSecondShared(){
+        return this.playersSecondShared;
+    }
+    public void addPlayersSecondShared(Player player){
+        this.playersSecondShared.add(player);
+    }
+    public boolean getWinner(){
+        return winner;
+    }
+    public void setWinner(boolean winner){
+        this.winner = winner;
+    }
 }
-*/
