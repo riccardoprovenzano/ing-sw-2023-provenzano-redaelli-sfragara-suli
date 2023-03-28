@@ -1,22 +1,21 @@
 
 package Model;
 
-import java.lang.reflect.Type;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 
 public class VerticalHorizontalPattern extends Shared {
-    private PatternType type;
+    private final PatternType type;
     private final int PATTERN1_TOT = 6;
     private final int PATTERN2_TOT = 4;
     private int length, countOccurrency, countMatch;
-    private ArrayList<CoordinateSet> pairTrack[];
+    private final ArrayList<CoordinateSet>[] pairTrack;
 
 
     public VerticalHorizontalPattern(PatternType type) {
         pairTrack = new ArrayList[TileType.values().length];
         for (int i = 0; i < TileType.values().length; i++) {
-            pairTrack[i] = new ArrayList<CoordinateSet>();
+            pairTrack[i] = new ArrayList<>();
         }
         this.type = type; //variabile per capire se il pattern si riferisce al controllo di 2 o 4 tessere contemporanee
         countOccurrency = 0; // variabile per il conteggio di occorrenze
@@ -34,29 +33,21 @@ public class VerticalHorizontalPattern extends Shared {
             for (int i = 0; i < TileType.values().length; i++) {
                 countOccurrency += pairTrack[i].size();
             }
-            if (countOccurrency >= PATTERN1_TOT)
-                return true;
-            else
-                return false;
+            return countOccurrency >= PATTERN1_TOT;
 
-        } else if (type == PatternType.VH_4TILES) { //controllo pattern con 4 tessere
+        } else { //controllo pattern con 4 tessere
             runPattern(check);
             delete();
             for (int i = 0; i < TileType.values().length; i++) {
                 countOccurrency += pairTrack[i].size();
             }
-            if (countOccurrency >= PATTERN2_TOT)
-                return true;
-            else
-                return false;
-        } else {
-            throw new IllegalArgumentException("Type of goal not supported");
+            return countOccurrency >= PATTERN2_TOT;
         }
     }
 
 
     private boolean checkSameType(Shelf check, int row, int column, TypeOfSearch type) throws InvalidParameterException { //controllo su celle adiacenti (sulla riga)
-        Coordinate tempCoord[] = new Coordinate[length];
+        Coordinate[] tempCoord = new Coordinate[length];
         TileType reference = check.getTile(row, column).getType();
         tempCoord[0] = new Coordinate(row, column);
         int w = 0, j = 0;
@@ -65,9 +56,7 @@ public class VerticalHorizontalPattern extends Shared {
                 w = i;
             else if (type.equals(TypeOfSearch.CHECK_ROWS))
                 j = i;
-            else {
-                throw new InvalidParameterException("Not passed the right Type");
-            }
+
             if (check.getTile(row - w, column + j) == null || !reference.equals(check.getTile(row - w, column + j).getType())) {
                 return false;
             } else {
@@ -75,8 +64,8 @@ public class VerticalHorizontalPattern extends Shared {
             }
         }
         CoordinateSet tempCoordSet = new CoordinateSet(length);
-        for (int i = 0; i < tempCoord.length; i++) {
-            tempCoordSet.addCoordinate(tempCoord[i]);
+        for (Coordinate coordinate : tempCoord) {
+            tempCoordSet.addCoordinate(coordinate);
         }
         pairTrack[TileType.valueOf(reference.toString()).ordinal()].add(tempCoordSet);
         return true;
@@ -98,33 +87,13 @@ public class VerticalHorizontalPattern extends Shared {
         }
     }
 
-    private void printList() {
-        for (int i = 0; i < 6; i++) {
-            System.out.print(TileType.values()[i] + " ");
-            if (length == 2) {
-                for (int j = 0; j < pairTrack[i].size(); j++) {
-                    System.out.print("[(" + pairTrack[i].get(j).getCoordinate(0).getX() + "," + pairTrack[i].get(j).getCoordinate(0).getY() + "),(" + pairTrack[i].get(j).getCoordinate(1).getX() + "," + pairTrack[i].get(j).getCoordinate(1).getY() + ")]");
-                }
-            } else if (length == 4) {
-                for (int j = 0; j < pairTrack[i].size(); j++) {
-                    System.out.print("[(" + pairTrack[i].get(j).getCoordinate(0).getX() + "," + pairTrack[i].get(j).getCoordinate(0).getY() + "),(" + pairTrack[i].get(j).getCoordinate(1).getX() + "," + pairTrack[i].get(j).getCoordinate(1).getY() + ")," +
-                            "(" + pairTrack[i].get(j).getCoordinate(2).getX() + "," + pairTrack[i].get(j).getCoordinate(2).getY() + "),(" + pairTrack[i].get(j).getCoordinate(3).getX() + "," + pairTrack[i].get(j).getCoordinate(3).getY() + ")]");
-                }
-            }
-
-            System.out.println("");
-
-        }
-    }
-
     private void delete() {
-        ArrayList<Integer> toRemove_intersection[] = new ArrayList[TileType.values().length];
-        ArrayList<Integer> toRemove_duplicate[] = new ArrayList[TileType.values().length];
+        ArrayList<Integer>[] toRemove_intersection = new ArrayList[TileType.values().length];
+        ArrayList<Integer>[] toRemove_duplicate = new ArrayList[TileType.values().length];
         for (int i = 0; i < TileType.values().length; i++) {
             toRemove_intersection[i] = new ArrayList<>();
             toRemove_duplicate[i] = new ArrayList<>();
         }
-        printList();
         for (int i = 0; i < TileType.values().length; i++) { //detect intersections
             for (int j = 0; j < pairTrack[i].size(); j++) {
                 for (int z = 0; z < pairTrack[i].size(); z++) {
@@ -136,13 +105,11 @@ public class VerticalHorizontalPattern extends Shared {
                 countMatch = 0;
             }
         }
-        for (int i = 0; i < TileType.values().length; i++) { //delete intersections
-            for (int j = toRemove_intersection[i].size() - 1; j >= 0; j--) {
-                pairTrack[i].remove((int) toRemove_intersection[i].get(j));
+        for (int z = 0; z < TileType.values().length; z++) { //delete intersections
+            for (int j = toRemove_intersection[z].size() - 1; j >= 0; j--) {
+                pairTrack[z].remove((int) toRemove_intersection[z].get(j));
             }
         }
-
-        printList();
         for (int i = 0; i < TileType.values().length; i++) { //detect duplicate
             for (int j = 0; j < pairTrack[i].size(); j++) {
                 for (int z = 0; z < pairTrack[i].size(); z++) {
@@ -159,19 +126,16 @@ public class VerticalHorizontalPattern extends Shared {
             }
         }
 
-        printList();
     }
 
-    private boolean deleteDuplicate(int i, int j, int z, ArrayList<Integer> toRemove[]) {
+    private boolean deleteDuplicate(int i, int j, int z, ArrayList<Integer>[] toRemove) {
         if (pairTrack[i].get(j).containsOneOf(pairTrack[i].get(z))) {
-            if (!toRemove[i].contains(j) && !toRemove[i].contains(z)) {
-                return true;
-            }
+            return !toRemove[i].contains(j) && !toRemove[i].contains(z);
         }
         return false;
     }
 
-    private void deleteIntersection(int i, int j, int z, ArrayList<Integer> toRemove[]) {
+    private void deleteIntersection(int i, int j, int z, ArrayList<Integer>[] toRemove) {
         if (pairTrack[i].get(j).containsOneOf(pairTrack[i].get(z))) {
             countMatch++;
             if (countMatch == length)
@@ -179,6 +143,6 @@ public class VerticalHorizontalPattern extends Shared {
         }
 
     }
-    
+
 
 }

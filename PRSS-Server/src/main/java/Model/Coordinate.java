@@ -16,10 +16,4 @@ public class Coordinate {
         return y;
     }
 
-    public boolean equals(Coordinate check) {
-        if (check.getX() == x && check.getY() == y) {
-            return true;
-        }
-        return false;
-    }
 }

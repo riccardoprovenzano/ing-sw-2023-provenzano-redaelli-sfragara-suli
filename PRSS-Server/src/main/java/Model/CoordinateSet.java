@@ -1,8 +1,8 @@
 package Model;
 
 public class CoordinateSet {
-    private Coordinate c[];
-    private int length;
+    private final Coordinate[] c;
+    private final int length;
 
     public CoordinateSet(int length) {
         this.length = length;

@@ -4,11 +4,11 @@ import java.util.*;
 
 public class Bag {
     private final int MAX_TYPE = 22;
-    private List<Tile> unplacedTiles;
+    private final List<Tile> unplacedTiles;
     private Tile removed;
 
     public Bag() {
-        unplacedTiles = new ArrayList<Tile>();
+        unplacedTiles = new ArrayList<>();
         for (int i = 0; i < TileType.values().length; i++) { //ciclo sul numero di tipi di tessere
             for (int j = 0; j < MAX_TYPE; j++) { //ciclo sul numero di tessere massime
                 unplacedTiles.add(new Tile(TileType.values()[i], "")); // creazione nuova tessera
