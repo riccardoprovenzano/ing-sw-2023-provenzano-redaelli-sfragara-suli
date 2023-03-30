@@ -5,11 +5,22 @@ public class Tile {
     private String image; //secondo noi, non necessario
     private boolean isSettable;
 
+    private boolean flag;
+
     public Tile(TileType type, String image){
         this.type = type;
         this.image = image;
         this.isSettable = true;
+        this.flag = false;
     }
+
+    public void setTrueFlag(){
+        this.flag = true;
+    }
+    public boolean getFlag(){
+        return this.flag;
+    }
+
 
     public void setTile(TileType type, String image)
     {
