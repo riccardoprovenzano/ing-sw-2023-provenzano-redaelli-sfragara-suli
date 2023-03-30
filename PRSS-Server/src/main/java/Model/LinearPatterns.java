@@ -14,7 +14,8 @@ public class LinearPatterns extends Shared{
     private final char direction;
 
     //constructor
-    public LinearPatterns(int maxDiffTiles,int minLines, char direction){
+    public LinearPatterns(int maxDiffTiles,int minLines, char direction,int numOfPlayers){
+        super(numOfPlayers);
         this.maxDiffTiles = maxDiffTiles;
         this.minLines = minLines;
         this.direction = direction;
@@ -26,8 +27,7 @@ public class LinearPatterns extends Shared{
         Tile[][] toBeChecked= check.getGrill();
 
             //horizontal case
-        switch (direction) {
-            case 'h' -> {
+        if(direction == 'h'){
                 //watching for null, if row incomplete the algorithm stops
                 for (int i = ROWS - 1; i > 0; i--) {
                     for (int j = 0; j < COLUMNS; j++) {
@@ -44,29 +44,28 @@ public class LinearPatterns extends Shared{
                 }
             }
 
+        //vertical case
+        else {
+            for (int i = 0; i < COLUMNS; i++) {
+                //check if column is complete and valid to be checked, if not goes on with the others columns
+                if (check.getFirstFree(i) == -1) {
 
-            //vertical case
-            case 'v' -> {
-                for (int i = 0; i < COLUMNS; i++) {
-                    //check if column is complete and valid to be checked, if not goes on with the others columns
-                    if (check.getFirstFree(i) == -1) {
+                    //info: apparently .map... needs a not mutable variable in the context
+                    int finalI = i;
 
-                        //info: apparently .map... needs a not mutable variable in the context
-                        int finalI = i;
+                    //checks if maximum different tiles condition is respected, if so increases lines counter
+                    if (areMaxDiff(Arrays.stream(toBeChecked).map(column -> column[finalI]).toArray(Tile[]::new)))
+                        countLines++;
 
-                        //checks if maximum different tiles condition is respected, if so increases lines counter
-                        if (areMaxDiff(Arrays.stream(toBeChecked).map(column -> column[finalI]).toArray(Tile[]::new)))
-                            countLines++;
-
-                        //goal scored
-                        if (countLines >= minLines)
-                            return true;
-                    }
+                    //goal scored
+                    if (countLines >= minLines)
+                        return true;
                 }
             }
         }
         return false;
     }
+
 
     //method to check different tiles, if maximum different type tiles is respected, return true
     //in any other case, return false
