@@ -19,7 +19,7 @@ public class ScalePatternTest {
 
         @Before
         public void setUp() throws InsufficientResourcesException {
-            sp = new ScalePattern();
+            sp = new ScalePattern(4);
             s = new Shelf();
 
             s1 = new Shelf();

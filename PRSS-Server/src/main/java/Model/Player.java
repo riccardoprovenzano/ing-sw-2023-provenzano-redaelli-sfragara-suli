@@ -1,10 +1,8 @@
 package Model;
 
 public class Player {
-    private final int ROWS = 6;
-    private final int COLUMNS = 5;
     private final String nickname;
-    private final boolean firstPlayer;
+    private boolean firstPlayer;
     private int points;
     private final Shelf pShelf;
     private final Personal pGoal;
@@ -43,6 +41,8 @@ public class Player {
     public void addPoints(int p) {
         this.points = this.points+p;
     }
+
+    public void setFirstPlayer(){this.firstPlayer = true;}
 
 }
 

@@ -1,6 +1,10 @@
 package Model;
 
 public class DiagonalPattern extends Shared{
+
+    public DiagonalPattern(int numOfPlayers){
+        super(numOfPlayers);
+    }
     //Pattern: cinque tessere dello stesso tipo che formano una diagonale
 
     //controllo le diagonali decrescenti: da (1,0) a (5,4) e da (0,0) a (4,4)

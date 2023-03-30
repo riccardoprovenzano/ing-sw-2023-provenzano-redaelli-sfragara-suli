@@ -12,7 +12,8 @@ public class VerticalHorizontalPattern extends Shared {
     private final ArrayList<CoordinateSet>[] pairTrack;
 
 
-    public VerticalHorizontalPattern(PatternType type) {
+    public VerticalHorizontalPattern(PatternType type, int numOfPlayers) {
+        super(numOfPlayers);
         pairTrack = new ArrayList[TileType.values().length];
         for (int i = 0; i < TileType.values().length; i++) {
             pairTrack[i] = new ArrayList<>();

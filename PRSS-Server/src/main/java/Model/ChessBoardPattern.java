@@ -4,7 +4,8 @@ package Model;
 public class ChessBoardPattern extends Shared {
     private final int DIMENSION = 3;
 
-    public ChessBoardPattern() {
+    public ChessBoardPattern(int numOfPlayer) {
+        super(numOfPlayer);
     }
 
     @Override

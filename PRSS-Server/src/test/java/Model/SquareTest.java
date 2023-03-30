@@ -13,10 +13,10 @@ public class SquareTest {
     @Before
     public void setUp() throws Exception {
         s = new Shelf();
-        sp = new SquarePattern();
+        sp = new SquarePattern(4);
 
         s1 = new Shelf();
-        sp1 = new SquarePattern();
+        sp1 = new SquarePattern(4);
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.TOY, "");

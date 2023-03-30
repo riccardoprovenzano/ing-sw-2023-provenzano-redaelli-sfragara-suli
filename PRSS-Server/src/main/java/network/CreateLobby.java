@@ -3,7 +3,7 @@ package network;
 import Controller.Events;
 
 public class CreateLobby extends Message {
-    private int numOfPlayers;
+    private final int numOfPlayers;
 
     public CreateLobby(Events events, int numOfPlayers){
         super(events);
@@ -11,6 +11,6 @@ public class CreateLobby extends Message {
     }
 
     public int getNumOfPlayers(){
-        return numOfPlayers;
+        return this.numOfPlayers;
     }
 }

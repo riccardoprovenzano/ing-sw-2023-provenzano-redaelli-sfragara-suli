@@ -15,13 +15,13 @@ public class CornersTest {
     @Before
     public void setUp() throws Exception {
         s = new Shelf();
-        cp = new CornersPattern();
+        cp = new CornersPattern(4);
 
         s1 = new Shelf();
-        cp1 = new CornersPattern();
+        cp1 = new CornersPattern(4);
 
         s2 = new Shelf();
-        cp2 = new CornersPattern();
+        cp2 = new CornersPattern(4);
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.BOOK, "");

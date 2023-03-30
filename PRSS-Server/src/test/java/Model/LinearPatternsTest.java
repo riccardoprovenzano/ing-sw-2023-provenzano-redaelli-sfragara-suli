@@ -7,10 +7,10 @@ import javax.naming.InsufficientResourcesException;
 
 class LinearPatternsTest {
 
-     LinearPatterns lp1 = new LinearPatterns(3,3,'v');
-     LinearPatterns lp2 = new LinearPatterns(6,2,'v');
-     LinearPatterns lp3 = new LinearPatterns(3,4,'h');
-     LinearPatterns lp4 = new LinearPatterns(5,2,'h');
+     LinearPatterns lp1 = new LinearPatterns(3,3,'v',4);
+     LinearPatterns lp2 = new LinearPatterns(6,2,'v',4);
+     LinearPatterns lp3 = new LinearPatterns(3,4,'h',4);
+     LinearPatterns lp4 = new LinearPatterns(5,2,'h',4);
 
      private final Shelf shelf1 = new Shelf();
      private final Shelf shelf2 = new Shelf();

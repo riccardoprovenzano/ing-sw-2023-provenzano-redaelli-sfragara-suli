@@ -5,6 +5,10 @@ public class ScalePattern extends Shared{
     //deve essere formata da una tessera in più. Le tessere possono essere di qualsiasi tipo
     private final int COLUMNS = 5;
 
+    public ScalePattern(int numOfPlayers){
+        super(numOfPlayers);
+    }
+
     //utilizzo il metodo getFirstFree(int column) di Shelf
     public boolean checkScaleDesc(Shelf check, int firstTileFree){
         for(int i = 1; i<COLUMNS; i++){

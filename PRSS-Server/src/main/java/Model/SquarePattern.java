@@ -6,7 +6,8 @@ public class SquarePattern extends Shared {
     private final boolean[][] alreadyChecked; //array per capire quali tessere mi hanno già dato corrispondenze
     private int count;
 
-    public SquarePattern() {
+    public SquarePattern(int numOfPlayers) {
+        super(numOfPlayers);
         alreadyChecked = new boolean[ROWS][COLUMNS];
         count = 0;
     }
