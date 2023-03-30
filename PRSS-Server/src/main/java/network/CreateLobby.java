@@ -1,0 +1,16 @@
+package network;
+
+import Controller.Events;
+
+public class CreateLobby extends Message {
+    private int numOfPlayers;
+
+    public CreateLobby(Events events, int numOfPlayers){
+        super(events);
+        this.numOfPlayers = numOfPlayers;
+    }
+
+    public int getNumOfPlayers(){
+        return numOfPlayers;
+    }
+}
