@@ -1,12 +1,12 @@
 package Model;
 import java.io.*;
 import java.util.Arrays;
+import java.util.Objects;
 
 public class Board {
     private final int dim = 9;
     private final Tile[][] spaces;
     private final Tile placeholder;
-    private BufferedReader reader;
     private Bag bag;
 
     public Board(int numOfPlayers){
@@ -17,7 +17,8 @@ public class Board {
         //placeholder per identificare una cella non utilizzabile
         placeholder = new TileSet(TileType.CAT, "");
         try{
-            reader = new BufferedReader(new FileReader(getClass().getResource("/board_init.config").getPath()));
+            String path = Objects.requireNonNull(getClass().getResource("/board_init.config")).getPath();
+            BufferedReader reader = new BufferedReader(new FileReader(path));
             //lettura coordinate da eliminare in base al numero di giocatori
             String coords = reader.readLine();
             String twoPlayers = reader.readLine();
