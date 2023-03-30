@@ -1,4 +1,4 @@
-/*
+
 package Controller;
 
 import Model.Game;
@@ -7,6 +7,7 @@ import Model.Shared;
 
 import javax.naming.InsufficientResourcesException;
 
+//riempire la board quando non ci sono tessere adiacenti
 public class Match {
     //attributes
     public final Game model;
@@ -24,6 +25,7 @@ public class Match {
     public void setupPlayer(String nickname) {
         Player player = new Player(nickname, false);
         model.addPlayer(player);
+        //model.setTurn(model.getPlayers().get(0));
     }
     public void setupMatch(int numberOfPlayer) {
         model.startGame(numberOfPlayer);
@@ -72,4 +74,3 @@ public class Match {
     }
 
 }
-*/
