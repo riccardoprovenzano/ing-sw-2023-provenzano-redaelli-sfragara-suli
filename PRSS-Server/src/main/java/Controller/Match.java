@@ -1,4 +1,3 @@
-
 package Controller;
 
 import Model.Game;
@@ -56,22 +55,14 @@ public class Match {
 
     public boolean insertInShelf(int column, Tile... toBeInserted) throws InsufficientResourcesException {
         Player playerTurn = model.getTurn();
-        Shared firstShared = model.getFirstOne();
-        Shared secondShared = model.getSecondOne();
+        Shared [] shared = model.getSharedGoal();
 
         playerTurn.getPlayerShelf().insert(column, toBeInserted); //inserire tessere nella shelf
         //crea metodo per controllo pattern e ciclo array
-        if(!model.getPlayersFirstShared().contains(playerTurn)){ //controlla il primo obiettivo comune e aggiorna punteggio
-            if(firstShared.checkPattern(playerTurn.getPlayerShelf())){
-                model.addPlayersFirstShared(playerTurn);
-            }
+        for(int i = 0; i<shared.length; i++){
+            checkSharedGoal(shared[i],i);
         }
 
-        if(!model.getPlayersSecondShared().contains(playerTurn)){ //controlla secondo obiettivo comune e aggiorna punteggio
-            if(secondShared.checkPattern(playerTurn.getPlayerShelf())){
-                model.addPlayersSecondShared(playerTurn);
-            }
-        }
         if(playerTurn.getPlayerShelf().isFull() && !model.lastRound()){ //vincitore trovato
             model.getTurn().addPoints(1);
             model.setLastRound();

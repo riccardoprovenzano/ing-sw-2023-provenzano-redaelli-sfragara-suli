@@ -21,8 +21,9 @@ public class Game {
     public Game(){
         players = new ArrayList<>();
         playersShared = new ArrayList[2];
-        playersShared[0] = new ArrayList<>();
-        playersShared[1] = new ArrayList<>();
+        playersShared = new ArrayList[2];
+        playersShared[0] = new ArrayList<Player>();
+        playersShared[1] = new ArrayList<Player>();
         lastRound = false;
         winner = null;
     }
