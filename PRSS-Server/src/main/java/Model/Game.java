@@ -11,16 +11,16 @@ public class Game {
     private Player turn;
     private Shared[] allCGoal;
     private Shared[] cGoal;
-    private ArrayList<Player> playersFirstShared;
-    private ArrayList<Player> playersSecondShared;
+
+    private ArrayList<Player>[] playersShared;
 
     private boolean lastRound;
 
 
     public Game(){
         players = new ArrayList<>();
-        playersFirstShared = new ArrayList<>();
-        playersSecondShared = new ArrayList<>();
+        playersShared[0] = new ArrayList<>();
+        playersShared[1] = new ArrayList<>();
         lastRound = false;
     }
 
@@ -92,20 +92,14 @@ public class Game {
         this.players.add(player);
     }
 
-    public ArrayList<Player> getPlayersFirstShared(){
-        return this.playersFirstShared;
+    public ArrayList<Player> getPlayersShared(int index){
+        return this.playersShared[index];
     }
-    public void addPlayersFirstShared(Player player){
-        this.playersFirstShared.add(player);
-        player.addPoints(cGoal[0].getPoints(playersFirstShared.indexOf(player)));
+    public void addPlayersShared(Player player, int index){
+        this.playersShared[index].add(player);
+        player.addPoints(cGoal[0].getPoints(playersShared[index].indexOf(player)));
     }
-    public ArrayList<Player> getPlayersSecondShared(){
-        return this.playersSecondShared;
-    }
-    public void addPlayersSecondShared(Player player){
-        this.playersSecondShared.add(player);
-        player.addPoints(cGoal[1].getPoints(playersSecondShared.indexOf(player)));
-    }
+
     public boolean lastRound(){
         return lastRound;
     }
