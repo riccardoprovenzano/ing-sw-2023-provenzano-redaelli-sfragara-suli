@@ -4,7 +4,8 @@ public class EightTilesPattern extends Shared {
     private final int NUM_TILE = 8;
     private int count;
 
-    public EightTilesPattern() {
+    public EightTilesPattern(int numOfPlayers) {
+        super(numOfPlayers);
         count = 0;
     }
 

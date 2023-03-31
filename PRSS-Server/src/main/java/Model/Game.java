@@ -9,19 +9,19 @@ public class Game {
     private final List<Player> players;
     private Board gameBoard;
     private Player turn;
-    private final Shared[] allCGoal;
-    private final Shared[] cGoal;
+    private Shared[] allCGoal;
+    private Shared[] cGoal;
     private ArrayList<Player> playersFirstShared;
     private ArrayList<Player> playersSecondShared;
 
-    private boolean winner;
+    private boolean lastRound;
 
 
     public Game(){
         players = new ArrayList<>();
         playersFirstShared = new ArrayList<>();
         playersSecondShared = new ArrayList<>();
-        winner = false;
+        lastRound = false;
     }
 
     public void endGame(){
@@ -29,7 +29,30 @@ public class Game {
     }
     public void startGame(int numOfPlayers){
         this.gameBoard = new Board(numOfPlayers);
-        //anche per punteggi obiettivi comuni
+        cGoal = new Shared[2];
+        allCGoal = new Shared[12];
+        allCGoal[0] = new CornersPattern(numOfPlayers);
+        allCGoal[1] = new DiagonalPattern(numOfPlayers);
+        allCGoal[2] = new EightTilesPattern(numOfPlayers);
+        allCGoal[3] = new ScalePattern(numOfPlayers);
+        allCGoal[4] = new SquarePattern(numOfPlayers);
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES,numOfPlayers);
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES,numOfPlayers);
+        allCGoal[7] = new LinearPatterns(3,3,'v',numOfPlayers);
+        allCGoal[8] = new LinearPatterns(6,2,'v',numOfPlayers);
+        allCGoal[9] = new LinearPatterns(3,4,'h',numOfPlayers);
+        allCGoal[10] = new LinearPatterns(5,2,'h',numOfPlayers);
+        allCGoal[11] = new ChessBoardPattern(numOfPlayers);
+        int index1 = (int) (Math.random() * cGoal.length);
+        int index2;
+        do{
+            index2 = (int) (Math.random() * cGoal.length);
+        }while(index1 != index2);
+        cGoal[0] = allCGoal[index1];
+        cGoal[1] = allCGoal[index2];
+
+        //istanzia personal Goal (Alba)
+
     }
     public Player getTurn() {
         return turn;
@@ -68,9 +91,6 @@ public class Game {
     public void addPlayer(Player player){
         this.players.add(player);
     }
-    public void update() {
-
-    }
 
     public ArrayList<Player> getPlayersFirstShared(){
         return this.playersFirstShared;
@@ -86,10 +106,11 @@ public class Game {
         this.playersSecondShared.add(player);
         player.addPoints(cGoal[1].getPoints(playersSecondShared.indexOf(player)));
     }
-    public boolean getWinner(){
-        return winner;
+    public boolean lastRound(){
+        return lastRound;
     }
-    public void setWinner(boolean winner){
-        this.winner = winner;
+
+    public void setLastRound(){
+        this.lastRound = true;
     }
 }

@@ -4,13 +4,16 @@ package Controller;
 import Model.Game;
 import Model.Player;
 import Model.Shared;
+import Model.Tile;
+import network.CreateLobby;
 
 import javax.naming.InsufficientResourcesException;
 
-//riempire la board quando non ci sono tessere adiacenti
+
 public class Match {
     //attributes
     public final Game model;
+    private int numberOfPlayers;
 
     //constructor
     public Match(Game model) {
@@ -18,46 +21,57 @@ public class Match {
     }
 
     //methods
-    public boolean turn(Events evt) {
-        return true;
+    public void update(Message event) {
+        //in base a evento chiamo funzioni
+        if (event instanceof CreateLobby){
+                    setupMatch(event.getNumOfPlayer());
+        }
     }
+
     //fasi del gioco
     public void setupPlayer(String nickname) {
         Player player = new Player(nickname, false);
         model.addPlayer(player);
-        //model.setTurn(model.getPlayers().get(0));
+        if(model.getPlayers().size() == 1){
+            model.getPlayers().get(0).setFirstPlayer();
+            model.setTurn(model.getPlayers().get(0));   
+        }
+        if(model.getPlayers().size() == numberOfPlayers){
+            model.startGame(numberOfPlayers);
+        }
     }
-    public void setupMatch(int numberOfPlayer) {
-        model.startGame(numberOfPlayer);
+
+    private void setupMatch(int numberOfPlayers) {
+        this.numberOfPlayers = numberOfPlayers;
     }
+
     public void pickTiles(int... coord) {
         model.popBoard(coord);
     }
 
-    public boolean insertInShelf(int column, Model.Tile[] toBeInserted) throws InsufficientResourcesException {
-        Player turn = model.getTurn();
+    public boolean insertInShelf(int column, Tile... toBeInserted) throws InsufficientResourcesException {
+        Player playerTurn = model.getTurn();
         Shared firstShared = model.getFirstOne();
         Shared secondShared = model.getSecondOne();
 
-        turn.getPlayerShelf().insert(column, toBeInserted); //inserire tessere nella shelf
-        if(!model.getPlayersFirstShared().contains(turn)){ //controlla il primo obiettivo comune e aggiorna punteggio
-            if(firstShared.checkPattern(turn.getPlayerShelf())){
-                model.addPlayersFirstShared(turn);
-                turn.addPoints(model.getPoints()); //gestire punteggio obiettivi comuni
+        playerTurn.getPlayerShelf().insert(column, toBeInserted); //inserire tessere nella shelf
+        //crea metodo per controllo pattern e ciclo array
+        if(!model.getPlayersFirstShared().contains(playerTurn)){ //controlla il primo obiettivo comune e aggiorna punteggio
+            if(firstShared.checkPattern(playerTurn.getPlayerShelf())){
+                model.addPlayersFirstShared(playerTurn);
             }
         }
 
-        if(!model.getPlayersSecondShared().contains(turn)){ //controlla secondo obiettivo comune e aggiorna punteggio
-            if(secondShared.checkPattern(turn.getPlayerShelf())){
-                model.addPlayersSecondShared(turn);
-                turn.addPoints(model.getPoints());
+        if(!model.getPlayersSecondShared().contains(playerTurn)){ //controlla secondo obiettivo comune e aggiorna punteggio
+            if(secondShared.checkPattern(playerTurn.getPlayerShelf())){
+                model.addPlayersSecondShared(playerTurn);
             }
         }
-        if(turn.getPlayerShelf().isFull() && !model.getWinner()){ //vincitore trovato
+        if(playerTurn.getPlayerShelf().isFull() && !model.lastRound()){ //vincitore trovato
             model.getTurn().addPoints(1);
-            model.setWinner(true);
+            model.setLastRound();
         }
-        if(!model.getWinner() || !model.advanceTurn().getFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
+        if(!model.lastRound() || !model.advanceTurn().getFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
             model.setTurn(model.advanceTurn());
         }else{
             for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
