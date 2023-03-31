@@ -19,18 +19,26 @@ public class Match {
         this.model = model;
     }
 
+    public Game getModel(){
+        return this.model;
+    }
+
     //methods
     public void update(Message event) throws Exception {
         //in base a evento chiamo funzioni
-        switch (event) {
-            case (event instanceof CreateLobby)-> setupMatch((CreateLobby)event.getNumOfPlayer());
-            case (event instanceof StringMessage) -> setupPlayer(event.getMessage());
-            case (event instanceof RequestPickTiles) -> pickTiles(event.getPicked());
-            case (event instanceof InsertionRequest) -> insertInShelf(event.getColumn(), event.getSortedTiles());
-            default -> throw new Exception("error input");
+
+        if (event instanceof CreateLobby) {
+            setupMatch(((CreateLobby) event).getNumOfPlayers());
+        } else if (event instanceof StringMessage) {
+            setupPlayer(((StringMessage) event).getMessage());
+        } else if (event instanceof RequestPickTiles) {
+            pickTiles(((RequestPickTiles) event).getPicked());
+        } else if (event instanceof InsertionRequest) {
+            insertInShelf(((InsertionRequest) event).getColumn(), ((InsertionRequest) event).getSortedTiles());
+        } else {
+            throw new Exception("error input");
         }
     }
-
 
     //fasi del gioco
     public void setupPlayer(String nickname) {
@@ -88,10 +96,6 @@ public class Match {
                 model.addPlayersShared(playerTurn, index);
             }
         }
-    }
-
-    public Game getModel(){
-        return this.model;
     }
 
 }

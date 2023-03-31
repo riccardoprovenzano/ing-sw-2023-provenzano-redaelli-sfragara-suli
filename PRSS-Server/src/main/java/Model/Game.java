@@ -5,15 +5,13 @@ package Model;
 import java.util.*;
 
 public class Game {
-    public final int MAX_PLAYERS = 4;
+    //public final int MAX_PLAYERS = 4;
     private final List<Player> players;
     private Board gameBoard;
     private Player turn;
     private Shared[] allCGoal;
     private Shared[] cGoal;
-
     private ArrayList<Player>[] playersShared;
-
     private boolean lastRound;
     private Player winner;
 
@@ -28,9 +26,6 @@ public class Game {
         winner = null;
     }
 
-    public void endGame(){
-        winner();
-    }
     public void startGame(int numOfPlayers){
         this.gameBoard = new Board(numOfPlayers);
         cGoal = new Shared[2];
@@ -59,6 +54,10 @@ public class Game {
 
     }
 
+    public void endGame(){
+        winner();
+    }
+
     public Player getTurn() {
         return turn;
     }
@@ -67,39 +66,12 @@ public class Game {
         return players;
     }
 
-    public void popBoard(int...coordinates){
-
-        this.gameBoard.pop(coordinates);
-    }
-
     public Shared[] getSharedGoal(){
         return this.cGoal;
     }
 
-    public Player advanceTurn(){ //proposta: ritorna il giocatore successivo
-        //se è l'ultimo giocatore della lista ricomincio dal primo
-        if(players.indexOf(getTurn()) == numPlayers()-1)
-            return players.get(0);
-        else
-            return players.get(players.indexOf(getTurn())+1);
-    }
-    public void setTurn(Player player){
-        this.turn = player;
-    }
     public int numPlayers() {
         return players.size();
-    }
-
-    public void addPlayer(Player player){
-        this.players.add(player);
-    }
-
-    public ArrayList<Player>[] getPlayersShared(){
-        return this.playersShared;
-    }
-    public void addPlayersShared(Player player, int index){
-        this.playersShared[index].add(player);
-        player.addPoints(cGoal[0].getPoints(playersShared[index].indexOf(player)));
     }
 
     public boolean lastRound(){
@@ -108,6 +80,35 @@ public class Game {
 
     public void setLastRound(){
         this.lastRound = true;
+    }
+
+    public void popBoard(int...coordinates){
+        this.gameBoard.pop(coordinates);
+    }
+
+    public ArrayList<Player>[] getPlayersShared(){
+        return this.playersShared;
+    }
+
+    public void addPlayersShared(Player player, int index){
+        this.playersShared[index].add(player);
+        player.addPoints(cGoal[0].getPoints(playersShared[index].indexOf(player)));
+    }
+
+    public void addPlayer(Player player){
+        this.players.add(player);
+    }
+
+    public Player advanceTurn(){
+        //se è l'ultimo giocatore della lista ricomincio dal primo
+        if(players.indexOf(getTurn()) == numPlayers()-1)
+            return players.get(0);
+        else
+            return players.get(players.indexOf(getTurn())+1);
+    }
+
+    public void setTurn(Player player){
+        this.turn = player;
     }
 
     public void winner(){

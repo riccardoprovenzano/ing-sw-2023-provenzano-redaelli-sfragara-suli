@@ -4,14 +4,14 @@ import Controller.Events;
 import Model.Tile;
 
 public class RequestPickTiles extends Message{
-    private Tile[] picked;
+    private int[] picked;
 
-    public RequestPickTiles(Events event, Tile[] picked){
+    public RequestPickTiles(Events event, int[] picked){
         super(event);
         this.picked = picked;
     }
 
-    public Tile[] getPicked(){
+    public int[] getPicked(){
         return picked;
     }
 
