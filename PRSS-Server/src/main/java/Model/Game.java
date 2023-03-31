@@ -15,13 +15,16 @@ public class Game {
     private ArrayList<Player>[] playersShared;
 
     private boolean lastRound;
+    private Player winner;
 
 
     public Game(){
         players = new ArrayList<>();
+        playersShared = new ArrayList[2];
         playersShared[0] = new ArrayList<>();
         playersShared[1] = new ArrayList<>();
         lastRound = false;
+        winner = null;
     }
 
     public void endGame(){
@@ -92,8 +95,8 @@ public class Game {
         this.players.add(player);
     }
 
-    public ArrayList<Player> getPlayersShared(int index){
-        return this.playersShared[index];
+    public ArrayList<Player>[] getPlayersShared(){
+        return this.playersShared;
     }
     public void addPlayersShared(Player player, int index){
         this.playersShared[index].add(player);
@@ -106,5 +109,13 @@ public class Game {
 
     public void setLastRound(){
         this.lastRound = true;
+    }
+    public void winner(){
+        this.winner = players.get(0);
+        for(Player player: players){
+            if(player.getPoints()>=winner.getPoints()){
+                this.winner=player;
+            }
+        }
     }
 }

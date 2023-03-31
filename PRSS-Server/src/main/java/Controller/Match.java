@@ -5,7 +5,7 @@ import Model.Game;
 import Model.Player;
 import Model.Shared;
 import Model.Tile;
-import network.CreateLobby;
+import network.*;
 
 import javax.naming.InsufficientResourcesException;
 
@@ -21,12 +21,17 @@ public class Match {
     }
 
     //methods
-    public void update(Message event) {
+    public void update(Message event) throws Exception {
         //in base a evento chiamo funzioni
-        if (event instanceof CreateLobby){
-                    setupMatch(event.getNumOfPlayer());
+        switch (event) {
+            case (event instanceof CreateLobby) -> setupMatch(event.getNumOfPlayer());
+            case (event instanceof StringMessage) -> setupPlayer(event.getMessage());
+            case (event instanceof RequestPickTiles) -> pickTiles(event.getPicked());
+            case (event instanceof InsertionRequest) -> insertInShelf(event.getColumn(), event.getSortedTiles());
+            default -> throw new Exception("error input");
         }
     }
+
 
     //fasi del gioco
     public void setupPlayer(String nickname) {
@@ -76,11 +81,21 @@ public class Match {
         }else{
             for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
+
                 player.addPoints(points);
             }
             model.endGame(); //termina gioco
         }
         return true;
+    }
+
+    private void checkSharedGoal(Shared shared, int index){
+        Player playerTurn = model.getTurn();
+        if(!model.getPlayersShared()[index].contains(playerTurn)){
+            if(shared.checkPattern(playerTurn.getPlayerShelf())){
+                model.addPlayersShared(playerTurn, index);
+            }
+        }
     }
 
     public Game getModel(){
