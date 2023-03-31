@@ -29,7 +29,7 @@ public class Game {
     }
 
     public void endGame(){
-        //stabilire il vincitore
+        winner();
     }
     public void startGame(int numOfPlayers){
         this.gameBoard = new Board(numOfPlayers);
@@ -58,6 +58,7 @@ public class Game {
         //istanzia personal Goal (Alba)
 
     }
+
     public Player getTurn() {
         return turn;
     }
@@ -71,13 +72,10 @@ public class Game {
         this.gameBoard.pop(coordinates);
     }
 
-    public Shared getFirstOne(){
-        return this.cGoal[0];
+    public Shared[] getSharedGoal(){
+        return this.cGoal;
     }
 
-    public Shared getSecondOne(){
-        return this.cGoal[1];
-    }
     public Player advanceTurn(){ //proposta: ritorna il giocatore successivo
         //se è l'ultimo giocatore della lista ricomincio dal primo
         if(players.indexOf(getTurn()) == numPlayers()-1)
@@ -111,6 +109,7 @@ public class Game {
     public void setLastRound(){
         this.lastRound = true;
     }
+
     public void winner(){
         this.winner = players.get(0);
         for(Player player: players){
@@ -119,4 +118,5 @@ public class Game {
             }
         }
     }
+
 }

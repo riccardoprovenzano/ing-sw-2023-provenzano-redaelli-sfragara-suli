@@ -23,7 +23,7 @@ public class Match {
     public void update(Message event) throws Exception {
         //in base a evento chiamo funzioni
         switch (event) {
-            case (event instanceof CreateLobby) -> setupMatch(event.getNumOfPlayer());
+            case (event instanceof CreateLobby)-> setupMatch((CreateLobby)event.getNumOfPlayer());
             case (event instanceof StringMessage) -> setupPlayer(event.getMessage());
             case (event instanceof RequestPickTiles) -> pickTiles(event.getPicked());
             case (event instanceof InsertionRequest) -> insertInShelf(event.getColumn(), event.getSortedTiles());
@@ -57,7 +57,8 @@ public class Match {
         Player playerTurn = model.getTurn();
         Shared [] shared = model.getSharedGoal();
 
-        playerTurn.getPlayerShelf().insert(column, toBeInserted); //inserire tessere nella shelf
+        playerTurn.getPlayerShelf().insert(column, toBeInserted);
+
         //crea metodo per controllo pattern e ciclo array
         for(int i = 0; i<shared.length; i++){
             checkSharedGoal(shared[i],i);
@@ -72,7 +73,7 @@ public class Match {
         }else{
             for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
-
+                points += player.getPlayerShelf().assignPoints();
                 player.addPoints(points);
             }
             model.endGame(); //termina gioco
