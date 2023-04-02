@@ -205,6 +205,15 @@ public class Board {
         }
         return true;
     }
+    //lo uso in fase di test per rimuovere tutte le tessere
+    public void removeAll(){
+        for(int i=0; i<dim; i++){
+            for(int j=0; j<dim; j++){
+                if(spaces[i][j] != null && spaces[i][j].isSettable())
+                    spaces[i][j] = null;
+            }
+        }
+    }
 
     public void printStatus(){
         for(int i=0; i<dim; i++){

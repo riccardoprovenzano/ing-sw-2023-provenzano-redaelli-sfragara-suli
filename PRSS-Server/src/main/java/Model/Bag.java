@@ -5,7 +5,6 @@ import java.util.*;
 public class Bag {
     private final int MAX_TYPE = 22;
     private final List<Tile> unplacedTiles;
-    private Tile removed;
 
     public Bag() {
         unplacedTiles = new ArrayList<>();
@@ -22,8 +21,12 @@ public class Bag {
 
 
     public Tile pickTiles() {
+        if(numberTile()==0){
+            System.err.println("You cannot pick tiles, the bag is empty");
+            return null;
+        }
         int rand = (int) (Math.random() * numberTile()); //Tile scelta randomicamente
-        removed = unplacedTiles.get(rand);
+        Tile removed = unplacedTiles.get(rand);
         unplacedTiles.remove(rand);
         return removed;  //return della tessera estratta
     }
