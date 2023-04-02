@@ -35,7 +35,13 @@ public class BoardTest {
         popped = board.pop(9,3,10,-1);
         assertNull(popped);
         //provo a passare tessere non adiacenti
-        popped = board.pop(2,4,3,6);
+        popped = board.pop(2,4,2,6);
+        assertNull(popped);
+        //provo a passare tessere non adiacenti
+        popped = board.pop(1,4,3,4);
+        assertNull(popped);
+        //provo a cambiare sia x che y
+        popped = board.pop(1,4,2,4,2,5);
         assertNull(popped);
         //tolgo 2 tessere
         popped = board.pop(3,2,2,2);
@@ -63,6 +69,23 @@ public class BoardTest {
         assertNull(board.getTile(3,3));
         board.refill();
         assertNotNull(board.getTile(3,3));
+    }
+
+    @Test
+    public void testRefill(){
+        board.refill();
+        board.setBag(null);
+        //mi aspetto il messaggio di errore di mancata bag
+        board.refill();
+        board.removeAll();
+        board.setBag(new Bag());
+        //svuoto bag
+        for(int i=0; i<3; i++){
+            board.refill();
+            board.removeAll();
+        }
+        board.refill();
+
     }
 
 }
