@@ -56,7 +56,7 @@ public class Shelf {
         return totPoints;
     }
 
-    public void countAdjacent(Tile[][] checkAdj, int i, int j, TileType type) {
+    private void countAdjacent(Tile[][] checkAdj, int i, int j, TileType type) {
 
         //NORTH DIRECTION
         if (i != 0 && checkAdj[i - 1][j] != null) {

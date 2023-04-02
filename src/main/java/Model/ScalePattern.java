@@ -10,7 +10,7 @@ public class ScalePattern extends Shared{
     }
 
     //utilizzo il metodo getFirstFree(int column) di Shelf
-    public boolean checkScaleDesc(Shelf check, int firstTileFree){
+    private boolean checkScaleDesc(Shelf check, int firstTileFree){
         for(int i = 1; i<COLUMNS; i++){
             if(check.getFirstFree(i) != firstTileFree +i){
                 return false;
@@ -19,7 +19,7 @@ public class ScalePattern extends Shared{
         return true;
     }
 
-    public boolean checkScaleAsc(Shelf check, int firstTileFree){
+    private boolean checkScaleAsc(Shelf check, int firstTileFree){
         for(int i = 1; i<COLUMNS; i++){
             if(check.getFirstFree(i) != firstTileFree -i){
                 return false;

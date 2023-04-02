@@ -3,36 +3,34 @@ package Model;
 import java.util.*;
 
 public class Personal {
-    private final ArrayList<Cell> pattern;
-    private final int[] PCELL={0,1,2,4,6,9,12};
+    private final HashMap<Coordinate,TileType> pattern;
+    private final int[] PPOINTS={0,1,2,4,6,9,12};
 
     //They will be created from a file in early game
     public Personal() {
-        pattern = new ArrayList<>();
+        //File bitches che avevo iniziato...:c
     }
 
-    public ArrayList<Cell> getPersonalGoal(){
+    public HashMap<Coordinate, TileType> getPersonalGoal(){
         return this.pattern;
     }
 
     public int getPoints(int counter){
-        return this.PCELL[counter];
+        return this.PPOINTS[counter];
     }
 
     //checks if the player matched the personal goal
     public int matchingTile(Shelf check){
         int countMatching = 0;
-        for(Cell cell: pattern)
-        {
-            int x= cell.getX();
-            int y= cell.getY();
-            if(cell.getTileType().equals(check.getTile(x,y).getType()))
+        for (Map.Entry<Coordinate, TileType> cell : pattern.entrySet()) {
+            Coordinate coord = cell.getKey();
+            TileType type = cell.getValue();
+            int x = coord.getX();
+            int y = coord.getY();
+            if(type.equals(check.getTile(x,y).getType()))
                 countMatching++;
         }
         return getPoints(countMatching);
     }
 
-    public void add(Cell cell) {
-        pattern.add(cell);
-    }
 }

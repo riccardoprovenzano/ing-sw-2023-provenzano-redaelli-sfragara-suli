@@ -8,7 +8,7 @@ public class DiagonalPattern extends Shared {
     //Pattern: cinque tessere dello stesso tipo che formano una diagonale
 
     //controllo le diagonali decrescenti: da (1,0) a (5,4) e da (0,0) a (4,4)
-    public boolean checkDiagonalDec(Shelf check, TileType type, int x) {
+    private boolean checkDiagonalDec(Shelf check, TileType type, int x) {
         int j = 0;
         for (int i = x; i < check.ROWS - 1 + x; i++) { //scorri la diagonale decrescente
             if (check.getTile(i, j) != null) {
@@ -24,7 +24,7 @@ public class DiagonalPattern extends Shared {
     }
 
     //controllo le diagonali crescenti: da (5,0) a (1,4) e da  (4,0) a (0,4)
-    public boolean checkDiagonalAsc(Shelf check, TileType type, int x) {
+    private boolean checkDiagonalAsc(Shelf check, TileType type, int x) {
         int j = 0;
         for (int i = x; i > x - check.ROWS + 1; i--) { //scorri la diagonale crescente
             if (check.getTile(i, j) != null) {

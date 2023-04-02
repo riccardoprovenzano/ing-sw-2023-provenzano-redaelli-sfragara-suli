@@ -5,7 +5,6 @@ package Model;
 import java.util.*;
 
 public class Game {
-    //public final int MAX_PLAYERS = 4;
     private final List<Player> players;
     private Board gameBoard;
     private Player turn;
@@ -14,6 +13,7 @@ public class Game {
     private ArrayList<Player>[] playersShared;
     private boolean lastRound;
     private Player winner;
+    private ArrayList<Integer> pIndex;
 
 
     public Game(){
@@ -24,6 +24,7 @@ public class Game {
         playersShared[1] = new ArrayList<Player>();
         lastRound = false;
         winner = null;
+        pIndex = new ArrayList<Integer>();
     }
 
     public void startGame(int numOfPlayers){
@@ -118,6 +119,14 @@ public class Game {
                 this.winner=player;
             }
         }
+    }
+
+    protected ArrayList<Integer> getpIndex(){
+        return this.pIndex;
+    }
+
+    protected void setpIndex(int Index){
+        this.pIndex.add(Index);
     }
 
 }

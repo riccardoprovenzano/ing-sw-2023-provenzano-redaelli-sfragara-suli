@@ -43,6 +43,7 @@ public class Player {
     }
 
     public void setFirstPlayer(){this.firstPlayer = true;}
+    public boolean isFirstPlayer(){return this.firstPlayer;}
 
 }
 

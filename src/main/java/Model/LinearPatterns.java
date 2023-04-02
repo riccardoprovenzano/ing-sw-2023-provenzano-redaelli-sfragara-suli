@@ -69,7 +69,7 @@ public class LinearPatterns extends Shared {
 
     //method to check different tiles, if maximum different type tiles is respected, return true
     //in any other case, return false
-    public boolean areMaxDiff(Tile[] matrixRow) {
+    private boolean areMaxDiff(Tile[] matrixRow) {
         //counts different tile types
         long countDiff = Arrays.stream(matrixRow)
                 .map(Tile::getType)
