@@ -1,5 +1,5 @@
 # IntelliJ files
-PRSS-Server/.idea/
+.idea/
 target/
 *.iml
 
