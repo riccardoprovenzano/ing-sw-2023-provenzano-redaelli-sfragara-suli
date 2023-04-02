@@ -12,8 +12,8 @@ public class EightTilesPattern extends Shared {
     @Override
     public boolean checkPattern(Shelf check) {
         for (int i = 0; i < TileType.values().length; i++) { //ciclo su tutte le tessere
-            for (int j = 0; j < COLUMNS; j++) { //ciclo sulle colonne
-                for (int w = 0; w < ROWS; w++) { //ciclo sulle righe
+            for (int j = 0; j < check.COLUMNS; j++) { //ciclo sulle colonne
+                for (int w = 0; w < check.ROWS; w++) { //ciclo sulle righe
                     if (check.getTile(w, j) != null && check.getTile(w, j).getType().equals(TileType.values()[i])) { //se il tipo della tessera alla pos w,j = al tipo di tessera che sto guardando -> count ++
                         count++;
                     }

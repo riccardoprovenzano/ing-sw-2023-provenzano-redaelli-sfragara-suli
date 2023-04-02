@@ -10,8 +10,8 @@ public class ChessBoardPattern extends Shared {
 
     @Override
     public boolean checkPattern(Shelf check) {
-        for (int j = ROWS - 1; j >= (DIMENSION - 1); j--) { //ottimizzazione (le tessere si inseriscono prima in fondo)
-            for (int i = 0; i < COLUMNS - (DIMENSION - 1); i++) {
+        for (int j = check.ROWS - 1; j >= (DIMENSION - 1); j--) { //ottimizzazione (le tessere si inseriscono prima in fondo)
+            for (int i = 0; i < check.COLUMNS - (DIMENSION - 1); i++) {
                 if (check.getTile(j, i) != null) { //controllo che in tale posizione sia presente una tessera
                     if (checkSameType(check, j, i)) { //controllo che le tessere siano disposte a X, e che non siano già state usate
                         return true;

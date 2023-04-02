@@ -74,13 +74,13 @@ public class VerticalHorizontalPattern extends Shared {
     }
 
     private void runPattern(Shelf check) { //pattern parametrico, in funzione di quale dei due Goal si vuole usare
-        for (int j = ROWS - 1; j >= 0; j--) { //ottimizzazione (le tessere si inseriscono prima in fondo)
-            for (int i = 0; i < COLUMNS; i++) {
+        for (int j = check.ROWS - 1; j >= 0; j--) { //ottimizzazione (le tessere si inseriscono prima in fondo)
+            for (int i = 0; i < check.COLUMNS; i++) {
                 if (check.getTile(j, i) != null) { //controllo che in tale posizione sia presente una tessera
                     if (j >= length - 1) { //controllo che la tessera si uguale a quella adiacente (sopra) ad essa, e che non siano già state usate
                         checkSameType(check, j, i, TypeOfSearch.CHECK_COLUMNS);
                     }
-                    if (i <= (COLUMNS - length)) {
+                    if (i <= (check.COLUMNS - length)) {
                         checkSameType(check, j, i, TypeOfSearch.CHECK_ROWS);
                     }
                 }

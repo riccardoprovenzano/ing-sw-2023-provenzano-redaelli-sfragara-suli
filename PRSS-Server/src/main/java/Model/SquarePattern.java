@@ -3,25 +3,26 @@ package Model;
 public class SquarePattern extends Shared {
     private final int DIMENSION = 2;
     private final int TOT_CHECK = 2;
-    private final boolean[][] alreadyChecked; //array per capire quali tessere mi hanno già dato corrispondenze
+    private boolean[][] alreadyChecked; //array per capire quali tessere mi hanno già dato corrispondenze
     private int count;
 
     public SquarePattern(int numOfPlayers) {
         super(numOfPlayers);
-        alreadyChecked = new boolean[ROWS][COLUMNS];
+
         count = 0;
     }
 
     @Override
     public boolean checkPattern(Shelf check) {
-        for (int i = ROWS - 1; i >= DIMENSION - 1; i--) {
-            for (int j = 0; j < COLUMNS - (DIMENSION - 1); j++) {
+        alreadyChecked = new boolean[check.ROWS][check.COLUMNS];
+        for (int i = check.ROWS - 1; i >= DIMENSION - 1; i--) {
+            for (int j = 0; j < check.COLUMNS - (DIMENSION - 1); j++) {
                 if (check.getTile(i, j) != null) { //controllo che in tale posizione sia presente una tessera
                     if (checkSameType(check, i, j)) { //controllo che la tessera si uguale a quella adiacente (sopra) ad essa, e che non siano già state usate
                         count++; //aumento il numero di occorrenze
                         if (count == TOT_CHECK) {
                             count = 0;//reset variabili
-                            resetAlreadyChecked();
+                            resetAlreadyChecked(check.COLUMNS, check.ROWS);
                             return true;
                         }
                         setChecked(i, j);
@@ -58,7 +59,7 @@ public class SquarePattern extends Shared {
         }
     }
 
-    private void resetAlreadyChecked() { //reinizializza la matrice a false
+    private void resetAlreadyChecked(int COLUMNS, int ROWS) { //reinizializza la matrice a false
         for (int i = 0; i < COLUMNS; i++) {
             for (int j = 0; j < ROWS; j++) {
                 alreadyChecked[j][i] = false;
