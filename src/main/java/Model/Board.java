@@ -64,7 +64,7 @@ public class Board {
                     return;
                 }
                 if(spaces[i][j] == null)
-                    spaces[i][j] = bag.pickTiles();
+                    spaces[i][j] = bag.pickTile();
             }
         }
     }

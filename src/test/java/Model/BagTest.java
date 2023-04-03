@@ -9,7 +9,7 @@ public class BagTest {
     @Test
     public void pickTiles() {
         Bag bag = new Bag();
-        while(bag.pickTiles() != null){
+        while(bag.pickTile() != null){
         }
         assertTrue(true);
     }

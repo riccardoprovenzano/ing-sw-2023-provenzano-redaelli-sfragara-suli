@@ -20,7 +20,7 @@ public class Bag {
     }
 
 
-    public Tile pickTiles() {
+    public Tile pickTile() {
         if(numberTile()==0){
             System.err.println("You cannot pick tiles, the bag is empty");
             return null;
