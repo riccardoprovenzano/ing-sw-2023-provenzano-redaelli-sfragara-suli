@@ -5,7 +5,7 @@ public class Player {
     private boolean firstPlayer;
     private int points;
     private final Shelf pShelf;
-    //private final Personal pGoal;
+    private final Personal pGoal;
 
     public Player(String name, boolean first)
     {

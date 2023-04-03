@@ -1,7 +1,6 @@
-package network;
+package Network;
 
 import Controller.Events;
-import Model.Tile;
 
 public class RequestPickTiles extends Message{
     private int[] picked;

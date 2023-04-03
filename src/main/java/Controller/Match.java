@@ -4,7 +4,7 @@ import Model.Game;
 import Model.Player;
 import Model.Shared;
 import Model.Tile;
-import network.*;
+import Network.*;
 
 import javax.naming.InsufficientResourcesException;
 
@@ -76,7 +76,7 @@ public class Match {
             model.getTurn().addPoints(1);
             model.setLastRound();
         }
-        if(!model.lastRound() || !model.advanceTurn().getFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
+        if(!model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
             model.setTurn(model.advanceTurn());
         }else{
             for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
