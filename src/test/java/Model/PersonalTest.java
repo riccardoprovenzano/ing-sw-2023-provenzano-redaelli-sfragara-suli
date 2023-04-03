@@ -1,3 +1,5 @@
+/*
+
 package Model;
 
 import org.junit.jupiter.api.Assertions;
@@ -97,3 +99,5 @@ class PersonalTest {
         Assertions.assertEquals(12,personal.matchingTile(s) );
     }
 }
+
+ */

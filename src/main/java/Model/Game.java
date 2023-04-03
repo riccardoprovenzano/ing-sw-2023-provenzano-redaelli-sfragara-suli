@@ -19,7 +19,6 @@ public class Game {
     public Game(){
         players = new ArrayList<>();
         playersShared = new ArrayList[2];
-        playersShared = new ArrayList[2];
         playersShared[0] = new ArrayList<Player>();
         playersShared[1] = new ArrayList<Player>();
         lastRound = false;
@@ -121,12 +120,12 @@ public class Game {
         }
     }
 
-    protected ArrayList<Integer> getpIndex(){
-        return this.pIndex;
+    public ArrayList<Integer> getpIndex(){
+        return pIndex;
     }
 
-    protected void setpIndex(int Index){
-        this.pIndex.add(Index);
+    public void setpIndex(int Index){
+        pIndex.add(Index);
     }
 
 }

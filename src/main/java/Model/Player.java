@@ -5,7 +5,7 @@ public class Player {
     private boolean firstPlayer;
     private int points;
     private final Shelf pShelf;
-    private final Personal pGoal;
+    //private final Personal pGoal;
 
     public Player(String name, boolean first)
     {
@@ -13,7 +13,7 @@ public class Player {
         this.firstPlayer = first;
         this.points = 0;
         this.pShelf = new Shelf();
-        this.pGoal = new Personal();
+        //this.pGoal = new Personal();
     }
 
     public String getNickname()
@@ -21,14 +21,15 @@ public class Player {
         return this.nickname;
     }
 
-    public boolean getFirstPlayer()
+    public boolean isFirstPlayer()
     {
         return this.firstPlayer;
     }
+    public void setFirstPlayer(){this.firstPlayer = true;}
 
-    public Personal getPersonalGoal(){
+    /*public Personal getPersonalGoal(){
         return this.pGoal;
-    }
+    }*/
 
     public Shelf getPlayerShelf(){
         return this.pShelf;
@@ -41,9 +42,6 @@ public class Player {
     public void addPoints(int p) {
         this.points = this.points+p;
     }
-
-    public void setFirstPlayer(){this.firstPlayer = true;}
-    public boolean isFirstPlayer(){return this.firstPlayer;}
 
 }
 

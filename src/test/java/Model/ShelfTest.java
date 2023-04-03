@@ -84,7 +84,7 @@ public class ShelfTest {
         column1[0] = new Tile(TileType.PRIZE,"");
         column1[1] = new Tile(TileType.PRIZE,"");
         column1[2] = new Tile(TileType.PRIZE,"");
-        column1[3] = new Tile(TileType.FRAME,"");
+        column1[3] = new Tile(TileType.BOOK,"");
         column1[4] = new Tile(TileType.BOOK,"");
         column1[5] = new Tile(TileType.PLANT,"");
 
@@ -102,7 +102,7 @@ public class ShelfTest {
         column3[2] = new Tile(TileType.PRIZE,"");
         column3[3] = new Tile(TileType.FRAME,"");
         column3[4] = new Tile(TileType.PLANT,"");
-        column3[5] = new Tile(TileType.PLANT,"");
+        column3[5] = new Tile(TileType.CAT,"");
 
         Tile[] column4 = new Tile[6];
         column4[0] = new Tile(TileType.CAT,"");

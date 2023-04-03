@@ -3,20 +3,20 @@ package Model;
 import java.util.*;
 
 public class Bag {
-    private final int MAX_TYPE = 22;
     private final List<Tile> unplacedTiles;
 
     public Bag() {
         unplacedTiles = new ArrayList<>();
-        for (int i = 0; i < TileType.values().length; i++) { //ciclo sul numero di tipi di tessere
-            for (int j = 0; j < MAX_TYPE; j++) { //ciclo sul numero di tessere massime
-                unplacedTiles.add(new Tile(TileType.values()[i], "")); // creazione nuova tessera
+        for (int i = 0; i < TileType.values().length; i++) { //loop on number of tile types
+            int MAX_TYPE = 22;
+            for (int j = 0; j < MAX_TYPE; j++) { //loop on number of maximum tiles
+                unplacedTiles.add(new Tile(TileType.values()[i], "")); //new tile creation
             }
         }
     }
 
     public int numberTile() {
-        return unplacedTiles.size(); // lunghezza lista
+        return unplacedTiles.size(); // list length
     }
 
 
@@ -25,13 +25,10 @@ public class Bag {
             System.err.println("You cannot pick tiles, the bag is empty");
             return null;
         }
-        int rand = (int) (Math.random() * numberTile()); //Tile scelta randomicamente
+        int rand = (int) (Math.random() * numberTile()); //Randomly chosen tile
         Tile removed = unplacedTiles.get(rand);
         unplacedTiles.remove(rand);
-        return removed;  //return della tessera estratta
+        return removed;  //return extracted tile
     }
 }
 
-//Tolto l'init per instanziare le tessere nel costruttore
-//Parametro passato per inizializzare Tile = tipo di tessera (enum)
-//tolto array Tile come return da pickTiles, il parametro in ingresso non serve, verrà scelto randomicamente
