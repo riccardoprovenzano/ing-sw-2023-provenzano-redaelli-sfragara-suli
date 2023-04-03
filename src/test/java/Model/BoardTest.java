@@ -54,6 +54,19 @@ public class BoardTest {
         //prendo tessera isolata
         popped = board.pop(0,3);
         assertNull(popped);
+
+        //svuoto man mano le tessere cosi da testare il refill automatico
+        board.pop(1,4,2,4,3,4);
+        board.pop(2,6,3,6);
+        board.pop(4,1,4,2,4,3);
+        board.pop(4,4);
+        board.pop(2,5,3,5,4,5);
+        board.pop(4,6,5,6,6,6);
+        board.pop(5,5,6,5,7,5);
+        board.pop(5,4,6,4,7,4);
+        board.pop(5,3,6,3);
+        board.pop(5,2,6,2);
+        board.pop(5,1);
         board.printStatus();
     }
 
