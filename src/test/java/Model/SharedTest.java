@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
+import java.io.IOException;
 import java.util.*;
 
 class SharedTest {
@@ -16,9 +17,9 @@ class SharedTest {
 
 
     @Test
-    void checkPattern() throws InsufficientResourcesException {
+    void checkPattern() throws InsufficientResourcesException, IOException {
         Shelf s1 = new Shelf();
-        Player P1 = new Player("Jeff",false);
+        Player P1 = new Player("Jeff",0);
         sharedQueue.add(P1);
 
         Tile[] column1 = new Tile[6];

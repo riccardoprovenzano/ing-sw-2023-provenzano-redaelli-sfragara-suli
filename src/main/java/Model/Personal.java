@@ -9,15 +9,15 @@ public class Personal {
     private final int[] PPOINTS={0,1,2,4,6,9,12};
 
     //They will be created from a file in early game
-    public Personal(ArrayList<Integer> pIndex) throws IOException {
+    public Personal(int randomIndex) throws IOException {
         this.pattern = new HashMap<Coordinate,TileType>();
 
-        int numLines = 12;
+        /*int numLines = 12;
         int randomIndex;
         do {
             randomIndex = (int) (Math.random() * numLines) + 1;
             }while(pIndex.contains(randomIndex));
-        pIndex.add(randomIndex);
+        pIndex.add(randomIndex);*/
         String filename = "Personal_init";
         String line;
         int currentIndex = 1;

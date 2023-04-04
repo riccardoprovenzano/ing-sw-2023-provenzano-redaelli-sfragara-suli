@@ -11,9 +11,9 @@ public class Player {
 
     private final Personal pGoal;
 
-    public Player(String name, boolean first, ArrayList<Integer> pIndex) throws IOException {
+    public Player(String name, int pIndex) throws IOException {
         this.nickname = name;
-        this.firstPlayer = first;
+        this.firstPlayer = false;
         this.points = 0;
         this.pShelf = new Shelf();
         this.pGoal = new Personal(pIndex);
