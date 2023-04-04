@@ -1,4 +1,43 @@
 package Model;
 
-public class GameView {
+import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
+
+public class GameView implements Serializable {
+    Game model;
+
+    public GameView(Game model) {
+        this.model = model;
+
+    }
+
+    public Player getTurn() {
+        return model.getTurn();
+    }
+
+    public List<Player> getPlayers() {
+        return model.getPlayers();
+    }
+
+    public Shared[] getSharedGoal() {
+        return model.getSharedGoal();
+    }
+
+    public int numPlayers() {
+        return model.numPlayers();
+    }
+
+    public boolean lastRound() {
+        return model.lastRound();
+    }
+
+    public ArrayList<Player>[] getPlayersShared() {
+        return model.getPlayersShared();
+    }
+
+    public ArrayList<Integer> getpIndex() {
+        return model.getpIndex();
+    }
+
 }
