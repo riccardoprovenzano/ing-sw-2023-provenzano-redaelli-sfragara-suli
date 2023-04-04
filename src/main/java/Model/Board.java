@@ -1,7 +1,7 @@
 package Model;
 import java.io.*;
-import java.util.Arrays;
 import java.util.Objects;
+
 
 public class Board {
     private final int dim = 9;
@@ -69,87 +69,70 @@ public class Board {
         }
     }
 
-    public Tile[] pop(int...coord) {
-        //controllo che le posizioni non siano più di 3 o un numero dispari
-        if(coord.length == 0 || coord.length > 6 || coord.length % 2 != 0){
-            System.err.println("Wrong number of arguments");
+    public Tile[] pop(Coordinate coord, char direction, int num) {
+        if(num <= 0 || num > 3){
+            System.err.println("You can take maximum 3 tiles and minimum 1");
             return null;
         }
-        //controllo che le posizioni non siano nulle o invalide
-        for(int i=0; i<coord.length; i=i+2){
-            //dovrò lanciare varie eccezioni
-            if(coord[i] < 0 || coord[i] >= dim || coord[i+1] < 0 || coord[i+1] >= dim){
-                System.err.println("Invalid coordinates");
-                return null;
-            }
-            if(spaces[coord[i]][coord[i+1]] == null || !spaces[coord[i]][coord[i+1]].isSettable()){
-                System.err.println("You are trying to pick an empty space on board at: "+coord[i]+","+coord[i+1]);
+        //controllo che la posizione non sia nulla o invalida
+        if(coord == null || coord.getX() < 0 || coord.getX() >= dim || coord.getY() < 0 || coord.getY() >= dim){
+            System.err.println("Invalid coordinate");
+            return null;
+        }
+
+        //controllo che non supero i limiti della board
+        int toCheck;
+        switch (direction) {
+            case 'N' -> toCheck = coord.getX() - (num - 1);
+            case 'S' -> toCheck = coord.getX() + (num - 1);
+            case 'W' -> toCheck = coord.getY() - (num - 1);
+            case 'E' -> toCheck = coord.getY() + (num - 1);
+            default -> {
+                System.err.println("Direction not recognized");
                 return null;
             }
         }
 
-        //controllo che le tessere siano adiacenti
+        if(toCheck < 0 || toCheck >= dim){
+            System.err.println("You are trying to access invalid spaces");
+            return null;
+        }
 
-        //se ho più di una tessera controllo che siano adiacenti
-        if(coord.length > 2){
-            int[] x = new int[coord.length/2];
-            int[] y = new int[coord.length/2];
-            boolean xChanged = false;
-            boolean yChanged = false;
-            for(int i=0; i<coord.length; i=i+2){
-                x[i/2] = coord[i];
-                y[i/2] = coord[i+1];
+        Coordinate[] coordinates = new Coordinate[num];
+        for(int i=0; i<num; i++){
+            switch (direction) {
+                case 'N' -> coordinates[i] = new Coordinate(coord.getX() - i, coord.getY());
+                case 'S' -> coordinates[i] = new Coordinate(coord.getX() + i, coord.getY());
+                case 'W' -> coordinates[i] = new Coordinate(coord.getX(), coord.getY() - i);
+                case 'E' -> coordinates[i] = new Coordinate(coord.getX(), coord.getY() + i);
             }
-
-            //ordino le coordinate
-            x = Arrays.stream(x).sorted().toArray();
-            y = Arrays.stream(y).sorted().toArray();
-
-            for(int i=0; i<coord.length/2 -1; i++){
-                //se la distanza è 1 allora mi segno che sto cambiando la coordinata
-                if(x[i] - x[i+1] == -1)
-                    xChanged = true;
-                else if(x[i] - x[i+1] != 0){
-                    System.err.println("Not consecutive positions");
-                    return null;
-                }
-
-                if(y[i] - y[i+1] == -1)
-                    yChanged = true;
-                else if(y[i] - y[i+1] != 0){
-                    System.err.println("Not consecutive positions");
-                    return null;
-                }
+        }
+        Tile[] result = new Tile[num];
+        for(int i=0; i<num; i++){
+            if(spaces[coordinates[i].getX()][coordinates[i].getY()] == null || !spaces[coordinates[i].getX()][coordinates[i].getY()].isSettable()){
+               System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].getX()+","+coordinates[i].getY());
+               return null;
             }
-
-            if(xChanged && yChanged){
-                System.err.println("Not consecutive positions");
+            //controllo che tutte le tessere abbiano almeno un lato libero e le aggiungo al valore ritornato
+            if(atLeastOneSideEmpty(coordinates[i].getX(),coordinates[i].getY()))
+                result[i] = new Tile(spaces[coordinates[i].getX()][coordinates[i].getY()].getType(), spaces[coordinates[i].getX()][coordinates[i].getY()].getImage());
+            else{
+                System.err.println("You need a free space near the tile");
                 return null;
             }
         }
-        else{
-            //se ho solo una tessera controllo che abbia almeno una tessera vicina
-            if(!atLeastOneSideOcc(coord[0],coord[1])){
+
+        //se ho una sola tessera controllo che abbia almeno una tessera vicina
+        if(num==1){
+            if(!atLeastOneSideOcc(coord.getX(),coord.getY())){
                 System.err.println("Isolated tile");
                 return null;
             }
         }
 
-        //controllo che tutte le tessere abbiano almeno un lato libero e le aggiungo al valore ritornato
-        Tile[] result = new Tile[coord.length/2];
-        for(int i=0; i<coord.length; i=i+2){
-            if(atLeastOneSideEmpty(coord[i],coord[i+1]))
-                result[i/2] = new Tile(spaces[coord[i]][coord[i+1]].getType(), spaces[coord[i]][coord[i+1]].getImage());
-            else{
-                System.err.println("You need a free space near the tile");
-                return null;
-            }
-
-        }
-
         //elimino le tessere dalla board
-        for(int i=0; i<coord.length; i=i+2){
-            spaces[coord[i]][coord[i+1]] = null;
+        for(int i=0; i<num; i++){
+            spaces[coordinates[i].getX()][coordinates[i].getY()] = null;
         }
 
         if(checkEmptiness())
