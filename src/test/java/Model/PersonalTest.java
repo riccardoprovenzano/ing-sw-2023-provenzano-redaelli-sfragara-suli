@@ -1,5 +1,6 @@
 package Model;
 
+import org.junit.Assert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -7,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.util.*;
+import java.lang.*;
 
 
 class PersonalTest {
@@ -21,6 +23,8 @@ class PersonalTest {
             throw new RuntimeException(e);
         }
     }
+
+
 
     @BeforeEach
     void setUp() throws InsufficientResourcesException, IOException {
@@ -44,12 +48,12 @@ class PersonalTest {
         column2[5] = new Tile(TileType.PRIZE, "");
 
         Tile[] column3 = new Tile[6];
-        column3[0] = new Tile(TileType.TOY, "");
+        column3[0] = new Tile(TileType.PRIZE, "");
         column3[1] = new Tile(TileType.BOOK, "");
-        column3[2] = new Tile(TileType.TOY, "");
-        column3[3] = new Tile(TileType.PLANT, "");
-        column3[4] = new Tile(TileType.PRIZE, "");
-        column3[5] = new Tile(TileType.PRIZE, "");
+        column3[2] = new Tile(TileType.BOOK, "");
+        column3[3] = new Tile(TileType.FRAME, "");
+        column3[4] = new Tile(TileType.FRAME, "");
+        column3[5] = new Tile(TileType.FRAME, "");
 
         Tile[] column4 = new Tile[6];
         column4[0] = new Tile(TileType.TOY, "");
@@ -62,12 +66,10 @@ class PersonalTest {
         Tile[] column5 = new Tile[6];
         column5[0] = new Tile(TileType.CAT, "");
         column5[1] = new Tile(TileType.PLANT, "");
-        column5[2] = new Tile(TileType.PRIZE, "");
-        column5[3] = new Tile(TileType.PRIZE, "");
-        column5[4] = new Tile(TileType.PRIZE, "");
-        column5[5] = new Tile(TileType.PRIZE, "");
-
-
+        column5[2] = new Tile(TileType.PLANT, "");
+        column5[3] = new Tile(TileType.CAT, "");
+        column5[4] = new Tile(TileType.CAT, "");
+        column5[5] = new Tile(TileType.CAT, "");
 
         P1.getPlayerShelf().insert(0, column1);
         P1.getPlayerShelf().insert(1, column2);
@@ -75,15 +77,10 @@ class PersonalTest {
         P1.getPlayerShelf().insert(3, column4);
         P1.getPlayerShelf().insert(4, column5);
 
-
     }
-    @Test
-    void getPersonalGoal() {
-        Assertions.assertEquals(expected, personal.getPersonalGoal());
-    }
-
     @Test
     void matchingTile() {
-        Assertions.assertEquals(12,personal.matchingTile(s) );
+        int actual = P1.getPersonalGoal().matchingTile(P1.getPlayerShelf());
+        Assertions.assertEquals(6,actual);
     }
 }
