@@ -120,6 +120,10 @@ public class Game {
         }
     }
 
+    public Player getWinner(){
+        return this.winner;
+    }
+
     public ArrayList<Integer> getpIndex(){
         return pIndex;
     }

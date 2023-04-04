@@ -36,6 +36,10 @@ public class GameView implements Serializable {
         return model.getPlayersShared();
     }
 
+    public Player getWinner(){
+        return model.getWinner();
+    }
+
     public ArrayList<Integer> getpIndex() {
         return model.getpIndex();
     }
