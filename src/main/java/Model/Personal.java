@@ -8,39 +8,46 @@ public class Personal {
     private final HashMap<Coordinate, TileType> pattern;
     private final int[] PPOINTS = {0, 1, 2, 4, 6, 9, 12};
 
-    public Personal(int randomIndex) throws IOException {
+    public Personal(int randomIndex) {
 
         this.pattern = new HashMap<>();
 
         String path = Objects.requireNonNull(getClass().getResource("/Personal_init")).getPath();
-        String line="";
-        int currentIndex = 1;
+        String line = "";
+        int currentIndex = 0;
 
         try {
             BufferedReader reader = new BufferedReader(new FileReader(path));
-            if (currentIndex == randomIndex) {
-                String[] cells = line.split(";");
-
-                for (String cell : cells) {
-                    String[] information = cell.split(",");
-                    int x = Integer.parseInt(information[0]);
-                    int y = Integer.parseInt(information[1]);
-                    TileType type = TileType.valueOf(information[2]);
-
-                    this.pattern.put(new Coordinate(x, y), type);
-                }
+            while(currentIndex != randomIndex){
+                line = reader.readLine();
+                currentIndex++;
             }
-            currentIndex++;
 
-        reader.close();
+            String[] cells = line.split(";");
+
+            for (String cell : cells) {
+                String[] information = cell.split(",");
+                int x = Integer.parseInt(information[0]);
+                int y = Integer.parseInt(information[1]);
+                TileType type = TileType.valueOf(information[2]);
+
+                this.pattern.put(new Coordinate(x, y), type);
+            }
+            reader.close();
         }
          catch (IOException e) {
             System.err.println("Reading Error: " + e.getMessage());
-          }
+         }
     }
 
-    public HashMap<Coordinate, TileType> getPersonalGoal(){
+    public HashMap<Coordinate, TileType> getPattern(){
         return this.pattern;
+    }
+
+    public void printPattern(){
+         for(Coordinate name : this.pattern.keySet()){
+             System.out.println(name.getX()+ "-" + name.getY() + pattern.get(name).toString());
+         }
     }
 
     public int getPoints(int counter){

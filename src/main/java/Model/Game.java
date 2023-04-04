@@ -8,6 +8,7 @@ public class Game {
     //public final int MAX_PLAYERS = 4;
     private final List<Player> players;
     private Board gameBoard;
+    private Bag gameBag;
     private Player turn;
     private Shared[] cGoal;
     private final ArrayList<ArrayList<Player>> playersShared;
@@ -16,6 +17,7 @@ public class Game {
     private final ArrayList<Integer> pIndex;
 
     public Game(){
+        gameBag = new Bag();
         players = new ArrayList<>();
         playersShared = new ArrayList<>();
 
@@ -26,6 +28,8 @@ public class Game {
 
     public void startGame(int numOfPlayers){
         this.gameBoard = new Board(numOfPlayers);
+        this.gameBoard.setBag(gameBag);
+        this.gameBoard.refill();
         cGoal = new Shared[2];
         Shared[] allCGoal = new Shared[12];
         allCGoal[0] = new CornersPattern(numOfPlayers);

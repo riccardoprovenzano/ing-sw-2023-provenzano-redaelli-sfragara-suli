@@ -53,6 +53,7 @@ public class Match {
 
     //fasi del gioco
     public void setupPlayer(String nickname) throws IOException {
+        //random number
         Player player = new Player(nickname, 0);
         model.addPlayer(player);
         if(model.getPlayers().size() == 1){
