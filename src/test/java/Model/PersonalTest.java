@@ -12,7 +12,6 @@ import java.lang.*;
 
 
 class PersonalTest {
-    int pIndex;
     Player P1,P2;
 
     {

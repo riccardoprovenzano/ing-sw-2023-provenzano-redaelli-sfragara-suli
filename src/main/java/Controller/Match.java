@@ -6,7 +6,6 @@ import Model.Shared;
 import Model.Tile;
 import Network.*;
 
-import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 
 
@@ -15,9 +14,12 @@ public class Match {
     public final Game model;
     private int numberOfPlayers;
 
+
     //constructor
     public Match(Game model) {
+
         this.model = model;
+
     }
 
     public Game getModel(){
@@ -25,33 +27,33 @@ public class Match {
     }
 
     //methods
-    public void update(Message event) throws Exception {
+    public void update( Message event) throws Exception {
         //in base a evento chiamo funzioni
-
         if (event instanceof CreateLobby) {
-            setupMatch(((CreateLobby) event).getNumOfPlayers());
+            if(event.getEvent().equals(Events.INSERT_NUM_PLAYERS)){
+                setupMatch(((CreateLobby) event).getNumOfPlayers());
+            }
         } else if (event instanceof StringMessage) {
-            setupPlayer(((StringMessage) event).getMessage());
+            if(event.getEvent().equals(Events.INSERT_NICKNAME)){
+                setupPlayer(((StringMessage) event).getMessage());
+            }
         } else if (event instanceof RequestPickTiles) {
-            pickTiles(((RequestPickTiles) event).getPicked());
+            if(event.getEvent().equals(Events.PICK_TILES)){
+                pickTiles(((RequestPickTiles) event).getPicked());
+            }
+
         } else if (event instanceof InsertionRequest) {
-            insertInShelf(((InsertionRequest) event).getColumn(), ((InsertionRequest) event).getSortedTiles());
+            if(event.getEvent().equals(Events.INSERT_TILES)){
+                insertInShelf(((InsertionRequest) event).getColumn(), ((InsertionRequest) event).getSortedTiles());
+            }
         } else {
-            throw new Exception("error input");
+            System.err.println("error input");
         }
     }
 
     //fasi del gioco
     public void setupPlayer(String nickname) throws IOException {
-
-        int numLines = 12;
-        int randomIndex;
-        do {
-            randomIndex = (int) (Math.random() * numLines) + 1;
-        }while(model.getpIndex().contains(randomIndex));
-        model.setpIndex(randomIndex);
-
-        Player player = new Player(nickname,randomIndex); //gives it as a parameter
+        Player player = new Player(nickname, 0);
         model.addPlayer(player);
         if(model.getPlayers().size() == 1){
             model.getPlayers().get(0).setFirstPlayer();
@@ -67,10 +69,10 @@ public class Match {
     }
 
     public void pickTiles(int... coord) {
-        model.popBoard(coord);
+         model.popBoard(coord);
     }
 
-    public boolean insertInShelf(int column, Tile... toBeInserted) throws InsufficientResourcesException {
+    public void insertInShelf(int column, Tile... toBeInserted) throws Exception {
         Player playerTurn = model.getTurn();
         Shared [] shared = model.getSharedGoal();
 
@@ -81,11 +83,11 @@ public class Match {
             checkSharedGoal(shared[i],i);
         }
 
-        if(playerTurn.getPlayerShelf().isFull() && !model.lastRound()){ //vincitore trovato
+        if(playerTurn.getPlayerShelf().isFull() && model.lastRound()){ //vincitore trovato
             model.getTurn().addPoints(1);
             model.setLastRound();
         }
-        if(!model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
+        if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
             model.setTurn(model.advanceTurn());
         }else{
             for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
@@ -95,12 +97,12 @@ public class Match {
             }
             model.endGame(); //termina gioco
         }
-        return true;
+
     }
 
     private void checkSharedGoal(Shared shared, int index){
         Player playerTurn = model.getTurn();
-        if(!model.getPlayersShared()[index].contains(playerTurn)){
+        if(!model.getPlayersShared(index).contains(playerTurn)){
             if(shared.checkPattern(playerTurn.getPlayerShelf())){
                 model.addPlayersShared(playerTurn, index);
             }

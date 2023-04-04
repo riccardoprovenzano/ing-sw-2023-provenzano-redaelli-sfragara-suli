@@ -2,33 +2,34 @@ package Model;
 
 import org.junit.*;
 
-import java.util.ArrayList;
-import java.util.List;
 
 import static org.junit.Assert.*;
 
 public class GameTest {
-    Board gameboard;
     Game game;
 
     @Before
     public void setUp() throws Exception {
-        List<Player> players = new ArrayList<Player>();
-        players.add(new Player("pippo",0));
-        players.add(new Player("pluto", 0));
-        players.add(new Player("paperino", 0));
-        gameboard = new Board(players.size());
-        //game = new Game(gameboard, players);
+        game = new Game();
+        game.addPlayer(new Player("pluto", 0));
+        game.addPlayer(new Player("topolino", 0));
+        game.addPlayer(new Player("paperino", 0));
+        game.startGame(game.getPlayers().size());
+        game.setTurn(game.getPlayers().get(0));
     }
 
     @Test
     public void advanceTurn() {
-        game.advanceTurn();
-        assertTrue(game.getTurn().getNickname().equals("paperino"));
+        game.setTurn(game.advanceTurn());
+        assertEquals("topolino", game.getTurn().getNickname());
+        game.setTurn(game.advanceTurn());
+        assertEquals("paperino", game.getTurn().getNickname());
+        game.setTurn(game.advanceTurn());
+        assertEquals("pluto", game.getTurn().getNickname());
     }
 
     @Test
     public void testTurn() {
-        assertTrue(game.getTurn().getNickname().equals("pluto"));
+        assertEquals("pluto", game.getTurn().getNickname());
     }
 }

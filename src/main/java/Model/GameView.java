@@ -32,8 +32,8 @@ public class GameView implements Serializable {
         return model.lastRound();
     }
 
-    public ArrayList<Player>[] getPlayersShared() {
-        return model.getPlayersShared();
+    public ArrayList<Player> getPlayersShared(int index) { //indice di quale shared stai considerando
+        return model.getPlayersShared(index);
     }
 
     public Player getWinner(){

@@ -5,31 +5,29 @@ package Model;
 import java.util.*;
 
 public class Game {
+    //public final int MAX_PLAYERS = 4;
     private final List<Player> players;
     private Board gameBoard;
     private Player turn;
-    private Shared[] allCGoal;
     private Shared[] cGoal;
-    private ArrayList<Player>[] playersShared;
+    private final ArrayList<ArrayList<Player>> playersShared;
     private boolean lastRound;
     private Player winner;
-    private ArrayList<Integer> pIndex;
-
+    private final ArrayList<Integer> pIndex;
 
     public Game(){
         players = new ArrayList<>();
-        playersShared = new ArrayList[2];
-        playersShared[0] = new ArrayList<Player>();
-        playersShared[1] = new ArrayList<Player>();
+        playersShared = new ArrayList<>();
+
         lastRound = false;
         winner = null;
-        pIndex = new ArrayList<Integer>();
+        pIndex = new ArrayList<>();
     }
 
     public void startGame(int numOfPlayers){
         this.gameBoard = new Board(numOfPlayers);
         cGoal = new Shared[2];
-        allCGoal = new Shared[12];
+        Shared[] allCGoal = new Shared[12];
         allCGoal[0] = new CornersPattern(numOfPlayers);
         allCGoal[1] = new DiagonalPattern(numOfPlayers);
         allCGoal[2] = new EightTilesPattern(numOfPlayers);
@@ -53,7 +51,9 @@ public class Game {
         //istanzia personal Goal (Alba)
 
     }
-
+    public Board getBoard(){
+        return this.gameBoard;
+    }
     public void endGame(){
         winner();
     }
@@ -86,13 +86,13 @@ public class Game {
         this.gameBoard.pop(coordinates);
     }
 
-    public ArrayList<Player>[] getPlayersShared(){
-        return this.playersShared;
+    public ArrayList<Player> getPlayersShared(int index){
+        return this.playersShared.get(index);
     }
 
     public void addPlayersShared(Player player, int index){
-        this.playersShared[index].add(player);
-        player.addPoints(cGoal[0].getPoints(playersShared[index].indexOf(player)));
+        this.playersShared.get(index).add(player);
+        player.addPoints(cGoal[0].getPoints(playersShared.get(index).indexOf(player)));
     }
 
     public void addPlayer(Player player){
