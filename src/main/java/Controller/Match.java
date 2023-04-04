@@ -22,10 +22,6 @@ public class Match {
 
     }
 
-    public Game getModel(){
-        return this.model;
-    }
-
     //methods
     public void update( Message event) throws Exception {
         //in base a evento chiamo funzioni
