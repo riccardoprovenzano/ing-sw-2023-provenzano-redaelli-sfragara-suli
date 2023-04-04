@@ -5,17 +5,19 @@ import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
 
+import java.io.IOException;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerTest {
 
-    Player P1 = new Player("Jeff",false);
-    Player P2 = new Player("Lola",false);
-    Player P3 = new Player("Bill",false);
-    Player P4 = new Player("Gigi",false);
+    Player P1 = new Player("Jeff",0);
+    Player P2 = new Player("Lola",0);
+    Player P3 = new Player("Bill",0);
+    Player P4 = new Player("Gigi",0);
 
-
-
+    PlayerTest() throws IOException {
+    }
 
 
     @Test

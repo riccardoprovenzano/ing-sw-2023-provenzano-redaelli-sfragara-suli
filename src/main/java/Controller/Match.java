@@ -7,6 +7,7 @@ import Model.Tile;
 import Network.*;
 
 import javax.naming.InsufficientResourcesException;
+import java.io.IOException;
 
 
 public class Match {
@@ -41,8 +42,16 @@ public class Match {
     }
 
     //fasi del gioco
-    public void setupPlayer(String nickname) {
-        Player player = new Player(nickname, false);
+    public void setupPlayer(String nickname) throws IOException {
+
+        int numLines = 12;
+        int randomIndex;
+        do {
+            randomIndex = (int) (Math.random() * numLines) + 1;
+        }while(model.getpIndex().contains(randomIndex));
+        model.setpIndex(randomIndex);
+
+        Player player = new Player(nickname,randomIndex); //gives it as a parameter
         model.addPlayer(player);
         if(model.getPlayers().size() == 1){
             model.getPlayers().get(0).setFirstPlayer();

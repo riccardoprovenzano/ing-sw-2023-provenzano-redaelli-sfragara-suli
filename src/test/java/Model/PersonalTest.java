@@ -10,13 +10,21 @@ import java.util.*;
 
 
 class PersonalTest {
+    int pIndex;
+    Player P1,P2;
 
+    {
+        try {
+            P1 = new Player("Jeff",2);
+            P2 = new Player("Lola",7);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
 
-    Shelf s;
     @BeforeEach
     void setUp() throws InsufficientResourcesException, IOException {
-        personal = new Personal(ind);
-        s = new Shelf();
+
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.BOOK, "");
@@ -61,13 +69,11 @@ class PersonalTest {
 
 
 
-        s.insert(0, column1);
-        s.insert(1, column2);
-        s.insert(2, column3);
-        s.insert(3, column4);
-        s.insert(4, column5);
-
-        expected = new HashMap<>();
+        P1.getPlayerShelf().insert(0, column1);
+        P1.getPlayerShelf().insert(1, column2);
+        P1.getPlayerShelf().insert(2, column3);
+        P1.getPlayerShelf().insert(3, column4);
+        P1.getPlayerShelf().insert(4, column5);
 
 
     }
