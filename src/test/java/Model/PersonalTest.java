@@ -1,5 +1,3 @@
-/*
-
 package Model;
 
 import org.junit.jupiter.api.Assertions;
@@ -7,29 +5,18 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
-import java.util.ArrayList;
+import java.io.IOException;
+import java.util.*;
 
 
 class PersonalTest {
-    Personal personal;
-    ArrayList<Cell> expected;
+
+
     Shelf s;
     @BeforeEach
-    void setUp() throws InsufficientResourcesException {
-        personal = new Personal();
+    void setUp() throws InsufficientResourcesException, IOException {
+        personal = new Personal(ind);
         s = new Shelf();
-        Cell cell1 = new Cell(TileType.BOOK, 5,0);
-        Cell cell2 = new Cell(TileType.CAT, 3,3);
-        Cell cell3 = new Cell(TileType.TOY, 3,2);
-        Cell cell4 = new Cell(TileType.FRAME, 1,3);
-        Cell cell5 = new Cell(TileType.PLANT, 2,3);
-        Cell cell6 = new Cell(TileType.PRIZE, 3,4);
-        personal.add(cell1);
-        personal.add(cell2);
-        personal.add(cell3);
-        personal.add(cell4);
-        personal.add(cell5);
-        personal.add(cell6);
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.BOOK, "");
@@ -80,13 +67,8 @@ class PersonalTest {
         s.insert(3, column4);
         s.insert(4, column5);
 
-        expected = new ArrayList<>();
-        expected.add(cell1);
-        expected.add(cell2);
-        expected.add(cell3);
-        expected.add(cell4);
-        expected.add(cell5);
-        expected.add(cell6);
+        expected = new HashMap<>();
+
 
     }
     @Test
@@ -99,5 +81,3 @@ class PersonalTest {
         Assertions.assertEquals(12,personal.matchingTile(s) );
     }
 }
-
- */

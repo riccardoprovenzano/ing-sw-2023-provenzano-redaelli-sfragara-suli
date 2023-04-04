@@ -1,19 +1,22 @@
 package Model;
 
+import java.io.IOException;
+import java.util.ArrayList;
+
 public class Player {
     private final String nickname;
     private boolean firstPlayer;
     private int points;
     private final Shelf pShelf;
+
     private final Personal pGoal;
 
-    public Player(String name, boolean first)
-    {
+    public Player(String name, boolean first, ArrayList<Integer> pIndex) throws IOException {
         this.nickname = name;
         this.firstPlayer = first;
         this.points = 0;
         this.pShelf = new Shelf();
-        //this.pGoal = new Personal();
+        this.pGoal = new Personal(pIndex);
     }
 
     public String getNickname()
@@ -27,9 +30,9 @@ public class Player {
     }
     public void setFirstPlayer(){this.firstPlayer = true;}
 
-    /*public Personal getPersonalGoal(){
+    public Personal getPersonalGoal() {
         return this.pGoal;
-    }*/
+    }
 
     public Shelf getPlayerShelf(){
         return this.pShelf;
