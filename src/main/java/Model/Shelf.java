@@ -103,7 +103,13 @@ public class Shelf {
 
 
     //inserts an array of tiles in a specific column selected by the player, the order was already established
-    public void insert(int columnIndex, Tile... chosenTile) throws InsufficientResourcesException {
+    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws InsufficientResourcesException {
+        Tile [] chosenTile = new Tile[popTiles.length];
+
+        for(int i=0; i< orderTile.length; i++){
+            chosenTile[orderTile[i]-1] = popTiles[i];
+        }
+
         if (this.getTile(chosenTile.length - 1, columnIndex) != null)
             throw new InsufficientResourcesException();
         else {
