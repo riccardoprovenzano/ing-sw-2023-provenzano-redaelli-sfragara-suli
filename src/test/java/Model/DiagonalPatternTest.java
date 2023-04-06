@@ -71,34 +71,34 @@ public class DiagonalPatternTest {
         column31[4] = new Tile(TileType.BOOK, "");
         column31[5] = new Tile(TileType.PLANT, "");
 
-        s1.insert(0, column1);
-        s1.insert(1, column2);
-        s1.insert(2, column3);
-        s1.insert(3, column4);
-        s1.insert(4, column5);
+        s1.insert(0, new int[]{1,2,3,4,5,6}, column1);
+        s1.insert(1,new int[]{1,2,3,4,5}, column2);
+        s1.insert(2,new int[]{1,2,3,4}, column3);
+        s1.insert(3, new int[]{1,2,3},column4);
+        s1.insert(4, new int[]{1,2,3},column5);
 
-        s2.insert(0, column5);
-        s2.insert(1, column4);
-        s2.insert(2, column3);
-        s2.insert(3, column12);
-        s2.insert(4, column5);
+        s2.insert(0, new int[]{1,2,3},column5);
+        s2.insert(1,new int[]{1,2,3}, column4);
+        s2.insert(2, new int[]{1,2,3,4},column3);
+        s2.insert(3,new int[]{1,2,3}, column12);
+        s2.insert(4,new int[]{1,2,3}, column5);
 
-        s3.insert(0, column31);
-        s3.insert(1, column2);
-        s3.insert(2, column3);
-        s3.insert(3, column4);
-        s3.insert(4, column5);
+        s3.insert(0, new int[]{1,2,3,4,5,6},column31);
+        s3.insert(1, new int[]{1,2,3,4,5},column2);
+        s3.insert(2, new int[]{1,2,3,4},column3);
+        s3.insert(3,new int[]{1,2,3}, column4);
+        s3.insert(4, new int[]{1,2,3},column5);
 
-        s4.insert(0, column31);
-        s4.insert(1, column2);
-        s4.insert(2, column3);
-        s4.insert(3, column4);
+        s4.insert(0, new int[]{1,2,3,4,5,6},column31);
+        s4.insert(1, new int[]{1,2,3,4,5},column2);
+        s4.insert(2, new int[]{1,2,3,4},column3);
+        s4.insert(3, new int[]{1,2,3},column4);
 
-        s5.insert(0, column5);
-        s5.insert(1, column4);
-        s5.insert(2, column3);
-        s5.insert(3, column2);
-        s5.insert(4, column31);
+        s5.insert(0, new int[]{1,2,3},column5);
+        s5.insert(1, new int[]{1,2,3},column4);
+        s5.insert(2,new int[]{1,2,3,4}, column3);
+        s5.insert(3, new int[]{1,2,3,4,5},column2);
+        s5.insert(4,new int[]{1,2,3,4,5,6}, column31);
 
 
     }

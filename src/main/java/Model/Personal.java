@@ -13,11 +13,12 @@ public class Personal {
         this.pattern = new HashMap<>();
 
         String path = Objects.requireNonNull(getClass().getResource("/Personal_init")).getPath();
-        String line = "";
+        String line; //modificato da String line = " ";
         int currentIndex = 0;
 
         try {
             BufferedReader reader = new BufferedReader(new FileReader(path));
+            line = reader.readLine(); //aggiunto da Chiara
             while(currentIndex != randomIndex){
                 line = reader.readLine();
                 currentIndex++;
@@ -67,4 +68,5 @@ public class Personal {
         }
         return getPoints(countMatching);
     }
+
 }

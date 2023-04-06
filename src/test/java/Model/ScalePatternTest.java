@@ -53,21 +53,21 @@ public class ScalePatternTest {
             column5[4] = new Tile(TileType.FRAME, "");
             column5[5] = new Tile(TileType.FRAME, "");
 
-            s1.insert(0, column1);
-            s1.insert(1, column2);
-            s1.insert(2, column3);
-            s1.insert(3, column4);
-            s1.insert(4, column5);
+            s1.insert(0, new int[]{1,2},column1);
+            s1.insert(1, new int[]{1,2,3},column2);
+            s1.insert(2, new int[]{1,2,3,4},column3);
+            s1.insert(3, new int[]{1,2,3,4,5},column4);
+            s1.insert(4, new int[]{1,2,3,4,5,6},column5);
 
             s3 = new Shelf();
             Tile[] column22 = new Tile[6];
             column22[0] = new Tile(TileType.TOY, "");
             column22[1] = new Tile(TileType.TOY, "");
-            s3.insert(0, column1);
-            s3.insert(1, column22);
-            s3.insert(2, column3);
-            s3.insert(3, column4);
-            s3.insert(4, column5);
+            s3.insert(0, new int[]{1,2},column1);
+            s3.insert(1, new int[]{1,2},column22);
+            s3.insert(2, new int[]{1,2,3,4},column3);
+            s3.insert(3, new int[]{1,2,3,4,5},column4);
+            s3.insert(4, new int[]{1,2,3,4,5,6}, column5);
 
             s2 = new Shelf();
 
@@ -101,20 +101,20 @@ public class ScalePatternTest {
             column15[4] = new Tile(TileType.TOY, "");
 
 
-            s2.insert(0, column11);
-            s2.insert(1, column12);
-            s2.insert(2, column13);
-            s2.insert(3, column14);
-            s2.insert(4, column15);
+            s2.insert(0, new int[]{1,2,3,4,5},column11);
+            s2.insert(1, new int[]{1,2,3,4},column12);
+            s2.insert(2, new int[]{1,2,3},column13);
+            s2.insert(3, new int[]{1,2},column14);
+            s2.insert(4, new int[]{1,2,3,4,5},column15);
 
             s4 =new Shelf();
             Tile[] column35 = new Tile[6];
             column35[0] = new Tile(TileType.BOOK, "");
-            s4.insert(0, column11);
-            s4.insert(1, column12);
-            s4.insert(2, column13);
-            s4.insert(3, column14);
-            s4.insert(4, column35);
+            s4.insert(0, new int[]{1,2,3,4,5},column11);
+            s4.insert(1, new int[]{1,2,3,4},column12);
+            s4.insert(2, new int[]{1,2,3},column13);
+            s4.insert(3, new int[]{1,2},column14);
+            s4.insert(4, new int[]{1},column35);
         }
         @After
         public void tearDown(){

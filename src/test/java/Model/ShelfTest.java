@@ -31,17 +31,17 @@ public class ShelfTest {
     }
     @Test
     public void getFirstFree() throws InsufficientResourcesException {
-        s.insert(0, column1);
-        s.insert(1, column2);
+        s.insert(0, new int[]{1,2},column1);
+        s.insert(1, new int[]{1,2,3,4,5,6},column2);
         Assertions.assertEquals(-1,s.getFirstFree(1) );
-        s.insert(2,column1);
+        s.insert(2,new int[]{1,2},column1);
 
     }
     @Test
     public void getTile() throws InsufficientResourcesException {
-        s.insert(0, column1);
-        s.insert(1, column2);
-        s.insert(2,column1);
+        s.insert(0, new int[]{1,2},column1);
+        s.insert(1, new int[]{1,2,3,4,5,6},column2);
+        s.insert(2,new int[]{1,2},column1);
 
         Assertions.assertEquals(TOY, s.getTile(5,0).getType());
         Assertions.assertEquals(CAT, s.getTile(5,1).getType());
@@ -51,19 +51,19 @@ public class ShelfTest {
 
     @Test
     public void throwException() throws InsufficientResourcesException {
-        s1.insert(0,column1);
-        Assertions.assertThrows(InsufficientResourcesException.class, ()-> s1.insert(0,column2) );
+        s1.insert(0,new int[]{1,2},column1);
+        Assertions.assertThrows(InsufficientResourcesException.class, ()-> s1.insert(0,new int[]{1,2,3,4,5,6},column2) );
     }
     @Test
     public void shelfIsFull() throws InsufficientResourcesException {
-        s.insert(0, column1);
-        s.insert(1, column2);
-        s.insert(2,column1);
-        s1.insert(0,column2);
-        s1.insert(1,column2);
-        s1.insert(2,column2);
-        s1.insert(3,column2);
-        s1.insert(4,column2);
+        s.insert(0, new int[]{1,2},column1);
+        s.insert(1,new int[]{1,2,3,4,5,6}, column2);
+        s.insert(2,new int[]{1,2},column1);
+        s1.insert(0,new int[]{1,2,3,4,5,6},column2);
+        s1.insert(1,new int[]{1,2,3,4,5,6},column2);
+        s1.insert(2,new int[]{1,2,3,4,5,6},column2);
+        s1.insert(3,new int[]{1,2,3,4,5,6},column2);
+        s1.insert(4,new int[]{1,2,3,4,5,6},column2);
 
         Assertions.assertFalse(s.isFull());
         Assertions.assertTrue(s1.isFull());
@@ -73,7 +73,8 @@ public class ShelfTest {
     public void getGrill() throws InsufficientResourcesException {
         Tile[][] expected = new Tile[6][5];
         expected[5][0]= new Tile(CAT, "");
-        s1.insert(0,expected[5][0]);
+        Tile[] insertTile = new Tile[]{expected[5][0]};
+        s1.insert(0,new int[]{1},insertTile);
         Assertions.assertEquals(expected[5][0], s1.getGrill()[5][0]);
     }
 
@@ -115,11 +116,11 @@ public class ShelfTest {
         column5[0] = new Tile(TileType.CAT,"");
         column5[1] = new Tile(TileType.CAT,"");
 
-        s.insert(0, column1);
-        s.insert(1, column2);
-        s.insert(2, column3);
-        s.insert(3, column4);
-        s.insert(4,column5);
+        s.insert(0, new int[]{1,2,3,4,5,6},column1);
+        s.insert(1, new int[]{1,2,3,4,5,6},column2);
+        s.insert(2, new int[]{1,2,3,4,5,6},column3);
+        s.insert(3, new int[]{1,2,3,4,5}, column4);
+        s.insert(4,new int[]{1,2},column5);
 
         points = s.assignPoints();
 

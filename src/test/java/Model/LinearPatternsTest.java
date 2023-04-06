@@ -53,10 +53,10 @@ class LinearPatternsTest {
           column4[5]= new Tile(TileType.TOY,"");
 
 
-          shelf1.insert(0, column1);
-          shelf1.insert(1, column2);
-          shelf1.insert(2, column3);
-          shelf1.insert(3, column4);
+          shelf1.insert(0, new int[]{1,2,3,4,5,6},column1);
+          shelf1.insert(1, new int[]{1,2,3,4,5,6},column2);
+          shelf1.insert(2, new int[]{1,2,3,4,5,6},column3);
+          shelf1.insert(3, new int[]{1,2,3,4,5,6},column4);
 
           Assertions.assertTrue(lp1.checkPattern(shelf1));
           Assertions.assertFalse(lp2.checkPattern(shelf1));
@@ -103,11 +103,11 @@ class LinearPatternsTest {
           column1[5] = new Tile(TileType.CAT,"");
           column4[5] = new Tile(TileType.TOY, "");
 
-          shelf2.insert(0, column1);
-          shelf2.insert(1, column2);
-          shelf2.insert(2, column3);
-          shelf2.insert(3, column4);
-          shelf2.insert(4, column5);
+          shelf2.insert(0, new int[]{1,2,3,4,5,6},column1);
+          shelf2.insert(1, new int[]{1,2,3,4},column2);
+          shelf2.insert(2, new int[]{1,2,3,4},column3);
+          shelf2.insert(3, new int[]{1,2,3,4,5,6},column4);
+          shelf2.insert(4, new int[]{1,2,3,4},column5);
 
           Assertions.assertFalse(lp1.checkPattern(shelf2));
           Assertions.assertTrue(lp2.checkPattern(shelf2));
@@ -151,11 +151,11 @@ class LinearPatternsTest {
 
 
 
-          shelf3.insert(0, column1);
-          shelf3.insert(1, column2);
-          shelf3.insert(2, column3);
-          shelf3.insert(3, column4);
-          shelf3.insert(4, column5);
+          shelf3.insert(0, new int[]{1,2,3,4},column1);
+          shelf3.insert(1, new int[]{1,2,3,4},column2);
+          shelf3.insert(2, new int[]{1,2,3,4},column3);
+          shelf3.insert(3, new int[]{1,2,3,4},column4);
+          shelf3.insert(4, new int[]{1,2,3,4},column5);
 
           Assertions.assertFalse(lp1.checkPattern(shelf3));
           Assertions.assertFalse(lp2.checkPattern(shelf3));
@@ -203,11 +203,11 @@ class LinearPatternsTest {
           column5[5] = new Tile(TileType.TOY, "");
 
 
-          shelf4.insert(0, column1);
-          shelf4.insert(1, column2);
-          shelf4.insert(2, column3);
-          shelf4.insert(3, column4);
-          shelf4.insert(4, column5);
+          shelf4.insert(0, new int[]{1,2,3,4,5,6},column1);
+          shelf4.insert(1, new int[]{1,2,3,4,5},column2);
+          shelf4.insert(2, new int[]{1,2,3,4,5,6},column3);
+          shelf4.insert(3, new int[]{1,2,3},column4);
+          shelf4.insert(4, new int[]{1,2,3,4,5,6},column5);
 
           Assertions.assertFalse(lp1.checkPattern(shelf4));
           Assertions.assertFalse(lp2.checkPattern(shelf4));

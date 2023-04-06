@@ -8,7 +8,7 @@ import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
-
+//manca getPersonalGoal
 class PlayerTest {
 
     Player P1 = new Player("Jeff",0);
@@ -75,15 +75,15 @@ class PlayerTest {
         column4[4]= new Tile(TileType.TOY,"");
         column4[5]= new Tile(TileType.TOY,"");
 
-        temp.insert(0, column1);
-        temp.insert(1, column2);
-        temp.insert(2, column3);
-        temp.insert(3, column4);
+        temp.insert(0, new int[]{1,2,3,4,5,6},column1);
+        temp.insert(1, new int[]{1,2,3,4,5,6},column2);
+        temp.insert(2, new int[]{1,2,3,4,5,6},column3);
+        temp.insert(3, new int[]{1,2,3,4,5,6},column4);
 
-        P3.getPlayerShelf().insert(0, column1);
-        P3.getPlayerShelf().insert(1, column2);
-        P3.getPlayerShelf().insert(2, column3);
-        P3.getPlayerShelf().insert(3, column4);
+        P3.getPlayerShelf().insert(0, new int[]{1,2,3,4,5,6},column1);
+        P3.getPlayerShelf().insert(1, new int[]{1,2,3,4,5,6},column2);
+        P3.getPlayerShelf().insert(2, new int[]{1,2,3,4,5,6},column3);
+        P3.getPlayerShelf().insert(3,new int[]{1,2,3,4,5,6}, column4);
 
         for(int i = 0; i < 5; i++){
             for(int j = 0; j < 4; j++){

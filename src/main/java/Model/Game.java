@@ -10,11 +10,11 @@ public class Game {
     private Board gameBoard;
     private final Bag gameBag;
     private Player turn;
-    private Shared[] cGoal;
     private final HashMap<Shared, ArrayList<Player>> playersShared;
     private boolean lastRound;
     private Player winner;
     private final ArrayList<Integer> pIndex;
+    private Tile[] selectedTile;
 
 
     public Game(){
@@ -31,7 +31,6 @@ public class Game {
         this.gameBoard = new Board(numOfPlayers);
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
-        cGoal = new Shared[2];
         Shared[] allCGoal = new Shared[12];
         allCGoal[0] = new CornersPattern(numOfPlayers);
         allCGoal[1] = new DiagonalPattern(numOfPlayers);
@@ -45,15 +44,14 @@ public class Game {
         allCGoal[9] = new LinearPatterns(3,4,'h',numOfPlayers);
         allCGoal[10] = new LinearPatterns(5,2,'h',numOfPlayers);
         allCGoal[11] = new ChessBoardPattern(numOfPlayers);
-        int index1 = (int) (Math.random() * cGoal.length);
+        int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{
-            index2 = (int) (Math.random() * cGoal.length);
+            index2 = (int) (Math.random() * allCGoal.length);
         }while(index1 != index2);
-        cGoal[0] = allCGoal[index1];
-        cGoal[1] = allCGoal[index2];
-        playersShared.put(cGoal[0], new ArrayList<>());
-        playersShared.put(cGoal[1], new ArrayList<>());
+
+        playersShared.put(allCGoal[0], new ArrayList<>());
+        playersShared.put(allCGoal[1], new ArrayList<>());
 
     }
 
@@ -69,8 +67,8 @@ public class Game {
         return players;
     }
 
-    public Shared[] getSharedGoal(){
-        return this.cGoal;
+    public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
+        return this.playersShared;
     }
 
     public int numPlayers() {
@@ -85,9 +83,12 @@ public class Game {
         this.lastRound = true;
     }
 
-    public Tile [] popBoard(Coordinate coordinate, char dir, int num){
-        return  this.gameBoard.pop(coordinate,dir,num );
+    public void popBoard(Coordinate coordinate, char dir, int num){
+        this.selectedTile = this.gameBoard.pop(coordinate,dir,num );
 
+    }
+    public Tile[] getSelectedTile(){
+        return this.selectedTile;
     }
 
     public ArrayList<Player> getPlayersShared(Shared s){
@@ -96,7 +97,7 @@ public class Game {
 
     public void addPlayersShared(Player player, Shared s){
         this.playersShared.get(s).add(player);
-        player.addPoints(cGoal[0].getPoints(playersShared.get(s).indexOf(player)));
+        player.addPoints(s.getPoints(playersShared.get(s).indexOf(player)));
     }
 
     public void addPlayer(Player player){
@@ -135,5 +136,7 @@ public class Game {
     public void setpIndex(int Index){
         pIndex.add(Index);
     }
-
+    public Board getGameBoard(){ //per MatchTest
+        return this.gameBoard;
+    }
 }

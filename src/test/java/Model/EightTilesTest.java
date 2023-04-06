@@ -52,11 +52,11 @@ public class EightTilesTest {
         column5[5] = new Tile(TileType.BOOK, "");
 
 
-        s.insert(0, column1);
-        s.insert(1, column2);
-        s.insert(2, column3);
-        s.insert(3, column4);
-        s.insert(4, column5);
+        s.insert(0, new int[]{1,2,3},column1);
+        s.insert(1, new int[]{1,2,3,4,5},column2);
+        s.insert(2, new int[]{1,2,3,4,5,6},column3);
+        s.insert(3, new int[]{1,2,3},column4);
+        s.insert(4, new int[]{1,2,3,4,5,6},column5);
 
         Tile[] column11 = new Tile[6];
         column11[0] = new Tile(TileType.TOY, "");
@@ -92,11 +92,11 @@ public class EightTilesTest {
         column15[5] = new Tile(TileType.PLANT, "");
 
 
-        s1.insert(0, column11);
-        s1.insert(1, column12);
-        s1.insert(2, column13);
-        s1.insert(3, column14);
-        s1.insert(4, column15);
+        s1.insert(0, new int[]{1,2,3},column11);
+        s1.insert(1, new int[]{1,2,3,4,5},column12);
+        s1.insert(2, new int[]{1,2,3,4,5,6},column13);
+        s1.insert(3, new int[]{1,2,3},column14);
+        s1.insert(4, new int[]{1,2,3,4,5,6},column15);
 
 
     }

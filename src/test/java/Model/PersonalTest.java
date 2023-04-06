@@ -1,23 +1,21 @@
 package Model;
 
-import org.junit.Assert;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
-import java.util.*;
 import java.lang.*;
 
 
 class PersonalTest {
-    /*
+
     Player P1,P2;
 
     {
         try {
-            P1 = new Player("Jeff",7);
+            P1 = new Player("Jeff",6);
             P2 = new Player("Lola",2);
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -71,11 +69,11 @@ class PersonalTest {
         column5[4] = new Tile(TileType.CAT, ""); //ok
         column5[5] = new Tile(TileType.CAT, "");
 
-        P1.getPlayerShelf().insert(0, column1);
-        P1.getPlayerShelf().insert(1, column2);
-        P1.getPlayerShelf().insert(2, column3);
-        P1.getPlayerShelf().insert(3, column4);
-        P1.getPlayerShelf().insert(4, column5);
+        P1.getPlayerShelf().insert(0, new int[]{1,2,3,4,5,6},column1);
+        P1.getPlayerShelf().insert(1, new int[]{1,2,3,4,5,6},column2);
+        P1.getPlayerShelf().insert(2,new int[]{1,2,3,4,5,6}, column3);
+        P1.getPlayerShelf().insert(3, new int[]{1,2,3,4,5,6},column4);
+        P1.getPlayerShelf().insert(4, new int[]{1,2,3,4,5,6},column5);
 
     }
     @Test
@@ -85,5 +83,5 @@ class PersonalTest {
         Assertions.assertEquals(6,actual);
     }
 
-     */
+
 }

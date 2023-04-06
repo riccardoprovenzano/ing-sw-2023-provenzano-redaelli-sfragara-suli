@@ -57,11 +57,11 @@ class SharedTest {
         column5[5] = new Tile(TileType.BOOK, "");
 
 
-        s1.insert(0, column1);
-        s1.insert(1, column2);
-        s1.insert(2, column3);
-        s1.insert(3, column4);
-        s1.insert(4, column5);
+        s1.insert(0, new int[]{1,2,3},column1);
+        s1.insert(1, new int[]{1,2,3,4,5},column2);
+        s1.insert(2, new int[]{1,2,3,4,5,6},column3);
+        s1.insert(3, new int[]{1,2,3,4},column4);
+        s1.insert(4, new int[]{1,2,3,4,5,6},column5);
 
         if(targetGoal1.checkPattern(s1))
             Assertions.assertEquals(4,targetGoal1.getPoints(sharedQueue.size()));

@@ -3,13 +3,15 @@ package Controller;
 import Model.*;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.HashMap;
 
 
 public class Match {
     //attributes
     public final Game model;
     private int numberOfPlayers;
-    private Tile [] popTiles;
+
 
 
     //constructor
@@ -35,22 +37,22 @@ public class Match {
         }
     }
 
-    private void setupMatch(int numberOfPlayers) {
+    public void setupMatch(int numberOfPlayers) {
         this.numberOfPlayers = numberOfPlayers;
     }
 
     public void pickTiles(Coordinate coordinate, char dir, int num) {
-         popTiles = model.popBoard(coordinate, dir, num);
+         model.popBoard(coordinate, dir, num);
     }
 
     public void insertInShelf(int column, int [] toBeInserted) throws Exception {
         Player playerTurn = model.getTurn();
-        Shared [] shared = model.getSharedGoal();
+        HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
-        playerTurn.getPlayerShelf().insert(column, toBeInserted, popTiles);
+        playerTurn.getPlayerShelf().insert(column, toBeInserted, model.getSelectedTile());
 
         //crea metodo per controllo pattern e ciclo array
-        for (Shared value : shared) {
+        for (Shared value : shared.keySet()) {
             checkSharedGoal(value);
         }
 

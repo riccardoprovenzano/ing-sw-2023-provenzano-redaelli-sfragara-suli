@@ -2,6 +2,7 @@ package Model;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class GameView implements Serializable {
@@ -21,7 +22,7 @@ public class GameView implements Serializable {
         return model.getPlayers();
     }
 
-    public Shared[] getSharedGoal() {
+    public HashMap<Shared, ArrayList<Player>> getSharedGoal() {
         return model.getSharedGoal();
     }
 
