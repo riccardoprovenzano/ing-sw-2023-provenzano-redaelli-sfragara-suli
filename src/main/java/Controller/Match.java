@@ -63,11 +63,11 @@ public class Match {
         this.numberOfPlayers = numberOfPlayers;
     }
 
-    public void pickTiles(int... coord) {
-         model.popBoard(coord);
+    public Tile[]  pickTiles(Coordinate coord, char direction, int num) {
+         model.popBoard(coord,direction,num);
     }
 
-    public void insertInShelf(int column, Tile... toBeInserted) throws Exception {
+    public void insertInShelf(int column, Tile[] toBeInserted) throws Exception {
         Player playerTurn = model.getTurn();
         Shared [] shared = model.getSharedGoal();
 

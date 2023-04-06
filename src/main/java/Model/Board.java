@@ -13,6 +13,7 @@ public class Board {
     private final Tile[][] spaces;
     private final Tile placeholder;
     private Bag bag;
+    private Token endPoint;
 
     public Board(int numOfPlayers){
         listeners = new ArrayList<>();

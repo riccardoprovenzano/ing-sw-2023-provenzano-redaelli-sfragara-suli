@@ -52,9 +52,8 @@ public class Game {
         }while(index1 != index2);
         cGoal[0] = allCGoal[index1];
         cGoal[1] = allCGoal[index2];
-
-        //istanzia personal Goal (Alba)
-
+        cGoal[0].setRomanNum('1');
+        cGoal[1].setRomanNum('2');
     }
     public Board getBoard(){
         return this.gameBoard;
@@ -87,8 +86,8 @@ public class Game {
         this.lastRound = true;
     }
 
-    public void popBoard(int...coordinates){
-        this.gameBoard.pop(coordinates);
+    public void popBoard(Coordinate coord, char direction, int num){
+        this.gameBoard.pop(coord, direction, num);
     }
 
     public ArrayList<Player> getPlayersShared(int index){
@@ -97,7 +96,7 @@ public class Game {
 
     public void addPlayersShared(Player player, int index){
         this.playersShared.get(index).add(player);
-        player.addPoints(cGoal[0].getPoints(playersShared.get(index).indexOf(player)));
+        player.addPoints(cGoal[index].getPoints().getPoint());
     }
 
     public void addPlayer(Player player){

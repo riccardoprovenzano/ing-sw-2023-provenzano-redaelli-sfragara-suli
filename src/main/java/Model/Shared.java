@@ -1,21 +1,34 @@
 package Model;
 
 
+import java.util.Stack;
+
 public abstract class Shared {
 
-    private int[] sPoints;
+    private final Stack<Token> sPoints;
+    private char romanNum;
 
     public Shared(int numOfPlayers) {
-        if (numOfPlayers == 2)
-            sPoints = new int[]{8, 4};
-        if (numOfPlayers == 3)
-            sPoints = new int[]{8, 6, 4};
-        if (numOfPlayers == 4)
-            sPoints = new int[]{8, 6, 4, 2};
+        sPoints= new Stack<>();
+        if (numOfPlayers == 2){
+            sPoints.push(new Token(4,'p'));
+            sPoints.push(new Token(8,'p'));
+        }
+        if (numOfPlayers == 3) {
+            sPoints.push(new Token(4,'p'));
+            sPoints.push(new Token(6,'p'));
+            sPoints.push(new Token(8,'p'));
+        }
+        if (numOfPlayers == 4) {
+            sPoints.push(new Token(2,'p'));
+            sPoints.push(new Token(4,'p'));
+            sPoints.push(new Token(6,'p'));
+            sPoints.push(new Token(8,'p'));
+        }
     }
 
-    public int getPoints(int index) {
-        return this.sPoints[index];
+    public Token getPoints() {
+        return this.sPoints.pop();
     }
 
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;
