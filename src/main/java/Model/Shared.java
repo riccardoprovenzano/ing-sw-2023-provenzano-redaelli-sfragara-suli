@@ -4,7 +4,7 @@ package Model;
 public abstract class Shared {
 
     private int[] sPoints;
-
+    //stack
     public Shared(int numOfPlayers) {
         if (numOfPlayers == 2)
             sPoints = new int[]{8, 4};

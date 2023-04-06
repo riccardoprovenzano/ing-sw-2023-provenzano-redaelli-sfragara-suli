@@ -1,10 +1,6 @@
 package Controller;
 
-import Model.Game;
-import Model.Player;
-import Model.Shared;
-import Model.Tile;
-import Network.*;
+import Model.*;
 
 import java.io.IOException;
 
@@ -13,6 +9,7 @@ public class Match {
     //attributes
     public final Game model;
     private int numberOfPlayers;
+    private Tile [] popTiles;
 
 
     //constructor
@@ -23,29 +20,6 @@ public class Match {
     }
 
     //methods
-    public void update( Message event) throws Exception {
-        //in base a evento chiamo funzioni
-        if (event instanceof CreateLobby) {
-            if(event.getEvent().equals(Events.INSERT_NUM_PLAYERS)){
-                setupMatch(((CreateLobby) event).getNumOfPlayers());
-            }
-        } else if (event instanceof StringMessage) {
-            if(event.getEvent().equals(Events.INSERT_NICKNAME)){
-                setupPlayer(((StringMessage) event).getMessage());
-            }
-        } else if (event instanceof RequestPickTiles) {
-            if(event.getEvent().equals(Events.PICK_TILES)){
-                pickTiles(((RequestPickTiles) event).getPicked());
-            }
-
-        } else if (event instanceof InsertionRequest) {
-            if(event.getEvent().equals(Events.INSERT_TILES)){
-                insertInShelf(((InsertionRequest) event).getColumn(), ((InsertionRequest) event).getSortedTiles());
-            }
-        } else {
-            System.err.println("error input");
-        }
-    }
 
     //fasi del gioco
     public void setupPlayer(String nickname) throws IOException {
@@ -65,19 +39,19 @@ public class Match {
         this.numberOfPlayers = numberOfPlayers;
     }
 
-    public void pickTiles(int... coord) {
-         model.popBoard(coord);
+    public void pickTiles(Coordinate coordinate, char dir, int num) {
+         popTiles = model.popBoard(coordinate, dir, num);
     }
 
-    public void insertInShelf(int column, Tile... toBeInserted) throws Exception {
+    public void insertInShelf(int column, int [] toBeInserted) throws Exception {
         Player playerTurn = model.getTurn();
         Shared [] shared = model.getSharedGoal();
 
-        playerTurn.getPlayerShelf().insert(column, toBeInserted);
+        playerTurn.getPlayerShelf().insert(column, toBeInserted, popTiles);
 
         //crea metodo per controllo pattern e ciclo array
-        for(int i = 0; i<shared.length; i++){
-            checkSharedGoal(shared[i],i);
+        for (Shared value : shared) {
+            checkSharedGoal(value);
         }
 
         if(playerTurn.getPlayerShelf().isFull() && model.lastRound()){ //vincitore trovato
@@ -97,11 +71,11 @@ public class Match {
 
     }
 
-    private void checkSharedGoal(Shared shared, int index){
+    private void checkSharedGoal(Shared shared){
         Player playerTurn = model.getTurn();
-        if(!model.getPlayersShared(index).contains(playerTurn)){
+        if(!model.getPlayersShared(shared).contains(playerTurn)){
             if(shared.checkPattern(playerTurn.getPlayerShelf())){
-                model.addPlayersShared(playerTurn, index);
+                model.addPlayersShared(playerTurn, shared);
             }
         }
     }
