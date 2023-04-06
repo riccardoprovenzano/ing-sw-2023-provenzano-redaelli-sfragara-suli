@@ -1,9 +1,13 @@
 package Model;
 
+import Listener.ShelfListener;
+
 import javax.naming.InsufficientResourcesException;
+import java.util.ArrayList;
 
 
 public class Shelf {
+    private ArrayList<ShelfListener> listener;
     public final int COLUMNS = 5;
     public final int ROWS = 6;
     private final Tile[][] grill;
@@ -110,6 +114,7 @@ public class Shelf {
             }
 
         }
+        notifyListeners();
     }
 
 
