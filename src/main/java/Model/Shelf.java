@@ -11,7 +11,7 @@ public class Shelf {
     private int countNearBy;
 
     public Shelf() {
-
+        listener = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
     }
 
@@ -131,6 +131,29 @@ public class Shelf {
 
     public Tile[][] getGrill() {
         return this.grill;
+    }
+
+    public void addListener (ShelfListener shelfListener){
+        listener.add(shelfListener);
+    }
+
+    private void notifyListeners(){
+        for(ShelfListener shelfListener : listener){
+            shelfListener.insertInShelf(new ShelfView(this));
+        }
+    }
+
+
+    public void printStatus(){
+        for(int i=0;i<ROWS-1;i++){
+            for(int j=0;j<COLUMNS-1;j++){
+                if(grill[i][j]!=null)
+                System.out.println('|'+ grill[i][j].getType().toString()+'|');
+                else
+                    System.out.println("|\b\b|");
+            }
+            System.out.println('\n');
+        }
     }
 
 

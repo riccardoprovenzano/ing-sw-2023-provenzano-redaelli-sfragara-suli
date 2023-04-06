@@ -5,6 +5,7 @@ package Model;
 import java.util.*;
 
 public class Game {
+
     //public final int MAX_PLAYERS = 4;
     private final List<Player> players;
     private Board gameBoard;
@@ -135,5 +136,6 @@ public class Game {
     public void setpIndex(int Index){
         pIndex.add(Index);
     }
+
 
 }

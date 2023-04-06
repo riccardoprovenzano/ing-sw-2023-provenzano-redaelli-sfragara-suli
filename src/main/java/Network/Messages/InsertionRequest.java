@@ -1,4 +1,4 @@
-package Network;
+package Network.Messages;
 
 import Controller.Events;
 import Model.Tile;

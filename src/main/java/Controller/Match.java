@@ -1,15 +1,13 @@
 package Controller;
 
-import Model.Game;
-import Model.Player;
-import Model.Shared;
-import Model.Tile;
-import Network.*;
+import Model.*;
+import Network.Messages.*;
 
 import java.io.IOException;
 
 
 public class Match {
+    /*
     //attributes
     public final Game model;
     private int numberOfPlayers;
@@ -105,5 +103,7 @@ public class Match {
             }
         }
     }
+
+     */
 
 }

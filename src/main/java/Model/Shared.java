@@ -19,5 +19,13 @@ public abstract class Shared {
     }
 
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;
+
+    public void setRomanNum(char romanNum) {
+        this.romanNum = romanNum;
+    }
+
+    public char getRomanNum() {
+        return romanNum;
+    }
 }
 

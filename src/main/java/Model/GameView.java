@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class GameView implements Serializable {
+    /*
     Game model;
 
     public GameView(Game model) {

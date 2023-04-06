@@ -1,16 +1,21 @@
 package Model;
+import Listener.BoardListener;
+
 import java.io.*;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 
 public class Board {
+    private List<BoardListener> listeners;
     private final int dim = 9;
     private final Tile[][] spaces;
     private final Tile placeholder;
     private Bag bag;
 
     public Board(int numOfPlayers){
-
+        listeners = new ArrayList<>();
         spaces = new Tile[dim][dim];
         bag = null;
 
@@ -41,6 +46,10 @@ public class Board {
 
     }
 
+    public void addListener(BoardListener boardListener){
+        listeners.add(boardListener);
+    }
+
     public void setBag(Bag bag){
         this.bag = bag;
     }
@@ -67,6 +76,7 @@ public class Board {
                     spaces[i][j] = bag.pickTile();
             }
         }
+        notifyListeners();
     }
 
     public Tile[] pop(Coordinate coord, char direction, int num) {
@@ -137,12 +147,20 @@ public class Board {
 
         if(checkEmptiness())
             refill();
+
+        notifyListeners();
         return result;
     }
     public Tile getTile(int x, int y) {
         // ritorno una nuova tessera per rendere la tessera sulla board immutabile
-        if(spaces[x][y] != null)
-            return new Tile(spaces[x][y].getType(), spaces[x][y].getImage());
+        TileSet placeholder = new TileSet(TileType.CAT, null);
+        if(spaces[x][y] != null){
+            if(spaces[x][y].isSettable())
+                return new Tile(spaces[x][y].getType(), spaces[x][y].getImage());
+            else
+                return placeholder;
+        }
+
         return null;
     }
 
@@ -207,6 +225,12 @@ public class Board {
                     System.out.print("         \t");
             }
             System.out.println("");
+        }
+    }
+
+    private void notifyListeners(){
+        for(BoardListener listener : listeners){
+            listener.removeTiles(new BoardView(this));
         }
     }
 }
