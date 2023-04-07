@@ -1,13 +1,14 @@
 package Network;
 
 import Listener.BoardListener;
+import Listener.GameListener;
 import Listener.ShelfListener;
 import Model.*;
 
-public class ServerView implements BoardListener, ShelfListener {
+public class ServerView implements BoardListener, ShelfListener, GameListener {
 
     BoardView board;
-    Shelf shelf;
+    Player turn;
 
     @Override
     public void removeTiles(BoardView boardView) {
@@ -38,5 +39,9 @@ public class ServerView implements BoardListener, ShelfListener {
 
             }
 
+        }
+        @Override
+        public void newTurn(GameView gameView){
+            turn = gameView.getTurn();
         }
     }

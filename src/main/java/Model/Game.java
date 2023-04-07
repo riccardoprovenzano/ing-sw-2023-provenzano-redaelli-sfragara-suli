@@ -2,6 +2,8 @@
 package Model;
 //observable
 
+import Listener.GameListener;
+
 import java.util.*;
 
 public class Game {
@@ -15,9 +17,11 @@ public class Game {
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
+    private ArrayList<GameListener> listeners;
 
 
     public Game(){
+        listeners = new ArrayList<GameListener>();
         gameBag = new Bag();
         players = new ArrayList<>();
         playersShared = new HashMap<>();
@@ -114,6 +118,7 @@ public class Game {
 
     public void setTurn(Player player){
         this.turn = player;
+        notifyListeners();
     }
 
     public void winner(){
@@ -138,5 +143,13 @@ public class Game {
     }
     public Board getGameBoard(){ //per MatchTest
         return this.gameBoard;
+    }
+    public void addListener(GameListener gameListener){
+        listeners.add(gameListener);
+    }
+    private void notifyListeners(){
+        for(GameListener listener : listeners){
+            listener.newTurn(new GameView(this));
+        }
     }
 }
