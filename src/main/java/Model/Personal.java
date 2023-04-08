@@ -12,13 +12,13 @@ public class Personal {
 
         this.pattern = new HashMap<>();
 
-        String path = Objects.requireNonNull(getClass().getResource("/Personal_init")).getPath();
-        String line; //modificato da String line = " ";
+        String path = Objects.requireNonNull(getClass().getResource("/Personal_init.config")).getPath();
+        String line;
         int currentIndex = 0;
 
         try {
             BufferedReader reader = new BufferedReader(new FileReader(path));
-            line = reader.readLine(); //aggiunto da Chiara
+            line = reader.readLine();
             while(currentIndex != randomIndex){
                 line = reader.readLine();
                 currentIndex++;

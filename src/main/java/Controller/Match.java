@@ -13,7 +13,6 @@ public class Match {
     private int numberOfPlayers;
 
 
-
     //constructor
     public Match(Game model) {
 
@@ -23,10 +22,14 @@ public class Match {
 
     //methods
 
-    //fasi del gioco
+    //game stages
     public void setupPlayer(String nickname) throws IOException {
-        //random number
-        Player player = new Player(nickname, 0);
+        int randLine;
+        do{
+            randLine = (int) (Math.random() * 12);
+            }while(model.getPIndex().contains(randLine));
+        model.setPIndex(randLine);
+        Player player = new Player(nickname, randLine);
         model.addPlayer(player);
         if(model.getPlayers().size() == 1){
             model.getPlayers().get(0).setFirstPlayer();
@@ -51,24 +54,24 @@ public class Match {
 
         playerTurn.getPlayerShelf().insert(column, toBeInserted, model.getSelectedTile());
 
-        //crea metodo per controllo pattern e ciclo array
+        //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {
             checkSharedGoal(value);
         }
 
-        if(playerTurn.getPlayerShelf().isFull() && model.lastRound()){ //vincitore trovato
+        if(playerTurn.getPlayerShelf().isFull() && model.lastRound()){ //winner found
             model.getTurn().addPoints(1);
             model.setLastRound();
         }
-        if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //prossimo giocatore, se c'è un vincitore fermati al primo giocatore
+        if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //next player, if there's a winner it stops at first player
             model.setTurn(model.advanceTurn());
         }else{
-            for(Player player : model.getPlayers()){ //controllo tutti gli obiettivi personali e aggiorno il punteggio
+            for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
                 points += player.getPlayerShelf().assignPoints();
                 player.addPoints(points);
             }
-            model.endGame(); //termina gioco
+            model.endGame(); //game ends
         }
 
     }

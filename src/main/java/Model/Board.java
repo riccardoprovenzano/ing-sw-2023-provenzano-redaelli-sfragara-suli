@@ -8,41 +8,42 @@ import java.util.Objects;
 
 
 public class Board {
-    private List<BoardListener> listeners;
+    private final List<BoardListener> listeners;
     private final int dim = 9;
     private final Tile[][] spaces;
     private final Tile placeholder;
     private Bag bag;
-    private Token endPoint;
+    private final Token endPoint;
 
     public Board(int numOfPlayers){
         listeners = new ArrayList<>();
         spaces = new Tile[dim][dim];
         bag = null;
+        endPoint = new Token(1,'b');
 
-        //placeholder per identificare una cella non utilizzabile
+        //placeholder to identify a non-usable cell
         placeholder = new TileSet(TileType.CAT, "");
         try{
             String path = Objects.requireNonNull(getClass().getResource("/board_init.config")).getPath();
             BufferedReader reader = new BufferedReader(new FileReader(path));
-            //lettura coordinate da eliminare in base al numero di giocatori
+            //coordinate reading that has to be eliminated based on number of players
             String coords = reader.readLine();
             String twoPlayers = reader.readLine();
             String treePlayers = reader.readLine();
-            //inizializzazione generale
+            //general initialization
             initSpaces(coords);
 
-            //inizializzo le caselle specifiche
+            //initialize specific cells
             switch(numOfPlayers){
                 case 2: initSpaces(twoPlayers);
                 case 3: initSpaces(treePlayers);
-                default: //tutto invariato
+                default: //all unchanged
             }
         }
         catch (FileNotFoundException e) {
-            System.err.println("file non trovato");
+            System.err.println("File not found");
         } catch (IOException e) {
-            System.err.println("errore I/O");
+            System.err.println("I/O error");
         }
 
     }
@@ -55,7 +56,7 @@ public class Board {
         this.bag = bag;
     }
     private void initSpaces(String coords){
-        //coords contiene le coordinare da settare con il placeholder
+        //coords contains to be set coordinates with placeholder
         for(int i=0; i<coords.length(); i=i+6){
             char x = coords.charAt(i+1);
             char y = coords.charAt(i+3);
@@ -80,24 +81,24 @@ public class Board {
         notifyListeners();
     }
 
-    public Tile[] pop(Coordinate coord, char direction, int num) {
+    public Tile[] pop(Coordinate coordinate, char direction, int num) {
         if(num <= 0 || num > 3){
             System.err.println("You can take maximum 3 tiles and minimum 1");
             return null;
         }
-        //controllo che la posizione non sia nulla o invalida
-        if(coord == null || coord.getX() < 0 || coord.getX() >= dim || coord.getY() < 0 || coord.getY() >= dim){
+        //checks that the position is not null or invalid
+        if(coordinate == null || coordinate.getX() < 0 || coordinate.getX() >= dim || coordinate.getY() < 0 || coordinate.getY() >= dim){
             System.err.println("Invalid coordinate");
             return null;
         }
 
-        //controllo che non supero i limiti della board
+        //checks that board's limits are not crossed
         int toCheck;
         switch (direction) {
-            case 'N' -> toCheck = coord.getX() - (num - 1);
-            case 'S' -> toCheck = coord.getX() + (num - 1);
-            case 'W' -> toCheck = coord.getY() - (num - 1);
-            case 'E' -> toCheck = coord.getY() + (num - 1);
+            case 'N' -> toCheck = coordinate.getX() - (num - 1);
+            case 'S' -> toCheck = coordinate.getX() + (num - 1);
+            case 'W' -> toCheck = coordinate.getY() - (num - 1);
+            case 'E' -> toCheck = coordinate.getY() + (num - 1);
             default -> {
                 System.err.println("Direction not recognized");
                 return null;
@@ -112,10 +113,10 @@ public class Board {
         Coordinate[] coordinates = new Coordinate[num];
         for(int i=0; i<num; i++){
             switch (direction) {
-                case 'N' -> coordinates[i] = new Coordinate(coord.getX() - i, coord.getY());
-                case 'S' -> coordinates[i] = new Coordinate(coord.getX() + i, coord.getY());
-                case 'W' -> coordinates[i] = new Coordinate(coord.getX(), coord.getY() - i);
-                case 'E' -> coordinates[i] = new Coordinate(coord.getX(), coord.getY() + i);
+                case 'N' -> coordinates[i] = new Coordinate(coordinate.getX() - i, coordinate.getY());
+                case 'S' -> coordinates[i] = new Coordinate(coordinate.getX() + i, coordinate.getY());
+                case 'W' -> coordinates[i] = new Coordinate(coordinate.getX(), coordinate.getY() - i);
+                case 'E' -> coordinates[i] = new Coordinate(coordinate.getX(), coordinate.getY() + i);
             }
         }
         Tile[] result = new Tile[num];
@@ -124,7 +125,7 @@ public class Board {
                System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].getX()+","+coordinates[i].getY());
                return null;
             }
-            //controllo che tutte le tessere abbiano almeno un lato libero e le aggiungo al valore ritornato
+            //checks that all tiles have at least one side open and add them to returned value
             if(atLeastOneSideEmpty(coordinates[i].getX(),coordinates[i].getY()))
                 result[i] = new Tile(spaces[coordinates[i].getX()][coordinates[i].getY()].getType(), spaces[coordinates[i].getX()][coordinates[i].getY()].getImage());
             else{
@@ -133,15 +134,15 @@ public class Board {
             }
         }
 
-        //se ho una sola tessera controllo che abbia almeno una tessera vicina
+        //if there is only one tile, checks that it has at least one near tile
         if(num==1){
-            if(!atLeastOneSideOcc(coord.getX(),coord.getY())){
+            if(!atLeastOneSideOcc(coordinate.getX(),coordinate.getY())){
                 System.err.println("Isolated tile");
                 return null;
             }
         }
 
-        //elimino le tessere dalla board
+        //eliminate board's tiles
         for(int i=0; i<num; i++){
             spaces[coordinates[i].getX()][coordinates[i].getY()] = null;
         }
@@ -153,7 +154,7 @@ public class Board {
         return result;
     }
     public Tile getTile(int x, int y) {
-        // ritorno una nuova tessera per rendere la tessera sulla board immutabile
+        //returns a new tile to make the board immutable
         TileSet placeholder = new TileSet(TileType.CAT, null);
         if(spaces[x][y] != null){
             if(spaces[x][y].isSettable())
@@ -207,7 +208,7 @@ public class Board {
         }
         return true;
     }
-    //lo uso in fase di test per rimuovere tutte le tessere
+    //Used during test stage to remove all tiles
     public void removeAll(){
         for(int i=0; i<dim; i++){
             for(int j=0; j<dim; j++){
@@ -233,5 +234,9 @@ public class Board {
         for(BoardListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }
+    }
+
+    public Token getEndPoint() {
+        return endPoint;
     }
 }

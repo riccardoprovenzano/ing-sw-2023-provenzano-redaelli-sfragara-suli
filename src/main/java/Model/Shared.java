@@ -1,21 +1,43 @@
 package Model;
+import java.util.*;
 
 
 public abstract class Shared {
 
-    private int[] sPoints;
+    private final Stack<Token> sPoints;
+
+    private char romanNumber;
     //stack
     public Shared(int numOfPlayers) {
-        if (numOfPlayers == 2)
-            sPoints = new int[]{8, 4};
-        if (numOfPlayers == 3)
-            sPoints = new int[]{8, 6, 4};
-        if (numOfPlayers == 4)
-            sPoints = new int[]{8, 6, 4, 2};
+        sPoints = new Stack<>();
+        if (numOfPlayers == 2){
+            sPoints.push(new Token(4,'s'));
+            sPoints.push(new Token(8,'s'));
+        }
+        if (numOfPlayers == 3){
+            sPoints.push(new Token(4,'s'));
+            sPoints.push(new Token(6,'s'));
+            sPoints.push(new Token(8,'s'));
+        }
+        if (numOfPlayers == 4) {
+            sPoints.push(new Token(2, 's'));
+            sPoints.push(new Token(4, 's'));
+            sPoints.push(new Token(6, 's'));
+            sPoints.push(new Token(8, 's'));
+        }
     }
 
-    public int getPoints(int index) {
-        return this.sPoints[index];
+    public int getPoints() {
+        return this.sPoints.pop().getPoint();
+    }
+
+    //will be used in view
+    public char getRomanNumber() {
+        return romanNumber;
+    }
+
+    public void setRomanNumber(char romanNumber) {
+        this.romanNumber = romanNumber;
     }
 
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;

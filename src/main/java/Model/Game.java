@@ -7,7 +7,6 @@ import Listener.GameListener;
 import java.util.*;
 
 public class Game {
-    //public final int MAX_PLAYERS = 4;
     private final List<Player> players;
     private Board gameBoard;
     private final Bag gameBag;
@@ -17,11 +16,11 @@ public class Game {
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private ArrayList<GameListener> listeners;
+    private final ArrayList<GameListener> listeners;
 
 
     public Game(){
-        listeners = new ArrayList<GameListener>();
+        listeners = new ArrayList<>();
         gameBag = new Bag();
         players = new ArrayList<>();
         playersShared = new HashMap<>();
@@ -54,8 +53,11 @@ public class Game {
             index2 = (int) (Math.random() * allCGoal.length);
         }while(index1 != index2);
 
-        playersShared.put(allCGoal[0], new ArrayList<>());
-        playersShared.put(allCGoal[1], new ArrayList<>());
+        allCGoal[index1].setRomanNumber('1');
+        allCGoal[index2].setRomanNumber('2');
+
+        playersShared.put(allCGoal[index1], new ArrayList<>());
+        playersShared.put(allCGoal[index2], new ArrayList<>());
 
     }
 
@@ -101,7 +103,7 @@ public class Game {
 
     public void addPlayersShared(Player player, Shared s){
         this.playersShared.get(s).add(player);
-        player.addPoints(s.getPoints(playersShared.get(s).indexOf(player)));
+        player.addPoints(s.getPoints());
     }
 
     public void addPlayer(Player player){
@@ -109,7 +111,7 @@ public class Game {
     }
 
     public Player advanceTurn(){
-        //se è l'ultimo giocatore della lista ricomincio dal primo
+        //if it is the last player of the round, it restarts from the head of the list
         if(players.indexOf(getTurn()) == numPlayers()-1)
             return players.get(0);
         else
@@ -134,11 +136,11 @@ public class Game {
         return this.winner;
     }
 
-    public ArrayList<Integer> getpIndex(){
+    public ArrayList<Integer> getPIndex(){
         return pIndex;
     }
 
-    public void setpIndex(int Index){
+    public void setPIndex(int Index){
         pIndex.add(Index);
     }
     public Board getGameBoard(){ //per MatchTest

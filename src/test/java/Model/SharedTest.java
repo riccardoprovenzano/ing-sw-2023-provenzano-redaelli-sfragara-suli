@@ -64,12 +64,12 @@ class SharedTest {
         s1.insert(4, new int[]{1,2,3,4,5,6},column5);
 
         if(targetGoal1.checkPattern(s1))
-            Assertions.assertEquals(4,targetGoal1.getPoints(sharedQueue.size()));
+            Assertions.assertEquals(4,targetGoal1.getPoints());
         if(targetGoal2.checkPattern(s1))
-            Assertions.assertEquals(6,targetGoal2.getPoints(sharedQueue.size()));
+            Assertions.assertEquals(6,targetGoal2.getPoints());
         sharedQueue.clear();
         if(targetGoal3.checkPattern(s1))
-            Assertions.assertEquals(8,targetGoal3.getPoints(sharedQueue.size()));
+            Assertions.assertEquals(8,targetGoal3.getPoints());
 
 
 

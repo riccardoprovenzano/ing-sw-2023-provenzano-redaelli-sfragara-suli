@@ -7,5 +7,5 @@ public enum Events {
     PICK_TILES,
     //FINISH_PICK,
     //CHOOSE_ORDER_TILES,  //VIEW
-    INSERT_TILES //controllo shared(se success, add to list in shared!!!), next turn, fine gioco? //evento enorme
+    INSERT_TILES //checks shared(se success, add to list in shared!!!), next turn, end game?
 }
