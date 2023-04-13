@@ -1,4 +1,88 @@
 package View;
 
-public class TextualUI {
+import Model.Board;
+import Model.BoardView;
+import Model.Game;
+import Model.Tile;
+import Network.Client;
+import Network.Messages.Message;
+
+import java.io.IOException;
+import java.util.Scanner;
+
+public class TextualUI extends View{
+    Client client;
+    public TextualUI(Client client){
+        this.client = client;
+    }
+    public void InitialMenu(){
+        System.out.println("List of Commands: ");
+        System.out.println("-j: join or create game ");
+    }
+
+    public void GameMenu(){
+        System.out.println("List of Commands:");
+        System.out.println("-p [x,y,direction,num_of_tiles]: pick tiles");
+        System.out.println("-i [tiles order]: insert in shelf");
+        System.out.println("-b: show board");
+    }
+
+
+    public void pickTiles(){
+
+    }
+
+    public void run(){
+        Scanner in = new Scanner(System.in);
+        String s;
+        do{
+            InitialMenu();
+            s = in.nextLine();
+        }while(!s.equals("-j"));
+        client.sendJoinRequest();
+        System.out.println("Inserisci il nickname: ");
+        s = in.nextLine();
+        try {
+            client.setNickname(s);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        while(true){
+            GameMenu();
+            s = in.nextLine();
+            if(client.isMyTurn()){
+                switch (s.substring(0,2)) {
+                    case "-p":
+                        int x = Integer.parseInt(String.valueOf(s.charAt(4)));
+                        int y = Integer.parseInt(String.valueOf(s.charAt(6)));
+                        char direction = s.charAt(8);
+                        int num = Integer.parseInt(String.valueOf(s.charAt(10)));
+                        client.pickTiles(x,y,direction,num);
+                        break;
+                    case "-i":
+                        break;
+                }
+            }
+            else
+                System.out.println("Is not your turn");
+
+        }
+    }
+
+
+    @Override
+    public void removeTiles(BoardView boardView) {
+        client.setBoard(boardView);
+        Tile[][] spaces = boardView.getMatrix();
+        for(int i=0; i<9; i++){
+            for(int j=0; j<9; j++){
+                if(spaces[i][j]!= null && spaces[i][j].isSettable())
+                    System.out.print(i+","+j+" "+spaces[i][j].getType()+"\t");
+                else
+                    System.out.print("         \t");
+            }
+            System.out.println("");
+        }
+    }
 }

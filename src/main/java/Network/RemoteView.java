@@ -1,36 +1,46 @@
 package Network;
 
+import Controller.Match;
 import Listener.BoardListener;
 import Listener.GameListener;
 import Listener.ShelfListener;
 import Model.*;
 
-public class ServerView implements BoardListener, ShelfListener, GameListener {
+import java.io.IOException;
+
+public class RemoteView implements BoardListener, ShelfListener, GameListener {
 
     BoardView board;
     String nickname;
+    Match controller;
     Player turn;
 
     Tile[] selectedTiles;
+    Client client;
 
-    public ServerView(String nickname){
-        this.nickname = nickname;
+    public RemoteView(Match controller){
+        this.controller = controller;
     }
 
+    public void setClient(Client client){
+        this.client = client;
+    }
+
+    public Player getTurn(){
+        return controller.getTurn();
+    }
+
+    public void pickTiles(int x, int y, char direction, int num){
+        Coordinate c = new Coordinate(x,y);
+        controller.pickTiles(c, direction, num);
+    }
+
+    public void setNickname(String nickname) throws IOException {
+        controller.setupPlayer(nickname);
+    }
     @Override
     public void removeTiles(BoardView boardView) {
-        this.board = boardView;
-        System.out.println("Beccati sta board aggiornata");
-        Tile[][] spaces = boardView.getMatrix();
-        for(int i=0; i<9; i++){
-            for(int j=0; j<9; j++){
-                if(spaces[i][j]!= null && spaces[i][j].isSettable())
-                    System.out.print(i+","+j+" "+spaces[i][j].getType()+"\t");
-                else
-                    System.out.print("         \t");
-            }
-            System.out.println("");
-        }
+        client.removeTiles(boardView);
     }
 
     @Override

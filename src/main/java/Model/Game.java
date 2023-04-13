@@ -59,7 +59,7 @@ public class Game {
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
-
+        sendBoard();
     }
 
     //GAME related methods
@@ -174,7 +174,9 @@ public class Game {
         pIndex.add(Index);
     }
 
-
+    public void sendBoard(){
+        gameBoard.sendBoard();
+    }
 
 
     //LISTENERS related methods

@@ -230,6 +230,12 @@ public class Board {
         }
     }
 
+    public void sendBoard(){
+        for(BoardListener listener : listeners){
+            listener.removeTiles(new BoardView(this));
+        }
+    }
+
     private void notifyListeners(){
         for(BoardListener listener : listeners){
             listener.removeTiles(new BoardView(this));

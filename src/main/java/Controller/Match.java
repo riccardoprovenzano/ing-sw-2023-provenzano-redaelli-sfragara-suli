@@ -85,4 +85,8 @@ public class Match {
         }
     }
 
+    public Player getTurn(){
+        return model.getTurn();
+    }
+
 }
