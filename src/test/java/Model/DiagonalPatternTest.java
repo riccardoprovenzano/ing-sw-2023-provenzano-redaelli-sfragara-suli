@@ -17,7 +17,7 @@ public class DiagonalPatternTest {
 
     @Before
     public void setUp() throws Exception {
-        dp = new DiagonalPattern(4);
+        dp = new DiagonalPattern();
 
         s = new Shelf();
         s1 = new Shelf();

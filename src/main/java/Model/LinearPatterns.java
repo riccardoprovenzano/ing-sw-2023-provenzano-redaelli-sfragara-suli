@@ -14,8 +14,8 @@ public class LinearPatterns extends Shared {
     private final char direction;
 
     //constructor
-    public LinearPatterns(int maxDiffTiles, int minLines, char direction, int numOfPlayers) {
-        super(numOfPlayers);
+    public LinearPatterns(int maxDiffTiles, int minLines, char direction) {
+        super();
         this.maxDiffTiles = maxDiffTiles;
         this.minLines = minLines;
         this.direction = direction;

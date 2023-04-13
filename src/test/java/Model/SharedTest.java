@@ -10,9 +10,9 @@ import java.util.*;
 class SharedTest {
 
     ArrayList<Player> sharedQueue = new ArrayList<>();
-    Shared targetGoal1 = new SquarePattern(2);
-    Shared targetGoal2 = new SquarePattern(3);
-    Shared targetGoal3 = new SquarePattern(4);
+    Shared targetGoal1 = new SquarePattern();
+    Shared targetGoal2 = new SquarePattern();
+    Shared targetGoal3 = new SquarePattern();
 
 
 
@@ -64,12 +64,12 @@ class SharedTest {
         s1.insert(4, new int[]{1,2,3,4,5,6},column5);
 
         if(targetGoal1.checkPattern(s1))
-            Assertions.assertEquals(4,targetGoal1.getPoints());
+            Assertions.assertEquals(4,targetGoal1.getToken().getPoint());
         if(targetGoal2.checkPattern(s1))
-            Assertions.assertEquals(6,targetGoal2.getPoints());
+            Assertions.assertEquals(6,targetGoal2.getToken().getPoint());
         sharedQueue.clear();
         if(targetGoal3.checkPattern(s1))
-            Assertions.assertEquals(8,targetGoal3.getPoints());
+            Assertions.assertEquals(8,targetGoal3.getToken().getPoint());
 
 
 

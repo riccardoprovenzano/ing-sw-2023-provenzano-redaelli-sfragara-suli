@@ -2,19 +2,20 @@ package Model;
 
 public class Token {
     private final int point;
-    private final char tokenType;
-    // b: board (finish point), s: shared
+    private final String tokenType;
 
-    public Token(int point,char type){
+    public Token(int point,String type){
         this.point=point;
         this.tokenType=type;
     }
+
 
     public int getPoint() {
         return point;
     }
 
-    public char getTokenType() {
+    public String getTokenType() {
         return tokenType;
     }
+
 }

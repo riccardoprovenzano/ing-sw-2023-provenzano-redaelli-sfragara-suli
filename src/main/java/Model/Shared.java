@@ -4,41 +4,33 @@ import java.util.*;
 
 public abstract class Shared {
 
-    private final Stack<Token> sPoints;
-
-    private char romanNumber;
+    private Stack<Token> sPoints;
     //stack
-    public Shared(int numOfPlayers) {
+    public Shared() {}
+
+    public void setsPoints(int numOfPlayers,String type) {
         sPoints = new Stack<>();
         if (numOfPlayers == 2){
-            sPoints.push(new Token(4,'s'));
-            sPoints.push(new Token(8,'s'));
+            sPoints.push(new Token(4,type));
+            sPoints.push(new Token(8,type));
         }
         if (numOfPlayers == 3){
-            sPoints.push(new Token(4,'s'));
-            sPoints.push(new Token(6,'s'));
-            sPoints.push(new Token(8,'s'));
+            sPoints.push(new Token(4,type));
+            sPoints.push(new Token(6,type));
+            sPoints.push(new Token(8,type));
         }
         if (numOfPlayers == 4) {
-            sPoints.push(new Token(2, 's'));
-            sPoints.push(new Token(4, 's'));
-            sPoints.push(new Token(6, 's'));
-            sPoints.push(new Token(8, 's'));
+            sPoints.push(new Token(2, type));
+            sPoints.push(new Token(4, type));
+            sPoints.push(new Token(6, type));
+            sPoints.push(new Token(8, type));
         }
     }
 
-    public int getPoints() {
-        return this.sPoints.pop().getPoint();
+    public Token getToken() {
+        return this.sPoints.pop();
     }
 
-    //will be used in view
-    public char getRomanNumber() {
-        return romanNumber;
-    }
-
-    public void setRomanNumber(char romanNumber) {
-        this.romanNumber = romanNumber;
-    }
 
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;
 }

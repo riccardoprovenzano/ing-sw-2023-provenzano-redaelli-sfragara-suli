@@ -19,7 +19,7 @@ public class Board {
         listeners = new ArrayList<>();
         spaces = new Tile[dim][dim];
         bag = null;
-        endPoint = new Token(1,'b');
+        endPoint = new Token(1,"s1");
 
         //placeholder to identify a non-usable cell
         placeholder = new TileSet(TileType.CAT, "");

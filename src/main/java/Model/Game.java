@@ -17,6 +17,7 @@ public class Game {
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
     private final ArrayList<GameListener> listeners;
+    private Token token;
 
 
     public Game(){
@@ -35,81 +36,57 @@ public class Game {
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
         Shared[] allCGoal = new Shared[12];
-        allCGoal[0] = new CornersPattern(numOfPlayers);
-        allCGoal[1] = new DiagonalPattern(numOfPlayers);
-        allCGoal[2] = new EightTilesPattern(numOfPlayers);
-        allCGoal[3] = new ScalePattern(numOfPlayers);
-        allCGoal[4] = new SquarePattern(numOfPlayers);
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES,numOfPlayers);
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES,numOfPlayers);
-        allCGoal[7] = new LinearPatterns(3,3,'v',numOfPlayers);
-        allCGoal[8] = new LinearPatterns(6,2,'v',numOfPlayers);
-        allCGoal[9] = new LinearPatterns(3,4,'h',numOfPlayers);
-        allCGoal[10] = new LinearPatterns(5,2,'h',numOfPlayers);
-        allCGoal[11] = new ChessBoardPattern(numOfPlayers);
+        allCGoal[0] = new CornersPattern();
+        allCGoal[1] = new DiagonalPattern();
+        allCGoal[2] = new EightTilesPattern();
+        allCGoal[3] = new ScalePattern();
+        allCGoal[4] = new SquarePattern();
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES);
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES);
+        allCGoal[7] = new LinearPatterns(3,3,'v');
+        allCGoal[8] = new LinearPatterns(6,2,'v');
+        allCGoal[9] = new LinearPatterns(3,4,'h');
+        allCGoal[10] = new LinearPatterns(5,2,'h');
+        allCGoal[11] = new ChessBoardPattern();
         int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{
             index2 = (int) (Math.random() * allCGoal.length);
         }while(index1 != index2);
 
-        allCGoal[index1].setRomanNumber('1');
-        allCGoal[index2].setRomanNumber('2');
+        allCGoal[index1].setsPoints(numOfPlayers,"s1");
+        allCGoal[index2].setsPoints(numOfPlayers,"s2");
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
 
     }
 
+    //GAME related methods
     public void endGame(){
         winner();
     }
-
-    public Player getTurn() {
-        return turn;
+    public Board getGameBoard(){ //per MatchTest
+        return this.gameBoard;
     }
-
-    public List<Player> getPlayers(){
-        return players;
-    }
-
-    public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
-        return this.playersShared;
-    }
-
-    public int numPlayers() {
-        return players.size();
-    }
-
     public boolean lastRound(){
         return lastRound;
     }
-
     public void setLastRound(){
         this.lastRound = true;
     }
 
-    public void popBoard(Coordinate coordinate, char dir, int num){
-        this.selectedTile = this.gameBoard.pop(coordinate,dir,num );
 
-    }
-    public Tile[] getSelectedTile(){
-        return this.selectedTile;
-    }
 
-    public ArrayList<Player> getPlayersShared(Shared s){
-        return this.playersShared.get(s);
-    }
 
-    public void addPlayersShared(Player player, Shared s){
-        this.playersShared.get(s).add(player);
-        player.addPoints(s.getPoints());
+    //TURN related methods
+    public Player getTurn() {
+        return turn;
     }
-
-    public void addPlayer(Player player){
-        this.players.add(player);
+    public void setTurn(Player player){
+        this.turn = player;
+        notifyAllListeners();
     }
-
     public Player advanceTurn(){
         //if it is the last player of the round, it restarts from the head of the list
         if(players.indexOf(getTurn()) == numPlayers()-1)
@@ -118,11 +95,62 @@ public class Game {
             return players.get(players.indexOf(getTurn())+1);
     }
 
-    public void setTurn(Player player){
-        this.turn = player;
-        notifyListeners();
+
+
+
+    //PLAYERS LIST related methods
+    public List<Player> getPlayers(){
+        return players;
+    }
+    public int numPlayers() {
+        return players.size();
+    }
+    public void addPlayer(Player player){
+        this.players.add(player);
     }
 
+
+
+
+    //SHARED related methods
+    public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
+        return this.playersShared;
+    }
+    public ArrayList<Player> getPlayersShared(Shared s){
+        return this.playersShared.get(s);
+    }
+    public HashMap<Shared, ArrayList<Player>> getPlayersShared() {
+        return this.playersShared;
+    }
+    public void addPlayersShared(Player player, Shared s){
+        this.playersShared.get(s).add(player);
+        setGameToken(s.getToken());
+        player.addPoints(token.getPoint());
+    }
+
+
+
+    //TOKEN related methods
+    public void setGameToken(Token token) {
+        this.token = token;
+        notifyAllListeners();
+    }
+    public Token getGameToken() {
+        return token;
+    }
+
+    //PICK TILES related methods
+    public void popBoard(Coordinate coordinate, char dir, int num){
+        this.selectedTile = this.gameBoard.pop(coordinate,dir,num );
+        notifySingleListeners();
+    }
+    public Tile[] getSelectedTile(){
+        return this.selectedTile;
+    }
+
+
+
+    //WINNER related methods
     public void winner(){
         this.winner = players.get(0);
         for(Player player: players){
@@ -131,27 +159,39 @@ public class Game {
             }
         }
     }
-
     public Player getWinner(){
         return this.winner;
     }
 
+
+
+
+    //PINDEX related methods
     public ArrayList<Integer> getPIndex(){
         return pIndex;
     }
-
     public void setPIndex(int Index){
         pIndex.add(Index);
     }
-    public Board getGameBoard(){ //per MatchTest
-        return this.gameBoard;
-    }
+
+
+
+
+    //LISTENERS related methods
     public void addListener(GameListener gameListener){
         listeners.add(gameListener);
     }
-    private void notifyListeners(){
+    private void notifyAllListeners(){
         for(GameListener listener : listeners){
             listener.newTurn(new GameView(this));
+        }
+    }
+
+    private void notifySingleListeners(){
+        for(GameListener listener : listeners) {
+            if (listener.equals(getTurn().getNickname())) {
+                listener.getNewSelectedTiles(new GameView(this));
+            }
         }
     }
 }

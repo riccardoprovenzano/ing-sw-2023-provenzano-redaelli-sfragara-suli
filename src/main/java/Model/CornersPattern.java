@@ -1,8 +1,8 @@
 package Model;
 
 public class CornersPattern extends Shared {
-    public CornersPattern(int numOfPlayers) {
-        super(numOfPlayers);
+    public CornersPattern() {
+        super();
     }
 
     @Override

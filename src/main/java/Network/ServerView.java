@@ -8,7 +8,14 @@ import Model.*;
 public class ServerView implements BoardListener, ShelfListener, GameListener {
 
     BoardView board;
+    String nickname;
     Player turn;
+
+    Tile[] selectedTiles;
+
+    public ServerView(String nickname){
+        this.nickname = nickname;
+    }
 
     @Override
     public void removeTiles(BoardView boardView) {
@@ -31,7 +38,7 @@ public class ServerView implements BoardListener, ShelfListener, GameListener {
         for(int i = 0; i < 6; i++){
             for(int j = 0; j < 5; j++){
                 if(shelfView.getGrill()[i][j] != null)
-                    System.out.print(i+ "," + j + " "+shelfView.getGrill()[i][j].getType()+"\t");
+                    System.out.print(i+ "," + j + " "+ shelfView.getGrill()[i][j].getType()+"\t");
                 else
                     System.out.print("         \t");
             }
@@ -44,4 +51,8 @@ public class ServerView implements BoardListener, ShelfListener, GameListener {
         public void newTurn(GameView gameView){
             turn = gameView.getTurn();
         }
+    @Override
+    public void getNewSelectedTiles(GameView gameView){
+        selectedTiles = gameView.getSelectedTiles();
     }
+}

@@ -16,12 +16,12 @@ public class VerticalHorizontalTest {
     @Before
     public void setUp() throws Exception {
         s = new Shelf();
-        vh = new VerticalHorizontalPattern(PatternType.VH_2TILES,4);
-        vh1 = new VerticalHorizontalPattern(PatternType.VH_4TILES,4);
+        vh = new VerticalHorizontalPattern(PatternType.VH_2TILES);
+        vh1 = new VerticalHorizontalPattern(PatternType.VH_4TILES);
 
         s1 = new Shelf();
-        vh2 = new VerticalHorizontalPattern(PatternType.VH_2TILES,4);
-        vh3 = new VerticalHorizontalPattern(PatternType.VH_4TILES,4);
+        vh2 = new VerticalHorizontalPattern(PatternType.VH_2TILES);
+        vh3 = new VerticalHorizontalPattern(PatternType.VH_4TILES);
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.TOY, "");

@@ -13,10 +13,10 @@ public class EightTilesTest {
     @Before
     public void setUp() throws Exception {
         s = new Shelf();
-        et = new EightTilesPattern(4);
+        et = new EightTilesPattern();
 
         s1 = new Shelf();
-        et1 = new EightTilesPattern(4);
+        et1 = new EightTilesPattern();
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.TOY, "");
