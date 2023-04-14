@@ -48,6 +48,6 @@ public class Client extends Thread {
 
     @Override
     public void run() {
-        view.run();
+        new Thread(() -> view.run()).start();
     }
 }

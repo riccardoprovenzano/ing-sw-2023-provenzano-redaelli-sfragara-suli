@@ -2,6 +2,7 @@
 package Model;
 //observable
 
+import Listener.ClientListener;
 import Listener.GameListener;
 
 import java.util.*;
@@ -59,7 +60,6 @@ public class Game {
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
-        sendBoard();
     }
 
     //GAME related methods
@@ -74,6 +74,11 @@ public class Game {
     }
     public void setLastRound(){
         this.lastRound = true;
+    }
+    public void linkListeners(List<ClientListener> clientListeners){
+        for(ClientListener listener : clientListeners){
+            getGameBoard().addListener(listener);
+        }
     }
 
 

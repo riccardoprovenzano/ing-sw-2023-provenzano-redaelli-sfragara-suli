@@ -1,5 +1,7 @@
 package Controller;
 
+import Listener.BoardListener;
+import Listener.ClientListener;
 import Model.*;
 
 import java.io.IOException;
@@ -12,18 +14,22 @@ public class Match {
     public final Game model;
     private int numberOfPlayers;
 
+    private ArrayList<ClientListener> listeners;
+
 
     //constructor
     public Match(Game model) {
 
         this.model = model;
+        this.listeners = new ArrayList<>();
 
     }
 
     //methods
 
     //game stages
-    public void setupPlayer(String nickname) throws IOException {
+    public void setupPlayer(String nickname, ClientListener clientListener) throws IOException {
+        listeners.add(clientListener);
         int randLine;
         do{
             randLine = (int) (Math.random() * 12);
@@ -37,11 +43,24 @@ public class Match {
         }
         if(model.getPlayers().size() == numberOfPlayers){
             model.startGame(numberOfPlayers);
+            linkListeners();
+            model.sendBoard();
         }
+    }
+
+    public void linkListeners(){
+        for(ClientListener clientL : listeners){
+            addListenerToBoard(clientL);
+        }
+        //e tutti gli altri listener
     }
 
     public void setupMatch(int numberOfPlayers) {
         this.numberOfPlayers = numberOfPlayers;
+    }
+
+    public void addListenerToBoard(ClientListener listener){
+        model.getGameBoard().addListener(listener);
     }
 
     public void pickTiles(Coordinate coordinate, char dir, int num) {

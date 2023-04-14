@@ -1,5 +1,6 @@
 package Model;
 import Listener.BoardListener;
+import Listener.ClientListener;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -8,7 +9,7 @@ import java.util.Objects;
 
 
 public class Board {
-    private final List<BoardListener> listeners;
+    private final List<ClientListener> listeners;
     private final int dim = 9;
     private final Tile[][] spaces;
     private final Tile placeholder;
@@ -48,8 +49,8 @@ public class Board {
 
     }
 
-    public void addListener(BoardListener boardListener){
-        listeners.add(boardListener);
+    public void addListener(ClientListener listener){
+        listeners.add(listener);
     }
 
     public void setBag(Bag bag){
@@ -231,13 +232,13 @@ public class Board {
     }
 
     public void sendBoard(){
-        for(BoardListener listener : listeners){
+        for(ClientListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }
     }
 
     private void notifyListeners(){
-        for(BoardListener listener : listeners){
+        for(ClientListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }
     }
