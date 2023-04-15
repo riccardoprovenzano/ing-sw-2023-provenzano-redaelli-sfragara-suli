@@ -1,5 +1,4 @@
 package Model;
-import Listener.BoardListener;
 import Listener.ClientListener;
 
 import java.io.*;

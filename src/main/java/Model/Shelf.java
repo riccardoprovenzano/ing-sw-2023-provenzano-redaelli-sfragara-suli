@@ -1,13 +1,13 @@
 package Model;
 
-import Listener.ShelfListener;
+import Listener.ClientListener;
 
 import javax.naming.InsufficientResourcesException;
 import java.util.ArrayList;
 
 
 public class Shelf {
-    private ArrayList<ShelfListener> listener;
+    private ArrayList<ClientListener> listeners;
     public final int COLUMNS = 5;
     public final int ROWS = 6;
     private final Tile[][] grill;
@@ -15,7 +15,7 @@ public class Shelf {
     private int countNearBy;
 
     public Shelf() {
-        listener = new ArrayList<>();
+        listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
     }
 
@@ -144,13 +144,13 @@ public class Shelf {
         return this.grill;
     }
 
-    public void addListener (ShelfListener shelfListener){
-        listener.add(shelfListener);
+    public void addListener (ClientListener listener){
+        listeners.add(listener);
     }
 
     private void notifyListeners(){
-        for(ShelfListener shelfListener : listener){
-            shelfListener.insertInShelf(new ShelfView(this));
+        for(ClientListener listener : listeners){
+            listener.insertInShelf(new ShelfView(this));
         }
     }
 

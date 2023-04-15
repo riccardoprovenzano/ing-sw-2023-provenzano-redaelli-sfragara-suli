@@ -1,10 +1,7 @@
 package Network;
 
 import Controller.Match;
-import Listener.BoardListener;
 import Listener.ClientListener;
-import Listener.GameListener;
-import Listener.ShelfListener;
 import Model.*;
 
 import java.io.IOException;
@@ -39,6 +36,11 @@ public class RemoteView implements ClientListener {
     public void setNickname(String nickname) throws IOException {
         controller.setupPlayer(nickname, this);
     }
+
+    @Override
+    public String getNickname(){
+        return client.nickname;
+    }
     @Override
     public void removeTiles(BoardView boardView) {
         client.removeTiles(boardView);
@@ -57,13 +59,13 @@ public class RemoteView implements ClientListener {
 
             }
 
-        }
-        @Override
-        public void newTurn(GameView gameView){
+    }
+    @Override
+    public void newTurn(GameView gameView){
             turn = gameView.getTurn();
         }
     @Override
     public void getNewSelectedTiles(GameView gameView){
-        selectedTiles = gameView.getSelectedTiles();
+        client.receiveSelectedTiles(gameView.getSelectedTiles());
     }
 }

@@ -9,4 +9,5 @@ public interface ClientListener {
     void newTurn(GameView gameView);
     void getNewSelectedTiles(GameView gameView);
     void insertInShelf(ShelfView shelfView);
+    String getNickname();
 }

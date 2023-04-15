@@ -4,6 +4,7 @@ import Controller.Match;
 import Model.Board;
 import Model.BoardView;
 import Model.Coordinate;
+import Model.Tile;
 import View.TextualUI;
 import View.View;
 
@@ -27,6 +28,10 @@ public class Client extends Thread {
         view.removeTiles(boardView);
     }
 
+    public void receiveSelectedTiles(Tile[] tiles){
+        view.showSelectedTiles(tiles);
+    }
+
     public void setNickname(String nickname) throws IOException {
         this.nickname = nickname;
         server.setNickname(nickname);
@@ -44,6 +49,10 @@ public class Client extends Thread {
 
     public void setBoard(BoardView boardView){
         this.board = boardView;
+    }
+
+    public BoardView getBoard(){
+        return board;
     }
 
     @Override

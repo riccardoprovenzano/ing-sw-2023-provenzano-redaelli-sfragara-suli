@@ -1,12 +1,12 @@
 package Controller;
 
-import Listener.BoardListener;
 import Listener.ClientListener;
 import Model.*;
 
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 
 public class Match {
@@ -49,18 +49,19 @@ public class Match {
     }
 
     public void linkListeners(){
-        for(ClientListener clientL : listeners){
-            addListenerToBoard(clientL);
+        List<Player> players = model.getPlayers();
+        for(ClientListener listener : listeners){
+            model.getGameBoard().addListener(listener);
+            model.addListener(listener);
+            for(int i=0; i<players.size(); i++){
+                if(listener.getNickname().equals(players.get(i).getNickname()))
+                    players.get(i).getPlayerShelf().addListener(listener);
+            }
         }
-        //e tutti gli altri listener
     }
 
     public void setupMatch(int numberOfPlayers) {
         this.numberOfPlayers = numberOfPlayers;
-    }
-
-    public void addListenerToBoard(ClientListener listener){
-        model.getGameBoard().addListener(listener);
     }
 
     public void pickTiles(Coordinate coordinate, char dir, int num) {

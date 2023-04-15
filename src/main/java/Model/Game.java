@@ -3,7 +3,6 @@ package Model;
 //observable
 
 import Listener.ClientListener;
-import Listener.GameListener;
 
 import java.util.*;
 
@@ -17,7 +16,7 @@ public class Game {
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private final ArrayList<GameListener> listeners;
+    private final ArrayList<ClientListener> listeners;
     private Token token;
 
 
@@ -74,11 +73,6 @@ public class Game {
     }
     public void setLastRound(){
         this.lastRound = true;
-    }
-    public void linkListeners(List<ClientListener> clientListeners){
-        for(ClientListener listener : clientListeners){
-            getGameBoard().addListener(listener);
-        }
     }
 
 
@@ -185,18 +179,18 @@ public class Game {
 
 
     //LISTENERS related methods
-    public void addListener(GameListener gameListener){
-        listeners.add(gameListener);
+    public void addListener(ClientListener clientListener){
+        listeners.add(clientListener);
     }
     private void notifyAllListeners(){
-        for(GameListener listener : listeners){
+        for(ClientListener listener : listeners){
             listener.newTurn(new GameView(this));
         }
     }
 
     private void notifySingleListeners(){
-        for(GameListener listener : listeners) {
-            if (listener.equals(getTurn().getNickname())) {
+        for(ClientListener listener : listeners) {
+            if (listener.getNickname().equals(getTurn().getNickname())) {
                 listener.getNewSelectedTiles(new GameView(this));
             }
         }

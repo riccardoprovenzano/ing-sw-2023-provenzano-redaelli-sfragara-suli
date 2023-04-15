@@ -1,19 +1,18 @@
 package View;
 
-import Model.Board;
 import Model.BoardView;
-import Model.Game;
 import Model.Tile;
 import Network.Client;
-import Network.Messages.Message;
 
 import java.io.IOException;
 import java.util.Scanner;
 
 public class TextualUI extends View{
     Client client;
+    Scanner in;
     public TextualUI(Client client){
         this.client = client;
+        in = new Scanner(System.in);
     }
     public void InitialMenu(){
         System.out.println("List of Commands: ");
@@ -33,7 +32,6 @@ public class TextualUI extends View{
     }
 
     public void run(){
-        Scanner in = new Scanner(System.in);
         String s;
         do{
             InitialMenu();
@@ -62,6 +60,10 @@ public class TextualUI extends View{
                         break;
                     case "-i":
                         break;
+                    case "-b":
+                        showBoard();
+                        break;
+
                 }
             }
             else
@@ -70,11 +72,14 @@ public class TextualUI extends View{
         }
     }
 
-
     @Override
     public void removeTiles(BoardView boardView) {
         client.setBoard(boardView);
-        Tile[][] spaces = boardView.getMatrix();
+        showBoard();
+    }
+
+    private void showBoard(){
+        Tile[][] spaces = client.getBoard().getMatrix();
         for(int i=0; i<9; i++){
             for(int j=0; j<9; j++){
                 if(spaces[i][j]!= null && spaces[i][j].isSettable())
@@ -84,5 +89,13 @@ public class TextualUI extends View{
             }
             System.out.println("");
         }
+    }
+
+    public void showSelectedTiles(Tile[] tiles){
+        System.out.println("Here you have your tiles picked: ");
+        for(Tile tile : tiles){
+            System.out.print(tile.getType()+"\t");
+        }
+        System.out.println();
     }
 }

@@ -1,6 +1,7 @@
 package View;
 
 import Model.BoardView;
+import Model.Tile;
 
 public abstract class View {
 
@@ -8,5 +9,7 @@ public abstract class View {
         System.out.println("a");
     }
 
-    public void removeTiles(BoardView boardView){}
+    public abstract void removeTiles(BoardView boardView);
+
+    public abstract void showSelectedTiles(Tile[] tiles);
 }
