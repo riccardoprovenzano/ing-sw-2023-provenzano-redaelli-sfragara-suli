@@ -2,6 +2,7 @@ package Model;
 import Listener.ClientListener;
 
 import java.io.*;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -63,7 +64,7 @@ public class Board {
             spaces[Integer.parseInt(String.valueOf(x))][Integer.parseInt(String.valueOf(y))] = placeholder;
         }
     }
-    public void refill() {
+    public void refill() throws RemoteException {
         if(bag == null){
             System.err.println("Bag not found");
             return;
@@ -81,7 +82,7 @@ public class Board {
         notifyListeners();
     }
 
-    public Tile[] pop(Coordinate coordinate, char direction, int num) {
+    public Tile[] pop(Coordinate coordinate, char direction, int num) throws RemoteException {
         if(num <= 0 || num > 3){
             System.err.println("You can take maximum 3 tiles and minimum 1");
             return null;
@@ -230,13 +231,13 @@ public class Board {
         }
     }
 
-    public void sendBoard(){
+    public void sendBoard() throws RemoteException {
         for(ClientListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }
     }
 
-    private void notifyListeners(){
+    private void notifyListeners() throws RemoteException {
         for(ClientListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }

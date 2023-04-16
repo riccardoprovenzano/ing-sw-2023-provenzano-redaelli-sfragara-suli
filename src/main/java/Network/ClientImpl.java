@@ -1,0 +1,88 @@
+package Network;
+
+import Model.*;
+import View.TextualUI;
+import View.View;
+
+import java.io.IOException;
+import java.rmi.RemoteException;
+
+public class ClientImpl extends Thread implements Client{
+    Server server;
+    View view = new TextualUI(this);
+    String nickname;
+
+    BoardView board;
+    public ClientImpl(Server server){
+        this.server = server;
+        server.registerClient(this);
+    }
+
+    @Override
+    public String getNickname() throws RemoteException {
+        return nickname;
+    }
+
+    public void sendJoinRequest() {
+
+    }
+
+    public void removeTiles(BoardView boardView){
+        view.removeTiles(boardView);
+    }
+
+    public void receiveSelectedTiles(Tile[] tiles){
+        view.showSelectedTiles(tiles);
+    }
+
+    public void receiveUpdatedShelf(ShelfView shelfView){
+        view.showShelf(shelfView);
+    }
+
+    public void setNickname(String nickname) throws IOException {
+        this.nickname = nickname;
+        server.setNickname(nickname);
+    }
+
+    public boolean isMyTurn() throws RemoteException {
+        if(server.getTurn(this).getNickname().equals(nickname))
+            return true;
+        return false;
+    }
+
+    public void endTurn() throws RemoteException {
+        server.endTurn(this);
+    }
+
+    public void selectedOrder(int column, int[] listOfIndex) throws Exception {
+        server.selectedOrder(column, listOfIndex, this);
+    }
+
+    public void pickTiles(int x, int y, char direction, int num) throws RemoteException {
+        server.pickTiles(x,y,direction,num,this);
+    }
+
+    public void setBoard(BoardView boardView){
+        this.board = boardView;
+    }
+
+    @Override
+    public void receiveCurrentTurn() throws RemoteException {
+
+    }
+
+    public BoardView getBoard(){
+        return board;
+    }
+
+    @Override
+    public void run() {
+        new Thread(() -> {
+            try {
+                view.run();
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
+    }
+}

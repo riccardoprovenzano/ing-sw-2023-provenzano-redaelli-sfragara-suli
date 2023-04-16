@@ -1,0 +1,30 @@
+package Network;
+
+import Model.*;
+
+import java.io.IOException;
+import java.rmi.Remote;
+import java.rmi.RemoteException;
+
+public interface Server extends Remote {
+    void registerClient(Client client);
+    Player getTurn(Client client) throws RemoteException;
+
+    void endTurn(Client client) throws RemoteException;
+
+    void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException;
+
+    void setNickname(String nickname) throws IOException, RemoteException;
+
+    void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException;
+
+    String getNickname(Client client) throws RemoteException;
+
+    void removeTiles(BoardView boardView, String nickname) throws RemoteException;
+
+    void insertInShelf(ShelfView shelfView, String nickname) throws RemoteException;
+
+    void newTurn(GameView gameView, String nickname) throws RemoteException;
+
+    void getNewSelectedTiles(GameView gameView, String nickname) throws RemoteException;
+}
