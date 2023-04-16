@@ -1,6 +1,7 @@
 package View;
 
 import Model.BoardView;
+import Model.ShelfView;
 import Model.Tile;
 import Network.Client;
 
@@ -22,7 +23,7 @@ public class TextualUI extends View{
     public void GameMenu(){
         System.out.println("List of Commands:");
         System.out.println("-p [x,y,direction,num_of_tiles]: pick tiles");
-        System.out.println("-i [tiles order]: insert in shelf");
+        System.out.println("-i [tiles order][column]: insert in shelf");
         System.out.println("-b: show board");
     }
 
@@ -59,6 +60,19 @@ public class TextualUI extends View{
                         client.pickTiles(x,y,direction,num);
                         break;
                     case "-i":
+                        String indexes = s.substring(s.indexOf("[")+1 , s.indexOf("]"));
+                        int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]")+2)));
+                        String[] listOfStringIndex = indexes.split(",");
+                        int[] listOfIndex = new int[listOfStringIndex.length];
+                        for(int i=0; i<listOfIndex.length; i++){
+                            listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
+                        }
+                        try {
+                            client.selectedOrder(column, listOfIndex);
+                        } catch (Exception e) {
+                            throw new RuntimeException(e);
+                        }
+                        client.endTurn();
                         break;
                     case "-b":
                         showBoard();
@@ -98,4 +112,21 @@ public class TextualUI extends View{
         }
         System.out.println();
     }
+
+    @Override
+    public void showShelf(ShelfView shelfView) {
+        for(int i = 0; i < 6; i++){
+            for(int j = 0; j < 5; j++){
+                if(shelfView.getGrill()[i][j] != null)
+                    System.out.print(i+ "," + j + " "+ shelfView.getGrill()[i][j].getType()+"\t");
+                else
+                    System.out.print("         \t");
+            }
+            System.out.println("");
+
+        }
+    }
 }
+
+
+//controllare che posso fare una sola pop per turno

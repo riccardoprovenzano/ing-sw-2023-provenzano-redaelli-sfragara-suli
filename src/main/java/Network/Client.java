@@ -1,10 +1,7 @@
 package Network;
 
 import Controller.Match;
-import Model.Board;
-import Model.BoardView;
-import Model.Coordinate;
-import Model.Tile;
+import Model.*;
 import View.TextualUI;
 import View.View;
 
@@ -32,6 +29,10 @@ public class Client extends Thread {
         view.showSelectedTiles(tiles);
     }
 
+    public void receiveUpdatedShelf(ShelfView shelfView){
+        view.showShelf(shelfView);
+    }
+
     public void setNickname(String nickname) throws IOException {
         this.nickname = nickname;
         server.setNickname(nickname);
@@ -41,6 +42,14 @@ public class Client extends Thread {
         if(server.getTurn().getNickname().equals(nickname))
             return true;
         return false;
+    }
+
+    public void endTurn(){
+        server.endTurn();
+    }
+
+    public void selectedOrder(int column, int[] listOfIndex) throws Exception {
+        server.selectedOrder(column, listOfIndex);
     }
 
     public void pickTiles(int x, int y, char direction, int num){

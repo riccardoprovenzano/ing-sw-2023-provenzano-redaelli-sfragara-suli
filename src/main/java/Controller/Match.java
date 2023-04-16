@@ -84,7 +84,7 @@ public class Match {
             model.setLastRound();
         }
         if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //next player, if there's a winner it stops at first player
-            model.setTurn(model.advanceTurn());
+            advanceTurn();
         }else{
             for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
@@ -94,6 +94,10 @@ public class Match {
             model.endGame(); //game ends
         }
 
+    }
+
+    public void advanceTurn(){
+        model.setTurn(model.advanceTurn());
     }
 
     private void checkSharedGoal(Shared shared){

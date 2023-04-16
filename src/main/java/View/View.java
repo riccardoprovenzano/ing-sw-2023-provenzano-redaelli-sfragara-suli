@@ -1,6 +1,7 @@
 package View;
 
 import Model.BoardView;
+import Model.ShelfView;
 import Model.Tile;
 
 public abstract class View {
@@ -12,4 +13,6 @@ public abstract class View {
     public abstract void removeTiles(BoardView boardView);
 
     public abstract void showSelectedTiles(Tile[] tiles);
+
+    public abstract void showShelf(ShelfView shelfView);
 }
