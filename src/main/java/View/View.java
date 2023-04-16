@@ -4,9 +4,11 @@ import Model.BoardView;
 import Model.ShelfView;
 import Model.Tile;
 
+import java.rmi.RemoteException;
+
 public abstract class View {
 
-    public void run(){
+    public void run() throws RemoteException {
         System.out.println("a");
     }
 

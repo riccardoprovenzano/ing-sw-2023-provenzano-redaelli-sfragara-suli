@@ -3,15 +3,16 @@ package View;
 import Model.BoardView;
 import Model.ShelfView;
 import Model.Tile;
-import Network.Client;
+import Network.ClientImpl;
 
 import java.io.IOException;
+import java.rmi.RemoteException;
 import java.util.Scanner;
 
 public class TextualUI extends View{
-    Client client;
+    ClientImpl client;
     Scanner in;
-    public TextualUI(Client client){
+    public TextualUI(ClientImpl client){
         this.client = client;
         in = new Scanner(System.in);
     }
@@ -32,7 +33,7 @@ public class TextualUI extends View{
 
     }
 
-    public void run(){
+    public void run() throws RemoteException {
         String s;
         do{
             InitialMenu();

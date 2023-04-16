@@ -4,6 +4,7 @@ import Listener.ClientListener;
 import Model.*;
 
 import java.io.IOException;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -14,14 +15,14 @@ public class Match {
     public final Game model;
     private int numberOfPlayers;
 
-    private ArrayList<ClientListener> listeners;
+    private ArrayList<ClientListener> waitingListeners;
 
 
     //constructor
     public Match(Game model) {
 
         this.model = model;
-        this.listeners = new ArrayList<>();
+        this.waitingListeners = new ArrayList<>();
 
     }
 
@@ -29,7 +30,7 @@ public class Match {
 
     //game stages
     public void setupPlayer(String nickname, ClientListener clientListener) throws IOException {
-        listeners.add(clientListener);
+        waitingListeners.add(clientListener);
         int randLine;
         do{
             randLine = (int) (Math.random() * 12);
@@ -50,7 +51,7 @@ public class Match {
 
     public void linkListeners(){
         List<Player> players = model.getPlayers();
-        for(ClientListener listener : listeners){
+        for(ClientListener listener : waitingListeners){
             model.getGameBoard().addListener(listener);
             model.addListener(listener);
             for(int i=0; i<players.size(); i++){
@@ -64,7 +65,7 @@ public class Match {
         this.numberOfPlayers = numberOfPlayers;
     }
 
-    public void pickTiles(Coordinate coordinate, char dir, int num) {
+    public void pickTiles(Coordinate coordinate, char dir, int num) throws RemoteException {
          model.popBoard(coordinate, dir, num);
     }
 

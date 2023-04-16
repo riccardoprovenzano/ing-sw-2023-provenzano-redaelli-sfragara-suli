@@ -5,6 +5,7 @@ import Listener.ClientListener;
 import Model.*;
 
 import java.io.IOException;
+import java.rmi.RemoteException;
 
 public class RemoteView implements ClientListener {
 
@@ -14,14 +15,14 @@ public class RemoteView implements ClientListener {
     Player turn;
 
     Tile[] selectedTiles;
-    Client client;
+    Server server;
 
     public RemoteView(Match controller){
         this.controller = controller;
     }
 
-    public void setClient(Client client){
-        this.client = client;
+    public void setServer(Server server){
+        this.server = server;
     }
 
     public Player getTurn(){
@@ -32,12 +33,13 @@ public class RemoteView implements ClientListener {
         controller.advanceTurn();
     }
 
-    public void pickTiles(int x, int y, char direction, int num){
+    public void pickTiles(int x, int y, char direction, int num) throws RemoteException {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
     }
 
     public void setNickname(String nickname) throws IOException {
+        this.nickname = nickname;
         controller.setupPlayer(nickname, this);
     }
 
@@ -47,23 +49,23 @@ public class RemoteView implements ClientListener {
 
     @Override
     public String getNickname(){
-        return client.nickname;
+        return nickname;
     }
     @Override
-    public void removeTiles(BoardView boardView) {
-        client.removeTiles(boardView);
+    public void removeTiles(BoardView boardView) throws RemoteException {
+        server.removeTiles(boardView, nickname);
     }
 
     @Override
-    public void insertInShelf(ShelfView shelfView) {
-        client.receiveUpdatedShelf(shelfView);
+    public void insertInShelf(ShelfView shelfView) throws RemoteException {
+        server.insertInShelf(shelfView, nickname);
     }
     @Override
     public void newTurn(GameView gameView){
-            turn = gameView.getPlayerInTurn();
-        }
+        turn = gameView.getPlayerInTurn();
+    }
     @Override
-    public void getNewSelectedTiles(GameView gameView){
-        client.receiveSelectedTiles(gameView.getSelectedTiles());
+    public void getNewSelectedTiles(GameView gameView) throws RemoteException {
+        server.getNewSelectedTiles(gameView,nickname);
     }
 }

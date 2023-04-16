@@ -3,6 +3,7 @@ package Model;
 import Listener.ClientListener;
 
 import javax.naming.InsufficientResourcesException;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 
 
@@ -103,7 +104,7 @@ public class Shelf {
 
 
     //inserts an array of tiles in a specific column selected by the player, the order was already established
-    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws InsufficientResourcesException {
+    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws InsufficientResourcesException, RemoteException {
         Tile [] chosenTile = new Tile[popTiles.length];
 
         for(int i=0; i< orderTile.length; i++){
@@ -148,7 +149,7 @@ public class Shelf {
         listeners.add(listener);
     }
 
-    private void notifyListeners(){
+    private void notifyListeners() throws RemoteException {
         for(ClientListener listener : listeners){
             listener.insertInShelf(new ShelfView(this));
         }

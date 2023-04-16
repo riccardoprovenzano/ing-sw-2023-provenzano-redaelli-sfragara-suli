@@ -4,6 +4,7 @@ package Model;
 
 import Listener.ClientListener;
 
+import java.rmi.RemoteException;
 import java.util.*;
 
 public class Game {
@@ -31,7 +32,7 @@ public class Game {
         pIndex = new ArrayList<>();
     }
 
-    public void startGame(int numOfPlayers){
+    public void startGame(int numOfPlayers) throws RemoteException {
         this.gameBoard = new Board(numOfPlayers);
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
@@ -139,7 +140,7 @@ public class Game {
     }
 
     //PICK TILES related methods
-    public void popBoard(Coordinate coordinate, char dir, int num){
+    public void popBoard(Coordinate coordinate, char dir, int num) throws RemoteException {
         this.selectedTile = this.gameBoard.pop(coordinate,dir,num );
         notifySingleListeners();
     }
@@ -173,7 +174,7 @@ public class Game {
         pIndex.add(Index);
     }
 
-    public void sendBoard(){
+    public void sendBoard() throws RemoteException {
         gameBoard.sendBoard();
     }
 
@@ -188,7 +189,7 @@ public class Game {
         }
     }
 
-    private void notifySingleListeners(){
+    private void notifySingleListeners() throws RemoteException {
         for(ClientListener listener : listeners) {
             if (listener.getNickname().equals(getTurn().getNickname())) {
                 listener.getNewSelectedTiles(new GameView(this));
