@@ -1,9 +1,14 @@
 package Model;
 
-public class BoardView {
+import java.io.Serializable;
+import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
+
+public class BoardView implements Serializable {
     private final int dim = 9;
     private Tile[][] spaces;
-    public BoardView (Board board){
+    public BoardView (Board board) throws RemoteException {
+        super();
         spaces = new Tile[dim][dim];
         for(int i=0; i<dim; i++){
             for(int j=0; j<dim; j++){

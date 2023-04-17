@@ -4,10 +4,12 @@ package Model;
 
 import Listener.ClientListener;
 
+import java.io.Serializable;
 import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
 import java.util.*;
 
-public class Game {
+public class Game extends UnicastRemoteObject implements Serializable {
     private final List<Player> players;
     private Board gameBoard;
     private final Bag gameBag;
@@ -21,7 +23,8 @@ public class Game {
     private Token token;
 
 
-    public Game(){
+    public Game() throws RemoteException {
+        super();
         listeners = new ArrayList<>();
         gameBag = new Bag();
         players = new ArrayList<>();
@@ -83,7 +86,7 @@ public class Game {
     public Player getTurn() {
         return turn;
     }
-    public void setTurn(Player player){
+    public void setTurn(Player player) throws RemoteException {
         this.turn = player;
         notifyAllListeners();
     }
@@ -122,7 +125,7 @@ public class Game {
     public HashMap<Shared, ArrayList<Player>> getPlayersShared() {
         return this.playersShared;
     }
-    public void addPlayersShared(Player player, Shared s){
+    public void addPlayersShared(Player player, Shared s) throws RemoteException {
         this.playersShared.get(s).add(player);
         setGameToken(s.getToken());
         player.addPoints(token.getPoint());
@@ -131,7 +134,7 @@ public class Game {
 
 
     //TOKEN related methods
-    public void setGameToken(Token token) {
+    public void setGameToken(Token token) throws RemoteException {
         this.token = token;
         notifyAllListeners();
     }
@@ -183,7 +186,7 @@ public class Game {
     public void addListener(ClientListener clientListener){
         listeners.add(clientListener);
     }
-    private void notifyAllListeners(){
+    private void notifyAllListeners() throws RemoteException {
         for(ClientListener listener : listeners){
             listener.newTurn(new GameView(this));
         }

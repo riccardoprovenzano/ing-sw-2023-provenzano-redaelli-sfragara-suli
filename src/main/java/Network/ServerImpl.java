@@ -7,12 +7,13 @@ import Model.Player;
 import Model.ShelfView;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.List;
 
-public class ServerImpl extends UnicastRemoteObject implements Server {
+public class ServerImpl extends UnicastRemoteObject implements Server, Serializable {
     List<RemoteView> remoteViews;
     List<Client> clients;
     Match controller;
@@ -45,8 +46,8 @@ public class ServerImpl extends UnicastRemoteObject implements Server {
     }
 
     @Override
-    public Player getTurn(Client client) throws RemoteException {
-        return getCurrentRemoteView(client).getTurn();
+    public String getTurn(Client client) throws RemoteException {
+        return getCurrentRemoteView(client).getTurn().getNickname();
     }
 
     @Override
@@ -63,6 +64,7 @@ public class ServerImpl extends UnicastRemoteObject implements Server {
     public void setNickname(String nickname) throws IOException, RemoteException {
         //controllo sul nickname
         RemoteView rv = new RemoteView(controller);
+        rv.setServer(this);
         rv.setNickname(nickname);
         remoteViews.add(rv);
     }

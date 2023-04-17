@@ -1,8 +1,9 @@
 package Model;
 
 import java.io.IOException;
+import java.rmi.server.UnicastRemoteObject;
 
-public class Player {
+public class Player extends UnicastRemoteObject {
     private final String nickname;
     private boolean firstPlayer;
     private int points;
@@ -11,6 +12,7 @@ public class Player {
     private final Personal pGoal;
 
     public Player(String name, int pIndex) throws IOException {
+        super();
         this.nickname = name;
         this.firstPlayer = false;
         this.points = 0;

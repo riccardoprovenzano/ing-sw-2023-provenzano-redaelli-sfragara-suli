@@ -11,7 +11,7 @@ public class AppServer {
     public static void main(String[] args) throws RemoteException {
         Game model = new Game();
         Match controller = new Match(model);
-        controller.setupMatch(2);
+        controller.setupMatch(1);
         Server server = new ServerImpl(controller);
         Registry registry = LocateRegistry.getRegistry();
         registry.rebind("server", server);

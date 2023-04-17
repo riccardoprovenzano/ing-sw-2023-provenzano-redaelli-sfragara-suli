@@ -1,13 +1,17 @@
 package Model;
 
 
-public class GameView{
+import java.io.Serializable;
+import java.rmi.RemoteException;
+
+public class GameView implements Serializable {
     Game model;
     Player turn;
     Token tokenInGame;
     Tile[] selectedTiles;
 
-    public GameView(Game model) {
+    public GameView(Game model) throws RemoteException {
+        super();
         this.model = model;
         this.turn = model.getTurn();
         this.tokenInGame = model.getGameToken();

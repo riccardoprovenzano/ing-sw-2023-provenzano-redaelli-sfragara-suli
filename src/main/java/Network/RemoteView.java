@@ -5,9 +5,10 @@ import Listener.ClientListener;
 import Model.*;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.rmi.RemoteException;
 
-public class RemoteView implements ClientListener {
+public class RemoteView implements ClientListener, Serializable {
 
     BoardView board;
     String nickname;
@@ -29,7 +30,7 @@ public class RemoteView implements ClientListener {
         return controller.getTurn();
     }
 
-    public void endTurn(){
+    public void endTurn() throws RemoteException {
         controller.advanceTurn();
     }
 

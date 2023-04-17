@@ -4,7 +4,7 @@ import java.util.*;
 import java.io.*;
 import java.lang.*;
 
-public class Personal {
+public class Personal implements Serializable {
     private final HashMap<Coordinate, TileType> pattern;
     private final int[] PPOINTS = {0, 1, 2, 4, 6, 9, 12};
 

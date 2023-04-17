@@ -5,15 +5,17 @@ import View.TextualUI;
 import View.View;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
 
-public class ClientImpl extends Thread implements Client{
+public class ClientImpl extends UnicastRemoteObject implements Client, Runnable {
     Server server;
     View view = new TextualUI(this);
     String nickname;
 
     BoardView board;
-    public ClientImpl(Server server){
+    public ClientImpl(Server server) throws RemoteException {
         this.server = server;
         server.registerClient(this);
     }
@@ -45,7 +47,7 @@ public class ClientImpl extends Thread implements Client{
     }
 
     public boolean isMyTurn() throws RemoteException {
-        if(server.getTurn(this).getNickname().equals(nickname))
+        if(server.getTurn(this).equals(nickname))
             return true;
         return false;
     }
@@ -75,7 +77,6 @@ public class ClientImpl extends Thread implements Client{
         return board;
     }
 
-    @Override
     public void run() {
         new Thread(() -> {
             try {

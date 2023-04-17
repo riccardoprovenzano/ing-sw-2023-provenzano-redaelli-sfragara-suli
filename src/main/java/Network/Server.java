@@ -7,8 +7,8 @@ import java.rmi.Remote;
 import java.rmi.RemoteException;
 
 public interface Server extends Remote {
-    void registerClient(Client client);
-    Player getTurn(Client client) throws RemoteException;
+    void registerClient(Client client) throws RemoteException;
+    String getTurn(Client client) throws RemoteException;
 
     void endTurn(Client client) throws RemoteException;
 

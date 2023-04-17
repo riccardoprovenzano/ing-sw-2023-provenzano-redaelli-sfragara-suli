@@ -3,11 +3,12 @@ package Model;
 import Listener.ClientListener;
 
 import javax.naming.InsufficientResourcesException;
+import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 
 
-public class Shelf {
+public class Shelf implements Serializable {
     private ArrayList<ClientListener> listeners;
     public final int COLUMNS = 5;
     public final int ROWS = 6;

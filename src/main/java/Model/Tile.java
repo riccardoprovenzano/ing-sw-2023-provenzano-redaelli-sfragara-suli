@@ -1,6 +1,8 @@
 package Model;
 
-public class Tile {
+import java.io.Serializable;
+
+public class Tile implements Serializable {
     private final TileType type;
     private final String image; //secondo noi, non necessario
     private boolean isSettable;

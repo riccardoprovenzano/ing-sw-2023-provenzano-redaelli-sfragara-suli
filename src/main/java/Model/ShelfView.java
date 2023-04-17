@@ -1,6 +1,8 @@
 package Model;
 
-public class ShelfView {
+import java.io.Serializable;
+
+public class ShelfView implements Serializable {
     private Shelf shelf;
     private Tile[][] grill;
     public ShelfView(Shelf shelf) {

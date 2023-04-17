@@ -4,13 +4,14 @@ import Listener.ClientListener;
 import Model.*;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
 
-public class Match {
+public class Match implements Serializable {
     //attributes
     public final Game model;
     private int numberOfPlayers;
@@ -97,11 +98,11 @@ public class Match {
 
     }
 
-    public void advanceTurn(){
+    public void advanceTurn() throws RemoteException {
         model.setTurn(model.advanceTurn());
     }
 
-    private void checkSharedGoal(Shared shared){
+    private void checkSharedGoal(Shared shared) throws RemoteException {
         Player playerTurn = model.getTurn();
         if(!model.getPlayersShared(shared).contains(playerTurn)){
             if(shared.checkPattern(playerTurn.getPlayerShelf())){

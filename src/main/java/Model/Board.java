@@ -3,12 +3,13 @@ import Listener.ClientListener;
 
 import java.io.*;
 import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
 
-public class Board {
+public class Board extends UnicastRemoteObject {
     private final List<ClientListener> listeners;
     private final int dim = 9;
     private final Tile[][] spaces;
@@ -16,7 +17,8 @@ public class Board {
     private Bag bag;
     private final Token endPoint;
 
-    public Board(int numOfPlayers){
+    public Board(int numOfPlayers) throws RemoteException {
+        super();
         listeners = new ArrayList<>();
         spaces = new Tile[dim][dim];
         bag = null;
