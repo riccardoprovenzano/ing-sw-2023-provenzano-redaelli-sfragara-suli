@@ -6,21 +6,24 @@ import java.rmi.RemoteException;
 
 public class GameView implements Serializable {
     Game model;
-    Player turn;
+    String turnNickname;
     Token tokenInGame;
     Tile[] selectedTiles;
 
     public GameView(Game model) throws RemoteException {
         super();
         this.model = model;
-        this.turn = model.getTurn();
+        this.turnNickname = model.getTurn().getNickname();
         this.tokenInGame = model.getGameToken();
-        this.selectedTiles = model.getSelectedTile();
+        this.selectedTiles = new Tile[model.getSelectedTile().length];
+        for (int i=0; i<model.getSelectedTile().length; i++){
+            this.selectedTiles[i]= model.getSelectedTile()[i];
+        }
 
     }
 
-    public Player getPlayerInTurn(){
-        return this.turn;
+    public String getPlayerInTurn(){
+        return this.turnNickname;
     }
 
     public Token getTokenInGame(){

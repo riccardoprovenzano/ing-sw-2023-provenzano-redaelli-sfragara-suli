@@ -13,7 +13,7 @@ public class RemoteView implements ClientListener, Serializable {
     BoardView board;
     String nickname;
     Match controller;
-    Player turn;
+    String turn;
 
     Tile[] selectedTiles;
     Server server;

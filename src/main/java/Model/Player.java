@@ -39,6 +39,7 @@ public class Player extends UnicastRemoteObject {
         return this.pShelf;
     }
 
+
     public int getPoints() {
         return this.points;
     }
