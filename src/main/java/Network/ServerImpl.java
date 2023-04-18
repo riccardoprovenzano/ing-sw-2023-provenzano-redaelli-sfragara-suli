@@ -74,6 +74,8 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         try {
             getCurrentRemoteView(client).selectedOrder(column,listOfIndex);
         } catch (Exception e) {
+            System.out.println("Selected order ServerImpl");
+            e.printStackTrace();
             throw new RuntimeException(e);
         }
     }
@@ -90,7 +92,16 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
 
     @Override
     public void insertInShelf(ShelfView shelfView, String nickname) throws RemoteException {
-        getClientByNickname(nickname).receiveUpdatedShelf(shelfView);
+        Client client = getClientByNickname(nickname);
+        System.out.println(client.getNickname());
+
+        try{
+            client.receiveUpdatedShelf(shelfView);
+        }catch (RemoteException e){
+            System.out.println("pippo");
+            e.printStackTrace();
+        }
+
     }
 
     @Override

@@ -37,8 +37,10 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
         view.showSelectedTiles(tiles);
     }
 
-    public void receiveUpdatedShelf(ShelfView shelfView){
+    public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException{
+        System.out.printf("Prima");
         view.showShelf(shelfView);
+        System.out.println("Dopo");
     }
 
     public void setNickname(String nickname) throws IOException {

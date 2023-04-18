@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Objects;
 
 
-public class Board extends UnicastRemoteObject {
+public class Board implements Serializable {
     private final List<ClientListener> listeners;
     private final int dim = 9;
     private final Tile[][] spaces;
