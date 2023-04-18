@@ -1,6 +1,9 @@
 package Model;
 
-public class ScalePattern extends Shared{
+import java.io.Serial;
+import java.io.Serializable;
+
+public class ScalePattern extends Shared  {
     //cinque colonne di altezza crescente o decrescente: a partire dalla prima colonna a sx o a dx, ogni colonna successiva
     //deve essere formata da una tessera in più. Le tessere possono essere di qualsiasi tipo
     private final int COLUMNS = 5;

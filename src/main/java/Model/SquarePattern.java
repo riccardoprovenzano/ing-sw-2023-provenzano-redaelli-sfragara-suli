@@ -1,6 +1,8 @@
 package Model;
 
-public class SquarePattern extends Shared {
+import java.io.Serializable;
+
+public class SquarePattern extends Shared implements Serializable {
     private final int DIMENSION = 2;
     private final int TOT_CHECK = 2;
     private boolean[][] alreadyChecked; //array per capire quali tessere mi hanno già dato corrispondenze

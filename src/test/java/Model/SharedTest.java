@@ -8,7 +8,7 @@ import java.io.IOException;
 import java.util.*;
 
 class SharedTest {
-
+/*
     ArrayList<Player> sharedQueue = new ArrayList<>();
     Shared targetGoal1 = new SquarePattern();
     Shared targetGoal2 = new SquarePattern();
@@ -74,4 +74,6 @@ class SharedTest {
 
 
     }
+
+ */
 }

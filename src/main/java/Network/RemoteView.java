@@ -48,6 +48,14 @@ public class RemoteView implements ClientListener, Serializable {
         controller.insertInShelf(column, listOfIndex);
     }
 
+    public boolean areYouFirst(){
+        return controller.areYouFirst(nickname);
+    }
+
+    public void setupMatch(int numOfPlayers){
+        controller.setupMatch(numOfPlayers);
+    }
+
     @Override
     public String getNickname(){
         return nickname;

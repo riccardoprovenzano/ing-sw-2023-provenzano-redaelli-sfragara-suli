@@ -1,10 +1,11 @@
 
 package Model;
 
+import java.io.Serializable;
 import java.security.InvalidParameterException;
 import java.util.ArrayList;
 
-public class VerticalHorizontalPattern extends Shared {
+public class VerticalHorizontalPattern extends Shared implements Serializable {
     private final PatternType type;
     private final int PATTERN1_TOT = 6;
     private final int PATTERN2_TOT = 4;

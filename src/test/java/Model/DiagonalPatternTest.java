@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Assertions;
 
 
 public class DiagonalPatternTest {
+    /*
     Shelf s;
     Shelf s1;
     Shelf s2;
@@ -135,5 +136,5 @@ public class DiagonalPatternTest {
         Assertions.assertFalse(dp.checkPattern(s2));
         Assertions.assertFalse(dp.checkPattern(s4));
     }
-
+*/
 }

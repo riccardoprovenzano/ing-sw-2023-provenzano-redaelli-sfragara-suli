@@ -1,8 +1,10 @@
 package Model;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.*;
 
-public class Bag {
+public class Bag implements Serializable {
     private final List<Tile> unplacedTiles;
 
     public Bag() {

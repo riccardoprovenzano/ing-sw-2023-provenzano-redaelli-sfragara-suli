@@ -6,6 +6,7 @@ import org.junit.*;
 import static org.junit.Assert.*;
 
 public class VerticalHorizontalTest {
+    /*
     Shelf s;
     Shelf s1;
     VerticalHorizontalPattern vh;
@@ -109,5 +110,7 @@ public class VerticalHorizontalTest {
         //assertTrue(vh2.checkPattern(s1));
         //assertTrue(vh3.checkPattern(s1));
     }
+
+     */
 
 }

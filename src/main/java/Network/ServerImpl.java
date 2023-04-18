@@ -1,10 +1,7 @@
 package Network;
 
 import Controller.Match;
-import Model.BoardView;
-import Model.GameView;
-import Model.Player;
-import Model.ShelfView;
+import Model.*;
 
 import java.io.IOException;
 import java.io.Serializable;
@@ -43,12 +40,24 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     @Override
     public void registerClient(Client client) {
         clients.add(client);
+        System.out.println("Registered "+ client);
     }
 
     @Override
     public String getTurn(Client client) throws RemoteException {
         return getCurrentRemoteView(client).getTurn().getNickname();
     }
+
+    @Override
+    public boolean areYouFirst(Client client) throws RemoteException {
+        return getCurrentRemoteView(client).areYouFirst();
+    }
+
+    @Override
+    public void setupMatch(Client client, int numOfPlayers) throws RemoteException {
+        getCurrentRemoteView(client).setupMatch(numOfPlayers);
+    }
+
 
     @Override
     public void endTurn(Client client) throws RemoteException {
@@ -93,12 +102,9 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     @Override
     public void insertInShelf(ShelfView shelfView, String nickname) throws RemoteException {
         Client client = getClientByNickname(nickname);
-        System.out.println(client.getNickname());
-
         try{
             client.receiveUpdatedShelf(shelfView);
         }catch (RemoteException e){
-            System.out.println("pippo");
             e.printStackTrace();
         }
 

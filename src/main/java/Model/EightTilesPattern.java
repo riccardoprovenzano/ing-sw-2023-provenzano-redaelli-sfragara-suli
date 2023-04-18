@@ -1,5 +1,7 @@
 package Model;
 
+import java.io.Serializable;
+
 public class EightTilesPattern extends Shared {
     private final int NUM_TILE = 8;
     private int count;

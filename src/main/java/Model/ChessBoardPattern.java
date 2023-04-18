@@ -1,6 +1,8 @@
 package Model;
 
 
+import java.io.Serializable;
+
 public class ChessBoardPattern extends Shared {
     private final int DIMENSION = 3;
 

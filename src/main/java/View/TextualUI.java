@@ -40,12 +40,19 @@ public class TextualUI extends View{
             s = in.nextLine();
         }while(!s.equals("-j"));
         client.sendJoinRequest();
-        System.out.println("Inserisci il nickname: ");
+        System.out.println("Insert nickname: ");
         s = in.nextLine();
         try {
             client.setNickname(s);
         } catch (IOException e) {
             throw new RuntimeException(e);
+        }
+        if(client.iAmFirst())
+        {
+            System.out.println("You're the first player. \n" +
+                                "Please enter the n° of players");
+            s = in.nextLine();
+            client.setupMatch(Integer.parseInt(s));
         }
 
         while(true){

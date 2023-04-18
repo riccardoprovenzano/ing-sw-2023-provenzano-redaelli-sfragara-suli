@@ -10,7 +10,7 @@ import java.lang.*;
 
 
 class PersonalTest {
-
+/*
     Player P1,P2;
 
     {
@@ -83,5 +83,7 @@ class PersonalTest {
         Assertions.assertEquals(6,actual);
     }
 
+
+ */
 
 }

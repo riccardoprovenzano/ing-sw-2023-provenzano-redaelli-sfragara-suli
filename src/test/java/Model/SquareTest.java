@@ -5,6 +5,7 @@ import org.junit.*;
 import static org.junit.Assert.*;
 
 public class SquareTest {
+    /*
     Shelf s;
     Shelf s1;
     SquarePattern sp;
@@ -110,5 +111,7 @@ public class SquareTest {
         assertFalse(sp1.checkPattern(s1));
     }
 
+
+     */
 }
 

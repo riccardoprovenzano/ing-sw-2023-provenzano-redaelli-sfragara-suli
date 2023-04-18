@@ -1,5 +1,7 @@
 package Model;
 
+import java.io.Serializable;
+
 public class Coordinate {
     private final int x, y;
 

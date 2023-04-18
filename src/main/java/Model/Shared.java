@@ -1,8 +1,9 @@
 package Model;
+import java.io.Serializable;
 import java.util.*;
 
 
-public abstract class Shared {
+public abstract class Shared implements Serializable {
 
     private Stack<Token> sPoints;
     //stack

@@ -1,9 +1,10 @@
 package Model;
 
 import java.io.IOException;
+import java.io.Serializable;
 import java.rmi.server.UnicastRemoteObject;
 
-public class Player extends UnicastRemoteObject {
+public class Player implements Serializable {
     private final String nickname;
     private boolean firstPlayer;
     private int points;

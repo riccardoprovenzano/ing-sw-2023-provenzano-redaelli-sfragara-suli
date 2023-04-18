@@ -50,6 +50,12 @@ public class Match implements Serializable {
         }
     }
 
+    public boolean areYouFirst(String nickname){
+        if(model.getPlayers().get(0).getNickname().equals(nickname))
+            return true;
+        return false;
+    }
+
     public void linkListeners(){
         List<Player> players = model.getPlayers();
         for(ClientListener listener : waitingListeners){

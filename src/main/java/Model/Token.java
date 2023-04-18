@@ -1,6 +1,8 @@
 package Model;
 
-public class Token {
+import java.io.Serializable;
+
+public class Token implements Serializable {
     private final int point;
     private final String tokenType;
 

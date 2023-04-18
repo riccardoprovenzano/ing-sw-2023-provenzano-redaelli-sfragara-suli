@@ -38,9 +38,7 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
     }
 
     public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException{
-        System.out.printf("Prima");
         view.showShelf(shelfView);
-        System.out.println("Dopo");
     }
 
     public void setNickname(String nickname) throws IOException {
@@ -52,6 +50,14 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
         if(server.getTurn(this).equals(nickname))
             return true;
         return false;
+    }
+
+    public boolean iAmFirst() throws RemoteException {
+        return server.areYouFirst(this);
+    }
+
+    public void setupMatch(int numOfPlayers) throws RemoteException {
+        server.setupMatch(this, numOfPlayers);
     }
 
     public void endTurn() throws RemoteException {

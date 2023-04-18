@@ -12,8 +12,8 @@ public class AppClient {
         Server server = (Server) registry.lookup("server");
 
         ClientImpl client = new ClientImpl(server);
-        //Thread thread = new Thread(client);
-        client.run();
+        Thread thread = new Thread(client);
+        thread.start();
     }
 
 }
