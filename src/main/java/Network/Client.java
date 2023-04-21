@@ -1,6 +1,7 @@
 package Network;
 
 import Model.BoardView;
+import Model.GameView;
 import Model.ShelfView;
 import Model.Tile;
 
@@ -14,6 +15,6 @@ public interface Client extends Remote {
     void receiveSelectedTiles(Tile[] tiles) throws RemoteException;
     void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException;
     void setBoard(BoardView boardView) throws RemoteException;
-    void receiveCurrentTurn() throws RemoteException;
+    void receiveCurrentTurn(GameView gameView) throws RemoteException;
 
 }

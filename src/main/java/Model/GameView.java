@@ -5,14 +5,11 @@ import java.io.Serializable;
 import java.rmi.RemoteException;
 
 public class GameView implements Serializable {
-    Game model;
     String turnNickname;
     Token tokenInGame;
     Tile[] selectedTiles;
 
-    public GameView(Game model) throws RemoteException {
-        super();
-        this.model = model;
+    public GameView(Game model) {
         this.turnNickname = model.getTurn().getNickname();
         this.tokenInGame = model.getGameToken();
         this.selectedTiles = new Tile[model.getSelectedTile().length];

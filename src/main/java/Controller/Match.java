@@ -92,7 +92,7 @@ public class Match implements Serializable {
             model.setLastRound();
         }
         if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //next player, if there's a winner it stops at first player
-            advanceTurn();
+            //advanceTurn();  che if sarebbe?
         }else{
             for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());

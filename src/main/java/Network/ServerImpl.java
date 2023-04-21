@@ -112,7 +112,7 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
 
     @Override
     public void newTurn(GameView gameView, String nickname) throws RemoteException {
-        getClientByNickname(nickname).receiveCurrentTurn();
+        getClientByNickname(nickname).receiveCurrentTurn(gameView);
     }
 
     @Override

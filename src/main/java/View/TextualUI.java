@@ -1,6 +1,7 @@
 package View;
 
 import Model.BoardView;
+import Model.GameView;
 import Model.ShelfView;
 import Model.Tile;
 import Network.ClientImpl;
@@ -17,6 +18,15 @@ public class TextualUI extends View{
         in = new Scanner(System.in);
     }
     public void InitialMenu(){
+        System.out.println(" __  __          _____  _            _   __  _       \n" +
+                "|  \\/  |        / ____|| |          | | / _|(_)      \n" +
+                "| \\  / | _   _ | (___  | |__    ___ | || |_  _   ___ \n" +
+                "| |\\/| || | | | \\___ \\ | '_ \\  / _ \\| ||  _|| | / _ \\\n" +
+                "| |  | || |_| | ____) || | | ||  __/| || |  | ||  __/\n" +
+                "|_|  |_| \\__, ||_____/ |_| |_| \\___||_||_|  |_| \\___|\n" +
+                "          __/ |                                      \n" +
+                "         |___/                                       \n");
+        System.out.println("_______________________________________________________________________");
         System.out.println("List of Commands: ");
         System.out.println("-j: join or create game ");
     }
@@ -40,6 +50,7 @@ public class TextualUI extends View{
             s = in.nextLine();
         }while(!s.equals("-j"));
         client.sendJoinRequest();
+
         System.out.println("Insert nickname: ");
         s = in.nextLine();
         try {
@@ -47,6 +58,7 @@ public class TextualUI extends View{
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
+
         if(client.iAmFirst())
         {
             System.out.println("You're the first player. \n" +
@@ -54,6 +66,8 @@ public class TextualUI extends View{
             s = in.nextLine();
             client.setupMatch(Integer.parseInt(s));
         }
+
+
 
         while(true){
             GameMenu();
@@ -133,6 +147,11 @@ public class TextualUI extends View{
             System.out.println("");
 
         }
+    }
+
+    @Override
+    public void visualizeTurn(GameView gameView) {
+        System.out.println("Now is "+gameView.getPlayerInTurn()+" turn");
     }
 }
 

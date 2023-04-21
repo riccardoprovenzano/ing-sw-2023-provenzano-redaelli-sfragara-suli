@@ -77,8 +77,8 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
     }
 
     @Override
-    public void receiveCurrentTurn() throws RemoteException {
-
+    public void receiveCurrentTurn(GameView gameView) throws RemoteException {
+        view.visualizeTurn(gameView);
     }
 
     public BoardView getBoard(){

@@ -14,8 +14,6 @@ public class RemoteView implements ClientListener, Serializable {
     String nickname;
     Match controller;
     String turn;
-
-    Tile[] selectedTiles;
     Server server;
 
     public RemoteView(Match controller){
@@ -71,7 +69,12 @@ public class RemoteView implements ClientListener, Serializable {
     }
     @Override
     public void newTurn(GameView gameView){
-        turn = gameView.getPlayerInTurn();
+        try {
+            server.newTurn(gameView, nickname);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
     }
     @Override
     public void getNewSelectedTiles(GameView gameView) throws RemoteException {

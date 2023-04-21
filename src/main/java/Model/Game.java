@@ -107,6 +107,7 @@ public class Game extends UnicastRemoteObject implements Serializable {
     }
     public int numPlayers() {
         return players.size();
+
     }
     public void addPlayer(Player player){
         this.players.add(player);
@@ -129,6 +130,7 @@ public class Game extends UnicastRemoteObject implements Serializable {
         this.playersShared.get(s).add(player);
         setGameToken(s.getToken());
         player.addPoints(token.getPoint());
+        //add notify
     }
 
 
