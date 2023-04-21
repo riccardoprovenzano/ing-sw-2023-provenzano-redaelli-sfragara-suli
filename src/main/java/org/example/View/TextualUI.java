@@ -1,13 +1,11 @@
-package View;
+package org.example.View;
 
-import Model.BoardView;
-import Model.GameView;
-import Model.ShelfView;
-import Model.Tile;
+import Model.*;
 import Network.ClientImpl;
 
 import java.io.IOException;
 import java.rmi.RemoteException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class TextualUI extends View{
@@ -153,7 +151,23 @@ public class TextualUI extends View{
     public void visualizeTurn(GameView gameView) {
         System.out.println("Now is "+gameView.getPlayerInTurn()+" turn");
     }
+    public void showPoints(int points){
+        System.out.println("Your current points are: " + points);
+    }
+
+
+    public void showAllTokens(ArrayList<Token> tokens){
+        for(int i = 0; i < tokens.size(); i++){
+            System.out.println("Achieved: "+ tokens.get(i).getTokenType() + " - "+tokens.get(i).getPoint()+" points"); //modificare getTokenType (e gli shared) per mettergli il nome dello shared
+        }
+    }
+
+    public void lostToken(Token newToken){
+        System.out.println("Another player made this common goal: " + newToken.getTokenType());
+    }
 }
+
+
 
 
 //controllare che posso fare una sola pop per turno

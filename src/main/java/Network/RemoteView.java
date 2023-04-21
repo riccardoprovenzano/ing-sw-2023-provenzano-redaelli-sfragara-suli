@@ -67,6 +67,12 @@ public class RemoteView implements ClientListener, Serializable {
     public void insertInShelf(ShelfView shelfView) throws RemoteException {
         server.insertInShelf(shelfView, nickname);
     }
+
+    @Override
+    public void addPoints(int points) throws RemoteException {
+        server.addPoints(points, nickname);
+    }
+
     @Override
     public void newTurn(GameView gameView){
         try {
@@ -79,5 +85,12 @@ public class RemoteView implements ClientListener, Serializable {
     @Override
     public void getNewSelectedTiles(GameView gameView) throws RemoteException {
         server.getNewSelectedTiles(gameView,nickname);
+    }
+
+    public void youMadeNewGoal(Token t) throws RemoteException {
+        server.youMadeNewGoal(t, nickname);
+    }
+    public void theyMadeNewGoal(Token t) throws RemoteException {
+        server.theyMadeNewGoal(t, nickname);
     }
 }

@@ -28,8 +28,11 @@ public interface Server extends Remote {
     void removeTiles(BoardView boardView, String nickname) throws RemoteException;
 
     void insertInShelf(ShelfView shelfView, String nickname) throws RemoteException;
-
+    void addPoints(int points, String nickname) throws RemoteException;
     void newTurn(GameView gameView, String nickname) throws RemoteException;
 
     void getNewSelectedTiles(GameView gameView, String nickname) throws RemoteException;
+
+    void youMadeNewGoal(Token t,String nickname) throws RemoteException;
+    void theyMadeNewGoal(Token t, String nickname) throws RemoteException;
 }

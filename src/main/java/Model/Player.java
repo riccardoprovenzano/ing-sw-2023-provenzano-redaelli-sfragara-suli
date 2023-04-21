@@ -1,7 +1,10 @@
 package Model;
 
+import Listener.ClientListener;
+
 import java.io.IOException;
 import java.io.Serializable;
+import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 
 public class Player implements Serializable {
@@ -11,6 +14,7 @@ public class Player implements Serializable {
     private final Shelf pShelf;
 
     private final Personal pGoal;
+    ClientListener listener;
 
     public Player(String name, int pIndex) throws IOException {
         super();
@@ -40,13 +44,21 @@ public class Player implements Serializable {
         return this.pShelf;
     }
 
-
+    public void addListener(ClientListener listener){
+        this.listener = listener;
+    }
     public int getPoints() {
         return this.points;
     }
 
-    public void addPoints(int p) {
+    public void addPoints(int p) throws RemoteException {
         this.points = this.points+p;
+
+            notifyListener();
+    }
+
+    public void notifyListener() throws RemoteException {
+        listener.addPoints(this.points);
     }
 
 }

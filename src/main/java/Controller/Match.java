@@ -62,8 +62,11 @@ public class Match implements Serializable {
             model.getGameBoard().addListener(listener);
             model.addListener(listener);
             for(int i=0; i<players.size(); i++){
-                if(listener.getNickname().equals(players.get(i).getNickname()))
+                if(listener.getNickname().equals(players.get(i).getNickname())) {
                     players.get(i).getPlayerShelf().addListener(listener);
+                    players.get(i).addListener(listener);
+                }
+
             }
         }
     }
@@ -91,9 +94,10 @@ public class Match implements Serializable {
             model.getTurn().addPoints(1);
             model.setLastRound();
         }
-        if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //next player, if there's a winner it stops at first player
+        //if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //next player, if there's a winner it stops at first player
             //advanceTurn();  che if sarebbe?
-        }else{
+        //}
+        if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
             for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
                 points += player.getPlayerShelf().assignPoints();
@@ -101,6 +105,7 @@ public class Match implements Serializable {
             }
             model.endGame(); //game ends
         }
+
 
     }
 

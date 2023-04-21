@@ -1,9 +1,6 @@
 package Network;
 
-import Model.BoardView;
-import Model.GameView;
-import Model.ShelfView;
-import Model.Tile;
+import Model.*;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
@@ -16,5 +13,7 @@ public interface Client extends Remote {
     void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException;
     void setBoard(BoardView boardView) throws RemoteException;
     void receiveCurrentTurn(GameView gameView) throws RemoteException;
-
+    void receivePoints(int points) throws RemoteException;
+    void addToken(Token newToken) throws RemoteException;
+    void lostToken(Token t) throws RemoteException;
 }

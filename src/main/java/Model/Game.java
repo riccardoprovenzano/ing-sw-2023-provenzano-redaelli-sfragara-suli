@@ -128,7 +128,9 @@ public class Game extends UnicastRemoteObject implements Serializable {
     }
     public void addPlayersShared(Player player, Shared s) throws RemoteException {
         this.playersShared.get(s).add(player);
-        setGameToken(s.getToken());
+        Token t = s.getToken();
+        setGameToken(t);
+        notifyListenersToken(t);
         player.addPoints(token.getPoint());
         //add notify
     }
@@ -198,6 +200,16 @@ public class Game extends UnicastRemoteObject implements Serializable {
         for(ClientListener listener : listeners) {
             if (listener.getNickname().equals(getTurn().getNickname())) {
                 listener.getNewSelectedTiles(new GameView(this));
+            }
+        }
+    }
+
+    private void notifyListenersToken(Token t) throws RemoteException {
+        for(ClientListener listener : listeners) {
+            if (listener.getNickname().equals(getTurn().getNickname())) {
+                listener.youMadeNewGoal(t);
+            }else{
+                listener.theyMadeNewGoal(t);
             }
         }
     }

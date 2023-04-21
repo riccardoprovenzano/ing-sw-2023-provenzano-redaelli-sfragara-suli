@@ -109,6 +109,11 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         }
 
     }
+    @Override
+    public void addPoints(int points, String nickname) throws RemoteException {
+        Client client = getClientByNickname(nickname);
+        client.receivePoints(points);
+    }
 
     @Override
     public void newTurn(GameView gameView, String nickname) throws RemoteException {
@@ -118,5 +123,15 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     @Override
     public void getNewSelectedTiles(GameView gameView, String nickname) throws RemoteException {
         getClientByNickname(nickname).receiveSelectedTiles(gameView.getSelectedTiles());
+    }
+
+    @Override
+    public void youMadeNewGoal(Token t, String nickname) throws RemoteException {
+        getClientByNickname(nickname).addToken(t);
+    }
+
+    @Override
+    public void theyMadeNewGoal(Token t, String nickname) throws RemoteException {
+        getClientByNickname(nickname).lostToken(t);
     }
 }

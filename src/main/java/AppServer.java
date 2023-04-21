@@ -12,7 +12,7 @@ public class AppServer {
         Game model = new Game();
         Match controller = new Match(model);
         Server server = new ServerImpl(controller);
-        Registry registry = LocateRegistry.getRegistry();
+        Registry registry = LocateRegistry.createRegistry(1099);
         registry.rebind("server", server);
     }
 }

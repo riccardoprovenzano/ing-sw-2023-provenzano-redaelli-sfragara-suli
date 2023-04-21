@@ -1,19 +1,22 @@
 package Network;
 
 import Model.*;
-import View.TextualUI;
-import View.View;
+import org.example.View.TextualUI;
+import org.example.View.View;
+
 
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.util.ArrayList;
 
 public class ClientImpl extends UnicastRemoteObject implements Client, Runnable {
     Server server;
     View view = new TextualUI(this);
     String nickname;
-
+    int points;
+    ArrayList<Token> achievement = new ArrayList<>();
     BoardView board;
     public ClientImpl(Server server) throws RemoteException {
         this.server = server;
@@ -28,7 +31,11 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
     public void sendJoinRequest() {
 
     }
-
+    @Override
+    public void receivePoints(int points){
+        this.points = points;
+        view.showPoints(points);
+    }
     public void removeTiles(BoardView boardView){
         view.removeTiles(boardView);
     }
@@ -94,4 +101,19 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
             }
         }).start();
     }
+    public void showToken(){
+        view.showAllTokens(achievement);
+    }
+
+    @Override
+    public void addToken(Token newToken){
+        achievement.add(newToken);
+        showToken();
+    }
+
+    public void lostToken(Token newToken){
+        view.lostToken(newToken);
+    }
 }
+
+

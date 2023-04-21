@@ -1,11 +1,9 @@
-package View;
+package org.example.View;
 
-import Model.BoardView;
-import Model.GameView;
-import Model.ShelfView;
-import Model.Tile;
+import Model.*;
 
 import java.rmi.RemoteException;
+import java.util.ArrayList;
 
 public abstract class View {
 
@@ -20,4 +18,10 @@ public abstract class View {
     public abstract void showShelf(ShelfView shelfView);
 
     public abstract void visualizeTurn(GameView gameView);
+    public abstract void showPoints(int points);
+
+    public void showAllTokens(ArrayList<Token> achievement) {
+    }
+    public void lostToken(Token newToken) {
+    }
 }
