@@ -39,7 +39,7 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public void registerClient(Client client) {
+    public void registerClient(Client client) throws RemoteException{
         clients.add(client);
         System.out.println("Registered "+ client);
     }

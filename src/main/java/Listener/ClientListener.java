@@ -16,4 +16,5 @@ public interface ClientListener {
     void youMadeNewGoal(Token t) throws RemoteException;
     void theyMadeNewGoal(Token t) throws RemoteException;
     void sendPersonalGoal(Personal pGoal) throws RemoteException;
+    void sendShared(String[] shareds) throws RemoteException;
 }

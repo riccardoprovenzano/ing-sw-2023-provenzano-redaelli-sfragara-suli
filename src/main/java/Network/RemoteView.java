@@ -100,4 +100,8 @@ public class RemoteView implements ClientListener, Serializable {
         server.sendPersonalGoal(pGoal, nickname);
     }
 
+    public void sendShared(String[] shareds) throws RemoteException {
+        server.sendShared(shareds, nickname);
+    }
+
 }

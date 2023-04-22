@@ -8,6 +8,8 @@ public class ChessBoardPattern extends Shared {
 
     public ChessBoardPattern() {
         super();
+        setName("ChessBoard Pattern");
+        setDescription("Five tiles of the same type forming an X");
     }
 
     @Override

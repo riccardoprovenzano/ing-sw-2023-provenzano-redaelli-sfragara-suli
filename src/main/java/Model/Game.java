@@ -58,11 +58,12 @@ public class Game implements Serializable {
             index2 = (int) (Math.random() * allCGoal.length);
         }while(index1 == index2);
 
-        allCGoal[index1].setsPoints(numOfPlayers,"s1");
-        allCGoal[index2].setsPoints(numOfPlayers,"s2");
+        allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
+        allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
+
     }
 
     //GAME related methods
@@ -221,4 +222,15 @@ public class Game implements Serializable {
         }
     }
 
+    public void sendShared() throws RemoteException {
+        String[] sharedInfo = new String[2];
+        int i=0;
+        for(Shared s: playersShared.keySet()){
+            sharedInfo[i] = s.getName() +": "+ s.getDescription();
+            i++;
+        }
+        for(ClientListener listener: listeners){
+            listener.sendShared(sharedInfo);
+        }
+    }
 }

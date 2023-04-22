@@ -47,9 +47,11 @@ public class Personal implements Serializable {
     }
 
     public void printPattern(){
-        System.out.println("This is your personal Goal:");
-         for(Coordinate name : this.pattern.keySet()){
-             System.out.println("("+name.getX()+ ","+name.getY() + ") " + pattern.get(name).toString());
+        String[][] pGoal= new String[6][5];
+
+        System.out.println("This is your personal Goal:\n");
+         for(Coordinate coord : this.pattern.keySet()){
+             pGoal[coord.getX()][coord.getY()] = pattern.get(coord).toString();
          }
 
         for(int i=0;i<6;i++){

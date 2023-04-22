@@ -8,6 +8,7 @@ public class GameView implements Serializable {
     String turnNickname;
     Token tokenInGame;
     Tile[] selectedTiles;
+    String[] sharedInformation;
 
     public GameView(Game model) {
         this.turnNickname = model.getTurn().getNickname();

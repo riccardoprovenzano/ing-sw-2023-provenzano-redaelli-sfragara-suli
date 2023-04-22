@@ -5,6 +5,8 @@ import java.util.*;
 
 public abstract class Shared implements Serializable {
 
+    private String name;
+    private String description;
     private Stack<Token> sPoints;
     //stack
     public Shared() {}
@@ -28,6 +30,12 @@ public abstract class Shared implements Serializable {
         }
     }
 
+    public String getName(){
+        return this.name;
+    }
+    public String getDescription(){
+        return this.description;
+    }
     public Token getToken() {
         return this.sPoints.pop();
     }

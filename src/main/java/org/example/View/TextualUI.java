@@ -35,6 +35,8 @@ public class TextualUI extends View{
         System.out.println("-p [x,y,direction,num_of_tiles]: pick tiles");
         System.out.println("-i [tiles order][column]: insert in shelf");
         System.out.println("-b: show board");
+        System.out.println("-c: Show common goals and their description");
+        System.out.println("-g: Show personal goal");
         System.out.println("-h: Show list of commands");
     }
 
@@ -116,6 +118,12 @@ public class TextualUI extends View{
                 case "-b":
                     showBoard();
                     break;
+                case "-c":
+                    showSharedGoals();
+                    break;
+                case "-g":
+                    showPersonalGoal();
+                    break;
                 case "-h":
                     GameMenu();
                     break;
@@ -194,8 +202,15 @@ public class TextualUI extends View{
     }
 
     @Override
-    public void showPersonalGoal(Personal pGoal) {
-        pGoal.printPattern();
+    public void showPersonalGoal() {
+        client.getPGoal().printPattern();
+    }
+
+    public void showSharedGoals(){
+        String[] shareds = client.getSharedGoals();
+        for(String s: shareds){
+            System.out.println(s);
+        }
     }
 }
 

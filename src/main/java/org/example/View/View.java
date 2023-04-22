@@ -24,7 +24,7 @@ public abstract class View {
     }
     public void lostToken(Token newToken) {
     }
-    public void showPersonalGoal(Personal pGoal) {
+    public void showPersonalGoal() {
     }
     public void showSharedGoals(){
     }

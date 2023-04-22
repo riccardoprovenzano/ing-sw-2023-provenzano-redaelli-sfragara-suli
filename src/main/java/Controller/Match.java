@@ -53,7 +53,7 @@ public class Match implements Serializable {
         linkListeners();
         model.sendBoard();
         model.sendPersonalGoal();
-        //model.sendShared();
+        model.sendShared();
     }
 
     public boolean areYouFirst(String nickname){
