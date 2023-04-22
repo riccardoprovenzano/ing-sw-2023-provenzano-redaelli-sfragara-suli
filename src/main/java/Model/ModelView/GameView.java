@@ -1,9 +1,7 @@
 package Model.ModelView;
 
 
-import Model.Game;
-import Model.Tile;
-import Model.Token;
+import Model.*;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;

@@ -1,6 +1,11 @@
 package Model;
 
 import Model.CommonGoals.ChessBoardPattern;
+
+import Model.Shared;
+import Model.Shelf;
+import Model.Tile;
+
 import org.junit.*;
 
 import static org.junit.Assert.*;

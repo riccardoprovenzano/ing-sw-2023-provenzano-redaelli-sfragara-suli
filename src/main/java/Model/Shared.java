@@ -8,7 +8,6 @@ public abstract class Shared implements Serializable {
     private String name;
     private String description;
     private Stack<Token> sPoints;
-    private String description;
 
     public Shared() {
     }
