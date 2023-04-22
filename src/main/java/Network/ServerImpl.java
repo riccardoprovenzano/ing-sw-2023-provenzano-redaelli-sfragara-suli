@@ -2,6 +2,9 @@ package Network;
 
 import Controller.Match;
 import Model.*;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 
 import java.io.IOException;
 import java.io.Serializable;

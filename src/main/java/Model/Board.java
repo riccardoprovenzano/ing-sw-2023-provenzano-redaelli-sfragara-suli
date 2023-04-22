@@ -1,9 +1,10 @@
 package Model;
 import Listener.ClientListener;
+import Model.CommonGoals.Coordinate;
+import Model.ModelView.BoardView;
 
 import java.io.*;
 import java.rmi.RemoteException;
-import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;

@@ -1,6 +1,9 @@
 package org.example.View;
 
 import Model.*;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 import Network.ClientController;
 import Network.ClientState;
 

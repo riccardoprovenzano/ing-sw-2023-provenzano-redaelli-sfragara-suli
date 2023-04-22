@@ -1,4 +1,7 @@
-package Model;
+package Model.ModelView;
+
+import Model.Shelf;
+import Model.Tile;
 
 import java.io.Serializable;
 

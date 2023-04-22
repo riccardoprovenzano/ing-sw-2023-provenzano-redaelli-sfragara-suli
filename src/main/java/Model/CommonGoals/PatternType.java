@@ -1,4 +1,4 @@
-package Model;
+package Model.CommonGoals;
 
 public enum PatternType {
     VH_2TILES,

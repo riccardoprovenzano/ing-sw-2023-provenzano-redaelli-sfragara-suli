@@ -1,4 +1,8 @@
-package Model;
+package Model.CommonGoals;
+
+import Model.Shared;
+import Model.Shelf;
+import Model.TileType;
 
 import java.io.Serializable;
 

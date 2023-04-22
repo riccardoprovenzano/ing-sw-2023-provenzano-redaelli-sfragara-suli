@@ -1,4 +1,7 @@
-package Model;
+package Model.ModelView;
+
+import Model.Board;
+import Model.Tile;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;

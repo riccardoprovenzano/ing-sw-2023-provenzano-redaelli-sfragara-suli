@@ -1,6 +1,9 @@
 package Network;
 
 import Model.*;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 import org.example.View.TextualUI;
 import org.example.View.View;
 

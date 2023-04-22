@@ -1,5 +1,7 @@
 package Model;
 
+import Model.CommonGoals.Coordinate;
+
 import java.util.*;
 import java.io.*;
 import java.lang.*;

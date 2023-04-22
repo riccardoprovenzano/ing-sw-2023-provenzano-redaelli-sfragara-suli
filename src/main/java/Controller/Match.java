@@ -2,6 +2,7 @@ package Controller;
 
 import Listener.ClientListener;
 import Model.*;
+import Model.CommonGoals.Coordinate;
 
 import java.io.IOException;
 import java.io.Serializable;

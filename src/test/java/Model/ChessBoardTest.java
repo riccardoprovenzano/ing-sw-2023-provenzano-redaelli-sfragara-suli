@@ -1,5 +1,6 @@
 package Model;
 
+import Model.CommonGoals.ChessBoardPattern;
 import org.junit.*;
 
 import static org.junit.Assert.*;

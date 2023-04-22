@@ -3,11 +3,14 @@ package Network;
 import Controller.Match;
 import Listener.ClientListener;
 import Model.*;
+import Model.CommonGoals.Coordinate;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
-import java.util.Set;
 
 public class RemoteView implements ClientListener, Serializable {
 

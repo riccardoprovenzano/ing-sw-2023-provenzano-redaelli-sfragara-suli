@@ -1,6 +1,7 @@
 package Model;
 
 import Listener.ClientListener;
+import Model.ModelView.ShelfView;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;

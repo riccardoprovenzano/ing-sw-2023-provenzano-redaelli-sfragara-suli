@@ -8,8 +8,10 @@ public abstract class Shared implements Serializable {
     private String name;
     private String description;
     private Stack<Token> sPoints;
-    //stack
-    public Shared() {}
+    private String description;
+
+    public Shared() {
+    }
 
     public void setsPoints(int numOfPlayers,String type) {
         sPoints = new Stack<>();
@@ -46,6 +48,8 @@ public abstract class Shared implements Serializable {
     public void setName(String name) {
         this.name = name;
     }
+
+
 
 
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;

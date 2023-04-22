@@ -1,9 +1,11 @@
 package Listener;
 
 import Model.*;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 
 import java.rmi.RemoteException;
-import java.util.Set;
 
 public interface ClientListener {
     void removeTiles(BoardView boardView) throws RemoteException;

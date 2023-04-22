@@ -1,4 +1,4 @@
-package Model;
+package Model.CommonGoals;
 
 import java.io.Serializable;
 

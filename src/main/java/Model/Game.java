@@ -3,10 +3,11 @@ package Model;
 //observable
 
 import Listener.ClientListener;
+import Model.CommonGoals.*;
+import Model.ModelView.GameView;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
-import java.rmi.server.UnicastRemoteObject;
 import java.util.*;
 
 public class Game implements Serializable {

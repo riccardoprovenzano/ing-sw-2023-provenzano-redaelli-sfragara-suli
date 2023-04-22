@@ -1,6 +1,9 @@
 package Network;
 
 import Model.*;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
