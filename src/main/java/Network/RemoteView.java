@@ -7,6 +7,7 @@ import Model.*;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
+import java.util.Set;
 
 public class RemoteView implements ClientListener, Serializable {
 
@@ -93,4 +94,10 @@ public class RemoteView implements ClientListener, Serializable {
     public void theyMadeNewGoal(Token t) throws RemoteException {
         server.theyMadeNewGoal(t, nickname);
     }
+
+    @Override
+    public void sendPersonalGoal(Personal pGoal) throws RemoteException {
+        server.sendPersonalGoal(pGoal, nickname);
+    }
+
 }

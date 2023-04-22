@@ -2,7 +2,7 @@ package Model;
 
 import java.io.Serializable;
 
-public class Coordinate {
+public class Coordinate implements Serializable {
     private final int x, y;
 
     public Coordinate(int x, int y) {

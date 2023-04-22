@@ -9,7 +9,7 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.*;
 
-public class Game extends UnicastRemoteObject implements Serializable {
+public class Game implements Serializable {
     private final List<Player> players;
     private Board gameBoard;
     private final Bag gameBag;
@@ -35,7 +35,7 @@ public class Game extends UnicastRemoteObject implements Serializable {
         pIndex = new ArrayList<>();
     }
 
-    public void startGame(int numOfPlayers) throws RemoteException {
+    public void createGame(int numOfPlayers) throws RemoteException {
         this.gameBoard = new Board(numOfPlayers);
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
@@ -213,4 +213,11 @@ public class Game extends UnicastRemoteObject implements Serializable {
             }
         }
     }
+
+    public void sendPersonalGoal() throws RemoteException {
+        for(Player player : players){
+            player.sendPersonalGoal();
+        }
+    }
+
 }

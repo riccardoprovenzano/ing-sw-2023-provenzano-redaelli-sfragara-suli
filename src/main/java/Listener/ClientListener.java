@@ -1,11 +1,9 @@
 package Listener;
 
-import Model.BoardView;
-import Model.GameView;
-import Model.ShelfView;
-import Model.Token;
+import Model.*;
 
 import java.rmi.RemoteException;
+import java.util.Set;
 
 public interface ClientListener {
     void removeTiles(BoardView boardView) throws RemoteException;
@@ -17,4 +15,5 @@ public interface ClientListener {
     void addPoints(int points) throws RemoteException;
     void youMadeNewGoal(Token t) throws RemoteException;
     void theyMadeNewGoal(Token t) throws RemoteException;
+    void sendPersonalGoal(Personal pGoal) throws RemoteException;
 }

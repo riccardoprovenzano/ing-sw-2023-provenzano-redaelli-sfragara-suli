@@ -5,7 +5,6 @@ import Listener.ClientListener;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
-import java.rmi.server.UnicastRemoteObject;
 
 public class Player implements Serializable {
     private final String nickname;
@@ -53,12 +52,15 @@ public class Player implements Serializable {
 
     public void addPoints(int p) throws RemoteException {
         this.points = this.points+p;
-
-            notifyListener();
+            notifyUpdatedPoints();
     }
 
-    public void notifyListener() throws RemoteException {
+    public void notifyUpdatedPoints() throws RemoteException {
         listener.addPoints(this.points);
+    }
+
+    public void sendPersonalGoal() throws RemoteException {
+        listener.sendPersonalGoal(pGoal);
     }
 
 }

@@ -46,9 +46,11 @@ public class Personal implements Serializable {
     }
 
     public void printPattern(){
+        System.out.println("This is your personal Goal:");
          for(Coordinate name : this.pattern.keySet()){
-             System.out.println(name.getX()+ "-" + name.getY() + pattern.get(name).toString());
+             System.out.println("("+name.getX()+ ","+name.getY() + ") " + pattern.get(name).toString());
          }
+        System.out.println(" ");
     }
 
     public int getPoints(int counter){

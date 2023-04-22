@@ -19,7 +19,7 @@ public interface Server extends Remote {
 
     void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException;
 
-    void setNickname(String nickname) throws IOException, RemoteException;
+    void setNickname(String nickname) throws RemoteException;
 
     void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException;
 
@@ -35,4 +35,5 @@ public interface Server extends Remote {
 
     void youMadeNewGoal(Token t,String nickname) throws RemoteException;
     void theyMadeNewGoal(Token t, String nickname) throws RemoteException;
+    void sendPersonalGoal(Personal pGoal, String nickname) throws RemoteException;
 }

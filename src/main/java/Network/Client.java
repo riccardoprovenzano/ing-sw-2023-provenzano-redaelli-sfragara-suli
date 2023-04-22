@@ -7,7 +7,6 @@ import java.rmi.RemoteException;
 
 public interface Client extends Remote {
     String getNickname() throws RemoteException;
-    void sendJoinRequest() throws RemoteException;
     void removeTiles(BoardView boardView) throws RemoteException;
     void receiveSelectedTiles(Tile[] tiles) throws RemoteException;
     void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException;
@@ -16,4 +15,5 @@ public interface Client extends Remote {
     void receivePoints(int points) throws RemoteException;
     void addToken(Token newToken) throws RemoteException;
     void lostToken(Token t) throws RemoteException;
+    void receivePersonalGoal(Personal pGoal) throws RemoteException;
 }

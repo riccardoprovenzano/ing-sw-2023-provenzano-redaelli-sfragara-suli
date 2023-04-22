@@ -1,7 +1,8 @@
 package org.example.View;
 
 import Model.*;
-import Network.ClientImpl;
+import Network.ClientController;
+import Network.ClientState;
 
 import java.io.IOException;
 import java.rmi.RemoteException;
@@ -9,9 +10,9 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class TextualUI extends View{
-    ClientImpl client;
+    ClientController client;
     Scanner in;
-    public TextualUI(ClientImpl client){
+    public TextualUI(ClientController client){
         this.client = client;
         in = new Scanner(System.in);
     }
@@ -34,6 +35,7 @@ public class TextualUI extends View{
         System.out.println("-p [x,y,direction,num_of_tiles]: pick tiles");
         System.out.println("-i [tiles order][column]: insert in shelf");
         System.out.println("-b: show board");
+        System.out.println("-h: Show list of commands");
     }
 
 
@@ -42,11 +44,12 @@ public class TextualUI extends View{
     }
 
     public void run() throws RemoteException {
+        InitialMenu();
         String s;
         do{
-            InitialMenu();
             s = in.nextLine();
         }while(!s.equals("-j"));
+        //da controllare se il server l'ha trovato
         client.sendJoinRequest();
 
         System.out.println("Insert nickname: ");
@@ -64,46 +67,68 @@ public class TextualUI extends View{
             s = in.nextLine();
             client.setupMatch(Integer.parseInt(s));
         }
-
+        GameMenu();
 
 
         while(true){
-            GameMenu();
             s = in.nextLine();
-            if(client.isMyTurn()){
-                switch (s.substring(0,2)) {
-                    case "-p":
-                        int x = Integer.parseInt(String.valueOf(s.charAt(4)));
-                        int y = Integer.parseInt(String.valueOf(s.charAt(6)));
-                        char direction = s.charAt(8);
-                        int num = Integer.parseInt(String.valueOf(s.charAt(10)));
-                        client.pickTiles(x,y,direction,num);
+            switch (s.substring(0,2)) {
+                case "-p":
+                    if(!client.getState().equals(ClientState.READY)) {
+                        printUnavailableService();
                         break;
-                    case "-i":
-                        String indexes = s.substring(s.indexOf("[")+1 , s.indexOf("]"));
-                        int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]")+2)));
-                        String[] listOfStringIndex = indexes.split(",");
-                        int[] listOfIndex = new int[listOfStringIndex.length];
-                        for(int i=0; i<listOfIndex.length; i++){
-                            listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
-                        }
-                        try {
-                            client.selectedOrder(column, listOfIndex);
-                        } catch (Exception e) {
-                            throw new RuntimeException(e);
-                        }
-                        client.endTurn();
+                    }
+                    else if(!client.isMyTurn()){
+                        System.out.println("Is not your turn");
                         break;
-                    case "-b":
-                        showBoard();
+                    }
+                    int x = Integer.parseInt(String.valueOf(s.charAt(4)));
+                    int y = Integer.parseInt(String.valueOf(s.charAt(6)));
+                    char direction = s.charAt(8);
+                    int num = Integer.parseInt(String.valueOf(s.charAt(10)));
+                    client.pickTiles(x,y,direction,num);
+                    client.setState(ClientState.POP);
+                    break;
+                case "-i":
+                    if(!client.getState().equals(ClientState.POP)) {
+                        printUnavailableService();
                         break;
-
-                }
+                    }
+                    else if(!client.isMyTurn()){
+                        System.out.println("Is not your turn");
+                        break;
+                    }
+                    String indexes = s.substring(s.indexOf("[")+1 , s.indexOf("]"));
+                    int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]")+2)));
+                    String[] listOfStringIndex = indexes.split(",");
+                    int[] listOfIndex = new int[listOfStringIndex.length];
+                    for(int i=0; i<listOfIndex.length; i++){
+                        listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
+                    }
+                    try {
+                        client.selectedOrder(column, listOfIndex);
+                    } catch (Exception e) {
+                        throw new RuntimeException(e);
+                    }
+                    client.endTurn();
+                    client.setState(ClientState.READY);
+                    break;
+                case "-b":
+                    showBoard();
+                    break;
+                case "-h":
+                    GameMenu();
+                    break;
+                default:
+                    System.out.println("Command not found");
             }
-            else
-                System.out.println("Is not your turn");
-
         }
+
+    }
+
+
+    private void printUnavailableService(){
+        System.out.println("Unavailable Service");
     }
 
     @Override
@@ -113,6 +138,8 @@ public class TextualUI extends View{
     }
 
     private void showBoard(){
+        if(client.getBoard() == null)
+            return;
         Tile[][] spaces = client.getBoard().getMatrix();
         for(int i=0; i<9; i++){
             for(int j=0; j<9; j++){
@@ -165,9 +192,12 @@ public class TextualUI extends View{
     public void lostToken(Token newToken){
         System.out.println("Another player made this common goal: " + newToken.getTokenType());
     }
+
+    @Override
+    public void showPersonalGoal(Personal pGoal) {
+        pGoal.printPattern();
+    }
 }
-
-
 
 
 //controllare che posso fare una sola pop per turno

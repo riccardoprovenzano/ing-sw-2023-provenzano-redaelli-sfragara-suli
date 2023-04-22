@@ -9,6 +9,7 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class ServerImpl extends UnicastRemoteObject implements Server, Serializable {
     List<RemoteView> remoteViews;
@@ -45,7 +46,7 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
 
     @Override
     public String getTurn(Client client) throws RemoteException {
-        return getCurrentRemoteView(client).getTurn().getNickname();
+        return Objects.requireNonNull(getCurrentRemoteView(client)).getTurn().getNickname();
     }
 
     @Override
@@ -70,11 +71,15 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public void setNickname(String nickname) throws IOException, RemoteException {
+    public void setNickname(String nickname) throws RemoteException {
         //controllo sul nickname
         RemoteView rv = new RemoteView(controller);
         rv.setServer(this);
-        rv.setNickname(nickname);
+        try {
+            rv.setNickname(nickname);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
         remoteViews.add(rv);
     }
 
@@ -83,7 +88,6 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         try {
             getCurrentRemoteView(client).selectedOrder(column,listOfIndex);
         } catch (Exception e) {
-            System.out.println("Selected order ServerImpl");
             e.printStackTrace();
             throw new RuntimeException(e);
         }
@@ -134,4 +138,10 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     public void theyMadeNewGoal(Token t, String nickname) throws RemoteException {
         getClientByNickname(nickname).lostToken(t);
     }
+
+    @Override
+    public void sendPersonalGoal(Personal pGoal, String nickname) throws RemoteException {
+        getClientByNickname(nickname).receivePersonalGoal(pGoal);
+    }
+
 }

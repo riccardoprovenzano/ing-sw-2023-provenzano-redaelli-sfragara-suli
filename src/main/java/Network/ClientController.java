@@ -6,21 +6,22 @@ import org.example.View.View;
 
 
 import java.io.IOException;
-import java.io.Serializable;
+import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
+import java.rmi.registry.LocateRegistry;
+import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 
-public class ClientImpl extends UnicastRemoteObject implements Client, Runnable {
-    Server server;
-    View view = new TextualUI(this);
-    String nickname;
-    int points;
-    ArrayList<Token> achievement = new ArrayList<>();
-    BoardView board;
-    public ClientImpl(Server server) throws RemoteException {
-        this.server = server;
-        server.registerClient(this);
+public class ClientController extends UnicastRemoteObject implements Client, Runnable {
+    private Server server;
+    private final View view = new TextualUI(this);
+    private String nickname;
+    private ArrayList<Token> achievement = new ArrayList<>();
+    private BoardView board;
+    private ClientState turnState;
+    public ClientController() throws RemoteException {
+        turnState = ClientState.READY;
     }
 
     @Override
@@ -28,12 +29,25 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
         return nickname;
     }
 
-    public void sendJoinRequest() {
+    public void setState(ClientState state){
+        this.turnState = state;
+    }
 
+    public ClientState getState(){
+        return this.turnState;
+    }
+
+    public void sendJoinRequest() throws RemoteException {
+        Registry registry = LocateRegistry.getRegistry();
+        try {
+            this.server = (Server) registry.lookup("server");
+            server.registerClient(this);
+        } catch (NotBoundException e) {
+            throw new RuntimeException(e);
+        }
     }
     @Override
     public void receivePoints(int points){
-        this.points = points;
         view.showPoints(points);
     }
     public void removeTiles(BoardView boardView){
@@ -54,9 +68,7 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
     }
 
     public boolean isMyTurn() throws RemoteException {
-        if(server.getTurn(this).equals(nickname))
-            return true;
-        return false;
+        return server.getTurn(this).equals(nickname);
     }
 
     public boolean iAmFirst() throws RemoteException {
@@ -113,6 +125,11 @@ public class ClientImpl extends UnicastRemoteObject implements Client, Runnable 
 
     public void lostToken(Token newToken){
         view.lostToken(newToken);
+    }
+
+    @Override
+    public void receivePersonalGoal(Personal pGoal) throws RemoteException {
+        view.showPersonalGoal(pGoal);
     }
 }
 

@@ -44,10 +44,16 @@ public class Match implements Serializable {
             model.setTurn(model.getPlayers().get(0));   
         }
         if(model.getPlayers().size() == numberOfPlayers){
-            model.startGame(numberOfPlayers);
-            linkListeners();
-            model.sendBoard();
+            startGame();
         }
+    }
+
+    private void startGame() throws RemoteException {
+        model.createGame(numberOfPlayers);
+        linkListeners();
+        model.sendBoard();
+        model.sendPersonalGoal();
+        //model.sendShared();
     }
 
     public boolean areYouFirst(String nickname){

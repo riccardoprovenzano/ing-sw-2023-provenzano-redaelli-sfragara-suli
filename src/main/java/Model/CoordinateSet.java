@@ -1,6 +1,5 @@
 package Model;
 
-import java.io.Serializable;
 
 public class CoordinateSet {
     private final Coordinate[] c;
