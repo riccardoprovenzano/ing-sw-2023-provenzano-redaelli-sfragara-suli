@@ -9,6 +9,8 @@ public class EightTilesPattern extends Shared {
     public EightTilesPattern() {
         super();
         count = 0;
+        setName("Eight Tiles Pattern");
+        setDescription("Eight tiles of the same type. There’s no restriction about the position of these tiles.");
     }
 
     @Override

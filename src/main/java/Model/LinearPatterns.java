@@ -20,6 +20,21 @@ public class LinearPatterns extends Shared {
         this.maxDiffTiles = maxDiffTiles;
         this.minLines = minLines;
         this.direction = direction;
+        String dir;
+        int dim;
+
+        if (direction=='v'){
+            dir = "vertical";
+            dim = 6;
+        }
+        else {
+            dir = "horizontal";
+            dim = 5;
+        }
+
+        setName("Linear Patter with " + minLines+ ' ' + dir + " lines with maximum " + maxDiffTiles + " lines");
+        setDescription(minLines +' '+ dir +" each formed by " + dim + " tiles of maximum " + maxDiffTiles + " different types.\n"
+                        +"One column can show the same or a different combination of another column.");
     }
 
     @Override

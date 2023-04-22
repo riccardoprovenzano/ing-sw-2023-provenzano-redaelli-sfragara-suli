@@ -16,4 +16,5 @@ public interface Client extends Remote {
     void addToken(Token newToken) throws RemoteException;
     void lostToken(Token t) throws RemoteException;
     void receivePersonalGoal(Personal pGoal) throws RemoteException;
+    public void receiveSharedGoals(String[] shareds) throws RemoteException;
 }

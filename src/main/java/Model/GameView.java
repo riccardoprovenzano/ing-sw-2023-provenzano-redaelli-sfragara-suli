@@ -16,7 +16,12 @@ public class GameView implements Serializable {
         for (int i=0; i<model.getSelectedTile().length; i++){
             this.selectedTiles[i]= model.getSelectedTile()[i];
         }
-
+        int i=0;
+        this.sharedInformation = new String[2];
+        for(Shared s : model.getSharedGoal().keySet()){
+            this.sharedInformation[i] = s.getName() +':'+ s.getDescription();
+            i++;
+        }
     }
 
     public String getPlayerInTurn(){
@@ -29,6 +34,10 @@ public class GameView implements Serializable {
 
     public Tile[] getSelectedTiles(){
         return this.selectedTiles;
+    }
+
+    public String[] getSharedInformation(){
+        return this.sharedInformation;
     }
 
 }

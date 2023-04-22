@@ -26,4 +26,6 @@ public abstract class View {
     }
     public void showPersonalGoal(Personal pGoal) {
     }
+    public void showSharedGoals(){
+    }
 }

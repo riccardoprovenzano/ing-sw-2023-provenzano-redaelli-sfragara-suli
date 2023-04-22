@@ -5,6 +5,7 @@ import java.io.*;
 import java.lang.*;
 
 public class Personal implements Serializable {
+
     private final HashMap<Coordinate, TileType> pattern;
     private final int[] PPOINTS = {0, 1, 2, 4, 6, 9, 12};
 
@@ -50,7 +51,16 @@ public class Personal implements Serializable {
          for(Coordinate name : this.pattern.keySet()){
              System.out.println("("+name.getX()+ ","+name.getY() + ") " + pattern.get(name).toString());
          }
-        System.out.println(" ");
+
+        for(int i=0;i<6;i++){
+            for(int j=0;j<5;j++){
+                if(pGoal[i][j]!=null)
+                    System.out.print("(" + i + "," + j +") \u001B[4m" + pGoal[i][j]+ "\u001B[0m  ");
+                else
+                    System.out.print("         ");
+            }
+            System.out.println("");
+        }
     }
 
     public int getPoints(int counter){

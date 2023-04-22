@@ -56,7 +56,7 @@ public class Game implements Serializable {
         int index2;
         do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 != index2);
+        }while(index1 == index2);
 
         allCGoal[index1].setsPoints(numOfPlayers,"s1");
         allCGoal[index2].setsPoints(numOfPlayers,"s2");
@@ -190,6 +190,7 @@ public class Game implements Serializable {
     public void addListener(ClientListener clientListener){
         listeners.add(clientListener);
     }
+
     private void notifyAllListeners() throws RemoteException {
         for(ClientListener listener : listeners){
             listener.newTurn(new GameView(this));

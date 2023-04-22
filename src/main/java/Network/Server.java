@@ -36,4 +36,5 @@ public interface Server extends Remote {
     void youMadeNewGoal(Token t,String nickname) throws RemoteException;
     void theyMadeNewGoal(Token t, String nickname) throws RemoteException;
     void sendPersonalGoal(Personal pGoal, String nickname) throws RemoteException;
+    public void sendShared(String[] shareds, String nickname) throws RemoteException;
 }

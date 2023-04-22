@@ -20,6 +20,8 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     private ArrayList<Token> achievement = new ArrayList<>();
     private BoardView board;
     private ClientState turnState;
+    private String[] sharedGoals;
+    private Personal pGoal;
     public ClientController() throws RemoteException {
         turnState = ClientState.READY;
     }
@@ -129,7 +131,29 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 
     @Override
     public void receivePersonalGoal(Personal pGoal) throws RemoteException {
-        view.showPersonalGoal(pGoal);
+        setPGoal(pGoal);
+        view.showPersonalGoal();
+    }
+
+    public void setPGoal(Personal pGoal) {
+        this.pGoal = pGoal;
+    }
+
+    public Personal getPGoal(){
+        return this.pGoal;
+    }
+
+    public void receiveSharedGoals(String[] shareds)throws RemoteException{
+        setSharedGoals(shareds);
+        view.showSharedGoals();
+    }
+
+    public String[] getSharedGoals() {
+        return sharedGoals;
+    }
+
+    public void setSharedGoals(String[] sharedGoals) {
+        this.sharedGoals = sharedGoals;
     }
 }
 

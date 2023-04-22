@@ -144,4 +144,8 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         getClientByNickname(nickname).receivePersonalGoal(pGoal);
     }
 
+    public void sendShared(String[] shareds, String nickname) throws RemoteException {
+        getClientByNickname(nickname).receiveSharedGoals(shareds);
+    }
+
 }

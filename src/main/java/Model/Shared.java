@@ -32,6 +32,13 @@ public abstract class Shared implements Serializable {
         return this.sPoints.pop();
     }
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
+    public void setName(String name) {
+        this.name = name;
+    }
+
 
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;
 }
