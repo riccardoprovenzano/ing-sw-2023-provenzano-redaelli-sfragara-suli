@@ -227,7 +227,7 @@ public class Game implements Serializable {
         String[] sharedInfo = new String[2];
         int i=0;
         for(Shared s: playersShared.keySet()){
-            sharedInfo[i] = s.getName() +": "+ s.getDescription();
+            sharedInfo[i] = s.getName() + s.getDescription();
             i++;
         }
         for(ClientListener listener: listeners){
