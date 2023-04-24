@@ -59,8 +59,7 @@ public class Game implements Serializable {
         do{
             index2 = (int) (Math.random() * allCGoal.length);
         }while(index1 == index2);
-        index1 =7;
-        index2= 9;
+
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
 
@@ -70,8 +69,9 @@ public class Game implements Serializable {
     }
 
     //GAME related methods
-    public void endGame(){
+    public void endGame() throws RemoteException {
         winner();
+        notifyEndGame();
     }
     public Board getGameBoard(){ //per MatchTest
         return this.gameBoard;
@@ -165,7 +165,7 @@ public class Game implements Serializable {
 
 
     //WINNER related methods
-    public void winner(){
+    public void winner() throws RemoteException {
         this.winner = players.get(0);
         for(Player player: players){
             if(player.getPoints()>=winner.getPoints()){
@@ -238,6 +238,16 @@ public class Game implements Serializable {
         }
         for(ClientListener listener: listeners){
             listener.sendShared(sharedInfo);
+        }
+    }
+
+    public void notifyEndGame() throws RemoteException {
+        for(ClientListener listener : listeners) {
+            if (listener.getNickname().equals(winner.getNickname())) {
+                listener.youAreTheWinner(getTurn().getNickname());
+            }else{
+                listener.theWinnerIs(getTurn().getNickname());
+            }
         }
     }
 }

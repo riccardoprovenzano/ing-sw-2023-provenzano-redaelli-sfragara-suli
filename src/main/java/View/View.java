@@ -31,4 +31,10 @@ public abstract class View {
     }
     public void showSharedGoals(){
     }
+
+    public void youAreTheWinner(String winner) {
+    }
+
+    public void theWinnerIs(String winner) {
+    }
 }

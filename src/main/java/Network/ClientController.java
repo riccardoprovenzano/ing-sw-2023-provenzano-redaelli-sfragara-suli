@@ -184,6 +184,14 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     public ShelfView getShelf() {
         return this.shelfView;
     }
+
+    public void youAreTheWinner(String winner){
+        view.youAreTheWinner(winner);
+    }
+    public void theWinnerIs(String winner){
+        view.theWinnerIs(winner);
+    }
+
 }
 
 
@@ -194,6 +202,7 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
                                                                                         // 2)non c'è abbastanza spazio nella colonna selezionata
 //controllare se inserisco indici fuori dal bound: ok pick and insert
 //-i [1,2,3][4,5] errore?
+//non finisce la partita: risolto
 
 
 //mettere colori su personal goal :ALBA
@@ -202,6 +211,5 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 
 //da mandare agli altri giocatori sia il nome di chi ha completato l'obiettivo e anche il nuovo punteggio del common goal
 //è corretto che il personal goal venga notificato e aggiornato solo alla fine?
-//non finisce la partita
 //sistemare conteggio finale punti
 //non far collegare più client del dovuto

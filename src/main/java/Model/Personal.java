@@ -79,8 +79,9 @@ public class Personal implements Serializable {
             TileType type = cell.getValue();
             int x = coord.getX();
             int y = coord.getY();
-            if(check.getTile(x,y) != null && type.equals(check.getTile(x,y).getType()))
+            if(check.getTile(x,y) != null && type.equals(check.getTile(x,y).getType())){
                 countMatching++;
+            }
         }
         return getPoints(countMatching);
     }

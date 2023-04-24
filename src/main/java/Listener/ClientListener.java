@@ -20,4 +20,8 @@ public interface ClientListener {
     void theyMadeNewGoal(Token t) throws RemoteException;
     void sendPersonalGoal(Personal pGoal) throws RemoteException;
     void sendShared(String[] shareds) throws RemoteException;
+
+    void theWinnerIs(String nickname) throws RemoteException;
+
+    void youAreTheWinner(String nickname) throws RemoteException;
 }

@@ -173,4 +173,12 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         return createGameLock;
     }
 
+    public void theWinnerIs(String winner, String nickname) throws RemoteException {
+        getClientByNickname(nickname).theWinnerIs(winner);
+    }
+
+    public void youAreTheWinner(String winner, String nickname) throws RemoteException {
+        getClientByNickname(nickname).youAreTheWinner(winner);
+    }
+
 }

@@ -108,4 +108,11 @@ public class RemoteView implements ClientListener, Serializable {
         server.sendShared(shareds, nickname);
     }
 
+    public void theWinnerIs(String winner) throws RemoteException {
+        server.theWinnerIs(winner, nickname);
+    }
+
+    public void youAreTheWinner(String winner) throws RemoteException {
+        server.youAreTheWinner(winner,nickname);
+    }
 }

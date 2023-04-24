@@ -42,4 +42,8 @@ public interface Server extends Remote {
     void sendShared(String[] shareds, String nickname) throws RemoteException;
     boolean isGameCreated() throws RemoteException;
     boolean isLocked() throws RemoteException;
+
+    void theWinnerIs(String winner, String nickname) throws RemoteException;
+
+    void youAreTheWinner(String winner, String nickname) throws RemoteException;
 }

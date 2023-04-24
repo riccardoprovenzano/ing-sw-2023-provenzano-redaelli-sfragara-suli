@@ -116,24 +116,31 @@ public class Match implements Serializable {
 
         if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
             model.getTurn().addPoints(1);
+            System.out.println("sono qui " +playerTurn.getNickname() +" "+ playerTurn.getPoints());
+
             model.setLastRound();
             someoneHasFinished = true;
         }
 
         if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
             for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
-                int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
+                int points = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
                 points += player.getPlayerShelf().assignPoints();
                 player.addPoints(points);
             }
-            model.endGame(); //game ends
+            //model.endGame(); //game ends
         }
 
 
     }
 
     public void advanceTurn() throws RemoteException {
-        model.setTurn(model.advanceTurn());
+        if(model.lastRound() && model.advanceTurn().isFirstPlayer()){
+            model.endGame();
+        }else{
+            model.setTurn(model.advanceTurn());
+        }
+
     }
 
     private void checkSharedGoal(Shared shared) throws RemoteException {

@@ -110,16 +110,16 @@ public class TextualUI extends View{
 
         while(true){
             s = in.nextLine();
-            switch (s.substring(0,2)) {
-                case "-p":
-                    if(!client.getState().equals(ClientState.READY)) {
-                        printUnavailableService();
-                        break;
-                    }
-                    else if(!client.isMyTurn()){
-                        System.out.println("Is not your turn");
-                        break;
-                    }
+            try {
+                switch (s.substring(0, 2)) {
+                    case "-p":
+                        if (!client.getState().equals(ClientState.READY)) {
+                            printUnavailableService();
+                            break;
+                        } else if (!client.isMyTurn()) {
+                            System.out.println("Is not your turn");
+                            break;
+                        }
 
                         try {
                             int x = Integer.parseInt(String.valueOf(s.charAt(4)));
@@ -129,79 +129,81 @@ public class TextualUI extends View{
                             try {
                                 client.pickTiles(x, y, direction, num);
                                 client.setState(ClientState.POP);
-                            }catch (NullPointerException e){
+                            } catch (NullPointerException e) {
                                 System.out.println("Error in the choice of tiles.");
-                            }catch (InsufficientResourcesException e){
+                            } catch (InsufficientResourcesException e) {
                                 System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
                             }
                         } catch (NumberFormatException e) {
                             System.out.println("Error in the format or in the values.");
-                        }catch (StringIndexOutOfBoundsException e){
+                        } catch (StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format.");
                         }
-                    break;
-                case "-i":
-                    if(!client.getState().equals(ClientState.POP)) {
-                        printUnavailableService();
                         break;
-                    }
-                    else if(!client.isMyTurn()){
-                        System.out.println("Is not your turn");
-                        break;
-                    }
-                    try {
-                        String indexes = s.substring(s.indexOf("[") + 1, s.indexOf("]"));
-                        int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]") + 2)));
-
-                        String[] listOfStringIndex = indexes.split(",");
-                        int[] listOfIndex = new int[listOfStringIndex.length];
-                        for (int i = 0; i < listOfIndex.length; i++) {
-                            listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
+                    case "-i":
+                        if (!client.getState().equals(ClientState.POP)) {
+                            printUnavailableService();
+                            break;
+                        } else if (!client.isMyTurn()) {
+                            System.out.println("Is not your turn");
+                            break;
                         }
                         try {
-                            if (!client.selectedOrder(column, listOfIndex)) {
-                                System.out.println("Invalid selected tiles");
+                            String indexes = s.substring(s.indexOf("[") + 1, s.indexOf("]"));
+                            int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]") + 2)));
+
+                            String[] listOfStringIndex = indexes.split(",");
+                            int[] listOfIndex = new int[listOfStringIndex.length];
+                            for (int i = 0; i < listOfIndex.length; i++) {
+                                listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
+                            }
+                            try {
+                                if (!client.selectedOrder(column, listOfIndex)) {
+                                    System.out.println("Invalid selected tiles");
+                                    break;
+                                }
+                            } catch (InsufficientResourcesException e) {
+                                System.out.println("Insufficient spaces in the selected column.");
+                                //throw new RuntimeException(e);
+                                break;
+                            } catch (ArrayIndexOutOfBoundsException e) {
+                                System.out.println("Error in the values.");
                                 break;
                             }
-                        } catch (InsufficientResourcesException e) {
-                            System.out.println("Insufficient spaces in the selected column.");
-                            //throw new RuntimeException(e);
-                            break;
-                        }catch (ArrayIndexOutOfBoundsException e){
-                            System.out.println("Error in the values.");
-                            break;
+                            client.endTurn();
+                            client.setState(ClientState.READY);
+                        } catch (NumberFormatException e) {
+                            System.out.println("Error in the format.");
+                        } catch (StringIndexOutOfBoundsException e) {
+                            System.out.println("Error in the format.");
                         }
-                        client.endTurn();
-                        client.setState(ClientState.READY);
-                    }catch (NumberFormatException e){
-                        System.out.println("Error in the format.");
-                    }catch (StringIndexOutOfBoundsException e){
-                        System.out.println("Error in the format.");
-                    }
-                    break;
-                case "-b":
-                    showBoard();
-                    break;
-                case "-c":
-                    showSharedGoals();
-                    break;
-                case "-g":
-                    showPersonalGoal();
-                    break;
-                case "-h":
-                    GameMenu();
-                    break;
-                case "-m":
-                    showCurrentPoints();
-                    break;
-                case "-n":
-                    showGoalsDone();
-                    break;
-                case "-s":
-                    showShelf(client.getShelf());
-                    break;
-                default:
-                    System.out.println("Command not found");
+                        break;
+                    case "-b":
+                        showBoard();
+                        break;
+                    case "-c":
+                        showSharedGoals();
+                        break;
+                    case "-g":
+                        showPersonalGoal();
+                        break;
+                    case "-h":
+                        GameMenu();
+                        break;
+                    case "-m":
+                        showCurrentPoints();
+                        break;
+                    case "-n":
+                        showGoalsDone();
+                        break;
+                    case "-s":
+                        showShelf(client.getShelf());
+                        break;
+                    default:
+                        System.out.println("Command not found");
+                }
+            }catch (StringIndexOutOfBoundsException e){
+                System.out.println("Error in format.");
             }
         }
 
@@ -320,6 +322,13 @@ public class TextualUI extends View{
         else
             return null;
 
+    }
+
+    public void youAreTheWinner(String winner){
+        System.out.println("You are the winner!");
+    }
+    public void theWinnerIs(String winner){
+        System.out.println("The winner is " + winner +"!");
     }
 }
 //controllare che posso fare una sola pop per turno
