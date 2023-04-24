@@ -31,7 +31,9 @@ public class Match implements Serializable {
     //methods
 
     //game stages
-    public void setupPlayer(String nickname, ClientListener clientListener) throws IOException {
+    public boolean setupPlayer(String nickname, ClientListener clientListener) throws IOException {
+        if(checkExistingPlayer(nickname))
+            return false;
         waitingListeners.add(clientListener);
         int randLine;
         do{
@@ -47,6 +49,14 @@ public class Match implements Serializable {
         if(model.getPlayers().size() == numberOfPlayers){
             startGame();
         }
+        return true;
+    }
+    public boolean checkExistingPlayer(String nickname){
+        for(Player p : model.getPlayers()) {
+            if(p.getNickname().equals(nickname))
+                return true;
+        }
+        return false;
     }
 
     private void startGame() throws RemoteException {
@@ -55,6 +65,7 @@ public class Match implements Serializable {
         model.sendBoard();
         model.sendPersonalGoal();
         model.sendShared();
+        model.setTurn(model.getTurn());
     }
 
     public boolean areYouFirst(String nickname){

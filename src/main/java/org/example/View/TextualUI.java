@@ -15,6 +15,16 @@ import java.util.Scanner;
 public class TextualUI extends View{
     ClientController client;
     Scanner in;
+    public static final String ANSI_RESET = "\u001B[0m";
+    public static final String ANSI_BLACK = "\u001B[30m";
+    public static final String ANSI_RED = "\u001B[31m";
+    public static final String ANSI_GREEN = "\u001B[32m";
+    public static final String ANSI_YELLOW = "\u001B[33m";
+    public static final String ANSI_BLUE = "\u001B[34m";
+    public static final String ANSI_PURPLE = "\u001B[35m";
+    public static final String ANSI_CYAN = "\u001B[36m";
+    public static final String ANSI_WHITE = "\u001B[37m";
+
     public TextualUI(ClientController client){
         this.client = client;
         in = new Scanner(System.in);
@@ -40,6 +50,8 @@ public class TextualUI extends View{
         System.out.println("-b: show board");
         System.out.println("-c: Show common goals and their description");
         System.out.println("-g: Show personal goal");
+        System.out.println("-m: Show current points");
+        System.out.println("-n: Show common goals done");
         System.out.println("-h: Show list of commands");
     }
 
@@ -60,7 +72,11 @@ public class TextualUI extends View{
         System.out.println("Insert nickname: ");
         s = in.nextLine();
         try {
-            client.setNickname(s);
+            while(!client.setNickname(s)){
+              System.out.println("Nickname already used");
+              System.out.println("Insert nickname: ");
+              s = in.nextLine();
+            }
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -111,7 +127,10 @@ public class TextualUI extends View{
                         listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
                     }
                     try {
-                        client.selectedOrder(column, listOfIndex);
+                        if(!client.selectedOrder(column, listOfIndex)) {
+                            System.out.println("Invalid selected tiles");
+                            break;
+                        }
                     } catch (Exception e) {
                         throw new RuntimeException(e);
                     }
@@ -130,11 +149,30 @@ public class TextualUI extends View{
                 case "-h":
                     GameMenu();
                     break;
+                case "-m":
+                    showCurrentPoints();
+                    break;
+                case "-n":
+                    showGoalsDone();
+                    break;
                 default:
                     System.out.println("Command not found");
             }
         }
 
+    }
+
+    private void showGoalsDone() {
+        ArrayList<Token> achievement = client.getGoalsDone();
+        System.out.println("Your goals done are: ");
+        for(int i = 0; i < achievement.size(); i++){
+            System.out.println("- "+ achievement.get(i).getTokenType() + " : with "+achievement.get(i).getPoint() +" points");
+        }
+
+    }
+
+    private void showCurrentPoints() {
+        System.out.println("Your current points are: " + client.getCurrentPoints());
     }
 
 
@@ -155,7 +193,7 @@ public class TextualUI extends View{
         for(int i=0; i<9; i++){
             for(int j=0; j<9; j++){
                 if(spaces[i][j]!= null && spaces[i][j].isSettable())
-                    System.out.print(i+","+j+" "+spaces[i][j].getType()+"\t");
+                    System.out.print(getCodeColoredTile(spaces[i][j].getColor()) + i+","+j+" "+spaces[i][j].getType()+ ANSI_RESET +"\t");
                 else
                     System.out.print("         \t");
             }
@@ -215,7 +253,23 @@ public class TextualUI extends View{
             System.out.println(s);
         }
     }
+
+    private String getCodeColoredTile(Colors color){
+        if(color.equals(Colors.LIGHTBLUE))
+            return ANSI_CYAN;
+        else if (color.equals(Colors.BLUE))
+            return ANSI_BLUE;
+        else if (color.equals(Colors.PURPLE))
+            return ANSI_PURPLE;
+        else if (color.equals(Colors.GREEN))
+            return ANSI_GREEN;
+        else if (color.equals(Colors.WHITE))
+            return ANSI_WHITE;
+        else if (color.equals(Colors.YELLOW))
+            return ANSI_YELLOW;
+        else
+            return null;
+
+    }
 }
-
-
 //controllare che posso fare una sola pop per turno

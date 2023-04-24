@@ -74,16 +74,21 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public void setNickname(String nickname) throws RemoteException {
+    public boolean setNickname(String nickname) throws RemoteException {
+        boolean outcome;
         //controllo sul nickname
         RemoteView rv = new RemoteView(controller);
         rv.setServer(this);
         try {
-            rv.setNickname(nickname);
+            outcome =  rv.setNickname(nickname);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        remoteViews.add(rv);
+        if(outcome == true){
+            remoteViews.add(rv);
+        }
+        return outcome;
+
     }
 
     @Override

@@ -21,7 +21,7 @@ public interface Server extends Remote {
 
     void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException;
 
-    void setNickname(String nickname) throws RemoteException;
+    boolean setNickname(String nickname) throws RemoteException;
 
     void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException;
 
