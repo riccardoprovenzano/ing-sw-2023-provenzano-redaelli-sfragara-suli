@@ -5,6 +5,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import javax.naming.InsufficientResourcesException;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 
@@ -19,17 +20,17 @@ public interface Server extends Remote {
 
     void endTurn(Client client) throws RemoteException;
 
-    void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException;
+    void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException, InsufficientResourcesException;
 
     boolean setNickname(String nickname) throws RemoteException;
 
-    void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException;
+    void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException, InsufficientResourcesException;
 
     String getNickname(Client client) throws RemoteException;
 
     void removeTiles(BoardView boardView, String nickname) throws RemoteException;
 
-    void insertInShelf(ShelfView shelfView, String nickname) throws RemoteException;
+    void insertInShelf(ShelfView shelfView, String nickname) throws RemoteException, InsufficientResourcesException;
     void addPoints(int points, String nickname) throws RemoteException;
     void newTurn(GameView gameView, String nickname) throws RemoteException;
 

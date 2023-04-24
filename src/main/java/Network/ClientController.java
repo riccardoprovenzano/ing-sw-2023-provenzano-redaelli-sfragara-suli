@@ -8,6 +8,7 @@ import View.TextualUI;
 import View.View;
 
 
+import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -98,7 +99,7 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         server.endTurn(this);
     }
 
-    public boolean selectedOrder(int column, int[] listOfIndex) throws Exception {
+    public boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException, RemoteException {
         if(selectedTilesLength == listOfIndex.length) {
             server.selectedOrder(column, listOfIndex, this);
             return true;
@@ -106,7 +107,7 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         return false;
     }
 
-    public void pickTiles(int x, int y, char direction, int num) throws RemoteException {
+    public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
         server.pickTiles(x,y,direction,num,this);
     }
 
@@ -186,13 +187,21 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 }
 
 
-//sistemare "eccezioni" pop board
-//mettere colori su personal goal
-//sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne)
-//controllare che non posso inserire nella shelf più elementi di quelli che posso
-//controllare se inserisco indici fuori dal bound
+//sistemare "eccezioni" pop board: fatto-> 1)scelta sbagliata delle tessere, errori gestiti in Board(meglio se comunico l'errore specifico?)
+                                        // 2)formato sbagliato
+                                        // 3)gli chiedo di prendere meno tessere se nella shelf non ha abbastanza spazio, errore gestito in Game
+//controllare che non posso inserire nella shelf più elementi di quelli che posso: fatto-> 1)valori sbagliati (IndexArrayOutOfBounds)
+                                                                                        // 2)non c'è abbastanza spazio nella colonna selezionata
+//controllare se inserisco indici fuori dal bound: ok pick and insert
+//-i [1,2,3][4,5] errore?
+
+
+//mettere colori su personal goal :ALBA
+//sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne): ALBA
+
+
 //da mandare agli altri giocatori sia il nome di chi ha completato l'obiettivo e anche il nuovo punteggio del common goal
 //è corretto che il personal goal venga notificato e aggiornato solo alla fine?
 //non finisce la partita
-//non far collegare più client del dovuto
 //sistemare conteggio finale punti
+//non far collegare più client del dovuto

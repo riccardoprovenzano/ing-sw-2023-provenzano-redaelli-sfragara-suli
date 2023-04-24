@@ -21,7 +21,7 @@ public class Shelf implements Serializable {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
 
-        for(int i=0; i<ROWS; i++){
+        for(int i=1; i<ROWS; i++){
             for(int j=0; j<COLUMNS-1; j++)
             {
                 grill[i][j] = new Tile(TileType.TOY, null);
@@ -114,10 +114,15 @@ public class Shelf implements Serializable {
 
 
     //inserts an array of tiles in a specific column selected by the player, the order was already established
-    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws InsufficientResourcesException, RemoteException {
+    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws RemoteException, InsufficientResourcesException {
         Tile [] chosenTile = new Tile[popTiles.length];
-
+        if(columnIndex<0 || columnIndex>COLUMNS-1){
+            throw new ArrayIndexOutOfBoundsException();
+        }
         for(int i=0; i< orderTile.length; i++){
+            if(orderTile[i]> popTiles.length){
+                throw new ArrayIndexOutOfBoundsException();
+            }
             chosenTile[orderTile[i]-1] = popTiles[i];
         }
 
@@ -159,7 +164,7 @@ public class Shelf implements Serializable {
         listeners.add(listener);
     }
 
-    private void notifyListeners() throws RemoteException {
+    private void notifyListeners() throws RemoteException, InsufficientResourcesException {
         for(ClientListener listener : listeners){
             listener.insertInShelf(new ShelfView(this));
         }
@@ -179,4 +184,13 @@ public class Shelf implements Serializable {
     }
 
 
+    public int getAvailableSpaces() {
+        int max=0;
+        for(int i=0; i<COLUMNS; i++){
+            if(getFirstFree(i)>max){
+                max=getFirstFree(i)+1;
+            }
+        }
+        return max;
+    }
 }

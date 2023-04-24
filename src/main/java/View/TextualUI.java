@@ -7,6 +7,7 @@ import Model.ModelView.ShelfView;
 import Network.ClientController;
 import Network.ClientState;
 
+import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -48,7 +49,7 @@ public class TextualUI extends View{
         System.out.println("List of Commands:");
         System.out.println("-p [x,y,direction,num_of_tiles]: pick tiles");
         System.out.println("-i [tiles order][column]: insert in shelf");
-        System.out.println("-b: show board");
+        System.out.println("-b: Show board");
         System.out.println("-c: Show common goals and their description");
         System.out.println("-g: Show personal goal");
         System.out.println("-m: Show current points");
@@ -119,12 +120,25 @@ public class TextualUI extends View{
                         System.out.println("Is not your turn");
                         break;
                     }
-                    int x = Integer.parseInt(String.valueOf(s.charAt(4)));
-                    int y = Integer.parseInt(String.valueOf(s.charAt(6)));
-                    char direction = s.charAt(8);
-                    int num = Integer.parseInt(String.valueOf(s.charAt(10)));
-                    client.pickTiles(x,y,direction,num);
-                    client.setState(ClientState.POP);
+
+                        try {
+                            int x = Integer.parseInt(String.valueOf(s.charAt(4)));
+                            int y = Integer.parseInt(String.valueOf(s.charAt(6)));
+                            char direction = s.charAt(8);
+                            int num = Integer.parseInt(String.valueOf(s.charAt(10)));
+                            try {
+                                client.pickTiles(x, y, direction, num);
+                                client.setState(ClientState.POP);
+                            }catch (NullPointerException e){
+                                System.out.println("Error in the choice of tiles.");
+                            }catch (InsufficientResourcesException e){
+                                System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
+                            }
+                        } catch (NumberFormatException e) {
+                            System.out.println("Error in the format or in the values.");
+                        }catch (StringIndexOutOfBoundsException e){
+                            System.out.println("Error in the format.");
+                        }
                     break;
                 case "-i":
                     if(!client.getState().equals(ClientState.POP)) {
@@ -135,23 +149,35 @@ public class TextualUI extends View{
                         System.out.println("Is not your turn");
                         break;
                     }
-                    String indexes = s.substring(s.indexOf("[")+1 , s.indexOf("]"));
-                    int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]")+2)));
-                    String[] listOfStringIndex = indexes.split(",");
-                    int[] listOfIndex = new int[listOfStringIndex.length];
-                    for(int i=0; i<listOfIndex.length; i++){
-                        listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
-                    }
                     try {
-                        if(!client.selectedOrder(column, listOfIndex)) {
-                            System.out.println("Invalid selected tiles");
+                        String indexes = s.substring(s.indexOf("[") + 1, s.indexOf("]"));
+                        int column = Integer.parseInt(String.valueOf(s.charAt(s.indexOf("]") + 2)));
+
+                        String[] listOfStringIndex = indexes.split(",");
+                        int[] listOfIndex = new int[listOfStringIndex.length];
+                        for (int i = 0; i < listOfIndex.length; i++) {
+                            listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
+                        }
+                        try {
+                            if (!client.selectedOrder(column, listOfIndex)) {
+                                System.out.println("Invalid selected tiles");
+                                break;
+                            }
+                        } catch (InsufficientResourcesException e) {
+                            System.out.println("Insufficient spaces in the selected column.");
+                            //throw new RuntimeException(e);
+                            break;
+                        }catch (ArrayIndexOutOfBoundsException e){
+                            System.out.println("Error in the values.");
                             break;
                         }
-                    } catch (Exception e) {
-                        throw new RuntimeException(e);
+                        client.endTurn();
+                        client.setState(ClientState.READY);
+                    }catch (NumberFormatException e){
+                        System.out.println("Error in the format.");
+                    }catch (StringIndexOutOfBoundsException e){
+                        System.out.println("Error in the format.");
                     }
-                    client.endTurn();
-                    client.setState(ClientState.READY);
                     break;
                 case "-b":
                     showBoard();

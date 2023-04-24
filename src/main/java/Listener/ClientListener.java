@@ -5,6 +5,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import javax.naming.InsufficientResourcesException;
 import java.rmi.RemoteException;
 
 public interface ClientListener {
@@ -12,7 +13,7 @@ public interface ClientListener {
     //rendere new turn un metodo che aggiorna tutte le info sul game
     void newTurn(GameView gameView);
     void getNewSelectedTiles(GameView gameView) throws RemoteException;
-    void insertInShelf(ShelfView shelfView) throws RemoteException;
+    void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException;
     String getNickname();
     void addPoints(int points) throws RemoteException;
     void youMadeNewGoal(Token t) throws RemoteException;

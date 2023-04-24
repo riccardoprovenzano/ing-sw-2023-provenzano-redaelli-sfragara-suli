@@ -4,6 +4,7 @@ import Listener.ClientListener;
 import Model.*;
 import Model.CommonGoals.Coordinate;
 
+import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -98,11 +99,11 @@ public class Match implements Serializable {
         return numberOfPlayers != 0;
     }
 
-    public void pickTiles(Coordinate coordinate, char dir, int num) throws RemoteException {
+    public void pickTiles(Coordinate coordinate, char dir, int num) throws RemoteException, InsufficientResourcesException {
          model.popBoard(coordinate, dir, num);
     }
 
-    public void insertInShelf(int column, int [] toBeInserted) throws Exception {
+    public void insertInShelf(int column, int [] toBeInserted) throws InsufficientResourcesException, RemoteException {
         Player playerTurn = model.getTurn();
         HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 

@@ -8,6 +8,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -36,7 +37,7 @@ public class RemoteView implements ClientListener, Serializable {
         controller.advanceTurn();
     }
 
-    public void pickTiles(int x, int y, char direction, int num) throws RemoteException {
+    public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
     }
@@ -46,7 +47,7 @@ public class RemoteView implements ClientListener, Serializable {
         return controller.setupPlayer(nickname, this);
     }
 
-    public void selectedOrder(int column, int[] listOfIndex) throws Exception {
+    public void selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException, RemoteException {
         controller.insertInShelf(column, listOfIndex);
     }
 
@@ -68,7 +69,7 @@ public class RemoteView implements ClientListener, Serializable {
     }
 
     @Override
-    public void insertInShelf(ShelfView shelfView) throws RemoteException {
+    public void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException {
         server.insertInShelf(shelfView, nickname);
     }
 

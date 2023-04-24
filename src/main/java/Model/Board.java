@@ -89,6 +89,7 @@ public class Board implements Serializable {
             System.err.println("You can take maximum 3 tiles and minimum 1");
             return null;
         }
+
         //checks that the position is not null or invalid
         if(coordinate == null || coordinate.getX() < 0 || coordinate.getX() >= dim || coordinate.getY() < 0 || coordinate.getY() >= dim){
             System.err.println("Invalid coordinate");

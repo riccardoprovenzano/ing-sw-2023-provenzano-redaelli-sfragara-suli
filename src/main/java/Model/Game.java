@@ -6,6 +6,7 @@ import Listener.ClientListener;
 import Model.CommonGoals.*;
 import Model.ModelView.GameView;
 
+import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.util.*;
@@ -58,7 +59,8 @@ public class Game implements Serializable {
         do{
             index2 = (int) (Math.random() * allCGoal.length);
         }while(index1 == index2);
-
+        index1 =7;
+        index2= 9;
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
 
@@ -149,7 +151,10 @@ public class Game implements Serializable {
     }
 
     //PICK TILES related methods
-    public void popBoard(Coordinate coordinate, char dir, int num) throws RemoteException {
+    public void popBoard(Coordinate coordinate, char dir, int num) throws RemoteException, InsufficientResourcesException {
+        if(num> turn.getPlayerShelf().getAvailableSpaces()){
+            throw new InsufficientResourcesException();
+        }
         this.selectedTile = this.gameBoard.pop(coordinate,dir,num );
         notifySingleListeners();
     }

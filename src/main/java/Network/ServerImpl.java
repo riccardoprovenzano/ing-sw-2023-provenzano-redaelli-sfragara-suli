@@ -6,6 +6,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -71,7 +72,7 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException {
+    public void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException, InsufficientResourcesException {
         getCurrentRemoteView(client).pickTiles(x,y,direction,num);
     }
 
@@ -94,13 +95,13 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException {
-        try {
+    public void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException, InsufficientResourcesException {
+        //try {
             getCurrentRemoteView(client).selectedOrder(column,listOfIndex);
-        } catch (Exception e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+        //} catch (Exception e) {
+        //    e.printStackTrace();
+        //    throw new RuntimeException(e);
+        //}
     }
 
     @Override
