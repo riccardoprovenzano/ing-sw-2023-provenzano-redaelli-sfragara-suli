@@ -20,6 +20,14 @@ public class Shelf implements Serializable {
     public Shelf() {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
+
+        for(int i=0; i<ROWS; i++){
+            for(int j=0; j<COLUMNS-1; j++)
+            {
+                grill[i][j] = new Tile(TileType.TOY, null);
+            }
+        }
+
     }
 
     //returns the row index of the first empty space, if it's full return -1
@@ -134,7 +142,7 @@ public class Shelf implements Serializable {
     //returns true if the shelf is full
     public boolean isFull() {
         int i, j;
-        for (i = ROWS - 1; i > 0; i--) {
+        for (i = ROWS - 1; i >= 0; i--) {
             for (j = 0; j < COLUMNS; j++) {
                 if (this.getTile(i, j) == null)
                     return false;

@@ -167,6 +167,7 @@ public class Game implements Serializable {
                 this.winner=player;
             }
         }
+        System.out.println("The winner is... "+winner.getNickname());
     }
     public Player getWinner(){
         return this.winner;

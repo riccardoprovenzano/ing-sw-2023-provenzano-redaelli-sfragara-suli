@@ -4,8 +4,8 @@ import Model.*;
 import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
-import org.example.View.TextualUI;
-import org.example.View.View;
+import View.TextualUI;
+import View.View;
 
 
 import java.io.IOException;
@@ -27,6 +27,8 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     private Personal pGoal;
     private int selectedTilesLength;
     private int points;
+    private ShelfView shelfView;
+
     public ClientController() throws RemoteException {
         turnState = ClientState.READY;
         this.points = 0;
@@ -47,17 +49,18 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         return this.turnState;
     }
 
-    public void sendJoinRequest() throws RemoteException {
-        Registry registry = LocateRegistry.getRegistry();
-        try {
-            this.server = (Server) registry.lookup("server");
+    public boolean sendJoinRequest() throws RemoteException, NotBoundException {
+        Registry registry = LocateRegistry.getRegistry("localhost",1099);
+        this.server = (Server) registry.lookup("server");
+        if(server.isGameCreated() || !server.isLocked()){
             server.registerClient(this);
-        } catch (NotBoundException e) {
-            throw new RuntimeException(e);
+            return true;
         }
+        return false;
     }
     @Override
     public void receivePoints(int points){
+        this.points = points;
         view.showPoints(points);
     }
     public void removeTiles(BoardView boardView){
@@ -70,6 +73,7 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     }
 
     public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException{
+        this.shelfView = shelfView;
         view.showShelf(shelfView);
     }
 
@@ -175,6 +179,20 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     public ArrayList<Token> getGoalsDone(){
         return achievement;
     }
+
+    public ShelfView getShelf() {
+        return this.shelfView;
+    }
 }
 
 
+//sistemare "eccezioni" pop board
+//mettere colori su personal goal
+//sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne)
+//controllare che non posso inserire nella shelf più elementi di quelli che posso
+//controllare se inserisco indici fuori dal bound
+//da mandare agli altri giocatori sia il nome di chi ha completato l'obiettivo e anche il nuovo punteggio del common goal
+//è corretto che il personal goal venga notificato e aggiornato solo alla fine?
+//non finisce la partita
+//non far collegare più client del dovuto
+//sistemare conteggio finale punti

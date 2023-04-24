@@ -82,7 +82,6 @@ public class Board implements Serializable {
                     spaces[i][j] = bag.pickTile();
             }
         }
-        notifyListeners();
     }
 
     public Tile[] pop(Coordinate coordinate, char direction, int num) throws RemoteException {

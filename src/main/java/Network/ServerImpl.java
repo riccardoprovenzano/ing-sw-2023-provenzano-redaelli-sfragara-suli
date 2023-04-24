@@ -18,6 +18,8 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     List<RemoteView> remoteViews;
     List<Client> clients;
     Match controller;
+    //da sistemare il synchronized
+    private boolean createGameLock;
     public ServerImpl(Match controller) throws RemoteException {
         super();
         this.controller = controller;
@@ -154,6 +156,20 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
 
     public void sendShared(String[] shareds, String nickname) throws RemoteException {
         getClientByNickname(nickname).receiveSharedGoals(shareds);
+    }
+
+    @Override
+    public boolean isGameCreated() throws RemoteException {
+        return controller.isGameCreated();
+    }
+
+    @Override
+    public synchronized boolean isLocked() throws RemoteException {
+        if(!createGameLock){
+            createGameLock = true;
+            return false;
+        }
+        return createGameLock;
     }
 
 }

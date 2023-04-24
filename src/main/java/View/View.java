@@ -1,4 +1,4 @@
-package org.example.View;
+package View;
 
 import Model.*;
 import Model.ModelView.BoardView;

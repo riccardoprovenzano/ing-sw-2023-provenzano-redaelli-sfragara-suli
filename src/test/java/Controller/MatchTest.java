@@ -25,8 +25,8 @@ class MatchTest {
     @Test
     void setupMatch() throws Exception {
         controller.setupMatch(2);
-        controller.setupPlayer("Pippo");
-        controller.setupPlayer("Paperino");
+        //controller.setupPlayer("Pippo");
+        //controller.setupPlayer("Paperino");
         controller.pickTiles(new Coordinate(5,1),'E',2);
 
         Assertions.assertEquals("Pippo", model.getPlayers().get(0).getNickname());

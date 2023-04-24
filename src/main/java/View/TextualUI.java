@@ -1,4 +1,4 @@
-package org.example.View;
+package View;
 
 import Model.*;
 import Model.ModelView.BoardView;
@@ -8,6 +8,7 @@ import Network.ClientController;
 import Network.ClientState;
 
 import java.io.IOException;
+import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -52,6 +53,7 @@ public class TextualUI extends View{
         System.out.println("-g: Show personal goal");
         System.out.println("-m: Show current points");
         System.out.println("-n: Show common goals done");
+        System.out.println("-s: Show shelf");
         System.out.println("-h: Show list of commands");
     }
 
@@ -61,13 +63,27 @@ public class TextualUI extends View{
     }
 
     public void run() throws RemoteException {
+        boolean connected = false;
+        boolean isServerReady = true;
         InitialMenu();
         String s;
         do{
-            s = in.nextLine();
-        }while(!s.equals("-j"));
-        //da controllare se il server l'ha trovato
-        client.sendJoinRequest();
+            do{
+                s = in.nextLine();
+            }while(!s.equals("-j"));
+            try{
+                connected = client.sendJoinRequest();
+            }
+            catch (NotBoundException e){
+                System.err.println("Server not found");
+                isServerReady = false;
+            }
+
+            if(!connected && isServerReady)
+                System.out.println("Waiting for creation of the game...\n" +
+                        "Retry later.");
+        }while(!connected);
+
 
         System.out.println("Insert nickname: ");
         s = in.nextLine();
@@ -155,6 +171,9 @@ public class TextualUI extends View{
                 case "-n":
                     showGoalsDone();
                     break;
+                case "-s":
+                    showShelf(client.getShelf());
+                    break;
                 default:
                     System.out.println("Command not found");
             }
@@ -187,17 +206,18 @@ public class TextualUI extends View{
     }
 
     private void showBoard(){
+        String leftAlignFormat = "%-20s";
         if(client.getBoard() == null)
             return;
         Tile[][] spaces = client.getBoard().getMatrix();
         for(int i=0; i<9; i++){
             for(int j=0; j<9; j++){
                 if(spaces[i][j]!= null && spaces[i][j].isSettable())
-                    System.out.print(getCodeColoredTile(spaces[i][j].getColor()) + i+","+j+" "+spaces[i][j].getType()+ ANSI_RESET +"\t");
+                    System.out.format(leftAlignFormat, getCodeColoredTile(spaces[i][j].getColor()) + i+","+j+" "+spaces[i][j].getType()+ ANSI_RESET);
                 else
-                    System.out.print("         \t");
+                    System.out.format("%-10s ","");
             }
-            System.out.println("");
+            System.out.printf("\n");
         }
     }
 
@@ -211,6 +231,10 @@ public class TextualUI extends View{
 
     @Override
     public void showShelf(ShelfView shelfView) {
+        if(shelfView == null){
+            System.out.println("Shelf not received");
+            return;
+        }
         for(int i = 0; i < 6; i++){
             for(int j = 0; j < 5; j++){
                 if(shelfView.getGrill()[i][j] != null)

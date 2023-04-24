@@ -16,16 +16,17 @@ public class Match implements Serializable {
     //attributes
     public final Game model;
     private int numberOfPlayers;
-
     private ArrayList<ClientListener> waitingListeners;
+
+    private boolean someoneHasFinished;
 
 
     //constructor
     public Match(Game model) {
-
         this.model = model;
         this.waitingListeners = new ArrayList<>();
-
+        this.numberOfPlayers = 0;
+        this.someoneHasFinished = false;
     }
 
     //methods
@@ -93,6 +94,10 @@ public class Match implements Serializable {
         this.numberOfPlayers = numberOfPlayers;
     }
 
+    public boolean isGameCreated(){
+        return numberOfPlayers != 0;
+    }
+
     public void pickTiles(Coordinate coordinate, char dir, int num) throws RemoteException {
          model.popBoard(coordinate, dir, num);
     }
@@ -108,13 +113,12 @@ public class Match implements Serializable {
             checkSharedGoal(value);
         }
 
-        if(playerTurn.getPlayerShelf().isFull() && model.lastRound()){ //winner found
+        if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
             model.getTurn().addPoints(1);
             model.setLastRound();
+            someoneHasFinished = true;
         }
-        //if(model.lastRound() || !model.advanceTurn().isFirstPlayer()){ //next player, if there's a winner it stops at first player
-            //advanceTurn();  che if sarebbe?
-        //}
+
         if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
             for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
                 int points = player.getPersonalGoal().matchingTile(model.getTurn().getPlayerShelf());
