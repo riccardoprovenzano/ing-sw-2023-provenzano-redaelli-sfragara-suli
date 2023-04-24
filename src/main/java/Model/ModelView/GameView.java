@@ -15,9 +15,12 @@ public class GameView implements Serializable {
     public GameView(Game model) {
         this.turnNickname = model.getTurn().getNickname();
         this.tokenInGame = model.getGameToken();
-        this.selectedTiles = new Tile[model.getSelectedTile().length];
-        for (int i=0; i<model.getSelectedTile().length; i++){
-            this.selectedTiles[i]= model.getSelectedTile()[i];
+
+        if(model.getSelectedTile() != null) {
+            this.selectedTiles = new Tile[model.getSelectedTile().length];
+            for (int i = 0; i < model.getSelectedTile().length; i++) {
+                this.selectedTiles[i] = model.getSelectedTile()[i];
+            }
         }
         int i=0;
         this.sharedInformation = new String[2];

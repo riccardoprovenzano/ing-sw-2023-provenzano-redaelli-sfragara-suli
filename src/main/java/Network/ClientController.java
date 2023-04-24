@@ -18,15 +18,20 @@ import java.util.ArrayList;
 
 public class ClientController extends UnicastRemoteObject implements Client, Runnable {
     private Server server;
-    private final View view = new TextualUI(this);
+    private final View view;
     private String nickname;
-    private ArrayList<Token> achievement = new ArrayList<>();
+    private ArrayList<Token> achievement;
     private BoardView board;
     private ClientState turnState;
     private String[] sharedGoals;
     private Personal pGoal;
+    private int selectedTilesLength;
+    private int points;
     public ClientController() throws RemoteException {
         turnState = ClientState.READY;
+        this.points = 0;
+        this.achievement = new ArrayList<>();
+        this.view = new TextualUI(this);
     }
 
     @Override
@@ -60,6 +65,7 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
+        selectedTilesLength = tiles.length;
         view.showSelectedTiles(tiles);
     }
 
@@ -67,9 +73,9 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         view.showShelf(shelfView);
     }
 
-    public void setNickname(String nickname) throws IOException {
+    public boolean setNickname(String nickname) throws IOException {
         this.nickname = nickname;
-        server.setNickname(nickname);
+        return server.setNickname(nickname);
     }
 
     public boolean isMyTurn() throws RemoteException {
@@ -88,8 +94,12 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         server.endTurn(this);
     }
 
-    public void selectedOrder(int column, int[] listOfIndex) throws Exception {
-        server.selectedOrder(column, listOfIndex, this);
+    public boolean selectedOrder(int column, int[] listOfIndex) throws Exception {
+        if(selectedTilesLength == listOfIndex.length) {
+            server.selectedOrder(column, listOfIndex, this);
+            return true;
+        }
+        return false;
     }
 
     public void pickTiles(int x, int y, char direction, int num) throws RemoteException {
@@ -157,6 +167,13 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 
     public void setSharedGoals(String[] sharedGoals) {
         this.sharedGoals = sharedGoals;
+    }
+
+    public int getCurrentPoints(){
+       return points;
+    }
+    public ArrayList<Token> getGoalsDone(){
+        return achievement;
     }
 }
 

@@ -41,9 +41,9 @@ public class RemoteView implements ClientListener, Serializable {
         controller.pickTiles(c, direction, num);
     }
 
-    public void setNickname(String nickname) throws IOException {
+    public boolean setNickname(String nickname) throws IOException {
         this.nickname = nickname;
-        controller.setupPlayer(nickname, this);
+        return controller.setupPlayer(nickname, this);
     }
 
     public void selectedOrder(int column, int[] listOfIndex) throws Exception {
