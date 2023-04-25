@@ -36,8 +36,8 @@ public class LinearPatterns extends Shared {
             dim = 5;
         }
 
-        setName("Linear Patter with " + minLines+" "+ dir + " lines with maximum " + maxDiffTiles + " different types: \n");
-        setDescription(minLines +" "+ dir +" each formed by " + dim + " tiles of maximum " + maxDiffTiles + " different types.\n"
+        setName("Linear Patter with " + minLines+" "+ dir + " lines with maximum " + maxDiffTiles + " different types ");
+        setDescription(": "+minLines +" "+ dir +" each formed by " + dim + " tiles of maximum " + maxDiffTiles + " different types.\n"
                         +"One column can show the same or a different combination of another column.");
     }
 

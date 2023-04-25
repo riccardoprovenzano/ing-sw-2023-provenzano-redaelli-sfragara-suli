@@ -10,8 +10,8 @@ public class DiagonalPattern extends Shared {
 
     public DiagonalPattern() {
         super();
-        setName("Diagonal Pattern");
-        setDescription("Five tiles of the same type forming a diagonal. ");
+        setName("Diagonal Pattern ");
+        setDescription(": five tiles of the same type forming a diagonal. ");
     }
     //Pattern: cinque tessere dello stesso tipo che formano una diagonale
 

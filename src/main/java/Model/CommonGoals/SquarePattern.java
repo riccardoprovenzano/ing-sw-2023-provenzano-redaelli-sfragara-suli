@@ -14,8 +14,8 @@ public class SquarePattern extends Shared implements Serializable {
 
     public SquarePattern() {
         super();
-        setName("Square Pattern");
-        setDescription("Two groups each containing 4 tiles of the same type in a 2x2 square.\n" +
+        setName("Square Pattern ");
+        setDescription(": two groups each containing 4 tiles of the same type in a 2x2 square.\n" +
                         "The tiles of one square can be different from those of the other square");
         count = 0;
     }

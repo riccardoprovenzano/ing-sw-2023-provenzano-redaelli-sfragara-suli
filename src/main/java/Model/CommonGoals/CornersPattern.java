@@ -10,8 +10,8 @@ import java.io.Serializable;
 public class CornersPattern extends Shared {
     public CornersPattern() {
         super();
-        setName("Corners Pattern");
-        setDescription("Four tiles of the same type in the four corners of the bookshelf. ");
+        setName("Corners Pattern ");
+        setDescription(": four tiles of the same type in the four corners of the bookshelf. ");
     }
 
     @Override

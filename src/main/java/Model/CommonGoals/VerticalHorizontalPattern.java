@@ -27,12 +27,12 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         countOccurrency = 0; // variabile per il conteggio di occorrenze
         if (type.equals(PatternType.VH_2TILES)) {
             length = 2;
-            setDescription(": Six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape).\n" +
+            setDescription(": six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape).\n" +
                             "The tiles of one group can be different from those of another group.");
             setName("Six groups of two tiles ");
         } else if (type.equals(PatternType.VH_4TILES)) {
             length = 4;
-            setDescription(": Four groups each containing at least 4 tiles of the same type (not necessarily in the depicted shape).\n" +
+            setDescription(": four groups each containing at least 4 tiles of the same type (not necessarily in the depicted shape).\n" +
                             "The tiles of one group can be different from those of another group");
             setName("Four groups of four tiles ");
         }
