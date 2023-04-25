@@ -1,6 +1,7 @@
 package View;
 
 import Model.*;
+import Model.CommonGoals.Coordinate;
 import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
@@ -263,16 +264,30 @@ public class TextualUI extends View{
             System.out.println("Shelf not received");
             return;
         }
-        for(int i = 0; i < 6; i++){
-            for(int j = 0; j < 5; j++){
-                if(shelfView.getGrill()[i][j] != null)
-                    System.out.print(i+ "," + j + " "+ shelfView.getGrill()[i][j].getType()+"\t");
+        System.out.println("This is your personal Goal:\n");
+        System.out.println("_________________________________________\n" +
+        "_________________________________________");
+        //prints the pattern in a shelf
+
+        for(int i=0;i<6;i++){
+            System.out.print("|");
+            for(int j=0;j<5;j++){
+                if(shelfView.getGrill()[i][j]!=null){
+                    if(shelfView.getGrill()[i][j].getType().toString().length() == 5)
+                        System.out.print(getCodeColoredTile(shelfView.getGrill()[i][j].getColor()) +"\u001B[4m " + shelfView.getGrill()[i][j].getType()+ " \u001B[0m|");
+                    if(shelfView.getGrill()[i][j].getType().toString().length() == 4)
+                        System.out.print(getCodeColoredTile(shelfView.getGrill()[i][j].getColor()) +"\u001B[4m " + shelfView.getGrill()[i][j].getType()+ "  \u001B[0m|");
+                    if(shelfView.getGrill()[i][j].getType().toString().length() == 3)
+                        System.out.print(getCodeColoredTile(shelfView.getGrill()[i][j].getColor()) +"\u001B[4m  " + shelfView.getGrill()[i][j].getType()+ "  \u001B[0m|");
+                }
                 else
-                    System.out.print("         \t");
+                    System.out.print("\u001B[4m       \u001B[0m|");
             }
             System.out.println("");
-
         }
+        System.out.println("_________________________________________\n" +
+                        "_________________________________________");
+
     }
 
     @Override
@@ -296,7 +311,40 @@ public class TextualUI extends View{
 
     @Override
     public void showPersonalGoal() {
-        client.getPGoal().printPattern();
+        Tile[][] grill = new Tile[6][5];
+
+        System.out.println("This is your personal Goal:\n");
+        for(Coordinate coord : client.getPGoal().getPattern().keySet()){
+            grill[coord.getX()][coord.getY()] = new Tile(client.getPGoal().getPattern().get(coord),"");
+        }
+        System.out.println("_________________________________________\n" +
+                "_________________________________________");
+        //prints the pattern in a shelf
+        for(int i=0;i<6;i++){
+            System.out.print("|");
+            for(int j=0;j<5;j++){
+                if(grill[i][j]!=null){
+                    if(grill[i][j].getType().toString().length() == 5)
+                        System.out.print(getCodeColoredTile(grill[i][j].getColor()) + "\u001B[4m " + grill[i][j].getType()+ " \u001B[0m|");
+                    if(grill[i][j].getType().toString().length()== 4)
+                        System.out.print(getCodeColoredTile(grill[i][j].getColor()) +"\u001B[4m " + grill[i][j].getType()+ "  \u001B[0m|");
+                    if(grill[i][j].getType().toString().length() == 3)
+                        System.out.print(getCodeColoredTile(grill[i][j].getColor()) +"\u001B[4m  " + grill[i][j].getType()+ "  \u001B[0m|");
+                }
+                else
+                    System.out.print("\u001B[4m       \u001B[0m|");
+            }
+            System.out.print("\n");
+        }
+        System.out.println("_________________________________________\n" +
+                "_________________________________________\n");
+        //prints the point you can get
+        for(int i=0; i<client.getPGoal().getPPOINTS().length; i++) {
+            if(i!=1)
+                System.out.println("For " + i + " matching tiles with the given pattern, you get " + client.getPGoal().getPPOINTS()[i] +" points.");
+            else
+                System.out.println("For " + i + " matching tile with the given pattern, you get " + client.getPGoal().getPPOINTS()[i] +" point.");
+        }
     }
 
     public void showSharedGoals(){

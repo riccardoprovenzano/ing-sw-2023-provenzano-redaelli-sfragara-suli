@@ -203,13 +203,14 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 //controllare se inserisco indici fuori dal bound: ok pick and insert
 //-i [1,2,3][4,5] errore?
 //non finisce la partita: risolto
+//è corretto che il personal goal venga notificato e aggiornato solo alla fine? sì
+//sistemare conteggio finale punti
 
+//mettere colori su personal goal : Done ed è cazzo bellissima
+//sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne): Done ed è cazzo stupenda
 
-//mettere colori su personal goal :ALBA
-//sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne): ALBA
 
 
 //da mandare agli altri giocatori sia il nome di chi ha completato l'obiettivo e anche il nuovo punteggio del common goal
-//è corretto che il personal goal venga notificato e aggiornato solo alla fine?
-//sistemare conteggio finale punti
+//token fine partita
 //non far collegare più client del dovuto

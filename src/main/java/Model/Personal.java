@@ -48,27 +48,12 @@ public class Personal implements Serializable {
         return this.pattern;
     }
 
-    public void printPattern(){
-        String[][] pGoal= new String[6][5];
-
-        System.out.println("This is your personal Goal:\n");
-         for(Coordinate coord : this.pattern.keySet()){
-             pGoal[coord.getX()][coord.getY()] = pattern.get(coord).toString();
-         }
-
-        for(int i=0;i<6;i++){
-            for(int j=0;j<5;j++){
-                if(pGoal[i][j]!=null)
-                    System.out.print("(" + i + "," + j +") \u001B[4m" + pGoal[i][j]+ "\u001B[0m  ");
-                else
-                    System.out.print("         ");
-            }
-            System.out.println("");
-        }
-    }
-
     public int getPoints(int counter){
         return this.PPOINTS[counter];
+    }
+
+    public int[] getPPOINTS() {
+        return PPOINTS;
     }
 
     //checks if the player matched the personal goal
@@ -85,5 +70,7 @@ public class Personal implements Serializable {
         }
         return getPoints(countMatching);
     }
+
+
 
 }

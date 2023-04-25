@@ -6,7 +6,7 @@ import static Model.TileType.CAT;
 
 public class Tile implements Serializable {
     private final TileType type;
-    private final String image; //secondo noi, non necessario
+    private final String image;
     private boolean isSettable;
     private Colors color;
 
