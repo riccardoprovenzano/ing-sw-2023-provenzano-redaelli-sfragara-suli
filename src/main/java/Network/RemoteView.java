@@ -14,11 +14,8 @@ import java.io.Serializable;
 import java.rmi.RemoteException;
 
 public class RemoteView implements ClientListener, Serializable {
-
-    BoardView board;
     String nickname;
     Match controller;
-    String turn;
     Server server;
 
     public RemoteView(Match controller){

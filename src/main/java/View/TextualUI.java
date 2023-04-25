@@ -7,6 +7,7 @@ import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 import Network.ClientController;
 import Network.ClientState;
+import Network.FullGameException;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
@@ -59,11 +60,6 @@ public class TextualUI extends View{
         System.out.println("-h: Show list of commands");
     }
 
-
-    public void pickTiles(){
-
-    }
-
     public void run() throws RemoteException {
         boolean connected = false;
         boolean isServerReady = true;
@@ -75,15 +71,19 @@ public class TextualUI extends View{
             }while(!s.equals("-j"));
             try{
                 connected = client.sendJoinRequest();
+                if(!connected && isServerReady)
+                    System.out.println("Waiting for creation of the game...\n" +
+                            "Retry later.");
             }
             catch (NotBoundException e){
                 System.err.println("Server not found");
                 isServerReady = false;
             }
+            catch (FullGameException e){
+                System.err.println(e.getMsg());
+                System.out.println("Come back for the next game");
+            }
 
-            if(!connected && isServerReady)
-                System.out.println("Waiting for creation of the game...\n" +
-                        "Retry later.");
         }while(!connected);
 
 

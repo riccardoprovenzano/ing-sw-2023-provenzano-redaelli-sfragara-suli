@@ -21,7 +21,7 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     private Server server;
     private final View view;
     private String nickname;
-    private ArrayList<Token> achievement;
+    private final ArrayList<Token> achievement;
     private BoardView board;
     private ClientState turnState;
     private String[] sharedGoals;
@@ -50,11 +50,12 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         return this.turnState;
     }
 
-    public boolean sendJoinRequest() throws RemoteException, NotBoundException {
+    public boolean sendJoinRequest() throws RemoteException, NotBoundException, FullGameException{
         Registry registry = LocateRegistry.getRegistry("localhost",1099);
         this.server = (Server) registry.lookup("server");
         if(server.isGameCreated() || !server.isLocked()){
-            server.registerClient(this);
+            if(!server.registerClient(this))
+                throw new FullGameException("The number of players is full");
             return true;
         }
         return false;

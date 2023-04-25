@@ -61,6 +61,11 @@ public class Match implements Serializable {
         return false;
     }
 
+    public int getNumberOfPlayers()
+    {
+        return numberOfPlayers;
+    }
+
     private void startGame() throws RemoteException {
         model.createGame(numberOfPlayers);
         linkListeners();

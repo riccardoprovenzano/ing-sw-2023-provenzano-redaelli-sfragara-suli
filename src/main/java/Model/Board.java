@@ -138,14 +138,6 @@ public class Board implements Serializable {
             }
         }
 
-        //if there is only one tile, checks that it has at least one near tile
-        if(num==1){
-            if(!atLeastOneSideOcc(coordinate.getX(),coordinate.getY())){
-                System.err.println("Isolated tile");
-                return null;
-            }
-        }
-
         //eliminate board's tiles
         for(int i=0; i<num; i++){
             spaces[coordinates[i].getX()][coordinates[i].getY()] = null;

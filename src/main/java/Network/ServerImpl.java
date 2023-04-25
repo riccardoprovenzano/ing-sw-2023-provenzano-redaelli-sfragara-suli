@@ -45,9 +45,13 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public void registerClient(Client client) throws RemoteException{
-        clients.add(client);
-        System.out.println("Registered "+ client);
+    public boolean registerClient(Client client) throws RemoteException{
+        if(clients.size() == 0 || clients.size() < controller.getNumberOfPlayers()){
+            clients.add(client);
+            System.out.println("Registered "+ client);
+            return true;
+        }
+        return false;
     }
 
     @Override
@@ -87,7 +91,7 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        if(outcome == true){
+        if(outcome){
             remoteViews.add(rv);
         }
         return outcome;

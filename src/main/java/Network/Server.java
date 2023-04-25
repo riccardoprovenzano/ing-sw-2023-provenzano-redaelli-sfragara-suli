@@ -11,7 +11,7 @@ import java.rmi.RemoteException;
 
 public interface Server extends Remote {
     //primi metodi servono per la configurazione della partita
-    void registerClient(Client client) throws RemoteException;
+    boolean registerClient(Client client) throws RemoteException;
     String getTurn(Client client) throws RemoteException;
 
     boolean areYouFirst(Client client) throws RemoteException;
