@@ -14,7 +14,7 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     private final int PATTERN1_TOT = 6;
     private final int PATTERN2_TOT = 4;
     private int length, countOccurrency, countMatch;
-    private final ArrayList<CoordinateSet>[] pairTrack;
+    private ArrayList<CoordinateSet>[] pairTrack;
 
 
     public VerticalHorizontalPattern(PatternType type) {
@@ -27,19 +27,26 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         countOccurrency = 0; // variabile per il conteggio di occorrenze
         if (type.equals(PatternType.VH_2TILES)) {
             length = 2;
-            setDescription("Six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape).\n" +
+            setDescription(": Six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape).\n" +
                             "The tiles of one group can be different from those of another group.");
-            setName("Six groups of two tiles");
+            setName("Six groups of two tiles ");
         } else if (type.equals(PatternType.VH_4TILES)) {
             length = 4;
-            setDescription("Four groups each containing at least 4 tiles of the same type (not necessarily in the depicted shape).\n" +
+            setDescription(": Four groups each containing at least 4 tiles of the same type (not necessarily in the depicted shape).\n" +
                             "The tiles of one group can be different from those of another group");
-            setName("Four groups of four tiles");
+            setName("Four groups of four tiles ");
         }
 
     }
 
     public boolean checkPattern(Shelf check) throws IllegalArgumentException {
+        countOccurrency =0;
+
+        pairTrack = new ArrayList[TileType.values().length];
+        for (int i = 0; i < TileType.values().length; i++) {
+            pairTrack[i] = new ArrayList<>();
+        }
+
         if (type == PatternType.VH_2TILES) { //controllo pattern con 2 tessere
             runPattern(check);
             delete();

@@ -19,6 +19,7 @@ public class EightTilesPattern extends Shared {
 
     @Override
     public boolean checkPattern(Shelf check) {
+        count =0;
         for (int i = 0; i < TileType.values().length; i++) { //ciclo su tutte le tessere
             for (int j = 0; j < check.COLUMNS; j++) { //ciclo sulle colonne
                 for (int w = 0; w < check.ROWS; w++) { //ciclo sulle righe

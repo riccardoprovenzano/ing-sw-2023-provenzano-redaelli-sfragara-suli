@@ -22,6 +22,7 @@ public class SquarePattern extends Shared implements Serializable {
 
     @Override
     public boolean checkPattern(Shelf check) {
+        count =0;
         alreadyChecked = new boolean[check.ROWS][check.COLUMNS];
         for (int i = check.ROWS - 1; i >= DIMENSION - 1; i--) {
             for (int j = 0; j < check.COLUMNS - (DIMENSION - 1); j++) {

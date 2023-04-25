@@ -204,7 +204,7 @@ public class TextualUI extends View{
                         System.out.println("Command not found");
                 }
             }catch (StringIndexOutOfBoundsException e){
-                System.out.println("Error in format.");
+                System.out.println(" ");
             }
         }
 

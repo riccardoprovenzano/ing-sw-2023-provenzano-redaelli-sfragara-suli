@@ -201,16 +201,16 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 //controllare che non posso inserire nella shelf più elementi di quelli che posso: fatto-> 1)valori sbagliati (IndexArrayOutOfBounds)
                                                                                         // 2)non c'è abbastanza spazio nella colonna selezionata
 //controllare se inserisco indici fuori dal bound: ok pick and insert
-//-i [1,2,3][4,5] errore?
+//-i [1,2,3][4,5] errore? no
 //non finisce la partita: risolto
 //è corretto che il personal goal venga notificato e aggiornato solo alla fine? sì
-//sistemare conteggio finale punti
+//sistemare conteggio finale punti: fatto -> sistemati alcuni Shared
 
 //mettere colori su personal goal : Done ed è cazzo bellissima
 //sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne): Done ed è cazzo stupenda
 
 
-
 //da mandare agli altri giocatori sia il nome di chi ha completato l'obiettivo e anche il nuovo punteggio del common goal
 //token fine partita
+
 //non far collegare più client del dovuto
