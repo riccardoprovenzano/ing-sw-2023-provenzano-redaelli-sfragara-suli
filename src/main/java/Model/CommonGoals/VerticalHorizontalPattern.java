@@ -43,6 +43,10 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         indexPairTrack = 0;
         setChecked(pairTrack);
 
+        for (int i = 0; i < pairTrack.size(); i++){
+            System.out.println(pairTrack.get(i).getX() + " "+ pairTrack.get(i).getY());
+        }
+        System.out.println("DIMENSIONE: "+ pairTrack.size());
         return pairTrack.size() >= PATTERN;
     }
 
@@ -75,45 +79,45 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         if(indexPairTrack < pairTrack.size()) {
             TileType reference = check.getTile(pairTrack.get(indexPairTrack).getX(), pairTrack.get(indexPairTrack).getY()).getType(); //reference
             for (int i = pairTrack.get(indexPairTrack).getY() + 1; i < check.COLUMNS; i++) { //iterate to the right
-                if (check.getTile(pairTrack.get(indexPairTrack).getX(),i) != null && check.getTile(pairTrack.get(indexPairTrack).getX(),i).getType().equals(reference)) { //if i found a occurrency
-                    if (!contains(pairTrack, pairTrack.get(indexPairTrack).getX(),i)) //if not already in, then i add it
-                        pairTrack.add(new Coordinate(pairTrack.get(indexPairTrack).getX(),i));
-                }else{
-                    break;
-                }
+                if (!checkAdjacentColumn(check, pairTrack, reference, i)) break;
             }
 
             for (int i = pairTrack.get(indexPairTrack).getY() - 1; i >= 0; i--) { //iterate to the left
-                if (check.getTile(pairTrack.get(indexPairTrack).getX(),i) != null && check.getTile(pairTrack.get(indexPairTrack).getX(),i).getType().equals(reference)) { //if i found a occurrency
-                    if (!contains(pairTrack, pairTrack.get(indexPairTrack).getX(),i)) //if not already in, then i add it
-                        pairTrack.add(new Coordinate(pairTrack.get(indexPairTrack).getX(),i));
-                }else{
-                    break;
-                }
+                if (!checkAdjacentColumn(check, pairTrack, reference, i)) break;
             }
 
             for (int i = pairTrack.get(indexPairTrack).getX() - 1; i >= 0; i--) { //iterate up
-                if (check.getTile(i, pairTrack.get(indexPairTrack).getY()) != null && check.getTile(i, pairTrack.get(indexPairTrack).getY()).getType().equals(reference)) { //if i found a occurrency
-                    if (!contains(pairTrack, i,pairTrack.get(indexPairTrack).getY())) //if not already in, then i add it
-                        pairTrack.add(new Coordinate(i, pairTrack.get(indexPairTrack).getY()));
-                }else{
-                    break;
-                }
+                if (!checkAdjacentRow(check, pairTrack, reference, i)) break;
             }
 
             for (int i = pairTrack.get(indexPairTrack).getX() + 1; i < check.ROWS; i++) { //iterate down
-                if (check.getTile(i, pairTrack.get(indexPairTrack).getY()) != null && check.getTile(i, pairTrack.get(indexPairTrack).getY()).getType().equals(reference)) { //if i found a occurrency
-                    if (!contains(pairTrack, i,pairTrack.get(indexPairTrack).getY())) //if not already in, then i add it
-                        pairTrack.add(new Coordinate(i, pairTrack.get(indexPairTrack).getY()));
-                }else{
-                    break;
-                }
+                if (!checkAdjacentRow(check, pairTrack, reference, i)) break;
             }
 
             indexPairTrack++;
             setPairTrack(check, pairTrack);
         }
 
+    }
+
+    private boolean checkAdjacentRow(Shelf check, ArrayList<Coordinate> pairTrack, TileType reference, int i) {
+        if (check.getTile(i, pairTrack.get(indexPairTrack).getY()) != null && check.getTile(i, pairTrack.get(indexPairTrack).getY()).getType().equals(reference)) { //if i found a occurrency
+            if (!contains(pairTrack, i,pairTrack.get(indexPairTrack).getY())) //if not already in, then i add it
+                pairTrack.add(new Coordinate(i, pairTrack.get(indexPairTrack).getY()));
+        }else{
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkAdjacentColumn(Shelf check, ArrayList<Coordinate> pairTrack, TileType reference, int i) {
+        if (check.getTile(pairTrack.get(indexPairTrack).getX(),i) != null && check.getTile(pairTrack.get(indexPairTrack).getX(),i).getType().equals(reference)) { //if i found a occurrency
+            if (!contains(pairTrack, pairTrack.get(indexPairTrack).getX(),i)) //if not already in, then i add it
+                pairTrack.add(new Coordinate(pairTrack.get(indexPairTrack).getX(),i));
+        }else{
+            return false;
+        }
+        return true;
     }
 
     private boolean contains(ArrayList<Coordinate> pairTrack, int row, int column){
