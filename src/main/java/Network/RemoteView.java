@@ -12,53 +12,60 @@ import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
+import java.rmi.server.UnicastRemoteObject;
 
-public class RemoteView implements ClientListener, Serializable {
+public class RemoteView extends UnicastRemoteObject implements ClientListener, Serializable, RemoteViewForClient {
     String nickname;
     Match controller;
+    Client client;
+    //da togliere
     Server server;
 
-    public RemoteView(Match controller){
+    public RemoteView(Match controller) throws RemoteException {
+        super();
         this.controller = controller;
+    }
+
+    public void setClient(Client client){
+        this.client = client;
     }
 
     public void setServer(Server server){
         this.server = server;
     }
-
-    public Player getTurn(){
-        return controller.getTurn();
+    @Override
+    public boolean areYouFirst() throws RemoteException{
+        return controller.areYouFirst(nickname);
     }
 
+    @Override
+    public String getTurn() throws RemoteException {
+        return controller.getTurn().getNickname();
+    }
+
+    @Override
     public void endTurn() throws RemoteException {
         controller.advanceTurn();
     }
 
+    @Override
     public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
     }
 
-    public boolean setNickname(String nickname) throws IOException {
-        this.nickname = nickname;
-        return controller.setupPlayer(nickname, this);
-    }
-
+    @Override
     public void selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException, RemoteException {
         controller.insertInShelf(column, listOfIndex);
-    }
-
-    public boolean areYouFirst(){
-        return controller.areYouFirst(nickname);
-    }
-
-    public void setupMatch(int numOfPlayers){
-        controller.setupMatch(numOfPlayers);
     }
 
     @Override
     public String getNickname(){
         return nickname;
+    }
+    public boolean setNickname(String nickname) throws IOException {
+        this.nickname = nickname;
+        return controller.setupPlayer(nickname, this);
     }
     @Override
     public void removeTiles(BoardView boardView) throws RemoteException {

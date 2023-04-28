@@ -30,11 +30,14 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     private int points;
     private ShelfView shelfView;
 
+    private RemoteViewForClient rvc;
+
     public ClientController() throws RemoteException {
         turnState = ClientState.READY;
         this.points = 0;
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
+        rvc = null;
     }
 
     @Override
@@ -81,15 +84,16 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 
     public boolean setNickname(String nickname) throws IOException {
         this.nickname = nickname;
-        return server.setNickname(nickname);
+        this.rvc = server.setNickname(nickname, this);
+        return rvc != null;
     }
 
     public boolean isMyTurn() throws RemoteException {
-        return server.getTurn(this).equals(nickname);
+        return rvc.getTurn().equals(nickname);
     }
 
     public boolean iAmFirst() throws RemoteException {
-        return server.areYouFirst(this);
+        return rvc.areYouFirst();
     }
 
     public void setupMatch(int numOfPlayers) throws RemoteException {
@@ -97,19 +101,19 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
     }
 
     public void endTurn() throws RemoteException {
-        server.endTurn(this);
+        rvc.endTurn();
     }
 
     public boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException, RemoteException {
         if(selectedTilesLength == listOfIndex.length) {
-            server.selectedOrder(column, listOfIndex, this);
+            rvc.selectedOrder(column, listOfIndex);
             return true;
         }
         return false;
     }
 
     public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
-        server.pickTiles(x,y,direction,num,this);
+        rvc.pickTiles(x,y,direction,num);
     }
 
     public void setBoard(BoardView boardView){

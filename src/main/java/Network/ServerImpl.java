@@ -12,30 +12,23 @@ import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 
 public class ServerImpl extends UnicastRemoteObject implements Server, Serializable {
     List<RemoteView> remoteViews;
     List<Client> clients;
+    HashMap<Client, RemoteView> clientRemote;
     Match controller;
-    //da sistemare il synchronized
     private boolean createGameLock;
     public ServerImpl(Match controller) throws RemoteException {
         super();
         this.controller = controller;
         remoteViews = new ArrayList<>();
         clients = new ArrayList<>();
+        clientRemote = new HashMap<>();
     }
-
-    private RemoteView getCurrentRemoteView(Client client) throws RemoteException {
-        for(RemoteView remoteView : remoteViews){
-            if(remoteView.getNickname().equals(client.getNickname()))
-                return remoteView;
-        }
-        return null;
-    }
-
     private Client getClientByNickname(String nickname) throws RemoteException {
         for(Client c : clients){
             if(c.getNickname().equals(nickname))
@@ -46,8 +39,13 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
 
     @Override
     public boolean registerClient(Client client) throws RemoteException{
-        if(clients.size() == 0 || clients.size() < controller.getNumberOfPlayers()){
+        if(clientRemote.keySet().size() == 0 || clientRemote.keySet().size() < controller.getNumberOfPlayers()){
+            RemoteView rv = new RemoteView(controller);
+            rv.setClient(client);
+            //da togliere
+            rv.setServer(this);
             clients.add(client);
+            clientRemote.put(client, rv);
             System.out.println("Registered "+ client);
             return true;
         }
@@ -55,64 +53,22 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
     }
 
     @Override
-    public String getTurn(Client client) throws RemoteException {
-        return Objects.requireNonNull(getCurrentRemoteView(client)).getTurn().getNickname();
-    }
+    public RemoteViewForClient setNickname(String nickname, Client client) throws RemoteException {
+        if(controller.checkExistingPlayer(nickname))
+            return null;
 
-    @Override
-    public boolean areYouFirst(Client client) throws RemoteException {
-        return getCurrentRemoteView(client).areYouFirst();
-    }
-
-    @Override
-    public void setupMatch(Client client, int numOfPlayers) throws RemoteException {
-        getCurrentRemoteView(client).setupMatch(numOfPlayers);
-    }
-
-
-    @Override
-    public void endTurn(Client client) throws RemoteException {
-        getCurrentRemoteView(client).endTurn();
-    }
-
-    @Override
-    public void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException, InsufficientResourcesException {
-        getCurrentRemoteView(client).pickTiles(x,y,direction,num);
-    }
-
-    @Override
-    public boolean setNickname(String nickname) throws RemoteException {
-        boolean outcome;
-        //controllo sul nickname
-        RemoteView rv = new RemoteView(controller);
-        rv.setServer(this);
         try {
-            outcome =  rv.setNickname(nickname);
+            clientRemote.get(client).setNickname(nickname);
         } catch (IOException e) {
+            e.printStackTrace();
             throw new RuntimeException(e);
         }
-        if(outcome){
-            remoteViews.add(rv);
-        }
-        return outcome;
+        return clientRemote.get(client);
 
     }
-
-    @Override
-    public void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException, InsufficientResourcesException {
-        //try {
-            getCurrentRemoteView(client).selectedOrder(column,listOfIndex);
-        //} catch (Exception e) {
-        //    e.printStackTrace();
-        //    throw new RuntimeException(e);
-        //}
+    public void setupMatch(Client client, int numOfPlayers) throws RemoteException{
+        controller.setupMatch(numOfPlayers);
     }
-
-    @Override
-    public String getNickname(Client client) throws RemoteException {
-        return getCurrentRemoteView(client).getNickname();
-    }
-
     @Override
     public void removeTiles(BoardView boardView, String nickname) throws RemoteException {
         getClientByNickname(nickname).removeTiles(boardView);

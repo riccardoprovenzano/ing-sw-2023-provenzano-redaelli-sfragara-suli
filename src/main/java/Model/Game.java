@@ -1,6 +1,5 @@
 
 package Model;
-//observable
 
 import Listener.ClientListener;
 import Model.CommonGoals.*;
@@ -25,8 +24,7 @@ public class Game implements Serializable {
     private Token token;
 
 
-    public Game() throws RemoteException {
-        super();
+    public Game() {
         listeners = new ArrayList<>();
         gameBag = new Bag();
         players = new ArrayList<>();
@@ -155,7 +153,7 @@ public class Game implements Serializable {
         if(num> turn.getPlayerShelf().getAvailableSpaces()){
             throw new InsufficientResourcesException();
         }
-        this.selectedTile = this.gameBoard.pop(coordinate,dir,num );
+        this.selectedTile = this.gameBoard.pop(coordinate,dir,num);
         notifySingleListeners();
     }
     public Tile[] getSelectedTile(){

@@ -130,9 +130,11 @@ public class TextualUI extends View{
                             try {
                                 client.pickTiles(x, y, direction, num);
                                 client.setState(ClientState.POP);
-                            } catch (NullPointerException e) {
+                            }
+                            /*catch (NullPointerException e) {
                                 System.out.println("Error in the choice of tiles.");
-                            } catch (InsufficientResourcesException e) {
+                            } */
+                            catch (InsufficientResourcesException e) {
                                 System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
                             }
                         } catch (NumberFormatException e) {
@@ -174,8 +176,6 @@ public class TextualUI extends View{
                             client.endTurn();
                             client.setState(ClientState.READY);
                         } catch (NumberFormatException e) {
-                            System.out.println("Error in the format.");
-                        } catch (StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format.");
                         }
                         break;

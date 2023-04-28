@@ -12,21 +12,10 @@ import java.rmi.RemoteException;
 public interface Server extends Remote {
     //primi metodi servono per la configurazione della partita
     boolean registerClient(Client client) throws RemoteException;
-    String getTurn(Client client) throws RemoteException;
-
-    boolean areYouFirst(Client client) throws RemoteException;
 
     void setupMatch(Client client, int numOfPlayers) throws RemoteException;
 
-    void endTurn(Client client) throws RemoteException;
-
-    void pickTiles(int x, int y, char direction, int num, Client client) throws RemoteException, InsufficientResourcesException;
-
-    boolean setNickname(String nickname) throws RemoteException;
-
-    void selectedOrder(int column, int[] listOfIndex, Client client) throws RemoteException, InsufficientResourcesException;
-
-    String getNickname(Client client) throws RemoteException;
+    RemoteViewForClient setNickname(String nickname, Client client) throws RemoteException;
 
     void removeTiles(BoardView boardView, String nickname) throws RemoteException;
 
