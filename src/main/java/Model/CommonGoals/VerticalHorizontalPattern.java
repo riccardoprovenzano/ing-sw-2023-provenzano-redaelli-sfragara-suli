@@ -16,7 +16,6 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     private final int PATTERN2_TOT = 4;
     private final int PATTERN2_OCCURRENCY = 4;
     private int indexPairTrack;
-    private int length, countOccurrency, countMatch;
 
     private boolean[][] alreadyChecked; //array per capire quali tessere mi hanno già dato corrispondenze
 
@@ -38,16 +37,13 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
 
 
     private boolean checkSameType(Shelf check, int row, int column, int PATTERN) throws InvalidParameterException { //controllo su celle adiacenti
-        ArrayList<Coordinate> pairTrack = new ArrayList<Coordinate>();
+        ArrayList<Coordinate> pairTrack = new ArrayList<>();
         pairTrack.add(new Coordinate(row, column));
         setPairTrack(check, pairTrack);
         indexPairTrack = 0;
         setChecked(pairTrack);
 
-        if(pairTrack.size() >= PATTERN){
-            return true;
-        }
-        return false;
+        return pairTrack.size() >= PATTERN;
     }
 
     private boolean runPattern(Shelf check, int PATTERN_TOT, int PATTERN_OCCURRENCY) { //pattern parametrico, in funzione di quale dei due Goal si vuole usare
