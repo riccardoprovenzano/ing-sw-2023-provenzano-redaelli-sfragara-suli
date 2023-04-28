@@ -42,11 +42,7 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         setPairTrack(check, pairTrack);
         indexPairTrack = 0;
         setChecked(pairTrack);
-
-        for (int i = 0; i < pairTrack.size(); i++){
-            System.out.println(pairTrack.get(i).getX() + " "+ pairTrack.get(i).getY());
-        }
-        System.out.println("DIMENSIONE: "+ pairTrack.size());
+v
         return pairTrack.size() >= PATTERN;
     }
 
