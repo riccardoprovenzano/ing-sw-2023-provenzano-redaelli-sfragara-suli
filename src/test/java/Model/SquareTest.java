@@ -1,11 +1,11 @@
 package Model;
 
+import Model.CommonGoals.SquarePattern;
 import org.junit.*;
 
 import static org.junit.Assert.*;
 
 public class SquareTest {
-    /*
     Shelf s;
     Shelf s1;
     SquarePattern sp;
@@ -34,10 +34,10 @@ public class SquareTest {
 
         Tile[] column3 = new Tile[6];
         column3[0] = new Tile(TileType.TOY, "");
-        column3[1] = new Tile(TileType.BOOK, "");
+        column3[1] = new Tile(TileType.PLANT, "");
         column3[2] = new Tile(TileType.TOY, "");
         column3[3] = new Tile(TileType.TOY, "");
-        column3[4] = new Tile(TileType.TOY, "");
+        column3[4] = new Tile(TileType.BOOK, "");
         column3[5] = new Tile(TileType.BOOK, "");
 
         Tile[] column4 = new Tile[6];
@@ -49,8 +49,8 @@ public class SquareTest {
         Tile[] column5 = new Tile[6];
         column5[0] = new Tile(TileType.BOOK, "");
         column5[1] = new Tile(TileType.BOOK, "");
-        column5[2] = new Tile(TileType.TOY, "");
-        column5[3] = new Tile(TileType.TOY, "");
+        column5[2] = new Tile(TileType.PLANT, "");
+        column5[3] = new Tile(TileType.BOOK, "");
         column5[4] = new Tile(TileType.TOY, "");
         column5[5] = new Tile(TileType.BOOK, "");
 
@@ -74,26 +74,27 @@ public class SquareTest {
         column12[4] = new Tile(TileType.BOOK, "");
 
         Tile[] column13 = new Tile[6];
-        column13[0] = new Tile(TileType.TOY, "");
+        column13[0] = new Tile(TileType.BOOK, "");
         column13[1] = new Tile(TileType.BOOK, "");
         column13[2] = new Tile(TileType.TOY, "");
-        column13[3] = new Tile(TileType.TOY, "");
-        column13[4] = new Tile(TileType.TOY, "");
+        column13[3] = new Tile(TileType.BOOK, "");
+        column13[4] = new Tile(TileType.BOOK, "");
         column13[5] = new Tile(TileType.BOOK, "");
 
         Tile[] column14 = new Tile[6];
-        column14[0] = new Tile(TileType.PLANT, "");
-        column14[1] = new Tile(TileType.BOOK, "");
-        column14[2] = new Tile(TileType.TOY, "");
+        column14[0] = new Tile(TileType.TOY, "");
+        column14[1] = new Tile(TileType.TOY, "");
+        column14[2] = new Tile(TileType.BOOK, "");
+        column14[3] = new Tile(TileType.TOY, "");
         column14[4] = new Tile(TileType.TOY, "");
 
         Tile[] column15 = new Tile[6];
-        column15[0] = new Tile(TileType.BOOK, "");
-        column15[1] = new Tile(TileType.BOOK, "");
-        column15[2] = new Tile(TileType.TOY, "");
+        column15[0] = new Tile(TileType.TOY, "");
+        column15[1] = new Tile(TileType.TOY, "");
+        column15[2] = new Tile(TileType.BOOK, "");
         column15[3] = new Tile(TileType.TOY, "");
         column15[4] = new Tile(TileType.TOY, "");
-        column15[5] = new Tile(TileType.BOOK, "");
+        column15[5] = new Tile(TileType.TOY, "");
 
 
         s1.insert(0, new int[]{1,2,3},column11);
@@ -112,6 +113,5 @@ public class SquareTest {
     }
 
 
-     */
 }
 

@@ -30,8 +30,6 @@ public class SquarePattern extends Shared implements Serializable {
                     if (checkSameType(check, i, j)) { //controllo che la tessera si uguale a quella adiacente (sopra) ad essa, e che non siano già state usate
                         count++; //aumento il numero di occorrenze
                         if (count == TOT_CHECK) {
-                            count = 0;//reset variabili
-                            resetAlreadyChecked(check.COLUMNS, check.ROWS);
                             return true;
                         }
                         setChecked(i, j);
@@ -57,7 +55,8 @@ public class SquarePattern extends Shared implements Serializable {
                 }
             }
         }
-        return true;
+
+        return checkAdiacentTiles(check,row, column, reference);
     }
 
     private void setChecked(int row, int column) { //setto le celle come già usate
@@ -68,11 +67,32 @@ public class SquarePattern extends Shared implements Serializable {
         }
     }
 
-    private void resetAlreadyChecked(int COLUMNS, int ROWS) { //reinizializza la matrice a false
-        for (int i = 0; i < COLUMNS; i++) {
-            for (int j = 0; j < ROWS; j++) {
-                alreadyChecked[j][i] = false;
+
+    private boolean checkAdiacentTiles(Shelf check, int row, int column, TileType reference){
+        if(column > 0) {
+            for (int i = 0; i < DIMENSION; i++) {
+                if (check.getTile(row - i, column  - 1) != null && check.getTile(row - i, column - 1).getType().equals(reference))
+                    return false;
             }
         }
+        if(row < check.ROWS - 1){
+            for (int i = 0; i < DIMENSION; i++) {
+                if (check.getTile(row + 1, column + i) != null && check.getTile(row + 1, column + i).getType().equals(reference))
+                    return false;
+            }
+        }
+        if(row > 0){
+            for (int i = 0; i < DIMENSION; i++) {
+                if (check.getTile(row - DIMENSION, column +i) != null && check.getTile(row - DIMENSION, column + i).getType().equals(reference))
+                    return false;
+            }
+        }
+        if(column + DIMENSION< check.COLUMNS-1){
+            for (int i = 0; i < DIMENSION; i++) {
+                if (check.getTile(row - i, column + DIMENSION) != null && check.getTile(row - i, column + DIMENSION).getType().equals(reference))
+                    return false;
+            }
+        }
+        return true;
     }
 }
