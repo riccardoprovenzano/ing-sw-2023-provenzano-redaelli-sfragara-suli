@@ -14,7 +14,7 @@ public abstract class View {
         System.out.println("a");
     }
 
-    public abstract void removeTiles(BoardView boardView);
+    public abstract void showReceivedBoard(BoardView boardView);
 
     public abstract void showSelectedTiles(Tile[] tiles);
 
@@ -31,10 +31,6 @@ public abstract class View {
     }
     public void showSharedGoals(){
     }
-
-    public void youAreTheWinner(String winner) {
-    }
-
-    public void theWinnerIs(String winner) {
+    public void theWinnerIs(String winner){
     }
 }

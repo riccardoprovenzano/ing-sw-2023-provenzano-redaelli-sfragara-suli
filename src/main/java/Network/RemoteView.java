@@ -18,8 +18,6 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     String nickname;
     Match controller;
     Client client;
-    //da togliere
-    Server server;
 
     public RemoteView(Match controller) throws RemoteException {
         super();
@@ -28,10 +26,6 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
 
     public void setClient(Client client){
         this.client = client;
-    }
-
-    public void setServer(Server server){
-        this.server = server;
     }
     @Override
     public boolean areYouFirst() throws RemoteException{
@@ -69,54 +63,49 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     }
     @Override
     public void removeTiles(BoardView boardView) throws RemoteException {
-        server.removeTiles(boardView, nickname);
+        client.receiveBoard(boardView);
     }
 
     @Override
     public void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException {
-        server.insertInShelf(shelfView, nickname);
+        client.receiveUpdatedShelf(shelfView);
     }
 
     @Override
     public void addPoints(int points) throws RemoteException {
-        server.addPoints(points, nickname);
+        client.receivePoints(points);
     }
 
     @Override
-    public void newTurn(GameView gameView){
-        try {
-            server.newTurn(gameView, nickname);
-        } catch (RemoteException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+    public void newTurn(GameView gameView) throws RemoteException{
+        client.receiveCurrentTurn(gameView);
     }
     @Override
     public void getNewSelectedTiles(GameView gameView) throws RemoteException {
-        server.getNewSelectedTiles(gameView,nickname);
+        client.receiveSelectedTiles(gameView.getSelectedTiles());
     }
 
+    @Override
     public void youMadeNewGoal(Token t) throws RemoteException {
-        server.youMadeNewGoal(t, nickname);
+        client.addToken(t);
     }
+    @Override
     public void theyMadeNewGoal(Token t) throws RemoteException {
-        server.theyMadeNewGoal(t, nickname);
+        client.lostToken(t);
     }
 
     @Override
     public void sendPersonalGoal(Personal pGoal) throws RemoteException {
-        server.sendPersonalGoal(pGoal, nickname);
+        client.receivePersonalGoal(pGoal);
     }
 
+    @Override
     public void sendShared(String[] shareds) throws RemoteException {
-        server.sendShared(shareds, nickname);
+        client.receiveSharedGoals(shareds);
     }
-
+    @Override
     public void theWinnerIs(String winner) throws RemoteException {
-        server.theWinnerIs(winner, nickname);
+        client.theWinnerIs(winner);
     }
 
-    public void youAreTheWinner(String winner) throws RemoteException {
-        server.youAreTheWinner(winner,nickname);
-    }
 }

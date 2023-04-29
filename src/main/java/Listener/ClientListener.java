@@ -11,7 +11,7 @@ import java.rmi.RemoteException;
 public interface ClientListener {
     void removeTiles(BoardView boardView) throws RemoteException;
     //rendere new turn un metodo che aggiorna tutte le info sul game
-    void newTurn(GameView gameView);
+    void newTurn(GameView gameView) throws RemoteException;
     void getNewSelectedTiles(GameView gameView) throws RemoteException;
     void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException;
     String getNickname();
@@ -20,8 +20,6 @@ public interface ClientListener {
     void theyMadeNewGoal(Token t) throws RemoteException;
     void sendPersonalGoal(Personal pGoal) throws RemoteException;
     void sendShared(String[] shareds) throws RemoteException;
-
     void theWinnerIs(String nickname) throws RemoteException;
 
-    void youAreTheWinner(String nickname) throws RemoteException;
 }

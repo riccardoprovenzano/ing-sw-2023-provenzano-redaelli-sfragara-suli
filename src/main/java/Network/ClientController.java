@@ -68,8 +68,9 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         this.points = points;
         view.showPoints(points);
     }
-    public void removeTiles(BoardView boardView){
-        view.removeTiles(boardView);
+    public void receiveBoard(BoardView boardView){
+        this.board = boardView;
+        view.showReceivedBoard(boardView);
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -88,8 +89,8 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         return rvc != null;
     }
 
-    public boolean isMyTurn() throws RemoteException {
-        return rvc.getTurn().equals(nickname);
+    public boolean isNotMyTurn() throws RemoteException {
+        return !rvc.getTurn().equals(nickname);
     }
 
     public boolean iAmFirst() throws RemoteException {
@@ -114,10 +115,6 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
 
     public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
         rvc.pickTiles(x,y,direction,num);
-    }
-
-    public void setBoard(BoardView boardView){
-        this.board = boardView;
     }
 
     @Override
@@ -190,9 +187,6 @@ public class ClientController extends UnicastRemoteObject implements Client, Run
         return this.shelfView;
     }
 
-    public void youAreTheWinner(String winner){
-        view.youAreTheWinner(winner);
-    }
     public void theWinnerIs(String winner){
         view.theWinnerIs(winner);
     }

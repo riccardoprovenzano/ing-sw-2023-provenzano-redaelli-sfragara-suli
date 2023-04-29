@@ -34,14 +34,16 @@ public class TextualUI extends View{
         in = new Scanner(System.in);
     }
     public void InitialMenu(){
-        System.out.println(" __  __          _____  _            _   __  _       \n" +
-                "|  \\/  |        / ____|| |          | | / _|(_)      \n" +
-                "| \\  / | _   _ | (___  | |__    ___ | || |_  _   ___ \n" +
-                "| |\\/| || | | | \\___ \\ | '_ \\  / _ \\| ||  _|| | / _ \\\n" +
-                "| |  | || |_| | ____) || | | ||  __/| || |  | ||  __/\n" +
-                "|_|  |_| \\__, ||_____/ |_| |_| \\___||_||_|  |_| \\___|\n" +
-                "          __/ |                                      \n" +
-                "         |___/                                       \n");
+        System.out.println("""
+                 __  __          _____  _            _   __  _      \s
+                |  \\/  |        / ____|| |          | | / _|(_)     \s
+                | \\  / | _   _ | (___  | |__    ___ | || |_  _   ___\s
+                | |\\/| || | | | \\___ \\ | '_ \\  / _ \\| ||  _|| | / _ \\
+                | |  | || |_| | ____) || | | ||  __/| || |  | ||  __/
+                |_|  |_| \\__, ||_____/ |_| |_| \\___||_||_|  |_| \\___|
+                          __/ |                                     \s
+                         |___/                                      \s
+                """);
         System.out.println("_______________________________________________________________________");
         System.out.println("List of Commands: ");
         System.out.println("-j: join or create game ");
@@ -113,15 +115,14 @@ public class TextualUI extends View{
             s = in.nextLine();
             try {
                 switch (s.substring(0, 2)) {
-                    case "-p":
+                    case "-p" -> {
                         if (!client.getState().equals(ClientState.READY)) {
                             printUnavailableService();
                             break;
-                        } else if (!client.isMyTurn()) {
+                        } else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn");
                             break;
                         }
-
                         try {
                             int x = Integer.parseInt(String.valueOf(s.charAt(4)));
                             int y = Integer.parseInt(String.valueOf(s.charAt(6)));
@@ -131,10 +132,9 @@ public class TextualUI extends View{
                                 client.pickTiles(x, y, direction, num);
                                 client.setState(ClientState.POP);
                             }
-                            /*catch (NullPointerException e) {
+                            catch (NullPointerException e) {
                                 System.out.println("Error in the choice of tiles.");
-                            } */
-                            catch (InsufficientResourcesException e) {
+                            }  catch (InsufficientResourcesException e) {
                                 System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
                             }
                         } catch (NumberFormatException e) {
@@ -142,12 +142,12 @@ public class TextualUI extends View{
                         } catch (StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format.");
                         }
-                        break;
-                    case "-i":
+                    }
+                    case "-i" -> {
                         if (!client.getState().equals(ClientState.POP)) {
                             printUnavailableService();
                             break;
-                        } else if (!client.isMyTurn()) {
+                        } else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn");
                             break;
                         }
@@ -178,30 +178,15 @@ public class TextualUI extends View{
                         } catch (NumberFormatException e) {
                             System.out.println("Error in the format.");
                         }
-                        break;
-                    case "-b":
-                        showBoard();
-                        break;
-                    case "-c":
-                        showSharedGoals();
-                        break;
-                    case "-g":
-                        showPersonalGoal();
-                        break;
-                    case "-h":
-                        GameMenu();
-                        break;
-                    case "-m":
-                        showCurrentPoints();
-                        break;
-                    case "-n":
-                        showGoalsDone();
-                        break;
-                    case "-s":
-                        showShelf(client.getShelf());
-                        break;
-                    default:
-                        System.out.println("Command not found");
+                    }
+                    case "-b" -> showBoard();
+                    case "-c" -> showSharedGoals();
+                    case "-g" -> showPersonalGoal();
+                    case "-h" -> GameMenu();
+                    case "-m" -> showCurrentPoints();
+                    case "-n" -> showGoalsDone();
+                    case "-s" -> showShelf(client.getShelf());
+                    default -> System.out.println("Command not found");
                 }
             }catch (StringIndexOutOfBoundsException e){
                 System.out.println(" ");
@@ -229,8 +214,7 @@ public class TextualUI extends View{
     }
 
     @Override
-    public void removeTiles(BoardView boardView) {
-        client.setBoard(boardView);
+    public void showReceivedBoard(BoardView boardView) {
         showBoard();
     }
 
@@ -336,8 +320,10 @@ public class TextualUI extends View{
             }
             System.out.print("\n");
         }
-        System.out.println("_________________________________________\n" +
-                "_________________________________________\n");
+        System.out.println("""
+                _________________________________________
+                _________________________________________
+                """);
         //prints the point you can get
         for(int i=0; i<client.getPGoal().getPPOINTS().length; i++) {
             if(i!=1)
@@ -372,11 +358,16 @@ public class TextualUI extends View{
 
     }
 
-    public void youAreTheWinner(String winner){
-        System.out.println("You are the winner!");
-    }
     public void theWinnerIs(String winner){
-        System.out.println("The winner is " + winner +"!");
+        try {
+            if(winner.equals(client.getNickname()))
+                System.out.println("You are the winner!");
+            else
+                System.out.println("The winner is "+winner);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
     }
 }
 //controllare che posso fare una sola pop per turno

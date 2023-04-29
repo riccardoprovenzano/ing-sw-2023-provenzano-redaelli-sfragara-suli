@@ -17,7 +17,7 @@ public class Match implements Serializable {
     //attributes
     public final Game model;
     private int numberOfPlayers;
-    private ArrayList<ClientListener> waitingListeners;
+    private final ArrayList<ClientListener> waitingListeners;
 
     private boolean someoneHasFinished;
 
@@ -76,9 +76,7 @@ public class Match implements Serializable {
     }
 
     public boolean areYouFirst(String nickname){
-        if(model.getPlayers().get(0).getNickname().equals(nickname))
-            return true;
-        return false;
+        return model.getPlayers().get(0).getNickname().equals(nickname);
     }
 
     public void linkListeners(){
@@ -86,10 +84,10 @@ public class Match implements Serializable {
         for(ClientListener listener : waitingListeners){
             model.getGameBoard().addListener(listener);
             model.addListener(listener);
-            for(int i=0; i<players.size(); i++){
-                if(listener.getNickname().equals(players.get(i).getNickname())) {
-                    players.get(i).getPlayerShelf().addListener(listener);
-                    players.get(i).addListener(listener);
+            for (Player player : players) {
+                if (listener.getNickname().equals(player.getNickname())) {
+                    player.getPlayerShelf().addListener(listener);
+                    player.addListener(listener);
                 }
 
             }

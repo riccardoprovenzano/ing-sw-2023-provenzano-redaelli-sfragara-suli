@@ -125,9 +125,7 @@ public class Game implements Serializable {
     public ArrayList<Player> getPlayersShared(Shared s){
         return this.playersShared.get(s);
     }
-    public HashMap<Shared, ArrayList<Player>> getPlayersShared() {
-        return this.playersShared;
-    }
+
     public void addPlayersShared(Player player, Shared s) throws RemoteException {
         this.playersShared.get(s).add(player);
         Token t = s.getToken();
@@ -163,7 +161,7 @@ public class Game implements Serializable {
 
 
     //WINNER related methods
-    public void winner() throws RemoteException {
+    public void winner() {
         this.winner = players.get(0);
         for(Player player: players){
             if(player.getPoints()>=winner.getPoints()){
@@ -171,9 +169,6 @@ public class Game implements Serializable {
             }
         }
         System.out.println("The winner is... "+winner.getNickname());
-    }
-    public Player getWinner(){
-        return this.winner;
     }
 
 
@@ -241,11 +236,7 @@ public class Game implements Serializable {
 
     public void notifyEndGame() throws RemoteException {
         for(ClientListener listener : listeners) {
-            if (listener.getNickname().equals(winner.getNickname())) {
-                listener.youAreTheWinner(getTurn().getNickname());
-            }else{
-                listener.theWinnerIs(getTurn().getNickname());
-            }
+            listener.theWinnerIs(getTurn().getNickname());
         }
     }
 }
