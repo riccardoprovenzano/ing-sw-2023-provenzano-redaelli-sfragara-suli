@@ -40,44 +40,18 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
 
     @Override
     public void endTurn() throws RemoteException {
-        new Thread(() -> {
-            try {
-                controller.advanceTurn();
-            } catch (RemoteException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        }).start();
+        controller.advanceTurn();
     }
 
     @Override
     public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
-        new Thread(() -> {
-            Coordinate c = new Coordinate(x,y);
-                    try {
-                        controller.pickTiles(c, direction, num);
-                    } catch (RemoteException e) {
-                        e.printStackTrace();
-                        throw new RuntimeException(e);
-                    } catch (InsufficientResourcesException e) {
-                        throw new RuntimeException(e);
-                    }
-                }
-        ).start();
-
+        Coordinate c = new Coordinate(x,y);
+        controller.pickTiles(c, direction, num);
     }
 
     @Override
-    public void selectedOrder(int column, int[] listOfIndex) throws RemoteException {
-        new Thread(() -> {
-            try {
-                controller.insertInShelf(column, listOfIndex);
-            } catch (RemoteException | InsufficientResourcesException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
-            }
-        }
-        ).start();
+    public void selectedOrder(int column, int[] listOfIndex) throws RemoteException, InsufficientResourcesException {
+        controller.insertInShelf(column, listOfIndex);
     }
 
     @Override

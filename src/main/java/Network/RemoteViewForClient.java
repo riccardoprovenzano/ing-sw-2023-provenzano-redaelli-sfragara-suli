@@ -5,7 +5,6 @@ import java.rmi.Remote;
 import java.rmi.RemoteException;
 
 public interface RemoteViewForClient extends Remote {
-
     boolean areYouFirst() throws RemoteException;
     String getTurn() throws RemoteException;
     void endTurn() throws RemoteException;
