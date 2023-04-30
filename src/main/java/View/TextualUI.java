@@ -20,8 +20,6 @@ public class TextualUI extends View{
     ClientControllerRMI client;
     Scanner in;
     public static final String ANSI_RESET = "\u001B[0m";
-    public static final String ANSI_BLACK = "\u001B[30m";
-    public static final String ANSI_RED = "\u001B[31m";
     public static final String ANSI_GREEN = "\u001B[32m";
     public static final String ANSI_YELLOW = "\u001B[33m";
     public static final String ANSI_BLUE = "\u001B[34m";
@@ -187,10 +185,9 @@ public class TextualUI extends View{
     private void showGoalsDone() {
         ArrayList<Token> achievement = client.getGoalsDone();
         System.out.println("Your goals done are: ");
-        for(int i = 0; i < achievement.size(); i++){
-            System.out.println("- "+ achievement.get(i).getTokenType() + " : with "+achievement.get(i).getPoint() +" points");
+        for (Token token : achievement) {
+            System.out.println("- " + token.getTokenType() + " : with " + token.getPoint() + " points");
         }
-
     }
 
     private void showCurrentPoints() {
@@ -219,7 +216,7 @@ public class TextualUI extends View{
                 else
                     System.out.format("%-10s ","");
             }
-            System.out.printf("\n");
+            System.out.print("\n");
         }
     }
 
@@ -237,9 +234,9 @@ public class TextualUI extends View{
             System.out.println("Shelf not received");
             return;
         }
-        System.out.println("This is your shelf:\n");
+        System.out.println("This is your Shelf:\n");
         System.out.println("_________________________________________\n" +
-        "_________________________________________");
+                "_________________________________________");
         //prints the pattern in a shelf
 
         for(int i=0;i<6;i++){
@@ -256,11 +253,19 @@ public class TextualUI extends View{
                 else
                     System.out.print("\u001B[4m       \u001B[0m|");
             }
-            System.out.println("");
+            System.out.println();
         }
         System.out.println("_________________________________________\n" +
-                        "_________________________________________");
+                "_________________________________________\n");
 
+        for(Token t : shelfView.getSharedTokens()){
+            System.out.print("      \u001b[30;41m " + t.getPoint() +" \u001b[0;0m");
+        }
+
+        if(shelfView.getEndPoint() != null) {
+            System.out.print("      \u001b[30;45m " +shelfView.getEndPoint().getPoint()+" \u001b[0;0m\n");
+            System.out.println("Congratulation, you got 1 bonus point for first finishing the shelf!\n");
+        }
     }
 
     @Override
@@ -273,8 +278,8 @@ public class TextualUI extends View{
 
 
     public void showAllTokens(ArrayList<Token> tokens){
-        for(int i = 0; i < tokens.size(); i++){
-            System.out.println("Achieved: "+ tokens.get(i).getTokenType() + " - "+tokens.get(i).getPoint()+" points"); //modificare getTokenType (e gli shared) per mettergli il nome dello shared
+        for (Token token : tokens) {
+            System.out.println("Achieved: " + token.getTokenType() + " - " + token.getPoint() + " points"); //modificare getTokenType (e gli shared) per mettergli il nome dello shared
         }
     }
 
@@ -285,6 +290,7 @@ public class TextualUI extends View{
     @Override
     public void showPersonalGoal() {
         Tile[][] grill = new Tile[6][5];
+        int personalPoints = client.getPersonalPoints();
 
         System.out.println("This is your personal Goal:\n");
         for(Coordinate coord : client.getPGoal().getPattern().keySet()){
@@ -309,16 +315,57 @@ public class TextualUI extends View{
             }
             System.out.print("\n");
         }
-        System.out.println("""
-                _________________________________________
-                _________________________________________
-                """);
+        System.out.println("_________________________________________\n" +
+                "_________________________________________");
+
         //prints the point you can get
-        for(int i=0; i<client.getPGoal().getPPOINTS().length; i++) {
-            if(i!=1)
-                System.out.println("For " + i + " matching tiles with the given pattern, you get " + client.getPGoal().getPPOINTS()[i] +" points.");
-            else
-                System.out.println("For " + i + " matching tile with the given pattern, you get " + client.getPGoal().getPPOINTS()[i] +" point.");
+
+        switch(personalPoints) {
+
+            //uniformare al caso 0 e capire come avvicinare le due parti e magari cercare di renderlo più simile alla versione reale
+            case 0 ->
+                    System.out.print("""
+                          |   TILES    | 1 | 2 | 3 | 4 | 5 | 6 |
+                          |   POINTS   | 1 | 2 | 4 | 6 | 9 | 12|
+                        """);
+
+            case 1 ->
+                    System.out.println("""
+                          |   TILES    |\u001B[42m 1 \u001B[0m| 2 | 3 | 4 | 5 | 6 |
+                          |   POINTS   |\u001B[42m 1 \u001B[0m| 2 | 4 | 6 | 9 | 12|
+                        """);
+
+            case 2 ->
+                    System.out.println("""
+                          |   TILES    |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m| 3 | 4 | 5 | 6 |
+                          |   POINTS   |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m| 4 | 6 | 9 | 12|
+                        """);
+
+            case 4 ->
+                    System.out.println("""
+                          |   TILES    |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 3 \u001B[0m| 4 | 5 | 6 |
+                          |   POINTS   |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 4 \u001B[0m| 6 | 9 | 12|
+                        """);
+
+            case 6 ->
+                    System.out.println("""
+                          |   TILES    |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 3 \u001B[0m|\u001B[42m 4 \u001B[0m| 5 | 6 |
+                          |   POINTS   |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 4 \u001B[0m|\u001B[42m 6 \u001B[0m| 9 | 12|
+                        """);
+
+            case 9 ->
+                    System.out.println("""
+                          |   TILES    |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 3 \u001B[0m|\u001B[42m 4 \u001B[0m|\u001B[42m 5 \u001B[0m| 6 |
+                          |   POINTS   |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 4 \u001B[0m|\u001B[42m 6 \u001B[0m|\u001B[42m 9 \u001B[0m| 12|
+                        """);
+
+            case 12 ->
+                    System.out.println("""
+                          |   TILES    |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 3 \u001B[0m|\u001B[42m 4 \u001B[0m|\u001B[42m 5 \u001B[0m|\u001B[42m 6 \u001B[0m|
+                          |   POINTS   |\u001B[42m 1 \u001B[0m|\u001B[42m 2 \u001B[0m|\u001B[42m 4 \u001B[0m|\u001B[42m 6 \u001B[0m|\u001B[42m 9 \u001B[0m|\u001B[42m 12\u001B[0m|
+                        """);
+
+            default -> System.out.println("Something went wrong");
         }
     }
 

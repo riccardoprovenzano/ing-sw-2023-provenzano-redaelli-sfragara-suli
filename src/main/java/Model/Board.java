@@ -16,14 +16,14 @@ public class Board implements Serializable {
     private final Tile[][] spaces;
     private final Tile placeholder;
     private Bag bag;
-    private final Token endPoint;
+    private Token endPoint;
 
-    public Board(int numOfPlayers) throws RemoteException {
+    public Board(int numOfPlayers) {
         super();
         listeners = new ArrayList<>();
         spaces = new Tile[dim][dim];
         bag = null;
-        endPoint = new Token(1,"s1");
+        endPoint = new Token(1,"endPoint");
 
         //placeholder to identify a non-usable cell
         placeholder = new TileSet(TileType.CAT, "");
@@ -52,13 +52,26 @@ public class Board implements Serializable {
 
     }
 
+    //LISTENERS
     public void addListener(ClientListener listener){
         listeners.add(listener);
     }
+    private void notifyListeners() throws RemoteException {
+        for(ClientListener listener : listeners){
+            listener.removeTiles(new BoardView(this));
+        }
+    }
 
+
+
+    //BAG
     public void setBag(Bag bag){
         this.bag = bag;
     }
+
+
+
+    //BOARD
     private void initSpaces(String coords){
         //coords contains to be set coordinates with placeholder
         for(int i=0; i<coords.length(); i=i+6){
@@ -67,7 +80,7 @@ public class Board implements Serializable {
             spaces[Integer.parseInt(String.valueOf(x))][Integer.parseInt(String.valueOf(y))] = placeholder;
         }
     }
-    public void refill() throws RemoteException {
+    public void refill() {
         if(bag == null){
             System.err.println("Bag not found");
             return;
@@ -83,7 +96,14 @@ public class Board implements Serializable {
             }
         }
     }
+    public void sendBoard() throws RemoteException {
+        for(ClientListener listener : listeners){
+            listener.removeTiles(new BoardView(this));
+        }
+    }
 
+
+    //PICK TILES
     public Tile[] pop(Coordinate coordinate, char direction, int num) throws RemoteException {
         if(num <= 0 || num > 3){
             System.err.println("You can take maximum 3 tiles and minimum 1");
@@ -126,8 +146,8 @@ public class Board implements Serializable {
         Tile[] result = new Tile[num];
         for(int i=0; i<num; i++){
             if(spaces[coordinates[i].getX()][coordinates[i].getY()] == null || !spaces[coordinates[i].getX()][coordinates[i].getY()].isSettable()){
-               System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].getX()+","+coordinates[i].getY());
-               return null;
+                System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].getX()+","+coordinates[i].getY());
+                return null;
             }
             //checks that all tiles have at least one side open and add them to returned value
             if(atLeastOneSideEmpty(coordinates[i].getX(),coordinates[i].getY()))
@@ -161,37 +181,23 @@ public class Board implements Serializable {
 
         return null;
     }
-
     private boolean isTopEmpty(int x, int y){
-        if(x-1 >= 0 && spaces[x-1][y]!=null && spaces[x-1][y].isSettable())
-            return false;
-        return true;
+        return x - 1 < 0 || spaces[x - 1][y] == null || !spaces[x - 1][y].isSettable();
     }
-
     private boolean isBottomEmpty(int x, int y){
-        if(x+1 < dim && spaces[x+1][y]!=null && spaces[x+1][y].isSettable())
-            return false;
-        return true;
+        return x + 1 >= dim || spaces[x + 1][y] == null || !spaces[x + 1][y].isSettable();
     }
-
     private boolean isLeftEmpty(int x, int y){
-        if(y-1 >= 0 && spaces[x][y-1]!=null && spaces[x][y-1].isSettable())
-            return false;
-        return true;
+        return y - 1 < 0 || spaces[x][y - 1] == null || !spaces[x][y - 1].isSettable();
     }
-
+    private boolean isRightEmpty(int x, int y){
+        return y + 1 >= dim || spaces[x][y + 1] == null || !spaces[x][y + 1].isSettable();
+    }
     private boolean atLeastOneSideEmpty(int x, int y){
         return isTopEmpty(x,y) || isBottomEmpty(x,y) || isLeftEmpty(x,y) || isRightEmpty(x,y);
     }
-
     private boolean atLeastOneSideOcc(int x, int y){
         return !isTopEmpty(x,y) || !isBottomEmpty(x,y) || !isLeftEmpty(x,y) || !isRightEmpty(x,y);
-    }
-
-    private boolean isRightEmpty(int x, int y){
-        if(y+1 < dim && spaces[x][y+1]!=null && spaces[x][y+1].isSettable())
-            return false;
-        return true;
     }
     public boolean checkEmptiness() {
         for(int i=0; i<dim; i++){
@@ -204,41 +210,15 @@ public class Board implements Serializable {
         }
         return true;
     }
-    //Used during test stage to remove all tiles
-    public void removeAll(){
-        for(int i=0; i<dim; i++){
-            for(int j=0; j<dim; j++){
-                if(spaces[i][j] != null && spaces[i][j].isSettable())
-                    spaces[i][j] = null;
-            }
-        }
-    }
 
-    public void printStatus(){
-        for(int i=0; i<dim; i++){
-            for(int j=0; j<dim; j++){
-                if(spaces[i][j]!= null && spaces[i][j].isSettable())
-                    System.out.print(i+","+j+" "+spaces[i][j].getType()+"\t");
-                else
-                    System.out.print("         \t");
-            }
-            System.out.println("");
-        }
-    }
 
-    public void sendBoard() throws RemoteException {
-        for(ClientListener listener : listeners){
-            listener.removeTiles(new BoardView(this));
-        }
-    }
-
-    private void notifyListeners() throws RemoteException {
-        for(ClientListener listener : listeners){
-            listener.removeTiles(new BoardView(this));
-        }
-    }
-
+    //END POINT
     public Token getEndPoint() {
         return endPoint;
+    }
+    public Token takeEndPoint() {
+        Token end = endPoint;
+        this.endPoint = null;
+        return end;
     }
 }

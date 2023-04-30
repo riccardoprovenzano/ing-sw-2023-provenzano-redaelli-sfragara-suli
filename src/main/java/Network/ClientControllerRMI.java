@@ -28,8 +28,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private Personal pGoal;
     private int selectedTilesLength;
     private int points;
+    private int personalPoints;
     private ShelfView shelfView;
-
     private RemoteViewForClient rvc;
 
     public ClientControllerRMI() throws RemoteException {
@@ -157,6 +157,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void setPGoal(Personal pGoal) {
         this.pGoal = pGoal;
     }
+    public void receivePersonalPoints(int personalPoints) throws RemoteException {
+        setPersonalPoints(personalPoints);
+    }
 
     public Personal getPGoal(){
         return this.pGoal;
@@ -188,6 +191,12 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     public void theWinnerIs(String winner){
         view.theWinnerIs(winner);
+    }
+    public void setPersonalPoints(int personalPoints) {
+        this.personalPoints = personalPoints;
+    }
+    public int getPersonalPoints() {
+        return personalPoints;
     }
 
 }

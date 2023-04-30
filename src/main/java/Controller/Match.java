@@ -111,6 +111,7 @@ public class Match implements Serializable {
         HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
         playerTurn.getPlayerShelf().insert(column, toBeInserted, model.getSelectedTile());
+        model.sendPersonalPoints(playerTurn);
 
         //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {
@@ -119,7 +120,7 @@ public class Match implements Serializable {
 
         if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
             model.getTurn().addPoints(1);
-            System.out.println("sono qui " +playerTurn.getNickname() +" "+ playerTurn.getPoints());
+            model.getTurn().getPlayerShelf().setEndPoint(model.getGameBoard().takeEndPoint());
 
             model.setLastRound();
             someoneHasFinished = true;

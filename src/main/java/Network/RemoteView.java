@@ -9,7 +9,6 @@ import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
 import javax.naming.InsufficientResourcesException;
-import java.awt.desktop.OpenURIEvent;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -51,7 +50,7 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     }
 
     @Override
-    public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
+    public void pickTiles(int x, int y, char direction, int num) throws RemoteException {
         new Thread(() -> {
             Coordinate c = new Coordinate(x,y);
                     try {
@@ -94,7 +93,7 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     }
 
     @Override
-    public void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException {
+    public void insertInShelf(ShelfView shelfView) throws RemoteException {
         client.receiveUpdatedShelf(shelfView);
     }
 
@@ -124,6 +123,10 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     @Override
     public void sendPersonalGoal(Personal pGoal) throws RemoteException {
         client.receivePersonalGoal(pGoal);
+    }
+
+    public void sendPersonalPoints(int personalPoints) throws RemoteException{
+        client.receivePersonalPoints(personalPoints);
     }
 
     @Override

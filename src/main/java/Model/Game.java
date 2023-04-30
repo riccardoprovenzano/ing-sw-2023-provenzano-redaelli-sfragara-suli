@@ -1,4 +1,3 @@
-
 package Model;
 
 import Listener.ClientListener;
@@ -20,10 +19,11 @@ public class Game implements Serializable {
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private final ArrayList<ClientListener> listeners;
     private Token token;
+    private final ArrayList<ClientListener> listeners;
 
 
+    //GAME related methods
     public Game() {
         listeners = new ArrayList<>();
         gameBag = new Bag();
@@ -34,8 +34,7 @@ public class Game implements Serializable {
         winner = null;
         pIndex = new ArrayList<>();
     }
-
-    public void createGame(int numOfPlayers) throws RemoteException {
+    public void createGame(int numOfPlayers) {
         this.gameBoard = new Board(numOfPlayers);
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
@@ -53,10 +52,10 @@ public class Game implements Serializable {
         allCGoal[10] = new LinearPatterns(5,2,'h');
         allCGoal[11] = new ChessBoardPattern();
         int index1 = (int) (Math.random() * allCGoal.length);
-        int index2;
-        do{
+        int index2 = 0;
+        /*do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 == index2);
+        }while(index1 == index2);*/
 
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
@@ -65,8 +64,6 @@ public class Game implements Serializable {
         playersShared.put(allCGoal[index2], new ArrayList<>());
 
     }
-
-    //GAME related methods
     public void endGame() throws RemoteException {
         winner();
         notifyEndGame();
@@ -125,15 +122,27 @@ public class Game implements Serializable {
     public ArrayList<Player> getPlayersShared(Shared s){
         return this.playersShared.get(s);
     }
-
     public void addPlayersShared(Player player, Shared s) throws RemoteException {
         this.playersShared.get(s).add(player);
         Token t = s.getToken();
+        player.getPlayerShelf().setSharedTokens(t);
         setGameToken(t);
         notifyListenersToken(t);
         player.addPoints(token.getPoint());
         //add notify
     }
+    public void sendShared() throws RemoteException {
+        String[] sharedInfo = new String[2];
+        int i=0;
+        for(Shared s: playersShared.keySet()){
+            sharedInfo[i] = s.getName() + s.getDescription();
+            i++;
+        }
+        for(ClientListener listener: listeners){
+            listener.sendShared(sharedInfo);
+        }
+    }
+
 
 
 
@@ -174,7 +183,15 @@ public class Game implements Serializable {
 
 
 
-    //PINDEX related methods
+    //PERSONAL related methods
+    public void sendPersonalPoints(Player player) throws RemoteException {
+        player.sendPersonalPoints();
+    }
+    public void sendPersonalGoal() throws RemoteException {
+        for(Player player : players){
+            player.sendPersonalGoal();
+        }
+    }
     public ArrayList<Integer> getPIndex(){
         return pIndex;
     }
@@ -215,28 +232,9 @@ public class Game implements Serializable {
             }
         }
     }
-
-    public void sendPersonalGoal() throws RemoteException {
-        for(Player player : players){
-            player.sendPersonalGoal();
-        }
-    }
-
-    public void sendShared() throws RemoteException {
-        String[] sharedInfo = new String[2];
-        int i=0;
-        for(Shared s: playersShared.keySet()){
-            sharedInfo[i] = s.getName() + s.getDescription();
-            i++;
-        }
-        for(ClientListener listener: listeners){
-            listener.sendShared(sharedInfo);
-        }
-    }
-
-    public void notifyEndGame() throws RemoteException {
+    private void notifyEndGame() throws RemoteException {
         for(ClientListener listener : listeners) {
-            listener.theWinnerIs(getTurn().getNickname());
+            listener.theWinnerIs(winner.getNickname());
         }
     }
 }

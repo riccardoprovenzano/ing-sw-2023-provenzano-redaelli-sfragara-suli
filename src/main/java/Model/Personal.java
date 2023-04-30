@@ -12,7 +12,6 @@ public class Personal implements Serializable {
     private final int[] PPOINTS = {0, 1, 2, 4, 6, 9, 12};
 
     public Personal(int randomIndex) {
-
         this.pattern = new HashMap<>();
 
         String path = Objects.requireNonNull(getClass().getResource("/Personal_init.config")).getPath();
@@ -39,9 +38,9 @@ public class Personal implements Serializable {
             }
             reader.close();
         }
-         catch (IOException e) {
+        catch (IOException e) {
             System.err.println("Reading Error: " + e.getMessage());
-         }
+        }
     }
 
     public HashMap<Coordinate, TileType> getPattern(){
@@ -51,26 +50,21 @@ public class Personal implements Serializable {
     public int getPoints(int counter){
         return this.PPOINTS[counter];
     }
-
-    public int[] getPPOINTS() {
-        return PPOINTS;
-    }
-
     //checks if the player matched the personal goal
     public int matchingTile(Shelf check){
         int countMatching = 0;
         for (Map.Entry<Coordinate, TileType> cell : pattern.entrySet()) {
-            Coordinate coord = cell.getKey();
+
+            Coordinate coordinate = cell.getKey();
             TileType type = cell.getValue();
-            int x = coord.getX();
-            int y = coord.getY();
+            int x = coordinate.getX();
+            int y = coordinate.getY();
+
             if(check.getTile(x,y) != null && type.equals(check.getTile(x,y).getType())){
                 countMatching++;
             }
         }
         return getPoints(countMatching);
     }
-
-
 
 }
