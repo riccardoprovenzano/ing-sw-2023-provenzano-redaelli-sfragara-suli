@@ -19,6 +19,7 @@ import java.util.Scanner;
 public class TextualUI extends View{
     ClientControllerRMI client;
     Scanner in;
+    private boolean isGameOver;
     public static final String ANSI_RESET = "\u001B[0m";
     public static final String ANSI_GREEN = "\u001B[32m";
     public static final String ANSI_YELLOW = "\u001B[33m";
@@ -30,6 +31,7 @@ public class TextualUI extends View{
     public TextualUI(ClientControllerRMI client){
         this.client = client;
         in = new Scanner(System.in);
+        isGameOver = false;
     }
     public void InitialMenu(){
         System.out.println("List of Commands: ");
@@ -100,6 +102,10 @@ public class TextualUI extends View{
 
         while(true){
             s = in.nextLine();
+            if(isGameOver){
+                System.out.println("The game is already over");
+                return;
+            }
             try {
                 switch (s.substring(0, 2)) {
                     case "-p" -> {
@@ -397,6 +403,7 @@ public class TextualUI extends View{
     }
 
     public void theWinnerIs(String winner){
+        isGameOver = true;
         try {
             if(winner.equals(client.getNickname()))
                 System.out.println("You are the winner!");
