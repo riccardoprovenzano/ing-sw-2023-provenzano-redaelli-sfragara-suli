@@ -1,12 +1,14 @@
 package Model;
 
+import Model.CommonGoals.LinearPatterns;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
+import java.rmi.RemoteException;
 
 class LinearPatternsTest {
-/*
+
      LinearPatterns lp1 = new LinearPatterns(3,3,'v');
      LinearPatterns lp2 = new LinearPatterns(6,2,'v');
      LinearPatterns lp3 = new LinearPatterns(3,4,'h');
@@ -18,7 +20,7 @@ class LinearPatternsTest {
      private final Shelf shelf4 = new Shelf();
 
      @Test
-     public void init1() throws InsufficientResourcesException {
+     public void init1() throws InsufficientResourcesException, RemoteException {
 
           Tile[] column1= new Tile[6];
           column1[0]= new Tile(TileType.BOOK,"");
@@ -65,7 +67,7 @@ class LinearPatternsTest {
      }
 
      @Test
-     public void init2() throws InsufficientResourcesException {
+     public void init2() throws InsufficientResourcesException, RemoteException {
 
           Tile[] column1 = new Tile[6];
           Tile[] column2 = new Tile[6];
@@ -116,7 +118,7 @@ class LinearPatternsTest {
      }
 
      @Test
-     public void init3() throws InsufficientResourcesException {
+     public void init3() throws InsufficientResourcesException, RemoteException {
 
 
           Tile[] column1 = new Tile[6];
@@ -164,7 +166,7 @@ class LinearPatternsTest {
      }
 
      @Test
-     public void init4() throws InsufficientResourcesException {
+     public void init4() throws InsufficientResourcesException, RemoteException {
 
           Tile[] column1 = new Tile[6];
           column1[0] = new Tile(TileType.PLANT, "");
@@ -216,5 +218,5 @@ class LinearPatternsTest {
 
      }
 
- */
+
 }

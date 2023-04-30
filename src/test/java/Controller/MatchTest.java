@@ -1,6 +1,6 @@
 /*package Controller;
 
-import Model.Coordinate;
+import Model.CommonGoals.Coordinate;
 import Model.Game;
 
 import org.junit.jupiter.api.Assertions;

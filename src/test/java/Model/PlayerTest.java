@@ -6,18 +6,16 @@ import org.junit.jupiter.api.Test;
 import javax.naming.InsufficientResourcesException;
 
 import java.io.IOException;
+import java.rmi.RemoteException;
 
 import static org.junit.jupiter.api.Assertions.*;
-//manca getPersonalGoal
+
 class PlayerTest {
-/*
+
     Player P1 = new Player("Jeff",0);
     Player P2 = new Player("Lola",0);
     Player P3 = new Player("Bill",0);
     Player P4 = new Player("Gigi",0);
-
-    PlayerTest() throws IOException {
-    }
 
 
     @Test
@@ -30,17 +28,11 @@ class PlayerTest {
     @Test
     void isFirstPlayer() {
         P2.setFirstPlayer();
-
         assertFalse(P1.isFirstPlayer());
     }
 
     @Test
-    void getPersonalGoal() {
-        //da finire costruttore con file prima
-    }
-
-    @Test
-    void getPlayerShelf() throws InsufficientResourcesException {
+    void getPlayerShelf() throws InsufficientResourcesException, RemoteException {
         Shelf temp = new Shelf();
 
         Tile[] column1= new Tile[6];
@@ -92,7 +84,8 @@ class PlayerTest {
         }
     }
     @Test
-    void getPoints() {
+    void getPoints() throws RemoteException {
+
         P4.addPoints(4);
         P4.addPoints(6);
         P4.addPoints(7);
@@ -100,8 +93,5 @@ class PlayerTest {
         Assertions.assertEquals(17,P4.getPoints());
 
     }
-
-
- */
 
 }

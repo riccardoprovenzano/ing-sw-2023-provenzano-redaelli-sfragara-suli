@@ -20,6 +20,5 @@ public interface Client extends Remote {
     void receivePersonalGoal(Personal pGoal) throws RemoteException;
     void receivePersonalPoints(int personalPoints) throws RemoteException;
     void receiveSharedGoals(String[] shareds) throws RemoteException;
-
     void theWinnerIs(String winner) throws RemoteException;
 }

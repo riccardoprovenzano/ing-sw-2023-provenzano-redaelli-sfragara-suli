@@ -1,5 +1,6 @@
 package Model;
 
+import Model.CommonGoals.SquarePattern;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
@@ -8,7 +9,7 @@ import java.io.IOException;
 import java.util.*;
 
 class SharedTest {
-/*
+
     ArrayList<Player> sharedQueue = new ArrayList<>();
     Shared targetGoal1 = new SquarePattern();
     Shared targetGoal2 = new SquarePattern();
@@ -75,5 +76,4 @@ class SharedTest {
 
     }
 
- */
 }

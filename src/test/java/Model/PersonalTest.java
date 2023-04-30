@@ -10,16 +10,12 @@ import java.lang.*;
 
 
 class PersonalTest {
-/*
+
     Player P1,P2;
 
     {
-        try {
-            P1 = new Player("Jeff",6);
-            P2 = new Player("Lola",2);
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+        P1 = new Player("Jeff",6);
+        P2 = new Player("Lola",2);
     }
 
 
@@ -34,30 +30,30 @@ class PersonalTest {
         column1[2] = new Tile(TileType.TOY, "");
         column1[3] = new Tile(TileType.TOY, "");
         column1[4] = new Tile(TileType.CAT, "");
-        column1[5] = new Tile(TileType.TOY, ""); //no ok
+        column1[5] = new Tile(TileType.TOY, "");
 
 
         Tile[] column2 = new Tile[6];
         column2[0] = new Tile(TileType.TOY, "");
         column2[1] = new Tile(TileType.TOY, "");
-        column2[2] = new Tile(TileType.TOY, ""); //ok
+        column2[2] = new Tile(TileType.TOY, "");
         column2[3] = new Tile(TileType.CAT, "");
         column2[4] = new Tile(TileType.PLANT, "");
         column2[5] = new Tile(TileType.PRIZE, "");
 
         Tile[] column3 = new Tile[6];
-        column3[0] = new Tile(TileType.PRIZE, ""); //ok
+        column3[0] = new Tile(TileType.PRIZE, "");
         column3[1] = new Tile(TileType.BOOK, "");
         column3[2] = new Tile(TileType.BOOK, "");
         column3[3] = new Tile(TileType.FRAME, "");
-        column3[4] = new Tile(TileType.FRAME, ""); //ok
+        column3[4] = new Tile(TileType.FRAME, "");
         column3[5] = new Tile(TileType.FRAME, "");
 
         Tile[] column4 = new Tile[6];
         column4[0] = new Tile(TileType.TOY, "");
         column4[1] = new Tile(TileType.CAT, "");
         column4[2] = new Tile(TileType.CAT, "");
-        column4[3] = new Tile(TileType.PLANT, ""); //no ok
+        column4[3] = new Tile(TileType.PLANT, "");
         column4[4] = new Tile(TileType.FRAME, "");
         column4[5] = new Tile(TileType.CAT, "");
 
@@ -66,7 +62,7 @@ class PersonalTest {
         column5[1] = new Tile(TileType.PLANT, "");
         column5[2] = new Tile(TileType.PLANT, "");
         column5[3] = new Tile(TileType.CAT, "");
-        column5[4] = new Tile(TileType.CAT, ""); //ok
+        column5[4] = new Tile(TileType.CAT, "");
         column5[5] = new Tile(TileType.CAT, "");
 
         P1.getPlayerShelf().insert(0, new int[]{1,2,3,4,5,6},column1);
@@ -78,12 +74,12 @@ class PersonalTest {
     }
     @Test
     void matchingTile() {
-        P1.getPersonalGoal().printPattern();
+        //P1.getPersonalGoal().printPattern();
         int actual = P1.getPersonalGoal().matchingTile(P1.getPlayerShelf());
         Assertions.assertEquals(6,actual);
     }
 
 
- */
+
 
 }
