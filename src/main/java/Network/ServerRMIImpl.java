@@ -10,13 +10,13 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class ServerImpl extends UnicastRemoteObject implements Server, Serializable {
+public class ServerRMIImpl extends UnicastRemoteObject implements ServerRMI, Serializable {
     List<RemoteView> remoteViews;
     List<Client> clients;
     HashMap<Client, RemoteView> clientRemote;
     Match controller;
     private boolean createGameLock;
-    public ServerImpl(Match controller) throws RemoteException {
+    public ServerRMIImpl(Match controller) throws RemoteException {
         super();
         this.controller = controller;
         remoteViews = new ArrayList<>();
@@ -69,7 +69,5 @@ public class ServerImpl extends UnicastRemoteObject implements Server, Serializa
         }
         return true;
     }
-
-
 
 }

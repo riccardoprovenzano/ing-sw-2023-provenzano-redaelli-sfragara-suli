@@ -5,7 +5,7 @@ import Model.CommonGoals.Coordinate;
 import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
-import Network.ClientController;
+import Network.ClientControllerRMI;
 import Network.ClientState;
 import Network.FullGameException;
 
@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Scanner;
 
 public class TextualUI extends View{
-    ClientController client;
+    ClientControllerRMI client;
     Scanner in;
     public static final String ANSI_RESET = "\u001B[0m";
     public static final String ANSI_BLACK = "\u001B[30m";
@@ -29,22 +29,11 @@ public class TextualUI extends View{
     public static final String ANSI_CYAN = "\u001B[36m";
     public static final String ANSI_WHITE = "\u001B[37m";
 
-    public TextualUI(ClientController client){
+    public TextualUI(ClientControllerRMI client){
         this.client = client;
         in = new Scanner(System.in);
     }
     public void InitialMenu(){
-        System.out.println("""
-                 __  __          _____  _            _   __  _      \s
-                |  \\/  |        / ____|| |          | | / _|(_)     \s
-                | \\  / | _   _ | (___  | |__    ___ | || |_  _   ___\s
-                | |\\/| || | | | \\___ \\ | '_ \\  / _ \\| ||  _|| | / _ \\
-                | |  | || |_| | ____) || | | ||  __/| || |  | ||  __/
-                |_|  |_| \\__, ||_____/ |_| |_| \\___||_||_|  |_| \\___|
-                          __/ |                                     \s
-                         |___/                                      \s
-                """);
-        System.out.println("_______________________________________________________________________");
         System.out.println("List of Commands: ");
         System.out.println("-j: join or create game ");
     }
@@ -248,7 +237,7 @@ public class TextualUI extends View{
             System.out.println("Shelf not received");
             return;
         }
-        System.out.println("This is your personal Goal:\n");
+        System.out.println("This is your shelf:\n");
         System.out.println("_________________________________________\n" +
         "_________________________________________");
         //prints the pattern in a shelf

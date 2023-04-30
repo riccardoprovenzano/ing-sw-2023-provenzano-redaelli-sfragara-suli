@@ -9,6 +9,7 @@ import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
 import javax.naming.InsufficientResourcesException;
+import java.awt.desktop.OpenURIEvent;
 import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -39,18 +40,44 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
 
     @Override
     public void endTurn() throws RemoteException {
-        controller.advanceTurn();
+        new Thread(() -> {
+            try {
+                controller.advanceTurn();
+            } catch (RemoteException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        }).start();
     }
 
     @Override
     public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
-        Coordinate c = new Coordinate(x,y);
-        controller.pickTiles(c, direction, num);
+        new Thread(() -> {
+            Coordinate c = new Coordinate(x,y);
+                    try {
+                        controller.pickTiles(c, direction, num);
+                    } catch (RemoteException e) {
+                        e.printStackTrace();
+                        throw new RuntimeException(e);
+                    } catch (InsufficientResourcesException e) {
+                        throw new RuntimeException(e);
+                    }
+                }
+        ).start();
+
     }
 
     @Override
-    public void selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException, RemoteException {
-        controller.insertInShelf(column, listOfIndex);
+    public void selectedOrder(int column, int[] listOfIndex) throws RemoteException {
+        new Thread(() -> {
+            try {
+                controller.insertInShelf(column, listOfIndex);
+            } catch (RemoteException | InsufficientResourcesException e) {
+                e.printStackTrace();
+                throw new RuntimeException(e);
+            }
+        }
+        ).start();
     }
 
     @Override
