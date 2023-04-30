@@ -218,6 +218,8 @@ public class TextualUI extends View{
             }
             System.out.print("\n");
         }
+        if(client.getBoard().getEndPoint() != null)
+            System.out.println("                                                                                  \u001b[30;45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
     }
 
     public void showSelectedTiles(Tile[] tiles){
