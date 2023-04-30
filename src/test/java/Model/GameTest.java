@@ -1,7 +1,9 @@
-/*package Model;
+package Model;
 
 import org.junit.*;
 
+
+import java.rmi.RemoteException;
 
 import static org.junit.Assert.*;
 
@@ -14,12 +16,12 @@ public class GameTest {
         game.addPlayer(new Player("pluto", 0));
         game.addPlayer(new Player("topolino", 0));
         game.addPlayer(new Player("paperino", 0));
-        game.startGame(game.getPlayers().size());
+        game.createGame(game.getPlayers().size());
         game.setTurn(game.getPlayers().get(0));
     }
 
     @Test
-    public void advanceTurn() {
+    public void advanceTurn() throws RemoteException {
         game.setTurn(game.advanceTurn());
         assertEquals("topolino", game.getTurn().getNickname());
         game.setTurn(game.advanceTurn());
@@ -33,6 +35,3 @@ public class GameTest {
         assertEquals("pluto", game.getTurn().getNickname());
     }
 }
-
-
- */

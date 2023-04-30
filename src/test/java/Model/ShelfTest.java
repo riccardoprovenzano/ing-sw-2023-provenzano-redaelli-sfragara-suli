@@ -6,11 +6,13 @@ import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
 
+import java.rmi.RemoteException;
+
 import static Model.TileType.*;
 
 
 public class ShelfTest {
-    /*
+
     Shelf s;
     Shelf s1;
     Tile [] column1;
@@ -31,7 +33,7 @@ public class ShelfTest {
         column2[5] = new Tile(TileType.FRAME, "");
     }
     @Test
-    public void getFirstFree() throws InsufficientResourcesException {
+    public void getFirstFree() throws InsufficientResourcesException, RemoteException {
         s.insert(0, new int[]{1,2},column1);
         s.insert(1, new int[]{1,2,3,4,5,6},column2);
         Assertions.assertEquals(-1,s.getFirstFree(1) );
@@ -39,7 +41,7 @@ public class ShelfTest {
 
     }
     @Test
-    public void getTile() throws InsufficientResourcesException {
+    public void getTile() throws InsufficientResourcesException, RemoteException {
         s.insert(0, new int[]{1,2},column1);
         s.insert(1, new int[]{1,2,3,4,5,6},column2);
         s.insert(2,new int[]{1,2},column1);
@@ -51,12 +53,12 @@ public class ShelfTest {
     }
 
     @Test
-    public void throwException() throws InsufficientResourcesException {
+    public void throwException() throws InsufficientResourcesException, RemoteException {
         s1.insert(0,new int[]{1,2},column1);
         Assertions.assertThrows(InsufficientResourcesException.class, ()-> s1.insert(0,new int[]{1,2,3,4,5,6},column2) );
     }
     @Test
-    public void shelfIsFull() throws InsufficientResourcesException {
+    public void shelfIsFull() throws InsufficientResourcesException, RemoteException {
         s.insert(0, new int[]{1,2},column1);
         s.insert(1,new int[]{1,2,3,4,5,6}, column2);
         s.insert(2,new int[]{1,2},column1);
@@ -71,7 +73,7 @@ public class ShelfTest {
 
     }
     @Test
-    public void getGrill() throws InsufficientResourcesException {
+    public void getGrill() throws InsufficientResourcesException, RemoteException {
         Tile[][] expected = new Tile[6][5];
         expected[5][0]= new Tile(CAT, "");
         Tile[] insertTile = new Tile[]{expected[5][0]};
@@ -80,7 +82,7 @@ public class ShelfTest {
     }
 
     @Test
-    public void assignPoints() throws InsufficientResourcesException{
+    public void assignPoints() throws InsufficientResourcesException, RemoteException {
         int points;
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.PRIZE,"");
@@ -127,7 +129,5 @@ public class ShelfTest {
 
         Assertions.assertEquals(18,points);
     }
-
-     */
 
 }

@@ -52,10 +52,10 @@ public class Game implements Serializable {
         allCGoal[10] = new LinearPatterns(5,2,'h');
         allCGoal[11] = new ChessBoardPattern();
         int index1 = (int) (Math.random() * allCGoal.length);
-        int index2 = 0;
-        /*do{
+        int index2;
+        do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 == index2);*/
+        }while(index1 == index2);
 
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());

@@ -80,7 +80,9 @@ public class Player implements Serializable {
     }
 
     private void notifyUpdatedPoints() throws RemoteException {
-        listener.addPoints(this.points);
+        if(listener!=null){
+            listener.addPoints(this.points);
+        }
     }
 
     private void notifyFinalPoints(int addPoints, PointsType type) throws RemoteException {
