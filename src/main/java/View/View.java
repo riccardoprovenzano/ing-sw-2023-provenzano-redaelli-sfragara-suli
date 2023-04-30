@@ -33,4 +33,7 @@ public abstract class View {
     }
     public void theWinnerIs(String winner){
     }
+
+    public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
+    }
 }

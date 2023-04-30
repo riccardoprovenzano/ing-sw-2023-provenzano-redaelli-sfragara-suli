@@ -22,14 +22,13 @@ public class Shelf implements Serializable {
     public Shelf() {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
-
-        sharedTokens = new ArrayList<>();
-
-        for(int i = 0; i < ROWS; i++){
-            for(int j = 0; j < COLUMNS-1; j++){
-                grill[i][j] = new Tile(TileType.PLANT,"");
+        for(int i = 0; i <6; i++){
+            for(int j = 0; j < 4; j++){
+                grill[i][j] = new Tile(TileType.CAT, "");
             }
         }
+        sharedTokens = new ArrayList<>();
+
     }
 
     //SHELF

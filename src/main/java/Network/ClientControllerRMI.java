@@ -10,6 +10,7 @@ import View.View;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
+import java.lang.reflect.Type;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -67,6 +68,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void receivePoints(int points){
         this.points = points;
         view.showPoints(points);
+    }
+    public void receiveFinalPoints(int p,PointsType type){
+        this.points += p;
+        view.showFinalPoints(p, type, points);
     }
     public void receiveBoard(BoardView boardView){
         this.board = boardView;

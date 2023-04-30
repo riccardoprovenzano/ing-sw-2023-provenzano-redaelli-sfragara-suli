@@ -15,6 +15,7 @@ public interface Client extends Remote {
     void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException;
     void receiveCurrentTurn(GameView gameView) throws RemoteException;
     void receivePoints(int points) throws RemoteException;
+    void receiveFinalPoints(int points, PointsType type) throws RemoteException;
     void addToken(Token newToken) throws RemoteException;
     void lostToken(Token t) throws RemoteException;
     void receivePersonalGoal(Personal pGoal) throws RemoteException;

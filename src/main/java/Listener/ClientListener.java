@@ -16,6 +16,7 @@ public interface ClientListener {
     void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException;
     String getNickname();
     void addPoints(int points) throws RemoteException;
+    void addFinalPoints(int points, PointsType type) throws RemoteException;
     void youMadeNewGoal(Token t) throws RemoteException;
     void theyMadeNewGoal(Token t) throws RemoteException;
     void sendPersonalGoal(Personal pGoal) throws RemoteException;

@@ -1,6 +1,7 @@
 package Model;
 
 import Listener.ClientListener;
+import Model.CommonGoals.PatternType;
 
 import java.io.Serializable;
 import java.rmi.RemoteException;
@@ -46,6 +47,11 @@ public class Player implements Serializable {
         notifyUpdatedPoints();
     }
 
+    public void addFinalPoints(int p, PointsType type) throws RemoteException {
+        this.points = this.points+p;
+        notifyFinalPoints(p, type);
+    }
+
     //SHELF
     public Shelf getPlayerShelf(){
         return this.pShelf;
@@ -75,5 +81,9 @@ public class Player implements Serializable {
 
     private void notifyUpdatedPoints() throws RemoteException {
         listener.addPoints(this.points);
+    }
+
+    private void notifyFinalPoints(int addPoints, PointsType type) throws RemoteException {
+        listener.addFinalPoints(addPoints, type);
     }
 }

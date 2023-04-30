@@ -119,7 +119,7 @@ public class Match implements Serializable {
         }
 
         if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
-            model.getTurn().addPoints(1);
+            model.getTurn().addFinalPoints(1, PointsType.COMPLETESHELF);
             model.getTurn().getPlayerShelf().setEndPoint(model.getGameBoard().takeEndPoint());
 
             model.setLastRound();
@@ -128,9 +128,10 @@ public class Match implements Serializable {
 
         if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
             for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
-                int points = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
-                points += player.getPlayerShelf().assignPoints();
-                player.addPoints(points);
+                int personalPoints = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
+                player.addFinalPoints(personalPoints, PointsType.PERSONAL);
+                int adjacentPoints = player.getPlayerShelf().assignPoints();
+                player.addFinalPoints(adjacentPoints, PointsType.ADJACENT);
             }
             //model.endGame(); //game ends
         }
