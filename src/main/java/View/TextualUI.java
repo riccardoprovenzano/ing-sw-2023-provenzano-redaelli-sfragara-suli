@@ -272,7 +272,7 @@ public class TextualUI extends View{
 
         if(shelfView.getEndPoint() != null) {
             System.out.print("      \u001b[30;45m " +shelfView.getEndPoint().getPoint()+" \u001b[0;0m\n");
-            System.out.println("Congratulation, you got 1 bonus point for first finishing the shelf!\n");
+
         }
     }
 
@@ -281,7 +281,17 @@ public class TextualUI extends View{
         System.out.println("Now is "+gameView.getPlayerInTurn()+" turn");
     }
     public void showPoints(int points){
-        System.out.println("Your current points are: " + points);
+        System.out.println("Your current points are: " + points+"\n");
+    }
+
+    public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints){
+        if(type.equals(PointsType.ADJACENT))
+            System.out.println("You achieved "+ additionalPoints+ " points thanks to adjacent tiles in your shelf");
+        else if (type.equals(PointsType.PERSONAL))
+            System.out.println("You achieved "+ additionalPoints+ " points thanks to your personal goal");
+        else if (type.equals(PointsType.COMPLETESHELF))
+            System.out.println("Congratulation, you got 1 bonus point for first finishing the shelf!");
+        showPoints(totalPoints);
     }
 
 

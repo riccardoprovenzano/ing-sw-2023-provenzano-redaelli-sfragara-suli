@@ -75,7 +75,10 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     public void addPoints(int points) throws RemoteException {
         client.receivePoints(points);
     }
-
+    @Override
+    public void addFinalPoints(int points, PointsType type) throws RemoteException {
+        client.receiveFinalPoints(points, type);
+    }
     @Override
     public void newTurn(GameView gameView) throws RemoteException{
         client.receiveCurrentTurn(gameView);

@@ -25,11 +25,6 @@ public class Shelf implements Serializable {
 
         sharedTokens = new ArrayList<>();
 
-        for(int i = 0; i < ROWS; i++){
-            for(int j = 0; j < COLUMNS-1; j++){
-                grill[i][j] = new Tile(TileType.PLANT,"");
-            }
-        }
     }
 
     //SHELF
