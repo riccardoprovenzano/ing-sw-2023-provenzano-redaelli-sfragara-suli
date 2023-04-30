@@ -302,7 +302,7 @@ public class TextualUI extends View{
 
         System.out.println("This is your personal Goal:\n");
         for(Coordinate coord : client.getPGoal().getPattern().keySet()){
-            grill[coord.getX()][coord.getY()] = new Tile(client.getPGoal().getPattern().get(coord),"");
+            grill[coord.x()][coord.y()] = new Tile(client.getPGoal().getPattern().get(coord),"");
         }
         System.out.println("_________________________________________\n" +
                 "_________________________________________");

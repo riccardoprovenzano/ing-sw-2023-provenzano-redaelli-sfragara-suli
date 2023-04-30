@@ -10,12 +10,11 @@ public class Token implements Serializable {
         this.point=point;
         this.tokenType=type;
     }
-
-
+    //POINT
     public int getPoint() {
         return point;
     }
-
+    //TOKEN TYPE
     public String getTokenType() {
         return tokenType;
     }

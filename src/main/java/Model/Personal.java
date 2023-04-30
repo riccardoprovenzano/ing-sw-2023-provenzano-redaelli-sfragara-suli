@@ -42,14 +42,15 @@ public class Personal implements Serializable {
             System.err.println("Reading Error: " + e.getMessage());
         }
     }
-
+    //PATTERN
     public HashMap<Coordinate, TileType> getPattern(){
         return this.pattern;
     }
-
+    //POINTS
     public int getPoints(int counter){
         return this.PPOINTS[counter];
     }
+    //CHECK PATTERN
     //checks if the player matched the personal goal
     public int matchingTile(Shelf check){
         int countMatching = 0;
@@ -57,8 +58,8 @@ public class Personal implements Serializable {
 
             Coordinate coordinate = cell.getKey();
             TileType type = cell.getValue();
-            int x = coordinate.getX();
-            int y = coordinate.getY();
+            int x = coordinate.x();
+            int y = coordinate.y();
 
             if(check.getTile(x,y) != null && type.equals(check.getTile(x,y).getType())){
                 countMatching++;
@@ -66,5 +67,4 @@ public class Personal implements Serializable {
         }
         return getPoints(countMatching);
     }
-
 }

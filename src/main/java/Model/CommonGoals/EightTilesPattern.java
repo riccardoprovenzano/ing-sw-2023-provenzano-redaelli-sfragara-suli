@@ -4,10 +4,7 @@ import Model.Shared;
 import Model.Shelf;
 import Model.TileType;
 
-import java.io.Serializable;
-
 public class EightTilesPattern extends Shared {
-    private final int NUM_TILE = 8;
     private int count;
 
     public EightTilesPattern() {
@@ -20,20 +17,21 @@ public class EightTilesPattern extends Shared {
     @Override
     public boolean checkPattern(Shelf check) {
         count =0;
-        for (int i = 0; i < TileType.values().length; i++) { //ciclo su tutte le tessere
-            for (int j = 0; j < check.COLUMNS; j++) { //ciclo sulle colonne
-                for (int w = 0; w < check.ROWS; w++) { //ciclo sulle righe
-                    if (check.getTile(w, j) != null && check.getTile(w, j).getType().equals(TileType.values()[i])) { //se il tipo della tessera alla pos w,j = al tipo di tessera che sto guardando -> count ++
+        for (int i = 0; i < TileType.values().length; i++) {
+            for (int j = 0; j < check.COLUMNS; j++) {
+                for (int w = 0; w < check.ROWS; w++) {
+                    if (check.getTile(w, j) != null && check.getTile(w, j).getType().equals(TileType.values()[i])) {
                         count++;
                     }
-                    if (count == NUM_TILE) { //se count = 8 -> Pattern verificato
+                    int NUM_TILE = 8;
+                    if (count == NUM_TILE) {
                         return true;
                     }
                 }
             }
-            count = 0; //riazzero il counter per controllare un nuovo tipo di tessera
+            count = 0;
         }
-        return false; // non ho trovato corrispondenze
+        return false;
     }
 
 }

@@ -11,12 +11,12 @@ import java.util.Objects;
 
 
 public class Board implements Serializable {
-    private final List<ClientListener> listeners;
     private final int dim = 9;
     private final Tile[][] spaces;
     private final Tile placeholder;
     private Bag bag;
     private Token endPoint;
+    private final List<ClientListener> listeners;
 
     public Board(int numOfPlayers) {
         super();
@@ -52,23 +52,10 @@ public class Board implements Serializable {
 
     }
 
-    //LISTENERS
-    public void addListener(ClientListener listener){
-        listeners.add(listener);
-    }
-    private void notifyListeners() throws RemoteException {
-        for(ClientListener listener : listeners){
-            listener.removeTiles(new BoardView(this));
-        }
-    }
-
-
-
     //BAG
     public void setBag(Bag bag){
         this.bag = bag;
     }
-
 
 
     //BOARD
@@ -111,7 +98,7 @@ public class Board implements Serializable {
         }
 
         //checks that the position is not null or invalid
-        if(coordinate == null || coordinate.getX() < 0 || coordinate.getX() >= dim || coordinate.getY() < 0 || coordinate.getY() >= dim){
+        if(coordinate == null || coordinate.x() < 0 || coordinate.x() >= dim || coordinate.y() < 0 || coordinate.y() >= dim){
             System.err.println("Invalid coordinate");
             return null;
         }
@@ -119,10 +106,10 @@ public class Board implements Serializable {
         //checks that board's limits are not crossed
         int toCheck;
         switch (direction) {
-            case 'N' -> toCheck = coordinate.getX() - (num - 1);
-            case 'S' -> toCheck = coordinate.getX() + (num - 1);
-            case 'W' -> toCheck = coordinate.getY() - (num - 1);
-            case 'E' -> toCheck = coordinate.getY() + (num - 1);
+            case 'N' -> toCheck = coordinate.x() - (num - 1);
+            case 'S' -> toCheck = coordinate.x() + (num - 1);
+            case 'W' -> toCheck = coordinate.y() - (num - 1);
+            case 'E' -> toCheck = coordinate.y() + (num - 1);
             default -> {
                 System.err.println("Direction not recognized");
                 return null;
@@ -137,35 +124,32 @@ public class Board implements Serializable {
         Coordinate[] coordinates = new Coordinate[num];
         for(int i=0; i<num; i++){
             switch (direction) {
-                case 'N' -> coordinates[i] = new Coordinate(coordinate.getX() - i, coordinate.getY());
-                case 'S' -> coordinates[i] = new Coordinate(coordinate.getX() + i, coordinate.getY());
-                case 'W' -> coordinates[i] = new Coordinate(coordinate.getX(), coordinate.getY() - i);
-                case 'E' -> coordinates[i] = new Coordinate(coordinate.getX(), coordinate.getY() + i);
+                case 'N' -> coordinates[i] = new Coordinate(coordinate.x() - i, coordinate.y());
+                case 'S' -> coordinates[i] = new Coordinate(coordinate.x() + i, coordinate.y());
+                case 'W' -> coordinates[i] = new Coordinate(coordinate.x(), coordinate.y() - i);
+                case 'E' -> coordinates[i] = new Coordinate(coordinate.x(), coordinate.y() + i);
             }
         }
         Tile[] result = new Tile[num];
         for(int i=0; i<num; i++){
-            if(spaces[coordinates[i].getX()][coordinates[i].getY()] == null || !spaces[coordinates[i].getX()][coordinates[i].getY()].isSettable()){
-                System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].getX()+","+coordinates[i].getY());
+            if(spaces[coordinates[i].x()][coordinates[i].y()] == null || !spaces[coordinates[i].x()][coordinates[i].y()].isSettable()){
+                System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].x()+","+coordinates[i].y());
                 return null;
             }
             //checks that all tiles have at least one side open and add them to returned value
-            if(atLeastOneSideEmpty(coordinates[i].getX(),coordinates[i].getY()))
-                result[i] = new Tile(spaces[coordinates[i].getX()][coordinates[i].getY()].getType(), spaces[coordinates[i].getX()][coordinates[i].getY()].getImage());
+            if(atLeastOneSideEmpty(coordinates[i].x(),coordinates[i].y()))
+                result[i] = new Tile(spaces[coordinates[i].x()][coordinates[i].y()].getType(), spaces[coordinates[i].x()][coordinates[i].y()].getImage());
             else{
                 System.err.println("You need a free space near the tile");
                 return null;
             }
         }
-
         //eliminate board's tiles
         for(int i=0; i<num; i++){
-            spaces[coordinates[i].getX()][coordinates[i].getY()] = null;
+            spaces[coordinates[i].x()][coordinates[i].y()] = null;
         }
-
         if(checkEmptiness())
             refill();
-
         notifyListeners();
         return result;
     }
@@ -211,7 +195,6 @@ public class Board implements Serializable {
         return true;
     }
 
-
     //END POINT
     public Token getEndPoint() {
         return endPoint;
@@ -220,5 +203,15 @@ public class Board implements Serializable {
         Token end = endPoint;
         this.endPoint = null;
         return end;
+    }
+
+    //LISTENERS
+    public void addListener(ClientListener listener){
+        listeners.add(listener);
+    }
+    private void notifyListeners() throws RemoteException {
+        for(ClientListener listener : listeners){
+            listener.removeTiles(new BoardView(this));
+        }
     }
 }

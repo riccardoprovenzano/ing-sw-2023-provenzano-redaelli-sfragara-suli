@@ -2,8 +2,6 @@ package Model;
 
 import java.io.Serializable;
 
-import static Model.TileType.CAT;
-
 public class Tile implements Serializable {
     private final TileType type;
     private final String image;
@@ -30,26 +28,27 @@ public class Tile implements Serializable {
             color = Colors.LIGHTBLUE;
         else if (type.equals(TileType.PLANT))
             color = Colors.PURPLE;
-
     }
 
-    public void setTrueFlag(){
-        this.flag = true;
-    }
-
-    public boolean getFlag(){
-        return this.flag;
-    }
-
-
+    //TYPE
     public TileType getType() {
         return this.type;
     }
+    //IMAGE
     public String getImage() {
         return this.image;
     }
+    //FLAG
+    public void setTrueFlag(){
+        this.flag = true;
+    }
+    public boolean getFlag(){
+        return !this.flag;
+    }
+    //SETTABLE
     public boolean isSettable() { return this.isSettable;}
     public void setIsSettable(boolean settable){ this.isSettable = settable;}
+    //COLOR
     public Colors getColor(){
         return color;
     }

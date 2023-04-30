@@ -51,15 +51,13 @@ public class Player implements Serializable {
         return this.pShelf;
     }
 
-    //PERSONAL
+    //PERSONAL & PERSONAL POINTS
     public Personal getPersonalGoal() {
         return this.pGoal;
     }
     public void sendPersonalGoal() throws RemoteException {
         listener.sendPersonalGoal(pGoal);
     }
-
-    //PERSONAL POINTS
     public void setPersonalPoints(){
         this.personalPoints = pGoal.matchingTile(pShelf);
     }

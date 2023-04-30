@@ -52,13 +52,13 @@ public class Game implements Serializable {
         allCGoal[10] = new LinearPatterns(5,2,'h');
         allCGoal[11] = new ChessBoardPattern();
         int index1 = (int) (Math.random() * allCGoal.length);
-        int index2 = 0;
-        /*do{
+        int index2;
+        do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 == index2);*/
+           }while(index1 == index2);
 
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
-        allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
+        allCGoal[0].setsPoints(numOfPlayers,allCGoal[index2].getName());
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
@@ -78,9 +78,6 @@ public class Game implements Serializable {
         this.lastRound = true;
     }
 
-
-
-
     //TURN related methods
     public Player getTurn() {
         return turn;
@@ -97,9 +94,6 @@ public class Game implements Serializable {
             return players.get(players.indexOf(getTurn())+1);
     }
 
-
-
-
     //PLAYERS LIST related methods
     public List<Player> getPlayers(){
         return players;
@@ -111,9 +105,6 @@ public class Game implements Serializable {
     public void addPlayer(Player player){
         this.players.add(player);
     }
-
-
-
 
     //SHARED related methods
     public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
@@ -143,9 +134,6 @@ public class Game implements Serializable {
         }
     }
 
-
-
-
     //TOKEN related methods
     public void setGameToken(Token token) throws RemoteException {
         this.token = token;
@@ -167,8 +155,6 @@ public class Game implements Serializable {
         return this.selectedTile;
     }
 
-
-
     //WINNER related methods
     public void winner() {
         this.winner = players.get(0);
@@ -177,11 +163,8 @@ public class Game implements Serializable {
                 this.winner=player;
             }
         }
-        System.out.println("The winner is... "+winner.getNickname());
+        System.out.println("The winner is... " + winner.getNickname());
     }
-
-
-
 
     //PERSONAL related methods
     public void sendPersonalPoints(Player player) throws RemoteException {
@@ -202,7 +185,6 @@ public class Game implements Serializable {
     public void sendBoard() throws RemoteException {
         gameBoard.sendBoard();
     }
-
 
     //LISTENERS related methods
     public void addListener(ClientListener clientListener){

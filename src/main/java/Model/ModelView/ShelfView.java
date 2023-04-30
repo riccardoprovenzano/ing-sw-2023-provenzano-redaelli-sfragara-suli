@@ -3,7 +3,6 @@ package Model.ModelView;
 import Model.Shelf;
 import Model.Tile;
 import Model.Token;
-
 import java.io.Serializable;
 import java.util.*;
 

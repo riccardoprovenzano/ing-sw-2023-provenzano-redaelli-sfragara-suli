@@ -1,6 +1,5 @@
 package Model;
 
-import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 
@@ -17,11 +16,12 @@ public class Bag implements Serializable {
         }
     }
 
+    //BAG FILL
     public int numberTile() {
         return unplacedTiles.size(); // list length
     }
 
-
+    //BOARD FILL
     public Tile pickTile() {
         if(numberTile()==0){
             System.err.println("You cannot pick tiles, the bag is empty");
