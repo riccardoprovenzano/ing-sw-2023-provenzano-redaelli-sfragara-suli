@@ -10,7 +10,7 @@ public class ShelfView implements Serializable {
     private final Tile[][] grill;
     private final Token endPoint;
 
-    private final List<Token> sharedTokens;
+    //private final List<Token> sharedTokens;
 
     public ShelfView(Shelf shelf) {
         grill = new Tile[shelf.ROWS][shelf.COLUMNS];
@@ -20,7 +20,7 @@ public class ShelfView implements Serializable {
             }
         }
         this.endPoint = shelf.getEndPoint();
-        this.sharedTokens = shelf.getSharedTokens();
+        //this.sharedTokens = shelf.getSharedTokens();
     }
 
     public Tile[][] getGrill(){
@@ -30,7 +30,7 @@ public class ShelfView implements Serializable {
     public Token getEndPoint() {
         return endPoint;
     }
-    public List<Token> getSharedTokens() {
-        return sharedTokens;
-    }
+    //public List<Token> getSharedTokens() {
+       // return sharedTokens;
+    //}
 }

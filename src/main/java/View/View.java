@@ -23,9 +23,9 @@ public abstract class View {
     public abstract void visualizeTurn(GameView gameView);
     public abstract void showPoints(int points);
 
-    public void showAllTokens(ArrayList<Token> achievement) {
+    public void showAllTokens(Token achievement) {
     }
-    public void lostToken(Token newToken) {
+    public void lostToken(Token newToken, String player) {
     }
     public void showPersonalGoal() {
     }

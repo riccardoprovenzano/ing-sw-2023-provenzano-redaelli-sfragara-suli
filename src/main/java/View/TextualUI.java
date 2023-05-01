@@ -266,14 +266,19 @@ public class TextualUI extends View{
         System.out.println("_________________________________________\n" +
                 "_________________________________________\n");
 
-        for(Token t : shelfView.getSharedTokens()){
-            System.out.print("      \u001b[30;41m " + t.getPoint() +" \u001b[0;0m");
+        //for(Token t : shelfView.getSharedTokens()){
+        //    System.out.print("      \u001b[30;41m " + t.getPoint() +" \u001b[0;0m");
+        //}
+        for(Token t : client.getGoalsDone()){
+            System.out.print("      \u001b[30;41m " + t.getPoint() +" \u001b[0;0m       ");
         }
+
 
         if(shelfView.getEndPoint() != null) {
             System.out.print("      \u001b[30;45m " +shelfView.getEndPoint().getPoint()+" \u001b[0;0m\n");
 
         }
+        System.out.println();
     }
 
     @Override
@@ -295,14 +300,18 @@ public class TextualUI extends View{
     }
 
 
-    public void showAllTokens(ArrayList<Token> tokens){
-        for (Token token : tokens) {
-            System.out.println("Achieved: " + token.getTokenType() + " - " + token.getPoint() + " points"); //modificare getTokenType (e gli shared) per mettergli il nome dello shared
-        }
+    public void showAllTokens(Token token){
+
+        //for (Token token : tokens) {
+            System.out.print("      \u001b[30;41m " + token.getPoint() +" \u001b[0;0m  ");
+            System.out.println("Achieved now: " + token.getTokenType() /*+ " - " + token.getPoint() + " points"*/); //modificare getTokenType (e gli shared) per mettergli il nome dello shared
+            //System.out.print("      \u001b[30;41m " + token.getPoint() +" \u001b[0;0m");
+        //}
+        System.out.println("");
     }
 
-    public void lostToken(Token newToken){
-        System.out.println("Another player made this common goal: " + newToken.getTokenType());
+    public void lostToken(Token newToken, String player){
+        System.out.println(player + " made this common goal: " + newToken.getTokenType());
     }
 
     @Override

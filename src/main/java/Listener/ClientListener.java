@@ -18,7 +18,7 @@ public interface ClientListener {
     void addPoints(int points) throws RemoteException;
     void addFinalPoints(int points, PointsType type) throws RemoteException;
     void youMadeNewGoal(Token t) throws RemoteException;
-    void theyMadeNewGoal(Token t) throws RemoteException;
+    void theyMadeNewGoal(Token t, String player) throws RemoteException;
     void sendPersonalGoal(Personal pGoal) throws RemoteException;
     void sendPersonalPoints(int personalPoints) throws RemoteException;
     void sendShared(String[] shareds) throws RemoteException;

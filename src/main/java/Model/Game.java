@@ -125,7 +125,7 @@ public class Game implements Serializable {
     public void addPlayersShared(Player player, Shared s) throws RemoteException {
         this.playersShared.get(s).add(player);
         Token t = s.getToken();
-        player.getPlayerShelf().setSharedTokens(t);
+        //player.getPlayerShelf().setSharedTokens(t);
         setGameToken(t);
         notifyListenersToken(t);
         player.addPoints(token.getPoint());
@@ -228,7 +228,7 @@ public class Game implements Serializable {
             if (listener.getNickname().equals(getTurn().getNickname())) {
                 listener.youMadeNewGoal(t);
             }else{
-                listener.theyMadeNewGoal(t);
+                listener.theyMadeNewGoal(t, getTurn().getNickname());
             }
         }
     }

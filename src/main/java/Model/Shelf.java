@@ -168,12 +168,12 @@ public class Shelf implements Serializable {
     }
 
     //SHARED TOKENS
-    public void setSharedTokens(Token sharedToken) {
+    /*public void setSharedTokens(Token sharedToken) {
         sharedTokens.add(sharedToken);
     }
     public List<Token> getSharedTokens() {
         return sharedTokens;
-    }
+    }*/
 
     //LISTENERS
     public void addListener (ClientListener listener){

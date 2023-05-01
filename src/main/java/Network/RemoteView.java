@@ -93,8 +93,8 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
         client.addToken(t);
     }
     @Override
-    public void theyMadeNewGoal(Token t) throws RemoteException {
-        client.lostToken(t);
+    public void theyMadeNewGoal(Token t, String player) throws RemoteException {
+        client.lostToken(t, player);
     }
 
     @Override

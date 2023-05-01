@@ -139,18 +139,19 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             throw new RuntimeException(e);
         }
     }
-    public void showToken(){
-        view.showAllTokens(achievement);
-    }
+    //public void showToken(){
+        //view.showAllTokens(achievement);
+    //}
 
     @Override
     public void addToken(Token newToken){
         achievement.add(newToken);
-        showToken();
+        //showToken();
+        view.showAllTokens(newToken);
     }
 
-    public void lostToken(Token newToken){
-        view.lostToken(newToken);
+    public void lostToken(Token newToken, String player){
+        view.lostToken(newToken, player);
     }
 
     @Override
@@ -203,6 +204,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public int getPersonalPoints() {
         return personalPoints;
     }
+
 
 }
 
