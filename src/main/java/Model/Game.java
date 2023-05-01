@@ -55,7 +55,7 @@ public class Game implements Serializable {
         int index2;
         do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 == index2);*/
+        }while(index1 == index2);
 
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
