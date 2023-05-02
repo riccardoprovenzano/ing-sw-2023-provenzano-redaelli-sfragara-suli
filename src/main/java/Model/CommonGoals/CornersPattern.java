@@ -9,7 +9,21 @@ public class CornersPattern extends Shared {
     public CornersPattern() {
         super();
         setName("Corners Pattern ");
-        setDescription(": four tiles of the same type in the four corners of the bookshelf. ");
+        setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
+                         "║  ╔════╗-----╔════╗                                    ║\n" +
+                         "║  ║ ══ ║     ║ ══ ║                                    ║\n" +
+                         "║  ╚════╝     ╚════╝                                    ║\n" +
+                         "║  ╵               ╷                                    ║\n" +
+                         "║  ╵               ╷                                    ║\n" +
+                         "║  ╵               ╷                                    ║\n" +
+                         "║  ╵               ╷  Four tiles of the same type in    ║\n" +
+                         "║  ╵               ╷  the four corners of the bookshelf ║\n" +
+                         "║  ╵               ╷                                    ║\n" +
+                         "║  ╵               ╷                                    ║\n" +
+                         "║  ╔════╗     ╔════╗                                    ║\n" +
+                         "║  ║ ══ ║     ║ ══ ║                                    ║\n" +
+                         "║  ╚════╝-----╚════╝                                    ║\n" +
+                         "╚═══════════════════════════════════════════════════════╝\n");
     }
 
     @Override

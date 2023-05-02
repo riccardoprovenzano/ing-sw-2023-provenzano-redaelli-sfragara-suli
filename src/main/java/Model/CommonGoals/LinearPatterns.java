@@ -23,20 +23,90 @@ public class LinearPatterns extends Shared {
         this.minLines = minLines;
         this.direction = direction;
         String dir;
-        int dim;
 
         if (direction=='v'){
             dir = "vertical";
-            dim = 6;
+            if(minLines==3)
+                setDescription("""
+
+                        ╔═══════════════════════════════════════════════════════╗
+                        ║    ╔════╗                                             ║
+                        ║    ║    ║                                             ║
+                        ║    ╠════╣                                             ║
+                        ║    ║    ║                                             ║
+                        ║    ╠════╣         ╔═══╗  Three columns each formed    ║
+                        ║    ║    ║   MAX 3 ║ ╳ ║  by 6 tiles of maximum three  ║
+                        ║    ╠════╣         ╚═══╝  different types. One column  ║
+                        ║    ║    ║      x3        can show the same or a       ║
+                        ║    ╠════╣                different combination of     ║
+                        ║    ║    ║                another column.              ║
+                        ║    ╠════╣                                             ║
+                        ║    ║    ║                                             ║
+                        ║    ╚════╝                                             ║
+                        ╚═══════════════════════════════════════════════════════╝
+                        """);
+            else if (minLines==2)
+                setDescription("""
+
+                        ╔═══════════════════════════════════════════════════════╗
+                        ║    ╔════╗                                             ║
+                        ║    ║ >< ║                                             ║
+                        ║    ╠════╣                                             ║
+                        ║    ║ >< ║                                             ║
+                        ║    ╠════╣                                             ║
+                        ║    ║ >< ║                                             ║
+                        ║    ╠════╣     x2   Two columns each formed by 6       ║
+                        ║    ║ >< ║          different types of tiles.          ║
+                        ║    ╠════╣                                             ║
+                        ║    ║ >< ║                                             ║
+                        ║    ╠════╣                                             ║
+                        ║    ║ >< ║                                             ║
+                        ║    ╚════╝                                             ║
+                        ╚═══════════════════════════════════════════════════════╝
+                        """);
         }
         else {
             dir = "horizontal";
-            dim = 5;
-        }
+            if(minLines == 4)
+                setDescription("""
 
+                        ╔═══════════════════════════════════════════════════════╗
+                        ║                                                       ║
+                        ║                                                       ║
+                        ║               ╔═══╗                                   ║
+                        ║         MAX 3 ║ ╳ ║                                   ║
+                        ║               ╚═══╝        Four lines each formed     ║
+                        ║ ╔════╦════╦════╦════╦════╗ by 5 tiles of maximum      ║
+                        ║ ║    ║    ║    ║    ║    ║ three different types. One ║
+                        ║ ╚════╩════╩════╩════╩════╝ line can show the same or  ║
+                        ║                            a different combination    ║
+                        ║             x4             of another line.           ║
+                        ║                                                       ║
+                        ║                                                       ║
+                        ║                                                       ║
+                        ╚═══════════════════════════════════════════════════════╝
+                        """);
+            else if (minLines == 2)
+                setDescription("""
+
+                        ╔═══════════════════════════════════════════════════════╗
+                        ║                                                       ║
+                        ║                                                       ║
+                        ║                                                       ║
+                        ║                                                       ║
+                        ║                            Two lines each formed      ║
+                        ║ ╔════╦════╦════╦════╦════╗ by 5 different types of    ║
+                        ║ ║ >< ║ >< ║ >< ║ >< ║ >< ║ tiles. One line can show   ║
+                        ║ ╚════╩════╩════╩════╩════╝ the same or different      ║
+                        ║                            combination of the other   ║
+                        ║             x2             line.                      ║
+                        ║                                                       ║
+                        ║                                                       ║
+                        ║                                                       ║
+                        ╚═══════════════════════════════════════════════════════╝
+                        """);
+        }
         setName("Linear Patter with " + minLines+" "+ dir + " lines with maximum " + maxDiffTiles + " different types ");
-        setDescription(": "+minLines +" "+ dir +" each formed by " + dim + " tiles of maximum " + maxDiffTiles + " different types.\n"
-                        +"One column can show the same or a different combination of another column.");
     }
 
     @Override

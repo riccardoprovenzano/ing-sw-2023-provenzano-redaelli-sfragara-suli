@@ -9,7 +9,24 @@ public class DiagonalPattern extends Shared {
     public DiagonalPattern() {
         super();
         setName("Diagonal Pattern ");
-        setDescription(": five tiles of the same type forming a diagonal. ");
+        setDescription("""
+
+                ╔═══════════════════════════════════════════════════════╗
+                ║                                                       ║
+                ║  ╔════╗                                               ║
+                ║  ║ ══ ║                                               ║
+                ║  ╚════╬════╗                                          ║
+                ║       ║ ══ ║                                          ║
+                ║       ╚════╬════╗ Five tiles of the same type forming ║
+                ║            ║ ══ ║ a diagonal.                         ║
+                ║            ╚════╬════╗                                ║
+                ║                 ║ ══ ║                                ║
+                ║                 ╚════╬════╗                           ║
+                ║                      ║ ══ ║                           ║
+                ║                      ╚════╝                           ║
+                ║                                                       ║
+                ╚═══════════════════════════════════════════════════════╝
+                """);
     }
 
     private boolean checkDiagonalDec(Shelf check, TileType type, int x) {

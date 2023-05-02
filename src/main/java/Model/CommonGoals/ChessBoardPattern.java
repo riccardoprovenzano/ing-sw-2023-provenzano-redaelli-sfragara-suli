@@ -9,7 +9,21 @@ public class ChessBoardPattern extends Shared {
     public ChessBoardPattern() {
         super();
         setName("ChessBoard Pattern ");
-        setDescription(": five tiles of the same type forming an X");
+        setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
+                         "║                                                       ║\n" +
+                         "║                                                       ║\n" +
+                         "║                                                       ║\n" +
+                         "║    ╔════╗    ╔════╗                                   ║\n" +
+                         "║    ║ ══ ║    ║ ══ ║                                   ║\n" +
+                         "║    ╚════╬════╬════╝                                   ║\n" +
+                         "║         ║ ══ ║         Five tiles of the same type    ║\n" +
+                         "║    ╔════╬════╬════╗    forming an X.                  ║\n" +
+                         "║    ║ ══ ║    ║ ══ ║                                   ║\n" +
+                         "║    ╚════╝    ╚════╝                                   ║\n" +
+                         "║                                                       ║\n" +
+                         "║                                                       ║\n" +
+                         "║                                                       ║\n" +
+                         "╚═══════════════════════════════════════════════════════╝\n");
     }
 
     @Override

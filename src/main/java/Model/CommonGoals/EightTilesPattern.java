@@ -11,7 +11,21 @@ public class EightTilesPattern extends Shared {
         super();
         count = 0;
         setName("Eight Tiles Pattern ");
-        setDescription(": eight tiles of the same type. There’s no restriction about the position of these tiles.");
+        setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
+                         "║                                                       ║\n" +
+                         "║      ╔════╗  ╔════╗                                   ║\n" +
+                         "║      ║ ══ ║  ║ ══ ║                                   ║\n" +
+                         "║      ╚════╝  ╚════╝                                   ║\n" +
+                         "║                                                       ║\n" +
+                         "║  ╔════╗  ╔════╗  ╔════╗  Eight tiles of the same      ║\n" +
+                         "║  ║ ══ ║  ║ ══ ║  ║ ══ ║  type. There’s no restriction ║\n" +
+                         "║  ╚════╝  ╚════╝  ╚════╝  about the position of these  ║\n" +
+                         "║                           tiles.                      ║\n" +
+                         "║  ╔════╗  ╔════╗  ╔════╗                               ║\n" +
+                         "║  ║ ══ ║  ║ ══ ║  ║ ══ ║                               ║\n" +
+                         "║  ╚════╝  ╚════╝  ╚════╝                               ║\n" +
+                         "║                                                       ║\n" +
+                         "╚═══════════════════════════════════════════════════════╝\n");
     }
 
     @Override

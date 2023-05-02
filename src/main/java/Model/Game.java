@@ -151,9 +151,7 @@ public class Game implements Serializable {
         this.token = token;
         notifyAllListeners();
     }
-    public Token getGameToken() {
-        return token;
-    }
+
 
     //PICK TILES related methods
     public void popBoard(Coordinate coordinate, char dir, int num) throws RemoteException, InsufficientResourcesException {

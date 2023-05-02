@@ -27,6 +27,43 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         }
         this.type = type;
         indexPairTrack = 0;
+
+        if(type == PatternType.VH_2TILES){
+            setName("Six groups of two tiles ");
+            setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
+                             "║                                                       ║\n" +
+                             "║                                                       ║\n" +
+                             "║                                                       ║\n" +
+                             "║       _ _ _ _                                         ║\n" +
+                             "║      ╵ ╔════╗ ╵   Six groups each containing at       ║\n" +
+                             "║      ╵ ║ ══ ║ ╵   least 2 tiles of the same type      ║\n" +
+                             "║      ╵ ╠════╣ ╵   (not necessarily in the depicted    ║\n" +
+                             "║      ╵ ║ ══ ║ ╵   shape). The tiles of one group can  ║\n" +
+                             "║      ╵ ╚════╝ ╵   be different from those of another  ║\n" +
+                             "║      ╵--------╵   group.                              ║\n" +
+                             "║          x6                                           ║\n" +
+                             "║                                                       ║\n" +
+                             "║                                                       ║\n" +
+                             "╚═══════════════════════════════════════════════════════╝\n");
+        } else if (type == PatternType.VH_4TILES) {
+            setName("Four groups of four tiles ");
+            setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
+                             "║                                                       ║\n" +
+                             "║       _ _ _ _                                         ║\n" +
+                             "║      ╵ ╔════╗ ╵                                       ║\n" +
+                             "║      ╵ ║ ══ ║ ╵                                       ║\n" +
+                             "║      ╵ ╠════╣ ╵   Four groups each containing at      ║\n" +
+                             "║      ╵ ║ ══ ║ ╵   least 4 tiles of the same type      ║\n" +
+                             "║  x4  ╵ ╠════╣ ╵   (not necessarily in the depicted    ║\n" +
+                             "║      ╵ ║ ══ ║ ╵   shape). The tiles of one group can  ║\n" +
+                             "║      ╵ ╠════╣ ╵   be different from those of another  ║\n" +
+                             "║      ╵ ║ ══ ║ ╵   group.                              ║\n" +
+                             "║      ╵ ╚════╝ ╵                                       ║\n" +
+                             "║      ╵--------╵                                       ║\n" +
+                             "║                                                       ║\n" +
+                             "╚═══════════════════════════════════════════════════════╝\n");
+        }
+
     }
 
     public boolean checkPattern(Shelf check) throws IllegalArgumentException {
