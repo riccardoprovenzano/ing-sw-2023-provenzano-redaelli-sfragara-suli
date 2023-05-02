@@ -14,21 +14,24 @@ public class SquarePattern extends Shared implements Serializable {
     public SquarePattern() {
         super();
         setName("Square Pattern ");
-        setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
-                         "║                                                       ║\n" +
-                         "║                                                       ║\n" +
-                         "║                                                       ║\n" +
-                         "║                                                       ║\n" +
-                         "║    ╔════╦════╗  Two groups each containing 4 tiles of ║\n" +
-                         "║    ║ ══ ║ ══ ║  the same type in a 2x2 square.        ║\n" +
-                         "║    ╠════╬════╣  The tiles of one square can be        ║\n" +
-                         "║    ║ ══ ║ ══ ║  different from those of the other     ║\n" +
-                         "║    ╚════╩════╝  square.                               ║\n" +
-                         "║                                                       ║\n" +
-                         "║        x2                                             ║\n" +
-                         "║                                                       ║\n" +
-                         "║                                                       ║\n" +
-                         "╚═══════════════════════════════════════════════════════╝\n");
+        setDescription("""
+
+                ╔═══════════════════════════════════════════════════════╗
+                ║                                                       ║
+                ║                                                       ║
+                ║                                                       ║
+                ║                                                       ║
+                ║    ╔════╦════╗  Two groups each containing 4 tiles of ║
+                ║    ║ ══ ║ ══ ║  the same type in a 2x2 square.        ║
+                ║    ╠════╬════╣  The tiles of one square can be        ║
+                ║    ║ ══ ║ ══ ║  different from those of the other     ║
+                ║    ╚════╩════╝  square.                               ║
+                ║                                                       ║
+                ║        x2                                             ║
+                ║                                                       ║
+                ║                                                       ║
+                ╚═══════════════════════════════════════════════════════╝
+                """);
         count = 0;
     }
 

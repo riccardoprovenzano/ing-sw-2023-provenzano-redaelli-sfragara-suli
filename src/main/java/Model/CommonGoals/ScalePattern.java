@@ -9,21 +9,24 @@ public class ScalePattern extends Shared {
     public ScalePattern(){
         super();
         setName("Scale Pattern ");
-        setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
-                         "║                                                       ║\n" +
-                         "║  ╔════╗                                               ║\n" +
-                         "║  ║    ║                                               ║\n" +
-                         "║  ╠════╬════╗Five columns of increasing or decreasing  ║\n" +
-                         "║  ║    ║    ║ height. Starting from the first column   ║\n" +
-                         "║  ╠════╬════╬════╗ on the left or on the right, each   ║\n" +
-                         "║  ║    ║    ║    ║ next column must be made of exactly ║\n" +
-                         "║  ╠════╬════╬════╬════╗ one more tile.                 ║\n" +
-                         "║  ║    ║    ║    ║    ║   Tiles can be of any type.    ║\n" +
-                         "║  ╠════╬════╬════╬════╬════╗                           ║\n" +
-                         "║  ║    ║    ║    ║    ║    ║                           ║\n" +
-                         "║  ╚════╩════╩════╩════╩════╝                           ║\n" +
-                         "║                                                       ║\n" +
-                         "╚═══════════════════════════════════════════════════════╝\n");
+        setDescription("""
+
+                ╔═══════════════════════════════════════════════════════╗
+                ║                                                       ║
+                ║  ╔════╗                                               ║
+                ║  ║    ║                                               ║
+                ║  ╠════╬════╗Five columns of increasing or decreasing  ║
+                ║  ║    ║    ║ height. Starting from the first column   ║
+                ║  ╠════╬════╬════╗ on the left or on the right, each   ║
+                ║  ║    ║    ║    ║ next column must be made of exactly ║
+                ║  ╠════╬════╬════╬════╗ one more tile.                 ║
+                ║  ║    ║    ║    ║    ║   Tiles can be of any type.    ║
+                ║  ╠════╬════╬════╬════╬════╗                           ║
+                ║  ║    ║    ║    ║    ║    ║                           ║
+                ║  ╚════╩════╩════╩════╩════╝                           ║
+                ║                                                       ║
+                ╚═══════════════════════════════════════════════════════╝
+                """);
     }
 
     private boolean checkScaleDesc(Shelf check, int firstTileFree){

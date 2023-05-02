@@ -30,38 +30,44 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
 
         if(type == PatternType.VH_2TILES){
             setName("Six groups of two tiles ");
-            setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
-                             "║                                                       ║\n" +
-                             "║                                                       ║\n" +
-                             "║                                                       ║\n" +
-                             "║       _ _ _ _                                         ║\n" +
-                             "║      ╵ ╔════╗ ╵   Six groups each containing at       ║\n" +
-                             "║      ╵ ║ ══ ║ ╵   least 2 tiles of the same type      ║\n" +
-                             "║      ╵ ╠════╣ ╵   (not necessarily in the depicted    ║\n" +
-                             "║      ╵ ║ ══ ║ ╵   shape). The tiles of one group can  ║\n" +
-                             "║      ╵ ╚════╝ ╵   be different from those of another  ║\n" +
-                             "║      ╵--------╵   group.                              ║\n" +
-                             "║          x6                                           ║\n" +
-                             "║                                                       ║\n" +
-                             "║                                                       ║\n" +
-                             "╚═══════════════════════════════════════════════════════╝\n");
+            setDescription("""
+
+                    ╔═══════════════════════════════════════════════════════╗
+                    ║                                                       ║
+                    ║                                                       ║
+                    ║                                                       ║
+                    ║       _ _ _ _                                         ║
+                    ║      ╵ ╔════╗ ╵   Six groups each containing at       ║
+                    ║      ╵ ║ ══ ║ ╵   least 2 tiles of the same type      ║
+                    ║      ╵ ╠════╣ ╵   (not necessarily in the depicted    ║
+                    ║      ╵ ║ ══ ║ ╵   shape). The tiles of one group can  ║
+                    ║      ╵ ╚════╝ ╵   be different from those of another  ║
+                    ║      ╵--------╵   group.                              ║
+                    ║          x6                                           ║
+                    ║                                                       ║
+                    ║                                                       ║
+                    ╚═══════════════════════════════════════════════════════╝
+                    """);
         } else if (type == PatternType.VH_4TILES) {
             setName("Four groups of four tiles ");
-            setDescription("\n╔═══════════════════════════════════════════════════════╗\n" +
-                             "║                                                       ║\n" +
-                             "║       _ _ _ _                                         ║\n" +
-                             "║      ╵ ╔════╗ ╵                                       ║\n" +
-                             "║      ╵ ║ ══ ║ ╵                                       ║\n" +
-                             "║      ╵ ╠════╣ ╵   Four groups each containing at      ║\n" +
-                             "║      ╵ ║ ══ ║ ╵   least 4 tiles of the same type      ║\n" +
-                             "║  x4  ╵ ╠════╣ ╵   (not necessarily in the depicted    ║\n" +
-                             "║      ╵ ║ ══ ║ ╵   shape). The tiles of one group can  ║\n" +
-                             "║      ╵ ╠════╣ ╵   be different from those of another  ║\n" +
-                             "║      ╵ ║ ══ ║ ╵   group.                              ║\n" +
-                             "║      ╵ ╚════╝ ╵                                       ║\n" +
-                             "║      ╵--------╵                                       ║\n" +
-                             "║                                                       ║\n" +
-                             "╚═══════════════════════════════════════════════════════╝\n");
+            setDescription("""
+
+                    ╔═══════════════════════════════════════════════════════╗
+                    ║                                                       ║
+                    ║       _ _ _ _                                         ║
+                    ║      ╵ ╔════╗ ╵                                       ║
+                    ║      ╵ ║ ══ ║ ╵                                       ║
+                    ║      ╵ ╠════╣ ╵   Four groups each containing at      ║
+                    ║      ╵ ║ ══ ║ ╵   least 4 tiles of the same type      ║
+                    ║  x4  ╵ ╠════╣ ╵   (not necessarily in the depicted    ║
+                    ║      ╵ ║ ══ ║ ╵   shape). The tiles of one group can  ║
+                    ║      ╵ ╠════╣ ╵   be different from those of another  ║
+                    ║      ╵ ║ ══ ║ ╵   group.                              ║
+                    ║      ╵ ╚════╝ ╵                                       ║
+                    ║      ╵--------╵                                       ║
+                    ║                                                       ║
+                    ╚═══════════════════════════════════════════════════════╝
+                    """);
         }
 
     }
