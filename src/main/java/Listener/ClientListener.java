@@ -26,4 +26,5 @@ public interface ClientListener {
     void theWinnerIs(String nickname) throws RemoteException;
 
     void updateToken(HashMap<String, Token> token) throws RemoteException;
+    void newMessage() throws RemoteException;
 }

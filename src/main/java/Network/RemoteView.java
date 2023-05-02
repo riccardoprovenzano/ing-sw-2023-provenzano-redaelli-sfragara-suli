@@ -55,6 +55,11 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     }
 
     @Override
+    public void receiveChatMessage(String message) throws RemoteException {
+        controller.receiveChatMessage(message, nickname);
+    }
+
+    @Override
     public String getNickname(){
         return nickname;
     }
@@ -119,5 +124,14 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
     @Override
     public void updateToken(HashMap<String, Token> token) throws RemoteException {
         client.updateToken(token);
+    }
+
+    @Override
+    public void newMessage() throws RemoteException {
+        client.notifyNewMessage();
+    }
+    @Override
+    public String showChat(){
+        return controller.showChat();
     }
 }

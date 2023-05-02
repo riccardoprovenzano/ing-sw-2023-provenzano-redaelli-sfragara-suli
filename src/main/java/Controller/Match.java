@@ -149,6 +149,10 @@ public class Match implements Serializable {
 
     }
 
+    public void receiveChatMessage(String m, String nickname) throws RemoteException {
+        model.receiveChatMessage(m,nickname);
+    }
+
     private void checkSharedGoal(Shared shared) throws RemoteException {
         Player playerTurn = model.getTurn();
         if(!model.getPlayersShared(shared).contains(playerTurn)){
@@ -157,7 +161,9 @@ public class Match implements Serializable {
             }
         }
     }
-
+    public String showChat(){
+        return model.showChat();
+    }
     public Player getTurn(){
         return model.getTurn();
     }

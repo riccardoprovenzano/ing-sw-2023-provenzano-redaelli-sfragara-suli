@@ -49,6 +49,8 @@ public class TextualUI extends View{
         System.out.println("-m: Show current points");
         System.out.println("-n: Show common goals done");
         System.out.println("-s: Show shelf");
+        System.out.println("-t: Send Message");
+        System.out.println("-z: Show Chat");
         System.out.println("-h: Show list of commands");
     }
 
@@ -180,6 +182,8 @@ public class TextualUI extends View{
                     case "-m" -> showCurrentPoints();
                     case "-n" -> showGoalsDone();
                     case "-s" -> showShelf(client.getShelf());
+                    case "-t" -> sendChatMessage();
+                    case "-z" -> showChat();
                     default -> System.out.println("Command not found");
                 }
             }catch (StringIndexOutOfBoundsException e){
@@ -188,7 +192,19 @@ public class TextualUI extends View{
         }
 
     }
-
+    private void showChat() throws RemoteException {
+        System.out.println(ANSI_GREEN + client.showChat());
+        System.out.println("------------------------------------------------------" + ANSI_RESET);
+    }
+    private void sendChatMessage() throws RemoteException {
+        System.out.println("Use /exit to exit");
+        String s;
+        do {
+            s = in.nextLine();
+            if(!s.equals("/exit"))
+                client.sendChatMessage(s);
+        }while(!s.equals("/exit"));
+    }
     private void showGoalsDone() {
         ArrayList<Token> achievement = client.getGoalsDone();
         System.out.println("Your goals done are: ");

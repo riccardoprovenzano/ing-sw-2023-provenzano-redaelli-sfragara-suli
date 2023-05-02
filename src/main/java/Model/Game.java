@@ -7,6 +7,8 @@ import Model.ModelView.GameView;
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Game implements Serializable {
@@ -21,6 +23,7 @@ public class Game implements Serializable {
     private Tile[] selectedTile;
     private final HashMap<String,Token> token;
     private final ArrayList<ClientListener> listeners;
+    private String chat;
 
 
     //GAME related methods
@@ -34,6 +37,7 @@ public class Game implements Serializable {
         lastRound = false;
         winner = null;
         pIndex = new ArrayList<>();
+        chat = "-------------------------CHAT-------------------------\n";
     }
     public void createGame(int numOfPlayers) {
         this.gameBoard = new Board(numOfPlayers);
@@ -210,6 +214,13 @@ public class Game implements Serializable {
         gameBoard.sendBoard();
     }
 
+    public void receiveChatMessage(String s, String nickname) throws RemoteException {
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
+        LocalDateTime now = LocalDateTime.now();
+        chat += dtf.format(now) + " "+ nickname + ": " + s + "\n";
+        notifyNewChatMessage(nickname);
+    }
+
 
     //LISTENERS related methods
     public void addListener(ClientListener clientListener){
@@ -219,6 +230,13 @@ public class Game implements Serializable {
     private void notifyAllListeners() throws RemoteException {
         for(ClientListener listener : listeners){
             listener.newTurn(new GameView(this));
+        }
+    }
+
+    private void notifyNewChatMessage(String nickname) throws RemoteException {
+        for(ClientListener listener : listeners) {
+            if(!listener.getNickname().equals(nickname))
+                listener.newMessage();
         }
     }
 
@@ -248,5 +266,9 @@ public class Game implements Serializable {
     public void sendToken() throws RemoteException {
         for(Shared sharedName: playersShared.keySet())
             setGameToken(sharedName.getName(),sharedName.getLastToken());
+    }
+
+    public String showChat() {
+        return chat;
     }
 }

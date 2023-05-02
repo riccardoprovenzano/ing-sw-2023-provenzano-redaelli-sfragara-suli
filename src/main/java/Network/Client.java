@@ -26,4 +26,5 @@ public interface Client extends Remote {
 
     void updateToken(HashMap<String, Token> token) throws RemoteException;
     HashMap<String , Token> getTokenInGame() throws RemoteException;
+    void notifyNewMessage() throws RemoteException;
 }

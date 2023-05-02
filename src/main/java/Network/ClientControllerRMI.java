@@ -10,7 +10,6 @@ import View.View;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.IOException;
-import java.lang.reflect.Type;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -218,25 +217,17 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public HashMap<String , Token> getTokenInGame(){
         return tokenInGame;
     }
+
+    @Override
+    public void notifyNewMessage() {
+        System.out.println("You received a new message");
+    }
+
+    public void sendChatMessage(String s) throws RemoteException {
+        rvc.receiveChatMessage(s);
+    }
+
+    public String showChat() throws RemoteException {
+        return rvc.showChat();
+    }
 }
-
-
-//sistemare "eccezioni" pop board: fatto-> 1)scelta sbagliata delle tessere, errori gestiti in Board(meglio se comunico l'errore specifico?)
-                                        // 2)formato sbagliato
-                                        // 3)gli chiedo di prendere meno tessere se nella shelf non ha abbastanza spazio, errore gestito in Game
-//controllare che non posso inserire nella shelf più elementi di quelli che posso: fatto-> 1)valori sbagliati (IndexArrayOutOfBounds)
-                                                                                        // 2)non c'è abbastanza spazio nella colonna selezionata
-//controllare se inserisco indici fuori dal bound: ok pick and insert
-//-i [1,2,3][4,5] errore? no
-//non finisce la partita: risolto
-//è corretto che il personal goal venga notificato e aggiornato solo alla fine? sì
-//sistemare conteggio finale punti: fatto -> sistemati alcuni Shared
-
-//mettere colori su personal goal : Done ed è cazzo bellissima
-//sistemare visualizzazione shelf (con colori e ordinata bene sulle colonne): Done ed è cazzo stupenda
-
-
-//da mandare agli altri giocatori sia il nome di chi ha completato l'obiettivo e anche il nuovo punteggio del common goal
-//token fine partita
-
-//non far collegare più client del dovuto
