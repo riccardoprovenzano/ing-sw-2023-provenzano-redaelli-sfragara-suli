@@ -46,6 +46,13 @@ public abstract class Shared implements Serializable {
     public Token getToken() {
         return this.sPoints.pop();
     }
+    public Token getLastToken(){
+        if(!this.sPoints.isEmpty()){
+            return this.sPoints.lastElement();
+        }
+        return null;
+
+    }
     public abstract boolean checkPattern(Shelf check) throws IllegalArgumentException;
 }
 

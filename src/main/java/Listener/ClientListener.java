@@ -7,6 +7,7 @@ import Model.ModelView.ShelfView;
 
 import javax.naming.InsufficientResourcesException;
 import java.rmi.RemoteException;
+import java.util.HashMap;
 
 public interface ClientListener {
     void removeTiles(BoardView boardView) throws RemoteException;
@@ -24,4 +25,5 @@ public interface ClientListener {
     void sendShared(String[] shareds) throws RemoteException;
     void theWinnerIs(String nickname) throws RemoteException;
 
+    void updateToken(HashMap<String, Token> token) throws RemoteException;
 }

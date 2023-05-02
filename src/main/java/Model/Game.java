@@ -19,7 +19,7 @@ public class Game implements Serializable {
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private Token token;
+    private final HashMap<String,Token> token;
     private final ArrayList<ClientListener> listeners;
 
 
@@ -29,6 +29,7 @@ public class Game implements Serializable {
         gameBag = new Bag();
         players = new ArrayList<>();
         playersShared = new HashMap<>();
+        token= new HashMap<>();
 
         lastRound = false;
         winner = null;
@@ -124,11 +125,11 @@ public class Game implements Serializable {
     }
     public void addPlayersShared(Player player, Shared s) throws RemoteException {
         this.playersShared.get(s).add(player);
-        Token t = s.getToken();
+        Token t = s.getToken(); //token pop
         //player.getPlayerShelf().setSharedTokens(t);
-        setGameToken(t);
+        setGameToken(s.getName(),s.getLastToken());
         notifyListenersToken(t);
-        player.addPoints(token.getPoint());
+        player.addPoints(t.getPoint());
         //add notify
     }
     public void sendShared() throws RemoteException {
@@ -147,11 +148,19 @@ public class Game implements Serializable {
 
 
     //TOKEN related methods
-    public void setGameToken(Token token) throws RemoteException {
-        this.token = token;
-        notifyAllListeners();
+    public void setGameToken(String sharedName, Token token) throws RemoteException {
+        this.token.put(sharedName, token);
+        notifyUpdateToken();
     }
 
+    private void notifyUpdateToken() throws RemoteException{
+        for(ClientListener listener : listeners) {
+            listener.updateToken(token);
+        }
+    }
+    //public Token getGameToken() {
+        //return token;
+    //}
 
     //PICK TILES related methods
     public void popBoard(Coordinate coordinate, char dir, int num) throws RemoteException, InsufficientResourcesException {
@@ -234,5 +243,10 @@ public class Game implements Serializable {
         for(ClientListener listener : listeners) {
             listener.theWinnerIs(winner.getNickname());
         }
+    }
+
+    public void sendToken() throws RemoteException {
+        for(Shared sharedName: playersShared.keySet())
+            setGameToken(sharedName.getName(),sharedName.getLastToken());
     }
 }

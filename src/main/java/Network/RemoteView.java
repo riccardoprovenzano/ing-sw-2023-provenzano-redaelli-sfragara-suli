@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
+import java.util.HashMap;
 
 public class RemoteView extends UnicastRemoteObject implements ClientListener, Serializable, RemoteViewForClient {
     String nickname;
@@ -115,4 +116,8 @@ public class RemoteView extends UnicastRemoteObject implements ClientListener, S
         client.theWinnerIs(winner);
     }
 
+    @Override
+    public void updateToken(HashMap<String, Token> token) throws RemoteException {
+        client.updateToken(token);
+    }
 }

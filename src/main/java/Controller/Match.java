@@ -69,6 +69,7 @@ public class Match implements Serializable {
     private void startGame() throws RemoteException {
         model.createGame(numberOfPlayers);
         linkListeners();
+        model.sendToken();
         model.sendBoard();
         model.sendPersonalGoal();
         model.sendShared();

@@ -14,6 +14,7 @@ import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
+import java.util.Map;
 import java.util.Scanner;
 
 public class TextualUI extends View{
@@ -224,8 +225,14 @@ public class TextualUI extends View{
             }
             System.out.print("\n");
         }
+
+        for(Map.Entry<String,Token> token: client.getTokenInGame().entrySet()){
+            if(token.getValue()!=null)
+                System.out.println("                                                                    \u001b[30;41m " + token.getValue().getPoint() +" \u001b[0;0m    "+ token.getKey());
+        }
+
         if(client.getBoard().getEndPoint() != null)
-            System.out.println("                                                                                  \u001b[30;45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
+            System.out.println("                                                                    \u001b[30;45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
     }
 
     public void showSelectedTiles(Tile[] tiles){

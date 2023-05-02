@@ -17,6 +17,7 @@ import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
+import java.util.HashMap;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private ServerRMI serverRMI;
@@ -24,6 +25,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private String nickname;
     private final ArrayList<Token> achievement;
     private BoardView board;
+    private HashMap<String, Token> tokenInGame;
     private ClientState turnState;
     private String[] sharedGoals;
     private Personal pGoal;
@@ -205,7 +207,17 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return personalPoints;
     }
 
+    @Override
+    public void updateToken(HashMap<String, Token> token) {
+        this.tokenInGame= token;
+        if(board!=null){
+            view.showReceivedBoard(board);
+        }
 
+    }
+    public HashMap<String , Token> getTokenInGame(){
+        return tokenInGame;
+    }
 }
 
 

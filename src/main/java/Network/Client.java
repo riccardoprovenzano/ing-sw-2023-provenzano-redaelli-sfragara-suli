@@ -7,6 +7,7 @@ import Model.ModelView.ShelfView;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
+import java.util.HashMap;
 
 public interface Client extends Remote {
     String getNickname() throws RemoteException;
@@ -22,4 +23,7 @@ public interface Client extends Remote {
     void receivePersonalPoints(int personalPoints) throws RemoteException;
     void receiveSharedGoals(String[] shareds) throws RemoteException;
     void theWinnerIs(String winner) throws RemoteException;
+
+    void updateToken(HashMap<String, Token> token) throws RemoteException;
+    HashMap<String , Token> getTokenInGame() throws RemoteException;
 }
