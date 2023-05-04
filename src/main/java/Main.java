@@ -1,6 +1,4 @@
 import Controller.Match;
-import Model.*;
-import Network.RemoteView;
 
 import javax.naming.InsufficientResourcesException;
 

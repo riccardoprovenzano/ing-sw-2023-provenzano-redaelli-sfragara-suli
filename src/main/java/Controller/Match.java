@@ -5,9 +5,7 @@ import Model.*;
 import Model.CommonGoals.Coordinate;
 
 import javax.naming.InsufficientResourcesException;
-import java.io.IOException;
 import java.io.Serializable;
-import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -33,7 +31,7 @@ public class Match implements Serializable {
     //methods
 
     //game stages
-    public boolean setupPlayer(String nickname, ClientListener clientListener) throws IOException {
+    public boolean setupPlayer(String nickname, ClientListener clientListener) {
         if(checkExistingPlayer(nickname))
             return false;
         waitingListeners.add(clientListener);
@@ -66,7 +64,7 @@ public class Match implements Serializable {
         return numberOfPlayers;
     }
 
-    private void startGame() throws RemoteException {
+    private void startGame() {
         model.createGame(numberOfPlayers);
         linkListeners();
         model.sendToken();
@@ -103,11 +101,11 @@ public class Match implements Serializable {
         return numberOfPlayers != 0;
     }
 
-    public void pickTiles(Coordinate coordinate, char dir, int num) throws RemoteException, InsufficientResourcesException {
+    public void pickTiles(Coordinate coordinate, char dir, int num) throws InsufficientResourcesException {
          model.popBoard(coordinate, dir, num);
     }
 
-    public void insertInShelf(int column, int [] toBeInserted) throws InsufficientResourcesException, RemoteException {
+    public void insertInShelf(int column, int [] toBeInserted) throws InsufficientResourcesException {
         Player playerTurn = model.getTurn();
         HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
@@ -136,11 +134,9 @@ public class Match implements Serializable {
             }
             //model.endGame(); //game ends
         }
-
-
     }
 
-    public void advanceTurn() throws RemoteException {
+    public void advanceTurn() {
         if(model.lastRound() && model.advanceTurn().isFirstPlayer()){
             model.endGame();
         }else{
@@ -149,11 +145,11 @@ public class Match implements Serializable {
 
     }
 
-    public void receiveChatMessage(String m, String nickname) throws RemoteException {
+    public void receiveChatMessage(String m, String nickname) {
         model.receiveChatMessage(m,nickname);
     }
 
-    private void checkSharedGoal(Shared shared) throws RemoteException {
+    private void checkSharedGoal(Shared shared){
         Player playerTurn = model.getTurn();
         if(!model.getPlayersShared(shared).contains(playerTurn)){
             if(shared.checkPattern(playerTurn.getPlayerShelf())){

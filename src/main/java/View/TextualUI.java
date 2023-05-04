@@ -10,14 +10,12 @@ import Network.ClientState;
 import Network.FullGameException;
 
 import javax.naming.InsufficientResourcesException;
-import java.io.IOException;
 import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Scanner;
 
-public class TextualUI extends View{
+public class TextualUI extends View {
     ClientControllerRMI client;
     Scanner in;
     private boolean isGameOver;
@@ -54,7 +52,7 @@ public class TextualUI extends View{
         System.out.println("-h: Show list of commands");
     }
 
-    public void run() throws RemoteException {
+    public void run() {
         boolean connected = false;
         boolean isServerReady = true;
         InitialMenu();
@@ -83,15 +81,12 @@ public class TextualUI extends View{
 
         System.out.println("Insert nickname: ");
         s = in.nextLine();
-        try {
-            while(!client.setNickname(s)){
-              System.out.println("Nickname already used");
-              System.out.println("Insert nickname: ");
-              s = in.nextLine();
-            }
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        while(!client.setNickname(s)){
+          System.out.println("Nickname already used");
+          System.out.println("Insert nickname: ");
+          s = in.nextLine();
         }
+
 
         if(client.iAmFirst())
         {
@@ -192,11 +187,11 @@ public class TextualUI extends View{
         }
 
     }
-    private void showChat() throws RemoteException {
+    private void showChat() {
         System.out.println(ANSI_GREEN + client.showChat());
         System.out.println("------------------------------------------------------" + ANSI_RESET);
     }
-    private void sendChatMessage() throws RemoteException {
+    private void sendChatMessage() {
         System.out.println("Use /exit to exit");
         String s;
         do {
@@ -458,15 +453,10 @@ public class TextualUI extends View{
 
     public void theWinnerIs(String winner){
         isGameOver = true;
-        try {
-            if(winner.equals(client.getNickname()))
-                System.out.println("You are the winner!");
-            else
-                System.out.println("The winner is "+winner);
-        } catch (RemoteException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+        if(winner.equals(client.getNickname()))
+            System.out.println("You are the winner!");
+        else
+            System.out.println("The winner is "+winner);
     }
 }
 //controllare che posso fare una sola pop per turno

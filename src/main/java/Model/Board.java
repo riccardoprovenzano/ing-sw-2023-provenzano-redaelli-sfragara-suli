@@ -4,7 +4,6 @@ import Model.CommonGoals.Coordinate;
 import Model.ModelView.BoardView;
 
 import java.io.*;
-import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -83,7 +82,7 @@ public class Board implements Serializable {
             }
         }
     }
-    public void sendBoard() throws RemoteException {
+    public void sendBoard() {
         for(ClientListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }
@@ -91,7 +90,7 @@ public class Board implements Serializable {
 
 
     //PICK TILES
-    public Tile[] pop(Coordinate coordinate, char direction, int num) throws RemoteException {
+    public Tile[] pop(Coordinate coordinate, char direction, int num) {
         if(num <= 0 || num > 3){
             System.err.println("You can take maximum 3 tiles and minimum 1");
             return null;
@@ -209,7 +208,7 @@ public class Board implements Serializable {
     public void addListener(ClientListener listener){
         listeners.add(listener);
     }
-    private void notifyListeners() throws RemoteException {
+    private void notifyListeners() {
         for(ClientListener listener : listeners){
             listener.removeTiles(new BoardView(this));
         }

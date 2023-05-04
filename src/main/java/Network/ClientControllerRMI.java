@@ -9,7 +9,6 @@ import View.View;
 
 
 import javax.naming.InsufficientResourcesException;
-import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -18,9 +17,9 @@ import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
+public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable {
     private ServerRMI serverRMI;
-    private final View view;
+    private transient final View view;
     private String nickname;
     private final ArrayList<Token> achievement;
     private BoardView board;
@@ -35,15 +34,17 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private RemoteViewForClient rvc;
 
     public ClientControllerRMI() throws RemoteException {
+        super();
         turnState = ClientState.READY;
         this.points = 0;
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
         rvc = null;
+        run();
     }
 
     @Override
-    public String getNickname() throws RemoteException {
+    public String getNickname() {
         return nickname;
     }
 
@@ -55,13 +56,20 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return this.turnState;
     }
 
-    public boolean sendJoinRequest() throws RemoteException, NotBoundException, FullGameException{
-        Registry registry = LocateRegistry.getRegistry("localhost",1099);
-        this.serverRMI = (ServerRMI) registry.lookup("server");
-        if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
-            if(!serverRMI.registerClient(this))
-                throw new FullGameException("The number of players is full");
-            return true;
+    public boolean sendJoinRequest() throws NotBoundException, FullGameException{
+        Registry registry = null;
+        try {
+            registry = LocateRegistry.getRegistry("localhost",1099);
+            this.serverRMI = (ServerRMI) registry.lookup("server");
+            if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
+                if(!serverRMI.registerClient(this))
+                    throw new FullGameException("The number of players is full");
+                return true;
+            }
+            return false;
+        } catch (RemoteException e) {
+            e.printStackTrace();
+            System.err.println("sdsd");
         }
         return false;
     }
@@ -84,47 +92,81 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showSelectedTiles(tiles);
     }
 
-    public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException{
+    public void receiveUpdatedShelf(ShelfView shelfView){
         this.shelfView = shelfView;
         view.showShelf(shelfView);
     }
 
-    public boolean setNickname(String nickname) throws IOException {
+    public boolean setNickname(String nickname){
         this.nickname = nickname;
-        this.rvc = serverRMI.setNickname(nickname, this);
+        try {
+            this.rvc = serverRMI.setNickname(nickname, this);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
         return rvc != null;
     }
 
-    public boolean isNotMyTurn() throws RemoteException {
-        return !rvc.getTurn().equals(nickname);
+    public void setLocalNickname(String nickname){
+
     }
 
-    public boolean iAmFirst() throws RemoteException {
-        return rvc.areYouFirst();
+    public boolean isNotMyTurn() {
+        try {
+            return !rvc.getTurn().equals(nickname);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+        return true;
     }
 
-    public void setupMatch(int numOfPlayers) throws RemoteException {
-        serverRMI.setupMatch(this, numOfPlayers);
+    public boolean iAmFirst() {
+        try {
+            return rvc.areYouFirst();
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+        return false;
     }
 
-    public void endTurn() throws RemoteException {
-        rvc.endTurn();
+    public void setupMatch(int numOfPlayers) {
+        try {
+            serverRMI.setupMatch(this, numOfPlayers);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
     }
 
-    public boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException, RemoteException {
+    public void endTurn() {
+        try {
+            rvc.endTurn();
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException {
         if(selectedTilesLength == listOfIndex.length) {
-            rvc.selectedOrder(column, listOfIndex);
+            try {
+                rvc.selectedOrder(column, listOfIndex);
+            } catch (RemoteException e) {
+                e.printStackTrace();
+            }
             return true;
         }
         return false;
     }
 
-    public void pickTiles(int x, int y, char direction, int num) throws RemoteException, InsufficientResourcesException {
-        rvc.pickTiles(x,y,direction,num);
+    public void pickTiles(int x, int y, char direction, int num) throws InsufficientResourcesException {
+        try {
+            rvc.pickTiles(x,y,direction,num);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
-    public void receiveCurrentTurn(GameView gameView) throws RemoteException {
+    public void receiveCurrentTurn(GameView gameView) {
         view.visualizeTurn(gameView);
     }
 
@@ -133,16 +175,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void run() {
-        try {
-            view.run();
-        } catch (RemoteException e) {
-            e.printStackTrace();
-            throw new RuntimeException(e);
-        }
+        view.run();
     }
-    //public void showToken(){
-        //view.showAllTokens(achievement);
-    //}
 
     @Override
     public void addToken(Token newToken){
@@ -156,7 +190,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void receivePersonalGoal(Personal pGoal) throws RemoteException {
+    public void receivePersonalGoal(Personal pGoal) throws RemoteException{
         setPGoal(pGoal);
         view.showPersonalGoal();
     }
@@ -164,7 +198,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void setPGoal(Personal pGoal) {
         this.pGoal = pGoal;
     }
-    public void receivePersonalPoints(int personalPoints) throws RemoteException {
+    public void receivePersonalPoints(int personalPoints) {
         setPersonalPoints(personalPoints);
     }
 
@@ -172,7 +206,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return this.pGoal;
     }
 
-    public void receiveSharedGoals(String[] shareds)throws RemoteException{
+    public void receiveSharedGoals(String[] shareds) {
         setSharedGoals(shareds);
         view.showSharedGoals();
     }
@@ -223,11 +257,23 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         System.out.println("You received a new message");
     }
 
-    public void sendChatMessage(String s) throws RemoteException {
-        rvc.receiveChatMessage(s);
+    public void sendChatMessage(String s) {
+        try {
+            rvc.receiveChatMessage(s);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
     }
 
-    public String showChat() throws RemoteException {
-        return rvc.showChat();
+    public String showChat() {
+        try {
+            return rvc.showChat();
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+        return "";
     }
 }
+
+
+// nel catch devo gestire il fatto che è caduta la connessione, non andare avanti

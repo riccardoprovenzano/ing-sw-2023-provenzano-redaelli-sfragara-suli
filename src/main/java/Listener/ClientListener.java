@@ -10,21 +10,20 @@ import java.rmi.RemoteException;
 import java.util.HashMap;
 
 public interface ClientListener {
-    void removeTiles(BoardView boardView) throws RemoteException;
+    void removeTiles(BoardView boardView);
     //rendere new turn un metodo che aggiorna tutte le info sul game
-    void newTurn(GameView gameView) throws RemoteException;
-    void getNewSelectedTiles(GameView gameView) throws RemoteException;
-    void insertInShelf(ShelfView shelfView) throws RemoteException, InsufficientResourcesException;
+    void newTurn(GameView gameView);
+    void getNewSelectedTiles(GameView gameView);
+    void insertInShelf(ShelfView shelfView) throws InsufficientResourcesException;
     String getNickname();
-    void addPoints(int points) throws RemoteException;
-    void addFinalPoints(int points, PointsType type) throws RemoteException;
-    void youMadeNewGoal(Token t) throws RemoteException;
-    void theyMadeNewGoal(Token t, String player) throws RemoteException;
-    void sendPersonalGoal(Personal pGoal) throws RemoteException;
-    void sendPersonalPoints(int personalPoints) throws RemoteException;
-    void sendShared(String[] shareds) throws RemoteException;
-    void theWinnerIs(String nickname) throws RemoteException;
-
-    void updateToken(HashMap<String, Token> token) throws RemoteException;
-    void newMessage() throws RemoteException;
+    void addPoints(int points);
+    void addFinalPoints(int points, PointsType type);
+    void youMadeNewGoal(Token t);
+    void theyMadeNewGoal(Token t, String player);
+    void sendPersonalGoal(Personal pGoal);
+    void sendPersonalPoints(int personalPoints);
+    void sendShared(String[] shareds);
+    void theWinnerIs(String nickname);
+    void updateToken(HashMap<String, Token> token);
+    void newMessage();
 }

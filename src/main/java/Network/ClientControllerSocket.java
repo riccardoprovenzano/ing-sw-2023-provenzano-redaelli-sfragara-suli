@@ -6,16 +6,18 @@ import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
 import java.net.Socket;
+import java.rmi.RemoteException;
 
 
-public class ClientControllerSocket implements ClientController{
-    private String nickname;
+public class ClientControllerSocket {
     private Socket socket = null;
     private DataInputStream input = null;
     private DataOutputStream out = null;
     private View view;
 
-    public ClientControllerSocket(String address, int port){
+
+    public ClientControllerSocket(String address, int port) throws RemoteException {
+        super();
         try {
             socket = new Socket(address, port);
             System.out.println("Connected");
@@ -29,7 +31,7 @@ public class ClientControllerSocket implements ClientController{
         }
     }
 
-    @Override
+
     public void run() {
         try {
             String line = input.readLine();
@@ -42,5 +44,9 @@ public class ClientControllerSocket implements ClientController{
         catch (IOException u) {
             System.out.println(u);
         }
+    }
+
+    public void parseMessage(){
+
     }
 }

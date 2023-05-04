@@ -42,12 +42,12 @@ public class Player implements Serializable {
     public int getPoints() {
         return this.points;
     }
-    public void addPoints(int p) throws RemoteException {
+    public void addPoints(int p) {
         this.points = this.points+p;
         notifyUpdatedPoints();
     }
 
-    public void addFinalPoints(int p, PointsType type) throws RemoteException {
+    public void addFinalPoints(int p, PointsType type) {
         this.points = this.points+p;
         notifyFinalPoints(p, type);
     }
@@ -61,13 +61,13 @@ public class Player implements Serializable {
     public Personal getPersonalGoal() {
         return this.pGoal;
     }
-    public void sendPersonalGoal() throws RemoteException {
+    public void sendPersonalGoal() {
         listener.sendPersonalGoal(pGoal);
     }
     public void setPersonalPoints(){
         this.personalPoints = pGoal.matchingTile(pShelf);
     }
-    public void sendPersonalPoints() throws RemoteException {
+    public void sendPersonalPoints() {
         setPersonalPoints();
         listener.sendPersonalPoints(this.personalPoints);
     }
@@ -77,13 +77,13 @@ public class Player implements Serializable {
         this.listener = listener;
     }
 
-    private void notifyUpdatedPoints() throws RemoteException {
+    private void notifyUpdatedPoints() {
         if(listener!=null){
             listener.addPoints(this.points);
         }
     }
 
-    private void notifyFinalPoints(int addPoints, PointsType type) throws RemoteException {
+    private void notifyFinalPoints(int addPoints, PointsType type){
         listener.addFinalPoints(addPoints, type);
     }
 }

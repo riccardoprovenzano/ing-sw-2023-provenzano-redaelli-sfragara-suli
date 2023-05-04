@@ -6,7 +6,6 @@ import Model.ModelView.GameView;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
-import java.rmi.RemoteException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -69,7 +68,7 @@ public class Game implements Serializable {
         playersShared.put(allCGoal[index2], new ArrayList<>());
 
     }
-    public void endGame() throws RemoteException {
+    public void endGame() {
         winner();
         notifyEndGame();
     }
@@ -90,7 +89,7 @@ public class Game implements Serializable {
     public Player getTurn() {
         return turn;
     }
-    public void setTurn(Player player) throws RemoteException {
+    public void setTurn(Player player) {
         this.turn = player;
         notifyAllListeners();
     }
@@ -127,7 +126,7 @@ public class Game implements Serializable {
     public ArrayList<Player> getPlayersShared(Shared s){
         return this.playersShared.get(s);
     }
-    public void addPlayersShared(Player player, Shared s) throws RemoteException {
+    public void addPlayersShared(Player player, Shared s) {
         this.playersShared.get(s).add(player);
         Token t = s.getToken(); //token pop
         //player.getPlayerShelf().setSharedTokens(t);
@@ -136,7 +135,7 @@ public class Game implements Serializable {
         player.addPoints(t.getPoint());
         //add notify
     }
-    public void sendShared() throws RemoteException {
+    public void sendShared() {
         String[] sharedInfo = new String[2];
         int i=0;
         for(Shared s: playersShared.keySet()){
@@ -152,12 +151,12 @@ public class Game implements Serializable {
 
 
     //TOKEN related methods
-    public void setGameToken(String sharedName, Token token) throws RemoteException {
+    public void setGameToken(String sharedName, Token token) {
         this.token.put(sharedName, token);
         notifyUpdateToken();
     }
 
-    private void notifyUpdateToken() throws RemoteException{
+    private void notifyUpdateToken() {
         for(ClientListener listener : listeners) {
             listener.updateToken(token);
         }
@@ -167,7 +166,7 @@ public class Game implements Serializable {
     //}
 
     //PICK TILES related methods
-    public void popBoard(Coordinate coordinate, char dir, int num) throws RemoteException, InsufficientResourcesException {
+    public void popBoard(Coordinate coordinate, char dir, int num) throws InsufficientResourcesException {
         if(num> turn.getPlayerShelf().getAvailableSpaces()){
             throw new InsufficientResourcesException();
         }
@@ -195,10 +194,10 @@ public class Game implements Serializable {
 
 
     //PERSONAL related methods
-    public void sendPersonalPoints(Player player) throws RemoteException {
+    public void sendPersonalPoints(Player player) {
         player.sendPersonalPoints();
     }
-    public void sendPersonalGoal() throws RemoteException {
+    public void sendPersonalGoal() {
         for(Player player : players){
             player.sendPersonalGoal();
         }
@@ -210,11 +209,11 @@ public class Game implements Serializable {
         pIndex.add(Index);
     }
 
-    public void sendBoard() throws RemoteException {
+    public void sendBoard() {
         gameBoard.sendBoard();
     }
 
-    public void receiveChatMessage(String s, String nickname) throws RemoteException {
+    public void receiveChatMessage(String s, String nickname){
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
         chat += dtf.format(now) + " "+ nickname + ": " + s + "\n";
@@ -227,20 +226,20 @@ public class Game implements Serializable {
         listeners.add(clientListener);
     }
 
-    private void notifyAllListeners() throws RemoteException {
+    private void notifyAllListeners() {
         for(ClientListener listener : listeners){
             listener.newTurn(new GameView(this));
         }
     }
 
-    private void notifyNewChatMessage(String nickname) throws RemoteException {
+    private void notifyNewChatMessage(String nickname) {
         for(ClientListener listener : listeners) {
             if(!listener.getNickname().equals(nickname))
                 listener.newMessage();
         }
     }
 
-    private void notifySingleListeners() throws RemoteException {
+    private void notifySingleListeners() {
         for(ClientListener listener : listeners) {
             if (listener.getNickname().equals(getTurn().getNickname())) {
                 listener.getNewSelectedTiles(new GameView(this));
@@ -248,7 +247,7 @@ public class Game implements Serializable {
         }
     }
 
-    private void notifyListenersToken(Token t) throws RemoteException {
+    private void notifyListenersToken(Token t) {
         for(ClientListener listener : listeners) {
             if (listener.getNickname().equals(getTurn().getNickname())) {
                 listener.youMadeNewGoal(t);
@@ -257,13 +256,13 @@ public class Game implements Serializable {
             }
         }
     }
-    private void notifyEndGame() throws RemoteException {
+    private void notifyEndGame() {
         for(ClientListener listener : listeners) {
             listener.theWinnerIs(winner.getNickname());
         }
     }
 
-    public void sendToken() throws RemoteException {
+    public void sendToken() {
         for(Shared sharedName: playersShared.keySet())
             setGameToken(sharedName.getName(),sharedName.getLastToken());
     }

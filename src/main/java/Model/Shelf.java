@@ -62,7 +62,7 @@ public class Shelf implements Serializable {
     public Tile[][] getGrill() {
         return this.grill;
     }
-    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws RemoteException, InsufficientResourcesException {
+    public void insert(int columnIndex, int [] orderTile, Tile[] popTiles) throws InsufficientResourcesException {
         Tile [] chosenTile = new Tile[popTiles.length];
         int index = 0;
         if(columnIndex < 0 || columnIndex > COLUMNS-1){
@@ -159,7 +159,7 @@ public class Shelf implements Serializable {
     }
 
     //END POINT
-    public void setEndPoint(Token endPoint) throws InsufficientResourcesException, RemoteException {
+    public void setEndPoint(Token endPoint) throws InsufficientResourcesException {
         this.endPoint = endPoint;
         notifyListeners();
     }
@@ -179,7 +179,7 @@ public class Shelf implements Serializable {
     public void addListener (ClientListener listener){
         listeners.add(listener);
     }
-    private void notifyListeners() throws RemoteException, InsufficientResourcesException {
+    private void notifyListeners() throws InsufficientResourcesException {
         for(ClientListener listener : listeners){
             listener.insertInShelf(new ShelfView(this));
         }

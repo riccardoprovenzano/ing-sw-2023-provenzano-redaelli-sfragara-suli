@@ -5,12 +5,10 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
-import java.rmi.RemoteException;
-import java.util.ArrayList;
 
 public abstract class View {
 
-    public void run() throws RemoteException {
+    public void run() {
         System.out.println("a");
     }
 

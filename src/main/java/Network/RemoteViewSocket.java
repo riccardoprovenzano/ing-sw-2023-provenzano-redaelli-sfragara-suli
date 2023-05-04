@@ -8,7 +8,9 @@ import java.io.IOException;
 import java.net.Socket;
 
 
-public class RemoteViewSocket extends Thread{
+public class RemoteViewSocket extends Thread
+        //implements ClientListener
+        {
     private Match controller;
     private Socket socket;
     private DataInputStream in = null;
