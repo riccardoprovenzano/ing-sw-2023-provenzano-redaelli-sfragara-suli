@@ -179,9 +179,13 @@ public class Shelf implements Serializable {
     public void addListener (ClientListener listener){
         listeners.add(listener);
     }
-    private void notifyListeners() throws InsufficientResourcesException {
+    protected void notifyListeners() throws InsufficientResourcesException {
         for(ClientListener listener : listeners){
-            listener.insertInShelf(new ShelfView(this));
+            listener.insertInShelf(new ShelfView(this, listener.getNickname()));
         }
+    }
+
+    public void notifyOtherShelf(ClientListener listener, String nickname) {
+            listener.receiveOtherShelf(new ShelfView(this, nickname));
     }
 }

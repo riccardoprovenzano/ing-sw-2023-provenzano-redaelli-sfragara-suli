@@ -270,4 +270,23 @@ public class Game implements Serializable {
     public String showChat() {
         return chat;
     }
+
+    public void sendOtherShelf() throws InsufficientResourcesException {
+        //da migliorare salvando le ShelfView non modificate
+        for(ClientListener listener : listeners) {
+            for (Player player : players) {
+                if (!listener.getNickname().equals(turn.getNickname()) && !player.getNickname().equals(turn.getNickname())) {
+                    player.getPlayerShelf().notifyListeners();
+                }
+            }
+        }
+        for(ClientListener listener : listeners){
+            for(Player player : players){
+                if(!player.getNickname().equals(listener.getNickname())){
+                    player.getPlayerShelf().notifyOtherShelf(listener, player.getNickname());
+                }
+            }
+        }
+    }
+
 }

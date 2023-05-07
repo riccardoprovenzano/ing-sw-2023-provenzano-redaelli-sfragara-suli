@@ -83,6 +83,13 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+    public void receiveOtherShelf(ShelfView shelfView){
+        try {
+            client.receiveOtherShelf(shelfView);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
 
     @Override
     public void addPoints(int points) {

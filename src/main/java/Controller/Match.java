@@ -111,6 +111,7 @@ public class Match implements Serializable {
 
         playerTurn.getPlayerShelf().insert(column, toBeInserted, model.getSelectedTile());
         model.sendPersonalPoints(playerTurn);
+        model.sendOtherShelf();
 
         //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {

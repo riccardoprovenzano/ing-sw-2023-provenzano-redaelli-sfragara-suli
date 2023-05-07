@@ -261,7 +261,12 @@ public class TextualUI extends View {
             System.out.println("Shelf not received");
             return;
         }
-        System.out.println("This is your Shelf:\n");
+        if(shelfView.getNickname().equals(client.getNickname())){
+            System.out.println("This is your Shelf:\n");
+        }else{
+            System.out.println("This is "+  shelfView.getNickname() + " Shelf:\n");
+        }
+
         System.out.println("╔═══════════════════════════════════════╗\n" +
                            "╠═══════╦═══════╦═══════╦═══════╦═══════╣");
         //prints the pattern in a shelf

@@ -97,6 +97,11 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showShelf(shelfView);
     }
 
+    public void receiveOtherShelf(ShelfView shelfView){
+
+        view.showShelf(shelfView);
+    }
+
     public boolean setNickname(String nickname){
         this.nickname = nickname;
         try {
