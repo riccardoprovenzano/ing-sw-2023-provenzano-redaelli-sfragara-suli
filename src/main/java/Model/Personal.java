@@ -14,12 +14,13 @@ public class Personal implements Serializable {
     public Personal(int randomIndex) {
         this.pattern = new HashMap<>();
 
-        String path = Objects.requireNonNull(getClass().getResource("/Personal_init.config")).getPath();
+
         String line;
         int currentIndex = 0;
 
-        try {
-            BufferedReader reader = new BufferedReader(new FileReader(path));
+        try (InputStream in = getClass().getResourceAsStream("/Personal_init.config")){
+            assert in != null;
+            BufferedReader reader = new BufferedReader(new InputStreamReader(in));
             line = reader.readLine();
             while(currentIndex != randomIndex){
                 line = reader.readLine();

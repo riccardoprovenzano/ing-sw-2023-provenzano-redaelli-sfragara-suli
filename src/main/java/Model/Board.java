@@ -6,7 +6,7 @@ import Model.ModelView.BoardView;
 import java.io.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
+
 
 
 public class Board implements Serializable {
@@ -26,9 +26,10 @@ public class Board implements Serializable {
 
         //placeholder to identify a non-usable cell
         placeholder = new TileSet(TileType.CAT, "");
-        try{
-            String path = Objects.requireNonNull(getClass().getResource("/board_init.config")).getPath();
-            BufferedReader reader = new BufferedReader(new FileReader(path));
+        try(InputStream in =getClass().getResourceAsStream("/board_init.config")){
+
+            assert in != null;
+            BufferedReader reader = new BufferedReader(new InputStreamReader(in));
             //coordinate reading that has to be eliminated based on number of players
             String coords = reader.readLine();
             String twoPlayers = reader.readLine();
