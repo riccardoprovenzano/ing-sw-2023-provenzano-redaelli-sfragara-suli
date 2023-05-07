@@ -123,15 +123,16 @@ public class TextualUI extends View {
                                 client.pickTiles(x, y, direction, num);
                                 client.setState(ClientState.POP);
                             }
-                            catch (NullPointerException e) {
-                                System.out.println("Error in the choice of tiles.");
-                            }  catch (InsufficientResourcesException e) {
-                                System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
+                            catch (NullPointerException | InsufficientResourcesException e) {
+                                System.err.println(e.getMessage());
+                                //System.out.println("Error in the choice of tiles.");
+                            //}  catch (InsufficientResourcesException e) {
+                               // System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
                             }
-                        } catch (NumberFormatException e) {
+                        } catch (NumberFormatException | StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format or in the values.");
-                        } catch (StringIndexOutOfBoundsException e) {
-                            System.out.println("Error in the format.");
+                        //} catch (StringIndexOutOfBoundsException e) {
+                        //    System.out.println("Error in the format.");
                         }
                     }
                     case "-i" -> {
@@ -458,5 +459,6 @@ public class TextualUI extends View {
         else
             System.out.println("The winner is "+winner);
     }
+
 }
 //controllare che posso fare una sola pop per turno

@@ -168,7 +168,7 @@ public class Game implements Serializable {
     //PICK TILES related methods
     public void popBoard(Coordinate coordinate, char dir, int num) throws InsufficientResourcesException {
         if(num> turn.getPlayerShelf().getAvailableSpaces()){
-            throw new InsufficientResourcesException();
+            throw new InsufficientResourcesException("Please pick less tiles, you don't have enough space in your shelf.");
         }
         this.selectedTile = this.gameBoard.pop(coordinate,dir,num);
         notifySingleListeners();

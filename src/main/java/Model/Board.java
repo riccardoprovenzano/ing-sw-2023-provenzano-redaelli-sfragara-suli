@@ -93,13 +93,15 @@ public class Board implements Serializable {
     public Tile[] pop(Coordinate coordinate, char direction, int num) {
         if(num <= 0 || num > 3){
             System.err.println("You can take maximum 3 tiles and minimum 1");
-            return null;
+            throw new NullPointerException("You can take maximum 3 tiles and minimum 1");
+            //return null;
         }
 
         //checks that the position is not null or invalid
         if(coordinate == null || coordinate.x() < 0 || coordinate.x() >= dim || coordinate.y() < 0 || coordinate.y() >= dim){
             System.err.println("Invalid coordinate");
-            return null;
+            throw new NullPointerException("Invalid coordinate");
+            //return null;
         }
 
         //checks that board's limits are not crossed
@@ -111,13 +113,15 @@ public class Board implements Serializable {
             case 'E' -> toCheck = coordinate.y() + (num - 1);
             default -> {
                 System.err.println("Direction not recognized");
-                return null;
+                throw new NullPointerException("Direction not recognized");
+                //return null;
             }
         }
 
         if(toCheck < 0 || toCheck >= dim){
             System.err.println("You are trying to access invalid spaces");
-            return null;
+            throw new NullPointerException("You are trying to access invalid spaces");
+            //return null;
         }
 
         Coordinate[] coordinates = new Coordinate[num];
@@ -133,14 +137,16 @@ public class Board implements Serializable {
         for(int i=0; i<num; i++){
             if(spaces[coordinates[i].x()][coordinates[i].y()] == null || !spaces[coordinates[i].x()][coordinates[i].y()].isSettable()){
                 System.err.println("You are trying to pick an empty space on board at: "+coordinates[i].x()+","+coordinates[i].y());
-                return null;
+                throw new NullPointerException("You are trying to pick an empty space on board");
+                //return null;
             }
             //checks that all tiles have at least one side open and add them to returned value
             if(atLeastOneSideEmpty(coordinates[i].x(),coordinates[i].y()))
                 result[i] = new Tile(spaces[coordinates[i].x()][coordinates[i].y()].getType(), spaces[coordinates[i].x()][coordinates[i].y()].getImage());
             else{
                 System.err.println("You need a free space near the tile");
-                return null;
+                throw new NullPointerException("You need a free space near the tile");
+                //return null;
             }
         }
         //eliminate board's tiles
