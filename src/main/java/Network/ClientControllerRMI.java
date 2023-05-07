@@ -17,9 +17,9 @@ import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable {
+public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private ServerRMI serverRMI;
-    private transient final View view;
+    private final View view;
     private String nickname;
     private final ArrayList<Token> achievement;
     private BoardView board;
@@ -59,7 +59,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public boolean sendJoinRequest() throws NotBoundException, FullGameException{
         Registry registry = null;
         try {
-            registry = LocateRegistry.getRegistry("localhost",1099);
+            registry = LocateRegistry.getRegistry("localhost",1100);
             this.serverRMI = (ServerRMI) registry.lookup("server");
             if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
                 if(!serverRMI.registerClient(this))
@@ -195,7 +195,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void receivePersonalGoal(Personal pGoal) throws RemoteException{
+    public void receivePersonalGoal(Personal pGoal){
         setPGoal(pGoal);
         view.showPersonalGoal();
     }

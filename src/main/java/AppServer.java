@@ -14,10 +14,11 @@ public class AppServer {
         Game model = new Game();
         Match controller = new Match(model);
 
+
         ServerRMI serverRMI = new ServerRMIImpl(controller);
-        Registry registry = LocateRegistry.createRegistry(1099);
+        Registry registry = LocateRegistry.createRegistry(1100);
         registry.rebind("server", serverRMI);
 
-        //ServerSocketImpl server = new ServerSocketImpl(controller, 5000);
+        ServerSocketImpl server = new ServerSocketImpl(controller, 5000);
     }
 }

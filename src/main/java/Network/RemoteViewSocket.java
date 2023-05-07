@@ -1,15 +1,23 @@
 package Network;
 
 import Controller.Match;
+import Listener.ClientListener;
+import Model.ModelView.BoardView;
+import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
+import Model.Personal;
+import Model.PointsType;
+import Model.Token;
 
+import javax.naming.InsufficientResourcesException;
 import java.io.BufferedInputStream;
 import java.io.DataInputStream;
 import java.io.IOException;
 import java.net.Socket;
+import java.util.HashMap;
 
 
-public class RemoteViewSocket extends Thread
-        //implements ClientListener
+public class RemoteViewSocket extends Thread implements ClientListener
         {
     private Match controller;
     private Socket socket;
@@ -47,4 +55,83 @@ public class RemoteViewSocket extends Thread
     }
 
 
-}
+            @Override
+            public void removeTiles(BoardView boardView) {
+
+            }
+
+            @Override
+            public void newTurn(GameView gameView) {
+
+            }
+
+            @Override
+            public void getNewSelectedTiles(GameView gameView) {
+
+            }
+
+            @Override
+            public void insertInShelf(ShelfView shelfView) throws InsufficientResourcesException {
+
+            }
+
+            @Override
+            public String getNickname() {
+                return null;
+            }
+
+            @Override
+            public void addPoints(int points) {
+
+            }
+
+            @Override
+            public void addFinalPoints(int points, PointsType type) {
+
+            }
+
+            @Override
+            public void youMadeNewGoal(Token t) {
+
+            }
+
+            @Override
+            public void theyMadeNewGoal(Token t, String player) {
+
+            }
+
+            @Override
+            public void sendPersonalGoal(Personal pGoal) {
+
+            }
+
+            @Override
+            public void sendPersonalPoints(int personalPoints) {
+
+            }
+
+            @Override
+            public void sendShared(String[] shareds) {
+
+            }
+
+            @Override
+            public void theWinnerIs(String nickname) {
+
+            }
+
+            @Override
+            public void updateToken(HashMap<String, Token> token) {
+
+            }
+
+            @Override
+            public void newMessage() {
+
+            }
+
+            @Override
+            public void receiveOtherShelf(ShelfView shelfView) {
+
+            }
+        }

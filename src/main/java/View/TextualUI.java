@@ -5,6 +5,7 @@ import Model.CommonGoals.Coordinate;
 import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
+import Network.ClientController;
 import Network.ClientControllerRMI;
 import Network.ClientState;
 import Network.FullGameException;
@@ -16,7 +17,7 @@ import java.util.Map;
 import java.util.Scanner;
 
 public class TextualUI extends View {
-    ClientControllerRMI client;
+    ClientController client;
     Scanner in;
     private boolean isGameOver;
     public static final String ANSI_RESET = "\u001B[0m";
@@ -27,7 +28,7 @@ public class TextualUI extends View {
     public static final String ANSI_CYAN = "\u001B[36m";
     public static final String ANSI_WHITE = "\u001B[37m";
 
-    public TextualUI(ClientControllerRMI client){
+    public TextualUI(ClientController client){
         this.client = client;
         in = new Scanner(System.in);
         isGameOver = false;
