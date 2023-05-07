@@ -5,7 +5,6 @@ import Model.ModelView.ShelfView;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
-import java.rmi.RemoteException;
 import java.util.*;
 
 
@@ -15,16 +14,12 @@ public class Shelf implements Serializable {
     public final int ROWS = 6;
     private final Tile[][] grill;
     private Token endPoint;
-    private final List<Token> sharedTokens;
     private int countNearBy;
     private final ArrayList<ClientListener> listeners;
 
     public Shelf() {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
-
-        sharedTokens = new ArrayList<>();
-
     }
 
     //SHELF
@@ -166,14 +161,6 @@ public class Shelf implements Serializable {
     public Token getEndPoint() {
         return endPoint;
     }
-
-    //SHARED TOKENS
-    /*public void setSharedTokens(Token sharedToken) {
-        sharedTokens.add(sharedToken);
-    }
-    public List<Token> getSharedTokens() {
-        return sharedTokens;
-    }*/
 
     //LISTENERS
     public void addListener (ClientListener listener){

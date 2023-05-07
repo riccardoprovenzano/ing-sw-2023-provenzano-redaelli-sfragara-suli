@@ -16,7 +16,6 @@ public class Match implements Serializable {
     public final Game model;
     private int numberOfPlayers;
     private final ArrayList<ClientListener> waitingListeners;
-
     private boolean someoneHasFinished;
 
 

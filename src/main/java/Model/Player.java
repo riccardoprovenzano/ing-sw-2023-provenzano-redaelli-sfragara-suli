@@ -82,7 +82,6 @@ public class Player implements Serializable {
             listener.addPoints(this.points);
         }
     }
-
     private void notifyFinalPoints(int addPoints, PointsType type){
         listener.addFinalPoints(addPoints, type);
     }

@@ -18,8 +18,6 @@ public class AppServer {
         Registry registry = LocateRegistry.createRegistry(1099);
         registry.rebind("server", serverRMI);
 
-
-
         //ServerSocketImpl server = new ServerSocketImpl(controller, 5000);
     }
 }

@@ -128,8 +128,7 @@ public class Game implements Serializable {
     }
     public void addPlayersShared(Player player, Shared s) {
         this.playersShared.get(s).add(player);
-        Token t = s.getToken(); //token pop
-        //player.getPlayerShelf().setSharedTokens(t);
+        Token t = s.getToken();
         setGameToken(s.getName(),s.getLastToken());
         notifyListenersToken(t);
         player.addPoints(t.getPoint());
@@ -147,9 +146,6 @@ public class Game implements Serializable {
         }
     }
 
-
-
-
     //TOKEN related methods
     public void setGameToken(String sharedName, Token token) {
         this.token.put(sharedName, token);
@@ -161,9 +157,6 @@ public class Game implements Serializable {
             listener.updateToken(token);
         }
     }
-    //public Token getGameToken() {
-        //return token;
-    //}
 
     //PICK TILES related methods
     public void popBoard(Coordinate coordinate, char dir, int num) throws InsufficientResourcesException {
@@ -178,7 +171,6 @@ public class Game implements Serializable {
     }
 
 
-
     //WINNER related methods
     public void winner() {
         this.winner = players.get(0);
@@ -189,8 +181,6 @@ public class Game implements Serializable {
         }
         System.out.println("The winner is... " + winner.getNickname());
     }
-
-
 
 
     //PERSONAL related methods

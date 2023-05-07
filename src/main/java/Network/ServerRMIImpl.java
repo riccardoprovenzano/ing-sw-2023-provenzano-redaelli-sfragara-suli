@@ -1,7 +1,6 @@
 package Network;
 
 import Controller.Match;
-
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
@@ -67,5 +66,4 @@ public class ServerRMIImpl extends UnicastRemoteObject implements ServerRMI, Ser
         }
         return true;
     }
-
 }
