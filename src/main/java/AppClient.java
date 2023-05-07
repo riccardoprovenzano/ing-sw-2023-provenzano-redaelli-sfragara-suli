@@ -32,8 +32,8 @@ public class AppClient {
             client = new ClientControllerRMI();
         }
 
-        //else if(s.equals("2"))
-            //client = new ClientControllerSocket("localhost",5000);
+        else if(s.equals("2"))
+            client = new ClientControllerSocket("localhost",5000);
         else
             client = new ClientControllerRMI();
     }
