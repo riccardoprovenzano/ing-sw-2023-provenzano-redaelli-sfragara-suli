@@ -4,7 +4,6 @@ import Listener.ClientListener;
 import Model.*;
 import Model.CommonGoals.Coordinate;
 
-import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -100,17 +99,17 @@ public class Match implements Serializable {
         return numberOfPlayers != 0;
     }
 
-    public void pickTiles(Coordinate coordinate, char dir, int num) throws InsufficientResourcesException {
+    public void pickTiles(Coordinate coordinate, char dir, int num) {
          model.popBoard(coordinate, dir, num);
     }
 
-    public void insertInShelf(int column, int [] toBeInserted) throws InsufficientResourcesException {
+    public void insertInShelf(int column, int [] toBeInserted) {
         Player playerTurn = model.getTurn();
         HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
-        playerTurn.getPlayerShelf().insert(column, toBeInserted, model.getSelectedTile());
+        model.insertInShelf(column, toBeInserted, playerTurn);
         model.sendPersonalPoints(playerTurn);
-        model.sendOtherShelf();
+        //model.sendOtherShelf();
 
         //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {

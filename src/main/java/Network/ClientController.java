@@ -4,11 +4,8 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 import Model.Personal;
-import Model.PointsType;
-import Model.Tile;
 import Model.Token;
 
-import javax.naming.InsufficientResourcesException;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -24,8 +21,8 @@ public interface ClientController {
     boolean iAmFirst();
     void setupMatch(int numOfPlayers);
     void endTurn();
-    boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException;
-    void pickTiles(int x, int y, char direction, int num) throws InsufficientResourcesException;
+    boolean selectedOrder(int column, int[] listOfIndex);
+    void pickTiles(int x, int y, char direction, int num);
     void receiveCurrentTurn(GameView gameView);
     BoardView getBoard();
     void setPGoal(Personal pGoal);
@@ -40,4 +37,6 @@ public interface ClientController {
     void sendChatMessage(String s);
     String showChat();
     HashMap<String , Token> getTokenInGame();
+
+    void resetState(ClientState state);
 }

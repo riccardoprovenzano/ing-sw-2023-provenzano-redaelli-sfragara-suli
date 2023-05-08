@@ -27,5 +27,7 @@ public interface Client extends Remote {
     HashMap<String , Token> getTokenInGame() throws RemoteException;
     void notifyNewMessage() throws RemoteException;
 
-    public void receiveOtherShelf(ShelfView shelfView) throws RemoteException;
+    void receiveOtherShelf(ShelfView shelfView) throws RemoteException;
+
+    void receiveException(String s, String nickname) throws RemoteException;
 }

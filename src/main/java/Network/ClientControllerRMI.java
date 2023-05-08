@@ -8,7 +8,6 @@ import View.TextualUI;
 import View.View;
 
 
-import javax.naming.InsufficientResourcesException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -57,7 +56,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public boolean sendJoinRequest() throws NotBoundException, FullGameException{
-        Registry registry = null;
+        Registry registry;
         try {
             registry = LocateRegistry.getRegistry("localhost",1100);
             this.serverRMI = (ServerRMI) registry.lookup("server");
@@ -150,7 +149,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }
     }
 
-    public boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException {
+    public boolean selectedOrder(int column, int[] listOfIndex) {
         if(selectedTilesLength == listOfIndex.length) {
             try {
                 rvc.selectedOrder(column, listOfIndex);
@@ -162,7 +161,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return false;
     }
 
-    public void pickTiles(int x, int y, char direction, int num) throws InsufficientResourcesException {
+    public void pickTiles(int x, int y, char direction, int num) {
         try {
             rvc.pickTiles(x,y,direction,num);
         } catch (RemoteException e) {
@@ -277,6 +276,16 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             e.printStackTrace();
         }
         return "";
+    }
+    public void receiveException(String s, String nickname){
+        view.showException(s,nickname);
+
+    }
+    public void resetState(ClientState s){
+        if(s.equals(ClientState.READY))
+                setState(ClientState.POP);
+        else
+            setState(ClientState.READY);
     }
 }
 

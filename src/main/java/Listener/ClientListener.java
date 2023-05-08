@@ -5,8 +5,6 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
-import javax.naming.InsufficientResourcesException;
-import java.rmi.RemoteException;
 import java.util.HashMap;
 
 public interface ClientListener {
@@ -14,7 +12,7 @@ public interface ClientListener {
     //rendere new turn un metodo che aggiorna tutte le info sul game
     void newTurn(GameView gameView);
     void getNewSelectedTiles(GameView gameView);
-    void insertInShelf(ShelfView shelfView) throws InsufficientResourcesException;
+    void insertInShelf(ShelfView shelfView);
     String getNickname();
     void addPoints(int points);
     void addFinalPoints(int points, PointsType type);
@@ -26,5 +24,7 @@ public interface ClientListener {
     void theWinnerIs(String nickname);
     void updateToken(HashMap<String, Token> token);
     void newMessage();
-    public void receiveOtherShelf(ShelfView shelfView);
+    void receiveOtherShelf(ShelfView shelfView);
+
+    void receiveException(String s, String nickname);
 }

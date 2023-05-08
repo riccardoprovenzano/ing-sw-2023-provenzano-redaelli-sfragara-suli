@@ -34,4 +34,7 @@ public abstract class View {
 
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
     }
+
+    public void showException(String s, String nickname) {
+    }
 }

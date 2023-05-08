@@ -8,7 +8,6 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
-import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
@@ -43,13 +42,13 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     @Override
-    public void pickTiles(int x, int y, char direction, int num) throws InsufficientResourcesException {
+    public void pickTiles(int x, int y, char direction, int num) {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
     }
 
     @Override
-    public void selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException {
+    public void selectedOrder(int column, int[] listOfIndex) {
         controller.insertInShelf(column, listOfIndex);
     }
 
@@ -195,5 +194,14 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     @Override
     public String showChat(){
         return controller.showChat();
+    }
+    public void receiveException(String s, String nickname){
+        try{
+            client.receiveException(s,nickname);
+        }catch (RemoteException e){
+            e.printStackTrace();
+        }
+
+
     }
 }

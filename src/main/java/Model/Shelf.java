@@ -61,11 +61,11 @@ public class Shelf implements Serializable {
         Tile [] chosenTile = new Tile[popTiles.length];
         int index = 0;
         if(columnIndex < 0 || columnIndex > COLUMNS-1){
-            throw new ArrayIndexOutOfBoundsException();
+            throw new ArrayIndexOutOfBoundsException("Error in the values.");
         }
         for(int i=0; i< orderTile.length; i++){
             if(orderTile[i] > popTiles.length){
-                throw new ArrayIndexOutOfBoundsException();
+                throw new ArrayIndexOutOfBoundsException("Error in the values.");
             }
 
             for(int j=0;j < orderTile.length;j++){
@@ -78,7 +78,7 @@ public class Shelf implements Serializable {
             //chosenTile[orderTile[i]-1] = popTiles[i];
         }
         if (this.getTile(chosenTile.length - 1, columnIndex) != null)
-            throw new InsufficientResourcesException();
+            throw new InsufficientResourcesException("Insufficient spaces in the selected column.");
         else {
             int i = this.getFirstFree(columnIndex);
 
@@ -154,7 +154,7 @@ public class Shelf implements Serializable {
     }
 
     //END POINT
-    public void setEndPoint(Token endPoint) throws InsufficientResourcesException {
+    public void setEndPoint(Token endPoint) {
         this.endPoint = endPoint;
         notifyListeners();
     }
@@ -166,7 +166,7 @@ public class Shelf implements Serializable {
     public void addListener (ClientListener listener){
         listeners.add(listener);
     }
-    protected void notifyListeners() throws InsufficientResourcesException {
+    protected void notifyListeners() {
         for(ClientListener listener : listeners){
             listener.insertInShelf(new ShelfView(this, listener.getNickname()));
         }

@@ -6,11 +6,9 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 import Network.ClientController;
-import Network.ClientControllerRMI;
 import Network.ClientState;
 import Network.FullGameException;
 
-import javax.naming.InsufficientResourcesException;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
 import java.util.Map;
@@ -58,50 +56,47 @@ public class TextualUI extends View {
         boolean isServerReady = true;
         InitialMenu();
         String s;
-        do{
-            do{
+        do {
+            do {
                 s = in.nextLine();
-            }while(!s.equals("-j"));
-            try{
+            } while (!s.equals("-j"));
+            try {
                 connected = client.sendJoinRequest();
-                if(!connected && isServerReady)
+                if (!connected && isServerReady)
                     System.out.println("Waiting for creation of the game...\n" +
                             "Retry later.");
-            }
-            catch (NotBoundException e){
+            } catch (NotBoundException e) {
                 System.err.println("Server not found");
                 isServerReady = false;
-            }
-            catch (FullGameException e){
+            } catch (FullGameException e) {
                 System.err.println(e.getMsg());
                 System.out.println("Come back for the next game");
             }
 
-        }while(!connected);
+        } while (!connected);
 
 
         System.out.println("Insert nickname: ");
         s = in.nextLine();
-        while(!client.setNickname(s)){
-          System.out.println("Nickname already used");
-          System.out.println("Insert nickname: ");
-          s = in.nextLine();
+        while (!client.setNickname(s)) {
+            System.out.println("Nickname already used");
+            System.out.println("Insert nickname: ");
+            s = in.nextLine();
         }
 
 
-        if(client.iAmFirst())
-        {
+        if (client.iAmFirst()) {
             System.out.println("You're the first player. \n" +
-                                "Please enter the n° of players");
+                    "Please enter the n° of players");
             s = in.nextLine();
             client.setupMatch(Integer.parseInt(s));
         }
         GameMenu();
 
 
-        while(true){
+        while (true) {
             s = in.nextLine();
-            if(isGameOver){
+            if (isGameOver) {
                 System.out.println("The game is already over");
                 return;
             }
@@ -120,20 +115,21 @@ public class TextualUI extends View {
                             int y = Integer.parseInt(String.valueOf(s.charAt(6)));
                             char direction = s.charAt(8);
                             int num = Integer.parseInt(String.valueOf(s.charAt(10)));
-                            try {
-                                client.pickTiles(x, y, direction, num);
-                                client.setState(ClientState.POP);
-                            }
-                            catch (NullPointerException | InsufficientResourcesException e) {
-                                System.err.println(e.getMessage());
-                                //System.out.println("Error in the choice of tiles.");
+                            //try {
+                            client.setState(ClientState.POP);
+                            client.pickTiles(x, y, direction, num);
+
+                            //}
+                            //catch (NullPointerException | InsufficientResourcesException e) {
+                            //System.err.println(e.getMessage());
+                            //System.out.println("Error in the choice of tiles.");
                             //}  catch (InsufficientResourcesException e) {
-                               // System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
-                            }
+                            // System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
+                            //}
                         } catch (NumberFormatException | StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format or in the values.");
-                        //} catch (StringIndexOutOfBoundsException e) {
-                        //    System.out.println("Error in the format.");
+                            //} catch (StringIndexOutOfBoundsException e) {
+                            //    System.out.println("Error in the format.");
                         }
                     }
                     case "-i" -> {
@@ -153,21 +149,26 @@ public class TextualUI extends View {
                             for (int i = 0; i < listOfIndex.length; i++) {
                                 listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
                             }
-                            try {
-                                if (!client.selectedOrder(column, listOfIndex)) {
-                                    System.out.println("Invalid selected tiles");
-                                    break;
-                                }
-                            } catch (InsufficientResourcesException e) {
-                                System.out.println("Insufficient spaces in the selected column.");
-                                //throw new RuntimeException(e);
-                                break;
-                            } catch (ArrayIndexOutOfBoundsException e) {
-                                System.out.println("Error in the values.");
+                            //try {
+
+                            client.setState(ClientState.READY);
+                            if (!client.selectedOrder(column, listOfIndex)) {
+                                System.out.println("Invalid selected tiles");
+                                client.setState(ClientState.POP);
                                 break;
                             }
-                            client.endTurn();
-                            client.setState(ClientState.READY);
+
+                            //} catch (InsufficientResourcesException e) {
+                            //    System.out.println("Insufficient spaces in the selected column.");
+                            //throw new RuntimeException(e);
+                            //    break;
+                            //} catch (ArrayIndexOutOfBoundsException e) {
+                            //    System.out.println("Error in the values.");
+                            //    break;
+                            //}
+                            if (client.getState().equals(ClientState.READY))
+                                client.endTurn();
+                            //client.setState(ClientState.READY);
                         } catch (NumberFormatException e) {
                             System.out.println("Error in the format.");
                         }
@@ -183,7 +184,7 @@ public class TextualUI extends View {
                     case "-z" -> showChat();
                     default -> System.out.println("Command not found");
                 }
-            }catch (StringIndexOutOfBoundsException e){
+            } catch (StringIndexOutOfBoundsException e) {
                 System.out.println(" ");
             }
         }
@@ -465,6 +466,13 @@ public class TextualUI extends View {
         else
             System.out.println("The winner is "+winner);
     }
-
+    public void showException(String s, String nickname) {
+        if(nickname.equals(client.getNickname())){
+            System.err.println(s);
+            client.resetState(client.getState());
+        }else{
+            System.err.println(nickname + " made an error.");
+        }
+    }
 }
 //controllare che posso fare una sola pop per turno

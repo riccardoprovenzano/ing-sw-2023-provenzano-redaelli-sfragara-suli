@@ -71,7 +71,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             }
 
             @Override
-            public void insertInShelf(ShelfView shelfView) throws InsufficientResourcesException {
+            public void insertInShelf(ShelfView shelfView) {
 
             }
 
@@ -132,6 +132,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
             @Override
             public void receiveOtherShelf(ShelfView shelfView) {
+
+            }
+
+            @Override
+            public void receiveException(String s, String nickname) {
 
             }
         }

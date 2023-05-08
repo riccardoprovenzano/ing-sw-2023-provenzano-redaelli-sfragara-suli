@@ -159,13 +159,28 @@ public class Game implements Serializable {
     }
 
     //PICK TILES related methods
-    public void popBoard(Coordinate coordinate, char dir, int num) throws InsufficientResourcesException {
+    public void popBoard(Coordinate coordinate, char dir, int num) {
         if(num> turn.getPlayerShelf().getAvailableSpaces()){
-            throw new InsufficientResourcesException("Please pick less tiles, you don't have enough space in your shelf.");
+            notifyException("Please pick less tiles, you don't have enough space in your shelf.", turn.getNickname());
+            return;
+            //throw new InsufficientResourcesException("Please pick less tiles, you don't have enough space in your shelf.");
         }
-        this.selectedTile = this.gameBoard.pop(coordinate,dir,num);
-        notifySingleListeners();
+        try{
+            this.selectedTile = this.gameBoard.pop(coordinate,dir,num);
+            notifySingleListeners();
+        }catch (NullPointerException e){
+            notifyException(e.getMessage(), turn.getNickname());
+        }
+
+
     }
+
+    private void notifyException(String s, String nickname) {
+        for(ClientListener listener: listeners){
+            listener.receiveException(s,nickname);
+        }
+    }
+
     public Tile[] getSelectedTile(){
         return this.selectedTile;
     }
@@ -261,7 +276,7 @@ public class Game implements Serializable {
         return chat;
     }
 
-    public void sendOtherShelf() throws InsufficientResourcesException {
+    public void sendOtherShelf() {
         //da migliorare salvando le ShelfView non modificate
         for(ClientListener listener : listeners) {
             for (Player player : players) {
@@ -279,4 +294,12 @@ public class Game implements Serializable {
         }
     }
 
+    public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
+        try{
+            playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
+            sendOtherShelf();
+        }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){
+            notifyException(e.getMessage(), playerTurn.getNickname());
+        }
+    }
 }

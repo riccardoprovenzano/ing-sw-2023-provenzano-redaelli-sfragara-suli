@@ -126,12 +126,12 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public boolean selectedOrder(int column, int[] listOfIndex) throws InsufficientResourcesException {
+    public boolean selectedOrder(int column, int[] listOfIndex) {
         return false;
     }
 
     @Override
-    public void pickTiles(int x, int y, char direction, int num) throws InsufficientResourcesException {
+    public void pickTiles(int x, int y, char direction, int num) {
 
     }
 
@@ -211,12 +211,22 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
+    public void resetState(ClientState state) {
+
+    }
+
+    @Override
     public void notifyNewMessage() throws RemoteException {
 
     }
 
     @Override
     public void receiveOtherShelf(ShelfView shelfView) throws RemoteException {
+
+    }
+
+    @Override
+    public void receiveException(String s, String nickname) throws RemoteException {
 
     }
 
