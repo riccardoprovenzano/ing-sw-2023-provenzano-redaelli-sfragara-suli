@@ -24,7 +24,7 @@ public interface ClientListener {
     void theWinnerIs(String nickname);
     void updateToken(HashMap<String, Token> token);
     void newMessage();
-    void receiveOtherShelf(ShelfView shelfView);
+    void receiveShelf(ShelfView shelfView, int np);
 
     void receiveException(String s, String nickname);
 }

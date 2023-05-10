@@ -9,6 +9,7 @@ import Model.Token;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public interface ClientController {
     String getNickname();
@@ -31,7 +32,7 @@ public interface ClientController {
     void setSharedGoals(String[] sharedGoals);
     int getCurrentPoints();
     ArrayList<Token> getGoalsDone();
-    ShelfView getShelf();
+    List<ShelfView> getShelf();
     void setPersonalPoints(int personalPoints);
     int getPersonalPoints();
     void sendChatMessage(String s);

@@ -66,9 +66,10 @@ public class Match implements Serializable {
         model.createGame(numberOfPlayers);
         linkListeners();
         model.sendToken();
-        model.sendBoard();
+        model.sendShelves();
         model.sendPersonalGoal();
         model.sendShared();
+        model.sendBoard();
         model.setTurn(model.getTurn());
     }
 
@@ -82,11 +83,10 @@ public class Match implements Serializable {
             model.getGameBoard().addListener(listener);
             model.addListener(listener);
             for (Player player : players) {
+                player.getPlayerShelf().addListener(listener);
                 if (listener.getNickname().equals(player.getNickname())) {
-                    player.getPlayerShelf().addListener(listener);
                     player.addListener(listener);
                 }
-
             }
         }
     }
@@ -109,7 +109,6 @@ public class Match implements Serializable {
 
         model.insertInShelf(column, toBeInserted, playerTurn);
         model.sendPersonalPoints(playerTurn);
-        //model.sendOtherShelf();
 
         //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {
@@ -118,7 +117,7 @@ public class Match implements Serializable {
 
         if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
             model.getTurn().addFinalPoints(1, PointsType.COMPLETESHELF);
-            model.getTurn().getPlayerShelf().setEndPoint(model.getGameBoard().takeEndPoint());
+            model.setEndPoint(model.getGameBoard().takeEndPoint());
 
             model.setLastRound();
             someoneHasFinished = true;

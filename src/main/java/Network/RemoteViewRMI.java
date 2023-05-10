@@ -8,6 +8,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import java.io.IOException;
 import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
@@ -80,12 +81,16 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             client.receiveUpdatedShelf(shelfView);
         } catch (RemoteException e) {
             e.printStackTrace();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        } catch (InterruptedException e) {
+            throw new RuntimeException(e);
         }
     }
-    public void receiveOtherShelf(ShelfView shelfView){
+    public void receiveShelf(ShelfView shelfView, int np){
         try {
-            client.receiveOtherShelf(shelfView);
-        } catch (RemoteException e) {
+            client.receiveNewShelf(shelfView, np);
+        } catch (IOException | InterruptedException e) {
             e.printStackTrace();
         }
     }

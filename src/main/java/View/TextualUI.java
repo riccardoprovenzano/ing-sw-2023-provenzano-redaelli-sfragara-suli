@@ -9,8 +9,10 @@ import Network.ClientController;
 import Network.ClientState;
 import Network.FullGameException;
 
+import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Scanner;
 
@@ -118,18 +120,8 @@ public class TextualUI extends View {
                             //try {
                             client.setState(ClientState.POP);
                             client.pickTiles(x, y, direction, num);
-
-                            //}
-                            //catch (NullPointerException | InsufficientResourcesException e) {
-                            //System.err.println(e.getMessage());
-                            //System.out.println("Error in the choice of tiles.");
-                            //}  catch (InsufficientResourcesException e) {
-                            // System.out.println("Please pick less tiles, you don't have enough space in your shelf.");
-                            //}
                         } catch (NumberFormatException | StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format or in the values.");
-                            //} catch (StringIndexOutOfBoundsException e) {
-                            //    System.out.println("Error in the format.");
                         }
                     }
                     case "-i" -> {
@@ -149,26 +141,14 @@ public class TextualUI extends View {
                             for (int i = 0; i < listOfIndex.length; i++) {
                                 listOfIndex[i] = Integer.parseInt(listOfStringIndex[i]);
                             }
-                            //try {
-
                             client.setState(ClientState.READY);
                             if (!client.selectedOrder(column, listOfIndex)) {
                                 System.out.println("Invalid selected tiles");
                                 client.setState(ClientState.POP);
                                 break;
                             }
-
-                            //} catch (InsufficientResourcesException e) {
-                            //    System.out.println("Insufficient spaces in the selected column.");
-                            //throw new RuntimeException(e);
-                            //    break;
-                            //} catch (ArrayIndexOutOfBoundsException e) {
-                            //    System.out.println("Error in the values.");
-                            //    break;
-                            //}
                             if (client.getState().equals(ClientState.READY))
                                 client.endTurn();
-                            //client.setState(ClientState.READY);
                         } catch (NumberFormatException e) {
                             System.out.println("Error in the format.");
                         }
@@ -190,6 +170,22 @@ public class TextualUI extends View {
         }
 
     }
+
+    public static void clearScreen() {
+            try{
+                if(System.getProperty("os.name").contains("Windows")){
+                new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
+                }
+                else
+                    Runtime.getRuntime().exec("clear");
+            }catch(IOException | InterruptedException e){
+                e.printStackTrace();
+            }
+
+        System.out.print("\033[H\033[2J");
+        System.out.flush();
+    }
+
     private void showChat() {
         System.out.println(ANSI_GREEN + client.showChat());
         System.out.println("------------------------------------------------------" + ANSI_RESET);
@@ -257,57 +253,65 @@ public class TextualUI extends View {
         System.out.println();
     }
 
+    public void printScreen(){
+        clearScreen();
+        showBoard();
+        showShelf(client.getShelf());
+        showPersonalGoal();
+    }
+
     @Override
-    public void showShelf(ShelfView shelfView) {
-        if(shelfView == null){
-            System.out.println("Shelf not received");
+    public void showShelf(List<ShelfView> shelfView){
+        if (shelfView.isEmpty()) {
+            System.out.println("Shelves not received");
             return;
         }
-        if(shelfView.getNickname().equals(client.getNickname())){
-            System.out.println("This is your Shelf:\n");
-        }else{
-            System.out.println("This is "+  shelfView.getNickname() + " Shelf:\n");
-        }
-
-        System.out.println("╔═══════════════════════════════════════╗\n" +
-                           "╠═══════╦═══════╦═══════╦═══════╦═══════╣");
-        //prints the pattern in a shelf
-        for(int i=0;i<6;i++){
-            System.out.print("║");
-            for(int j=0;j<5;j++){
-                if(shelfView.getGrill()[i][j]!=null){
-                    if(shelfView.getGrill()[i][j].getType().toString().length() == 5)
-                        System.out.print(getCodeColoredTile(shelfView.getGrill()[i][j].getColor()) +" " + shelfView.getGrill()[i][j].getType()+ " \u001b[0m║");
-                    if(shelfView.getGrill()[i][j].getType().toString().length() == 4)
-                        System.out.print(getCodeColoredTile(shelfView.getGrill()[i][j].getColor()) +" " + shelfView.getGrill()[i][j].getType()+ "  \u001b[0m║");
-                    if(shelfView.getGrill()[i][j].getType().toString().length() == 3)
-                        System.out.print(getCodeColoredTile(shelfView.getGrill()[i][j].getColor()) +"  " + shelfView.getGrill()[i][j].getType()+ "  \u001b[0m║");
-                }
-                else
-                    System.out.print("       ║");
+        for (ShelfView s : shelfView) {
+            if (s.getNickname().equals(client.getNickname())) {
+                System.out.println("Your Shelf:\n");
+            } else {
+                System.out.println(s.getNickname() + "'s Shelf:\n");
             }
-            if(i<5)
-                System.out.print("\n╠═══════╬═══════╬═══════╬═══════╬═══════╣\n");
-            else
-                System.out.print("""
 
-                        ╠═══════╩═══════╩═══════╩═══════╩═══════╣
-                        ╠═══════════════════════════════════════╣
-                        ╚═══════════════════════════════════════╝
-                        """);
-        }
-        //for(Token t : shelfView.getSharedTokens()){
-        //    System.out.print("      \u001b[30;41m " + t.getPoint() +" \u001b[0;0m");
-        //}
-        for(Token t : client.getGoalsDone()){
-            System.out.print("      \u001b[30;41m " + t.getPoint() +" \u001b[0;0m");
-        }
 
-        if(shelfView.getEndPoint() != null) {
-            System.out.print("      \u001b[30;45m " +shelfView.getEndPoint().getPoint()+"\u001b[0;0m\n");
+            System.out.println("╔═══════════════════════════════════════╗\n" +
+                               "╠═══════╦═══════╦═══════╦═══════╦═══════╣");
+            //prints the pattern in a shelf
+            for (int i = 0; i < 6; i++) {
+                System.out.print("║");
+                for (int j = 0; j < 5; j++) {
+                    if (s.getGrill()[i][j] != null) {
+                        if (s.getGrill()[i][j].getType().toString().length() == 5)
+                            System.out.print(getCodeColoredTile(s.getGrill()[i][j].getColor()) + " " + s.getGrill()[i][j].getType() + " \u001b[0m║");
+                        if (s.getGrill()[i][j].getType().toString().length() == 4)
+                            System.out.print(getCodeColoredTile(s.getGrill()[i][j].getColor()) + " " + s.getGrill()[i][j].getType() + "  \u001b[0m║");
+                        if (s.getGrill()[i][j].getType().toString().length() == 3)
+                            System.out.print(getCodeColoredTile(s.getGrill()[i][j].getColor()) + "  " + s.getGrill()[i][j].getType() + "  \u001b[0m║");
+                    } else
+                        System.out.print("       ║");
+                }
+                if (i < 5)
+                    System.out.print("\n╠═══════╬═══════╬═══════╬═══════╬═══════╣\n");
+                else
+                    System.out.print("""
+                                
+                            ╠═══════╩═══════╩═══════╩═══════╩═══════╣
+                            ╠═══════════════════════════════════════╣
+                            ╚═══════════════════════════════════════╝
+                            """);
+            }
+
+            for (Token t : client.getGoalsDone()) {
+                System.out.print("      \u001b[30;41m " + t.getPoint() + " \u001b[0;0m");
+            }
+
+            if (s.getEndPoint() != null) {
+                System.out.print("      \u001b[30;45m " + s.getEndPoint().getPoint() + "\u001b[0;0m\n");
+
+            }
+            System.out.println();
 
         }
-        System.out.println();
     }
 
     @Override

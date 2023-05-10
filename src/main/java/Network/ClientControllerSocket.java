@@ -10,7 +10,6 @@ import Model.Token;
 import View.TextualUI;
 import View.View;
 
-import javax.naming.InsufficientResourcesException;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
@@ -19,6 +18,7 @@ import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 
 public class ClientControllerSocket implements ClientController, Client {
@@ -221,7 +221,7 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void receiveOtherShelf(ShelfView shelfView) throws RemoteException {
+    public void receiveNewShelf(ShelfView shelfView, int np) throws RemoteException {
 
     }
 
@@ -266,7 +266,7 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public ShelfView getShelf() {
+    public List<ShelfView> getShelf() {
         return null;
     }
 

@@ -3,6 +3,7 @@ package Model;
 import Listener.ClientListener;
 import Model.CommonGoals.*;
 import Model.ModelView.GameView;
+import Model.ModelView.ShelfView;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
@@ -276,30 +277,32 @@ public class Game implements Serializable {
         return chat;
     }
 
-    public void sendOtherShelf() {
-        //da migliorare salvando le ShelfView non modificate
-        for(ClientListener listener : listeners) {
-            for (Player player : players) {
-                if (!listener.getNickname().equals(turn.getNickname()) && !player.getNickname().equals(turn.getNickname())) {
-                    player.getPlayerShelf().notifyListeners();
-                }
+    public void sendShelves(){
+        System.out.println(players.size());
+        for(Player p : players){
+            for(ClientListener listener : listeners){
+                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),players.size());
             }
         }
+    }
+
+    private void notifyShelf(){
         for(ClientListener listener : listeners){
-            for(Player player : players){
-                if(!player.getNickname().equals(listener.getNickname())){
-                    player.getPlayerShelf().notifyOtherShelf(listener, player.getNickname());
-                }
-            }
+            listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname()));
         }
     }
 
     public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
-            sendOtherShelf();
+            notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){
             notifyException(e.getMessage(), playerTurn.getNickname());
         }
+    }
+
+    public void setEndPoint(Token endPoint){
+        turn.getPlayerShelf().setEndPoint(endPoint);
+        notifyShelf();
     }
 }

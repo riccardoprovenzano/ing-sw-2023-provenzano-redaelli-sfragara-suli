@@ -131,7 +131,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             }
 
             @Override
-            public void receiveOtherShelf(ShelfView shelfView) {
+            public void receiveShelf(ShelfView shelfView, int np) {
 
             }
 

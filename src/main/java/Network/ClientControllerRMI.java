@@ -8,6 +8,7 @@ import View.TextualUI;
 import View.View;
 
 
+import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -15,6 +16,7 @@ import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private ServerRMI serverRMI;
@@ -29,7 +31,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private int selectedTilesLength;
     private int points;
     private int personalPoints;
-    private ShelfView shelfView;
+    private List<ShelfView> shelfViews;
     private RemoteViewForClient rvc;
 
     public ClientControllerRMI() throws RemoteException {
@@ -39,6 +41,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
         rvc = null;
+        this.shelfViews = new ArrayList<>();
         run();
     }
 
@@ -68,7 +71,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             return false;
         } catch (RemoteException e) {
             e.printStackTrace();
-            System.err.println("sdsd");
+            System.err.println("sdsdcardcard");
         }
         return false;
     }
@@ -83,7 +86,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
     public void receiveBoard(BoardView boardView){
         this.board = boardView;
-        view.showReceivedBoard(boardView);
+        view.printScreen();
+        //view.showReceivedBoard(boardView);
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -91,14 +95,32 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showSelectedTiles(tiles);
     }
 
-    public void receiveUpdatedShelf(ShelfView shelfView){
-        this.shelfView = shelfView;
-        view.showShelf(shelfView);
+    public void receiveUpdatedShelf(ShelfView shelfView) throws IOException, InterruptedException {
+        if(shelfView != null)
+            for(ShelfView s : this.shelfViews){
+                if(s.getNickname().equals(shelfView.getNickname()))
+                    shelfViews.set(shelfViews.indexOf(s),shelfView);
+            }
+       view.printScreen();
+       //view.showShelf(shelfViews);
     }
 
-    public void receiveOtherShelf(ShelfView shelfView){
 
-        view.showShelf(shelfView);
+    public void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException {
+        boolean flag = false;
+        if(shelfView != null)
+            for(ShelfView s : this.shelfViews){
+                if(s.getNickname().equals(shelfView.getNickname()))
+                    flag = true;
+            }
+        if(!flag) {
+            if (shelfView.getNickname().equals(nickname))
+                shelfViews.add(0, shelfView);
+            else
+                shelfViews.add(shelfView);
+        }
+        if(shelfViews.size() == np)
+            view.showShelf(shelfViews);
     }
 
     public boolean setNickname(String nickname){
@@ -230,8 +252,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return achievement;
     }
 
-    public ShelfView getShelf() {
-        return this.shelfView;
+    public List<ShelfView> getShelf() {
+        return this.shelfViews;
     }
 
     public void theWinnerIs(String winner){

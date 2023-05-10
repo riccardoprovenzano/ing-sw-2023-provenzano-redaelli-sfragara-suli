@@ -86,7 +86,7 @@ public class Shelf implements Serializable {
                 this.grill[i - j][columnIndex] = chosenTile[j];
             }
         }
-        notifyListeners();
+        //notifyListeners();
     }
 
     //ADJACENT TILES
@@ -156,7 +156,7 @@ public class Shelf implements Serializable {
     //END POINT
     public void setEndPoint(Token endPoint) {
         this.endPoint = endPoint;
-        notifyListeners();
+        //notifyListeners();
     }
     public Token getEndPoint() {
         return endPoint;
@@ -166,13 +166,13 @@ public class Shelf implements Serializable {
     public void addListener (ClientListener listener){
         listeners.add(listener);
     }
-    protected void notifyListeners() {
+    /*private void notifyListeners() {
         for(ClientListener listener : listeners){
             listener.insertInShelf(new ShelfView(this, listener.getNickname()));
         }
-    }
+    }*/
 
-    public void notifyOtherShelf(ClientListener listener, String nickname) {
-            listener.receiveOtherShelf(new ShelfView(this, nickname));
+    public void notifyShelf(ClientListener listener, String nickname, int np) {
+            listener.receiveShelf(new ShelfView(this, nickname),np);
     }
 }

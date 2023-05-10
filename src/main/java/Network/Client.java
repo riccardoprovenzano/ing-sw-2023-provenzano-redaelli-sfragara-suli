@@ -5,6 +5,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import java.io.IOException;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 import java.util.HashMap;
@@ -13,7 +14,7 @@ public interface Client extends Remote {
     String getNickname() throws RemoteException;
     void receiveBoard(BoardView boardView) throws RemoteException;
     void receiveSelectedTiles(Tile[] tiles) throws RemoteException;
-    void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException;
+    void receiveUpdatedShelf(ShelfView shelfView) throws IOException, InterruptedException;
     void receiveCurrentTurn(GameView gameView) throws RemoteException;
     void receivePoints(int points) throws RemoteException;
     void receiveFinalPoints(int points, PointsType type) throws RemoteException;
@@ -27,7 +28,7 @@ public interface Client extends Remote {
     HashMap<String , Token> getTokenInGame() throws RemoteException;
     void notifyNewMessage() throws RemoteException;
 
-    void receiveOtherShelf(ShelfView shelfView) throws RemoteException;
+    void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException;
 
     void receiveException(String s, String nickname) throws RemoteException;
 }

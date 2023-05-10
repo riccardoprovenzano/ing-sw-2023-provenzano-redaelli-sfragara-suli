@@ -5,6 +5,9 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import java.io.IOException;
+import java.util.List;
+
 
 public abstract class View {
 
@@ -16,7 +19,7 @@ public abstract class View {
 
     public abstract void showSelectedTiles(Tile[] tiles);
 
-    public abstract void showShelf(ShelfView shelfView);
+    public abstract void showShelf(List<ShelfView> shelfView) throws IOException, InterruptedException;
 
     public abstract void visualizeTurn(GameView gameView);
     public abstract void showPoints(int points);
@@ -36,5 +39,9 @@ public abstract class View {
     }
 
     public void showException(String s, String nickname) {
+    }
+
+    public void printScreen(){
+
     }
 }
