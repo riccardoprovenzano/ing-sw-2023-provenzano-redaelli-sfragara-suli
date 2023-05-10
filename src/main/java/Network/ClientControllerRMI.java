@@ -22,6 +22,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private ServerRMI serverRMI;
     private final View view;
     private String nickname;
+    private String currentTurn;
     private final ArrayList<Token> achievement;
     private BoardView board;
     private HashMap<String, Token> tokenInGame;
@@ -31,7 +32,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private int selectedTilesLength;
     private int points;
     private int personalPoints;
-    private List<ShelfView> shelfViews;
+    private final List<ShelfView> shelfViews;
     private RemoteViewForClient rvc;
 
     public ClientControllerRMI() throws RemoteException {
@@ -71,7 +72,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             return false;
         } catch (RemoteException e) {
             e.printStackTrace();
-            System.err.println("sdsdcardcard");
+            System.err.println("Error remote.");
         }
         return false;
     }
@@ -95,7 +96,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showSelectedTiles(tiles);
     }
 
-    public void receiveUpdatedShelf(ShelfView shelfView) throws IOException, InterruptedException {
+    public void receiveUpdatedShelf(ShelfView shelfView) {
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){
                 if(s.getNickname().equals(shelfView.getNickname()))
@@ -110,10 +111,13 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         boolean flag = false;
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){
-                if(s.getNickname().equals(shelfView.getNickname()))
+                if (s.getNickname().equals(shelfView.getNickname())) {
                     flag = true;
+                    break;
+                }
             }
         if(!flag) {
+            assert shelfView != null;
             if (shelfView.getNickname().equals(nickname))
                 shelfViews.add(0, shelfView);
             else
@@ -193,7 +197,12 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     @Override
     public void receiveCurrentTurn(GameView gameView) {
+        this.currentTurn = gameView.getPlayerInTurn();
         view.visualizeTurn(gameView);
+    }
+
+    public String getCurrentTurn() {
+        return currentTurn;
     }
 
     public BoardView getBoard(){

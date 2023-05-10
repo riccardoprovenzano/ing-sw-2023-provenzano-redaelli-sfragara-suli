@@ -259,6 +259,9 @@ public class ClientControllerSocket implements ClientController, Client {
     public int getCurrentPoints() {
         return 0;
     }
+    public String getCurrentTurn(){
+        return "";
+    }
 
     @Override
     public ArrayList<Token> getGoalsDone() {

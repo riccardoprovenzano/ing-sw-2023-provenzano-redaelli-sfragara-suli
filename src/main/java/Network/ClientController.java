@@ -25,6 +25,7 @@ public interface ClientController {
     boolean selectedOrder(int column, int[] listOfIndex);
     void pickTiles(int x, int y, char direction, int num);
     void receiveCurrentTurn(GameView gameView);
+    String getCurrentTurn();
     BoardView getBoard();
     void setPGoal(Personal pGoal);
     Personal getPGoal();
