@@ -1,6 +1,6 @@
 import Controller.Match;
 import Model.Game;
-import Network.ServerRMI;
+import Network.Server;
 import Network.ServerRMIImpl;
 import Network.ServerSocketImpl;
 
@@ -15,7 +15,7 @@ public class AppServer {
         Match controller = new Match(model);
 
 
-        ServerRMI serverRMI = new ServerRMIImpl(controller);
+        Server serverRMI = new ServerRMIImpl(controller);
         Registry registry = LocateRegistry.createRegistry(1100);
         registry.rebind("server", serverRMI);
 

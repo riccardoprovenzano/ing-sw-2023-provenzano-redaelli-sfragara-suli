@@ -1,14 +1,16 @@
 package Network.Messages;
 
-import Controller.Events;
+import Network.Client;
+import Network.RemoteViewSocket;
 
-public class Message {
-    private Events event;
-    public Message(Events event){
-        this.event = event;
+import java.io.Serializable;
+
+public abstract class Message implements Serializable {
+    public void execute(Client client){
+
+    }
+    public void execute(RemoteViewSocket remoteView){
+
     }
 
-    public Events getEvent(){
-        return event;
-    }
 }

@@ -16,7 +16,7 @@ public class Match implements Serializable {
     private int numberOfPlayers;
     private final ArrayList<ClientListener> waitingListeners;
     private boolean someoneHasFinished;
-
+    private boolean createGameLock;
 
     //constructor
     public Match(Game model) {
@@ -74,7 +74,10 @@ public class Match implements Serializable {
     }
 
     public boolean areYouFirst(String nickname){
-        return model.getPlayers().get(0).getNickname().equals(nickname);
+        if(model.getPlayers().size()==0)
+            return true;
+        else
+            return model.getPlayers().get(0).getNickname().equals(nickname);
     }
 
     public void linkListeners(){
@@ -162,4 +165,11 @@ public class Match implements Serializable {
         return model.getTurn();
     }
 
+    public synchronized boolean isLocked() {
+        if(!createGameLock){
+            createGameLock = true;
+            return false;
+        }
+        return true;
+    }
 }

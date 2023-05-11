@@ -44,4 +44,7 @@ public abstract class View {
     public void printScreen(){
 
     }
+
+    public void setNumOfPlayers() {
+    }
 }

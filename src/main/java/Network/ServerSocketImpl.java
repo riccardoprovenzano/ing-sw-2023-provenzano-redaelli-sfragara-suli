@@ -2,11 +2,10 @@ package Network;
 
 import Controller.Match;
 
-import java.io.BufferedInputStream;
-import java.io.DataInputStream;
-import java.io.IOException;
+import java.io.*;
 import java.net.ServerSocket;
 import java.net.Socket;
+import java.sql.SQLOutput;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -30,8 +29,23 @@ public class ServerSocketImpl {
             try {
                 System.out.println("Waiting for client");
                 socket = server.accept();
-                System.out.println("Client accepted");
-                listOfRemoteViewSocket.add(new RemoteViewSocket(controller, socket));
+
+
+                ObjectOutputStream out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));
+                boolean locked = controller.isLocked();
+                boolean connected = controller.isGameCreated() || !locked;
+                if(connected) {
+                    System.out.println("Client accepted");
+                    listOfRemoteViewSocket.add(new RemoteViewSocket(controller, socket, out));
+                    out.writeInt(1); //player succesfully connected
+                } else if (locked) {
+                    out.writeInt(0); //server locked, someone else is creating the game
+                }
+                else
+                    out.writeInt(-1); //Game is full
+
+                out.flush();
+
             } catch (IOException e) {
                 e.printStackTrace();
                 throw new RuntimeException(e);

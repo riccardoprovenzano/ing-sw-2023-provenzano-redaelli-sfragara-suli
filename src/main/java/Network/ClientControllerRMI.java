@@ -19,7 +19,8 @@ import java.util.HashMap;
 import java.util.List;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
-    private ServerRMI serverRMI;
+    private Server serverRMI;
+    private boolean iAmFirst;
     private final View view;
     private String nickname;
     private String currentTurn;
@@ -63,7 +64,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         Registry registry;
         try {
             registry = LocateRegistry.getRegistry("localhost",1100);
-            this.serverRMI = (ServerRMI) registry.lookup("server");
+            this.serverRMI = (Server) registry.lookup("server");
             if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
                 if(!serverRMI.registerClient(this))
                     throw new FullGameException("The number of players is full");
@@ -300,18 +301,28 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }
     }
 
-    public String showChat() {
+
+    public void showChat() {
         try {
-            return rvc.showChat();
+            rvc.showChat();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
-        return "";
     }
     public void receiveException(String s, String nickname){
         view.showException(s,nickname);
+    }
+
+    @Override
+    public void sendChat(String chat) {
 
     }
+
+    @Override
+    public void setFirstPlayer() {
+        this.iAmFirst = true;
+    }
+
     public void resetState(ClientState s){
         if(s.equals(ClientState.READY))
                 setState(ClientState.POP);
@@ -321,4 +332,4 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 }
 
 
-// nel catch devo gestire il fatto che è caduta la connessione, non andare avanti
+// show chat deve seguire il pattern mvc come tutti

@@ -37,7 +37,6 @@ public interface ClientController {
     void setPersonalPoints(int personalPoints);
     int getPersonalPoints();
     void sendChatMessage(String s);
-    String showChat();
     HashMap<String , Token> getTokenInGame();
 
     void resetState(ClientState state);
