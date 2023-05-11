@@ -53,6 +53,19 @@ public class ClientControllerSocket implements ClientController, Client {
         view.run();
     }
 
+    public void run(){
+        while(true){
+            try {
+                Message msg = (Message) in.readObject();
+                msg.execute(this);
+            } catch (IOException e) {
+                e.printStackTrace();
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+        }
+    }
+
 
 
     @Override
@@ -131,7 +144,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean iAmFirst() {
-        return false;
+        return iAmFirst;
     }
 
     @Override
@@ -166,7 +179,13 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void pickTiles(int x, int y, char direction, int num) {
-
+        Message pickTilesMessage = new PickTilesMessage(x, y, direction, num);
+        try{
+            out.writeObject(pickTilesMessage);
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
