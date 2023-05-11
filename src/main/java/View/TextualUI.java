@@ -133,7 +133,6 @@ public class TextualUI extends View {
                             int y = Integer.parseInt(String.valueOf(s.charAt(6)));
                             char direction = s.charAt(8);
                             int num = Integer.parseInt(String.valueOf(s.charAt(10)));
-                            System.out.println(x + " - " + y + " - " + direction + " - " + num);
                             client.setState(ClientState.POP);
                             client.pickTiles(x,y,direction,num);
                         } catch (NumberFormatException | StringIndexOutOfBoundsException e) {
@@ -180,7 +179,9 @@ public class TextualUI extends View {
                                   System.out.print('>');}
                     case "-c" -> {showChat();
                                   System.out.print('>');}
-                    case "-t" -> {sendChatMessage();
+                    case "-t" -> {String msg = s.substring(4,s.length()-1);
+                                  client.sendChatMessage(msg);
+                                  showChat();
                                   System.out.print('>');}
                     case "-h" -> {GameMenu();
                                   System.out.print('>');}
@@ -199,6 +200,26 @@ public class TextualUI extends View {
     public void printScreen(){
         clearScreen();
         showTitle();
+
+        //BOARD PRINT
+        if(client.getBoard() == null)
+            return;
+        System.out.println("╔ y 0  1  2  3  4  5  6  7  8\n"+"x");
+        Tile[][] spaces = client.getBoard().getMatrix();
+        for(int i=0; i<9; i++) {
+            System.out.print(i + "  ");
+            for (int j = 0; j < 9; j++) {
+                if (spaces[i][j] != null) {
+                    if (spaces[i][j].isSettable())
+                        System.out.print(bgColor(spaces[i][j].getColor()) + T_BLACK + ' ' + spaces[i][j].getType().toString().toUpperCase().charAt(0) + ' ' + RESET);
+                    else
+                        System.out.print("   ");
+                } else
+                    System.out.print(" O ");
+            }
+            System.out.print("\n");
+        }
+
         showBoard();
         showShelf(client.getShelf());
         showPersonalGoal();
@@ -233,26 +254,6 @@ public class TextualUI extends View {
                 """);
     }
     private void showBoard(){
-        if(client.getBoard() == null)
-            return;
-
-        System.out.println("╔ y 0  1  2  3  4  5  6  7  8\n"+"x");
-
-        Tile[][] spaces = client.getBoard().getMatrix();
-        for(int i=0; i<9; i++){
-            System.out.print(i + "  ");
-            for(int j=0; j<9; j++){
-                if(spaces[i][j] != null){
-                    if(spaces[i][j].isSettable())
-                        System.out.print(bgColor(spaces[i][j].getColor()) + T_BLACK + ' ' + spaces[i][j].getType().toString().toUpperCase().charAt(0) + ' ' + RESET);
-                    else
-                        System.out.print("   ");
-                }
-                else
-                    System.out.print(" O ");
-            }
-            System.out.print("\n");
-        }
 
 
         //TOKEN
@@ -506,16 +507,6 @@ public class TextualUI extends View {
         }
         System.out.println();
     }
-    private void sendChatMessage() {
-        System.out.println("Use /exit to exit");
-        String s;
-        do {
-            s = in.nextLine();
-            if(!s.equals("/exit"))
-                client.sendChatMessage(s);
-        }while(!s.equals("/exit"));
-    }
-
 
     //GAME ENDING
     public void theWinnerIs(String winner){
