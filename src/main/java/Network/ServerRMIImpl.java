@@ -8,12 +8,11 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-public class ServerRMIImpl extends UnicastRemoteObject implements ServerRMI, Serializable {
+public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serializable {
     List<RemoteViewRMI> remoteViewRMIS;
     List<Client> clients;
     HashMap<Client, RemoteViewRMI> clientRemote;
     Match controller;
-    private boolean createGameLock;
     public ServerRMIImpl(Match controller) throws RemoteException {
         this.controller = controller;
         remoteViewRMIS = new ArrayList<>();
@@ -59,11 +58,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements ServerRMI, Ser
     }
 
     @Override
-    public synchronized boolean isLocked() throws RemoteException{
-        if(!createGameLock){
-            createGameLock = true;
-            return false;
-        }
-        return true;
+    public boolean isLocked() throws RemoteException{
+        return controller.isLocked();
     }
 }

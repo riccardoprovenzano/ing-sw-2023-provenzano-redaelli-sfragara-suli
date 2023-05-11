@@ -31,4 +31,7 @@ public interface Client extends Remote {
     void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException;
 
     void receiveException(String s, String nickname) throws RemoteException;
+
+    void sendChat(String chat) throws RemoteException;
+    void setFirstPlayer() throws RemoteException;
 }

@@ -7,12 +7,11 @@ import Model.Personal;
 import Model.PointsType;
 import Model.Tile;
 import Model.Token;
+import Network.Messages.*;
 import View.TextualUI;
 import View.View;
 
-import java.io.DataInputStream;
-import java.io.DataOutputStream;
-import java.io.IOException;
+import java.io.*;
 import java.net.Socket;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -24,9 +23,10 @@ import java.util.List;
 public class ClientControllerSocket implements ClientController, Client {
     private String address;
     private int port;
+    private boolean iAmFirst;
     private Socket socket = null;
-    private DataInputStream input = null;
-    private DataOutputStream out = null;
+    private ObjectInputStream in = null;
+    private ObjectOutputStream out = null;
 
     private View view;
     private String nickname;
@@ -43,6 +43,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
 
     public ClientControllerSocket(String address, int port) {
+        this.iAmFirst = false;
         this.address = address;
         this.port = port;
         turnState = ClientState.READY;
@@ -50,22 +51,23 @@ public class ClientControllerSocket implements ClientController, Client {
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
         view.run();
+        new Thread(this::run).start();
+    }
+
+    public void run(){
+        while(true){
+            try {
+                Message msg = (Message) in.readObject();
+                msg.execute(this);
+            } catch (IOException e) {
+                e.printStackTrace();
+            } catch (ClassNotFoundException e) {
+                e.printStackTrace();
+            }
+        }
     }
 
 
-    public void run() {
-        try {
-            String line = input.readLine();
-            out.writeBytes(line);
-
-            input.close();
-            out.close();
-            socket.close();
-        }
-        catch (IOException u) {
-            System.out.println(u);
-        }
-    }
 
     @Override
     public void setState(ClientState state) {
@@ -83,21 +85,44 @@ public class ClientControllerSocket implements ClientController, Client {
             socket = new Socket(address, port);
             System.out.println("Connected");
 
-            input = new DataInputStream(System.in);
+            in = new ObjectInputStream(new DataInputStream(socket.getInputStream()));
 
-            out = new DataOutputStream(
-                    socket.getOutputStream());
+            out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            throw new NotBoundException();
         }
 
-        return true;
+        try {
+            int outcome = in.readInt();
+            if(outcome==1) //client registered
+                return true;
+            else if (outcome==0) //someone else is creating the lobby
+                return false;
+            else if (outcome==-1){ //game already started
+                in.close();
+                out.close();
+                socket.close();
+                throw new FullGameException("The number of players is full");
+            }
+
+        } catch (IOException e) {
+            System.err.println("Unable to read from Stream");
+            return false;
+        }
+        return false;
     }
 
     @Override
     public boolean setNickname(String nickname) {
-        return false;
+        this.nickname = nickname;
+        try {
+            out.writeObject(new SetNicknameMessage(nickname));
+            out.flush();
+            return in.readBoolean();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -107,17 +132,31 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean isNotMyTurn() {
-        return false;
+        boolean result = false;
+        try {
+            out.writeObject(new TurnMessage());
+            out.flush();
+            result = in.readBoolean();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return result;
     }
 
     @Override
     public boolean iAmFirst() {
-        return false;
+        return iAmFirst;
     }
 
     @Override
     public void setupMatch(int numOfPlayers) {
-
+        try {
+            out.writeObject(new SetupGameMessage(numOfPlayers));
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
     }
 
     @Override
@@ -127,12 +166,27 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean selectedOrder(int column, int[] listOfIndex) {
+        if(selectedTilesLength == listOfIndex.length) {
+            try {
+                out.writeObject(new ChooseOrderMessage(column, listOfIndex));
+                out.flush();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+            return true;
+        }
         return false;
     }
 
     @Override
     public void pickTiles(int x, int y, char direction, int num) {
-
+        Message pickTilesMessage = new PickTilesMessage(x, y, direction, num);
+        try{
+            out.writeObject(pickTilesMessage);
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -285,11 +339,30 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void sendChatMessage(String s) {
+        try {
+            out.writeObject(new RequestChatMessage(s));
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
+    public void showChat() {
+        try {
+            out.writeObject(new ShowChatMessage());
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public void sendChat(String chat){
+        view.receiveChat(chat);
     }
 
     @Override
-    public String showChat() {
-        return null;
+    public void setFirstPlayer() {
+        this.iAmFirst = true;
+        view.setNumOfPlayers();
     }
 }
