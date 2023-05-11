@@ -21,11 +21,10 @@ public class AppClient {
                          |___/                                      \s
                 """);
         System.out.println("_______________________________________________________________________");
-        System.out.println("""
-                Which type of connection do you want to use?"
-                1) RMI
-                2) Socket
-                """);
+        System.out.println("\u001b[1;4mChoose your connection\u001b[0m:\n" +
+                           "\u001b[1m1\u001b[0m: RMI\n" +
+                           "\u001b[1m2\u001b[0m: Socket");
+        System.out.print('>');
         String s = in.nextLine();
         if(s.equals("1")){
             //client = (Client) UnicastRemoteObject.exportObject(new ClientControllerRMI());

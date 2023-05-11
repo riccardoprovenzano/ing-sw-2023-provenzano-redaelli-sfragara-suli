@@ -161,11 +161,12 @@ public class Game implements Serializable {
 
     //PICK TILES related methods
     public void popBoard(Coordinate coordinate, char dir, int num) {
-        if(num> turn.getPlayerShelf().getAvailableSpaces()){
+        if(num > turn.getPlayerShelf().getAvailableSpaces()){
             notifyException("Please pick less tiles, you don't have enough space in your shelf.", turn.getNickname());
             return;
             //throw new InsufficientResourcesException("Please pick less tiles, you don't have enough space in your shelf.");
         }
+
         try{
             this.selectedTile = this.gameBoard.pop(coordinate,dir,num);
             notifySingleListeners();

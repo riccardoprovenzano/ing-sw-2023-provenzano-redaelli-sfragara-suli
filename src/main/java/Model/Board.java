@@ -26,6 +26,7 @@ public class Board implements Serializable {
 
         //placeholder to identify a non-usable cell
         placeholder = new TileSet(TileType.CAT, "");
+
         try(InputStream in =getClass().getResourceAsStream("/board_init.config")){
 
             assert in != null;
@@ -33,14 +34,14 @@ public class Board implements Serializable {
             //coordinate reading that has to be eliminated based on number of players
             String coords = reader.readLine();
             String twoPlayers = reader.readLine();
-            String treePlayers = reader.readLine();
+            String threePlayers = reader.readLine();
             //general initialization
             initSpaces(coords);
 
             //initialize specific cells
             switch(numOfPlayers){
                 case 2: initSpaces(twoPlayers);
-                case 3: initSpaces(treePlayers);
+                case 3: initSpaces(threePlayers);
                 default: //all unchanged
             }
         }
@@ -134,6 +135,7 @@ public class Board implements Serializable {
                 case 'E' -> coordinates[i] = new Coordinate(coordinate.x(), coordinate.y() + i);
             }
         }
+
         Tile[] result = new Tile[num];
         for(int i=0; i<num; i++){
             if(spaces[coordinates[i].x()][coordinates[i].y()] == null || !spaces[coordinates[i].x()][coordinates[i].y()].isSettable()){
@@ -142,20 +144,23 @@ public class Board implements Serializable {
                 //return null;
             }
             //checks that all tiles have at least one side open and add them to returned value
-            if(atLeastOneSideEmpty(coordinates[i].x(),coordinates[i].y()))
+            if(atLeastOneSideEmpty(coordinates[i].x(),coordinates[i].y())){
                 result[i] = new Tile(spaces[coordinates[i].x()][coordinates[i].y()].getType(), spaces[coordinates[i].x()][coordinates[i].y()].getImage());
+            }
             else{
                 System.err.println("You need a free space near the tile");
                 throw new NullPointerException("You need a free space near the tile");
                 //return null;
             }
         }
+
         //eliminate board's tiles
         for(int i=0; i<num; i++){
             spaces[coordinates[i].x()][coordinates[i].y()] = null;
         }
-        if(checkEmptiness())
+        if(checkEmptiness()){
             refill();
+        }
         notifyListeners();
         return result;
     }
@@ -168,7 +173,6 @@ public class Board implements Serializable {
             else
                 return placeholder;
         }
-
         return null;
     }
     private boolean isTopEmpty(int x, int y){

@@ -46,7 +46,7 @@ public class Tile implements Serializable {
         return !this.flag;
     }
     //SETTABLE
-    public boolean isSettable() { return this.isSettable;}
+    public boolean isSettable() {return this.isSettable;}
     public void setIsSettable(boolean settable){ this.isSettable = settable;}
     //COLOR
     public Colors getColor(){
