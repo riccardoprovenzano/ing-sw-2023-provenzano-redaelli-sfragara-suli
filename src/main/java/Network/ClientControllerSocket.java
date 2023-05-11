@@ -51,6 +51,7 @@ public class ClientControllerSocket implements ClientController, Client {
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
         view.run();
+        new Thread(this::run).start();
     }
 
     public void run(){
@@ -346,8 +347,22 @@ public class ClientControllerSocket implements ClientController, Client {
         }
     }
 
+    public void showChat() {
+        try {
+            out.writeObject(new ShowChatMessage());
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    public void sendChat(String chat){
+        view.receiveChat(chat);
+    }
+
     @Override
-    public String showChat() {
-        return null;
+    public void setFirstPlayer() {
+        this.iAmFirst = true;
+        view.setNumOfPlayers();
     }
 }

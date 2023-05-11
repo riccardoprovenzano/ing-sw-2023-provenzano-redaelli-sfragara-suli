@@ -45,6 +45,9 @@ public abstract class View {
 
     }
 
+    public void receiveChat(String chat) {
+    }
+
     public void setNumOfPlayers() {
     }
 }

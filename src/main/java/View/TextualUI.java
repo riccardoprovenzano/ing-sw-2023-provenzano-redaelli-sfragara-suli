@@ -428,8 +428,7 @@ public class TextualUI extends View {
         System.out.println("Now is "+gameView.getPlayerInTurn()+" turn");
     }
     private void showChat() {
-        System.out.println("\u001b[32m" + client.showChat());
-        System.out.println("------------------------------------------------------" + RESET);
+        client.showChat();
     }
 
     //COMMON GOALS
@@ -539,5 +538,21 @@ public class TextualUI extends View {
         }else{
             System.err.println(nickname + " made an error.");
         }
+    }
+
+    @Override
+    public void receiveChat(String chat){
+        System.out.println("\u001b[32m" + chat);
+        System.out.println("------------------------------------------------------" + RESET);
+    }
+
+    @Override
+    public void setNumOfPlayers() {
+        String s;
+        System.out.println("You're the first player. \n" +
+                "Please enter how many players will be");
+        System.out.print('>');
+        s = in.nextLine();
+        client.setupMatch(Integer.parseInt(s));
     }
 }

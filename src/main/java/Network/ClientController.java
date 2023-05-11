@@ -40,4 +40,6 @@ public interface ClientController {
     HashMap<String , Token> getTokenInGame();
 
     void resetState(ClientState state);
+
+    void showChat();
 }
