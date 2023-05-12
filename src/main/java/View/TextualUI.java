@@ -537,13 +537,4 @@ public class TextualUI extends View {
         System.out.println("------------------------------------------------------" + RESET);
     }
 
-    @Override
-    public void setNumOfPlayers() {
-        String s;
-        System.out.println("You're the first player. \n" +
-                "Please enter how many players will be");
-        System.out.print('>');
-        s = in.nextLine();
-        client.setupMatch(Integer.parseInt(s));
-    }
 }

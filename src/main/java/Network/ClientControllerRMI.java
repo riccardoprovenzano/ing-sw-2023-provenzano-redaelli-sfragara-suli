@@ -318,11 +318,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     }
 
-    @Override
-    public void setFirstPlayer() {
-        this.iAmFirst = true;
-    }
-
     public void resetState(ClientState s){
         if(s.equals(ClientState.READY))
                 setState(ClientState.POP);
