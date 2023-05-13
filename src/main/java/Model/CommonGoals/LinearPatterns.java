@@ -17,8 +17,9 @@ public class LinearPatterns extends Shared {
     private final char direction;
 
     //constructor
-    public LinearPatterns(int maxDiffTiles, int minLines, char direction) {
+    public LinearPatterns(int maxDiffTiles, int minLines, char direction, String imagePath) {
         super();
+        setImagePath(imagePath);
         this.maxDiffTiles = maxDiffTiles;
         this.minLines = minLines;
         this.direction = direction;

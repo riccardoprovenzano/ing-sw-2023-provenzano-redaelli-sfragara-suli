@@ -42,6 +42,7 @@ public class Match implements Serializable {
         model.addPlayer(player);
         if(model.getPlayers().size() == 1){
             model.getPlayers().get(0).setFirstPlayer();
+            model.getPlayers().get(0).setCouch();
             model.setTurn(model.getPlayers().get(0));   
         }
         if(model.getPlayers().size() == numberOfPlayers){

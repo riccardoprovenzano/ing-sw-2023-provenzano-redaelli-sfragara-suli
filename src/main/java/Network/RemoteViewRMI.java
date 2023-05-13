@@ -62,9 +62,9 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     public String getNickname(){
         return nickname;
     }
-    public boolean setNickname(String nickname) {
+    public void setNickname(String nickname) {
         this.nickname = nickname;
-        return controller.setupPlayer(nickname, this);
+        controller.setupPlayer(nickname, this);
     }
     @Override
     public void removeTiles(BoardView boardView) {
@@ -81,9 +81,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             client.receiveUpdatedShelf(shelfView);
         } catch (RemoteException e) {
             e.printStackTrace();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        } catch (InterruptedException e) {
+        } catch (IOException | InterruptedException e) {
             throw new RuntimeException(e);
         }
     }
@@ -180,7 +178,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     @Override
-    public void updateToken(HashMap<String, Token> token) {
+    public void updateToken(HashMap<String[], Token> token) {
         try {
             client.updateToken(token);
         } catch (RemoteException e) {

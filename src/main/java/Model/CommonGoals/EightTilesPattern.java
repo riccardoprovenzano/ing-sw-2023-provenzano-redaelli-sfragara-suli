@@ -7,8 +7,9 @@ import Model.TileType;
 public class EightTilesPattern extends Shared {
     private int count;
 
-    public EightTilesPattern() {
+    public EightTilesPattern(String imagePath) {
         super();
+        setImagePath(imagePath);
         count = 0;
         setName("Eight Tiles Pattern ");
         setDescription("""

@@ -6,8 +6,9 @@ import Model.Tile;
 import Model.TileType;
 
 public class CornersPattern extends Shared {
-    public CornersPattern() {
+    public CornersPattern(String imagePath) {
         super();
+        setImagePath(imagePath);
         setName("Corners Pattern ");
         setDescription("""
 

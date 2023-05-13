@@ -41,6 +41,8 @@ public abstract class View {
     public void showException(String s, String nickname) {
     }
 
+    public void clearScreen(){}
+
     public void printScreen(){
 
     }

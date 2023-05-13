@@ -13,6 +13,7 @@ public class Player implements Serializable {
     private final Shelf pShelf;
     private final Personal pGoal;
     private int personalPoints;
+    private String couch;
     ClientListener listener;
 
     public Player(String name, int pIndex) {
@@ -37,6 +38,7 @@ public class Player implements Serializable {
         return this.firstPlayer;
     }
     public void setFirstPlayer(){this.firstPlayer = true;}
+    public void setCouch(){this.couch = "Elements/misc/firstplayertoken.png";}
 
     //POINTS
     public int getPoints() {

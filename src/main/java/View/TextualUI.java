@@ -11,10 +11,7 @@ import Network.FullGameException;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
+import java.util.*;
 
 public class TextualUI extends View {
     ClientController client;
@@ -39,29 +36,29 @@ public class TextualUI extends View {
 
     //MENU's
     public void InitialMenu(){
-        System.out.println("\u001b[1;4mCommands\u001b[0m");
-        System.out.println("\u001b[1m-j\u001b[0m: Join existing game or Create new one.");
+        System.out.println("\u001b[1;4m" +
+                           "Commands" +
+                           RESET);
+        System.out.println("\u001b[1m" +
+                           "-j" +
+                           RESET +
+                           ": Join existing game or Create new one.");
         System.out.print('>');
         clearScreen();
     }
 
     public void GameMenu(){
-        System.out.println("\u001b[1;4mCommands\u001b[0m");
+        System.out.println("\u001b[1;4mCommands" + RESET);
+        System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
+        System.out.println("\u001b[1m-i [tiles order][column]" + RESET + ": Insert tiles in your shelf.");
+        System.out.println("\u001b[1m-a" + RESET + ": Show common goals achieved.");
+        System.out.println("\u001b[1m-g" + RESET + ": Show common goals and their description.");
+        System.out.println("\u001b[1m-s" + RESET + ": Show your current score.");
+        System.out.println("\u001b[1m-c" + RESET + ": Show Chat");
+        System.out.println("\u001b[1m-t [text message]" + RESET + ": Send a message");
+        System.out.println("\u001b[1m-h" + RESET + ": Show list of commands");
 
-        System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]\u001b[0m: Pick tiles from board.");
-        System.out.println("\u001b[1m-i [tiles order][column]\u001b[0m: Insert tiles in your shelf.");
-
-        System.out.println("\u001b[1m-a\u001b[0m: Show common goals achieved.");
-        System.out.println("\u001b[1m-g\u001b[0m: Show common goals and their description.");
-
-        System.out.println("\u001b[1m-s\u001b[0m: Show your corrent score.");
-
-        System.out.println("\u001b[1m-c\u001b[0m: Show Chat");
-        System.out.println("\u001b[1m-t\u001b[0m: Send a message");
-
-        System.out.println("\u001b[1m-h\u001b[0m: Show list of commands");
-
-        System.out.print('>');
+        System.out.println('>');
     }
 
     //GAME FLOW management
@@ -90,7 +87,7 @@ public class TextualUI extends View {
             }
         } while (!connected);
 
-
+        clearScreen();
         System.out.println("Write your nickname: ");
         System.out.print('>');
         s = in.nextLine();
@@ -101,7 +98,7 @@ public class TextualUI extends View {
             s = in.nextLine();
         }
 
-
+        clearScreen();
         if (client.iAmFirst()) {
             System.out.println("You're the first player. \n" +
                     "Please enter how many players will be");
@@ -109,10 +106,11 @@ public class TextualUI extends View {
             s = in.nextLine();
             client.setupMatch(Integer.parseInt(s));
         }
-        GameMenu();
-
+        clearScreen();
+        System.out.println("Waiting for other players");
 
         while (true) {
+            System.out.print('>');
             s = in.nextLine();
             if (isGameOver) {
                 System.out.println("The game is already over.");
@@ -126,6 +124,7 @@ public class TextualUI extends View {
                             break;
                         } else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
+                            System.out.print('>');
                             break;
                         }
                         try {
@@ -146,6 +145,7 @@ public class TextualUI extends View {
                             break;
                         } else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
+                            System.out.print('>');
                             break;
                         }
                         try {
@@ -224,7 +224,7 @@ public class TextualUI extends View {
         showShelf(client.getShelf());
         showPersonalGoal();
     }
-    public static void clearScreen() {
+    public void clearScreen() {
             try{
                 if(System.getProperty("os.name").contains("Windows")){
                 new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
@@ -258,9 +258,9 @@ public class TextualUI extends View {
 
         //TOKEN
         String space = "                                                                    ";
-        for(Map.Entry<String,Token> token: client.getTokenInGame().entrySet()){
+        for(Map.Entry<String[],Token> token: client.getTokenInGame().entrySet()){
             if(token.getValue()!=null)
-                System.out.println(space + "\u001b[30;41m " + token.getValue().getPoint() +" \u001b[0;0m    "+ token.getKey());
+                System.out.println(space + "\u001b[30;41m " + token.getValue().getPoint() +" \u001b[0;0m    "+ Arrays.toString(token.getKey()));
         }
 
         if(client.getBoard().getEndPoint() != null)
@@ -363,7 +363,7 @@ public class TextualUI extends View {
             grill[coord.x()][coord.y()] = new Tile(client.getPGoal().getPattern().get(coord),"");
         }
         System.out.println(C_SHELF + "╔═══════════════════╗\n" +
-                "╠═══╦═══╦═══╦═══╦═══╣" + RESET);
+                                     "╠═══╦═══╦═══╦═══╦═══╣" + RESET);
         //prints the pattern in a shelf
         for(int i=0;i<6;i++) {
             System.out.print(C_SHELF + "║" + RESET);

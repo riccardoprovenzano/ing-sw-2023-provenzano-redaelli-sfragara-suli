@@ -6,8 +6,9 @@ import Model.TileType;
 public class ChessBoardPattern extends Shared {
     private final int DIMENSION = 3;
 
-    public ChessBoardPattern() {
+    public ChessBoardPattern(String imagePath) {
         super();
+        setImagePath(imagePath);
         setName("ChessBoard Pattern ");
         setDescription("""
 
@@ -27,6 +28,19 @@ public class ChessBoardPattern extends Shared {
                 ║                                                       ║
                 ╚═══════════════════════════════════════════════════════╝
                 """);
+        String[] smallDesc = {"╔═════════════════════╗",
+                              "║    ╔═══╗   ╔═══╗    ║",
+                              "║    ║ ═ ║   ║ ═ ║    ║",
+                              "║    ╚═══╬═══╬═══╝    ║",
+                              "║        ║ ═ ║        ║",
+                              "║    ╔═══╬═══╬═══╗    ║",
+                              "║    ║ ═ ║   ║ ═ ║    ║",
+                              "║    ╚═══╝   ╚═══╝    ║",
+                              "║ CHESS BOARD PATTERN ║",
+                              "╚════════╦═══╦════════╝",
+                              "         ║   ║         ",
+                              "         ╚═══╝         "};
+        setSmallDescr(smallDesc);
     }
 
     @Override

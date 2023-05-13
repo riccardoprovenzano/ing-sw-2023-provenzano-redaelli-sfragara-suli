@@ -255,12 +255,12 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void updateToken(HashMap<String, Token> token) throws RemoteException {
+    public void updateToken(HashMap<String[], Token> token) throws RemoteException {
 
     }
 
     @Override
-    public HashMap<String, Token> getTokenInGame() {
+    public HashMap<String[], Token> getTokenInGame() {
         return null;
     }
 

@@ -49,6 +49,9 @@ public class Shelf implements Serializable {
         }
         return max;
     }
+    public String getImage() {
+        return "Elements/boards/bookshelf.png";
+    }
 
     //GRILL
     public Tile getTile(int row, int column) {

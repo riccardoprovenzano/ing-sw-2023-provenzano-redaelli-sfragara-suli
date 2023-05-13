@@ -4,17 +4,17 @@ import java.io.Serializable;
 
 public class Tile implements Serializable {
     private final TileType type;
-    private final String image;
+    private final String imagePath;
     private boolean isSettable;
     private Colors color;
 
     private boolean flag;
 
-    public Tile(TileType type, String image){
+    public Tile(TileType type,String imagePath){
         this.type = type;
-        this.image = image;
         this.isSettable = true;
         this.flag = false;
+        this.imagePath = imagePath;
 
         if(type.equals(TileType.CAT))
             color = Colors.GREEN;
@@ -36,7 +36,7 @@ public class Tile implements Serializable {
     }
     //IMAGE
     public String getImage() {
-        return this.image;
+        return this.imagePath;
     }
     //FLAG
     public void setTrueFlag(){

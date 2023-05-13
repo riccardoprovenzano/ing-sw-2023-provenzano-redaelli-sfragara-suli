@@ -21,7 +21,7 @@ public class Game implements Serializable {
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private final HashMap<String,Token> token;
+    private final HashMap<String[],Token> token;
     private final ArrayList<ClientListener> listeners;
     private String chat;
 
@@ -44,18 +44,18 @@ public class Game implements Serializable {
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
         Shared[] allCGoal = new Shared[12];
-        allCGoal[0] = new CornersPattern();
-        allCGoal[1] = new DiagonalPattern();
-        allCGoal[2] = new EightTilesPattern();
-        allCGoal[3] = new ScalePattern();
-        allCGoal[4] = new SquarePattern();
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES);
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES);
-        allCGoal[7] = new LinearPatterns(3,3,'v');
-        allCGoal[8] = new LinearPatterns(6,2,'v');
-        allCGoal[9] = new LinearPatterns(3,4,'h');
-        allCGoal[10] = new LinearPatterns(5,2,'h');
-        allCGoal[11] = new ChessBoardPattern();
+        allCGoal[0] = new CornersPattern("Elements/common goal cards/8.jpg");
+        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/11.jpg");
+        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/9.jpg");
+        allCGoal[3] = new ScalePattern("Elements/common goal cards/12.jpg");
+        allCGoal[4] = new SquarePattern("Elements/common goal cards/1.jpg");
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES,"Elements/common goal cards/4.jpg");
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES,"Elements/common goal cards/3.jpg");
+        allCGoal[7] = new LinearPatterns(3,3,'v',"Elements/common goal cards/5.jpg");
+        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/2.jpg");
+        allCGoal[9] = new LinearPatterns(3,4,'h',"Elements/common goal cards/7.jpg");
+        allCGoal[10] = new LinearPatterns(5,2,'h',"Elements/common goal cards/6.jpg");
+        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/10.jpg");
         int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{
@@ -130,7 +130,7 @@ public class Game implements Serializable {
     public void addPlayersShared(Player player, Shared s) {
         this.playersShared.get(s).add(player);
         Token t = s.getToken();
-        setGameToken(s.getName(),s.getLastToken());
+        setGameToken(s.getSmallDescr(),s.getLastToken());
         notifyListenersToken(t);
         player.addPoints(t.getPoint());
         //add notify
@@ -148,8 +148,8 @@ public class Game implements Serializable {
     }
 
     //TOKEN related methods
-    public void setGameToken(String sharedName, Token token) {
-        this.token.put(sharedName, token);
+    public void setGameToken(String[] smallDesc, Token token) {
+        this.token.put(smallDesc, token);
         notifyUpdateToken();
     }
 
@@ -271,7 +271,7 @@ public class Game implements Serializable {
 
     public void sendToken() {
         for(Shared sharedName: playersShared.keySet())
-            setGameToken(sharedName.getName(),sharedName.getLastToken());
+            setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
     }
 
     public String showChat() {
@@ -279,7 +279,6 @@ public class Game implements Serializable {
     }
 
     public void sendShelves(){
-        System.out.println(players.size());
         for(Player p : players){
             for(ClientListener listener : listeners){
                 p.getPlayerShelf().notifyShelf(listener,p.getNickname(),players.size());

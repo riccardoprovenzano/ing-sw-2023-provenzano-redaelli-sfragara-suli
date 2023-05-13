@@ -24,8 +24,8 @@ public interface Client extends Remote {
     void receivePersonalPoints(int personalPoints) throws RemoteException;
     void receiveSharedGoals(String[] shareds) throws RemoteException;
     void theWinnerIs(String winner) throws RemoteException;
-    void updateToken(HashMap<String, Token> token) throws RemoteException;
-    HashMap<String , Token> getTokenInGame() throws RemoteException;
+    void updateToken(HashMap<String[], Token> token) throws RemoteException;
+    HashMap<String[],Token> getTokenInGame() throws RemoteException;
     void notifyNewMessage() throws RemoteException;
 
     void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException;

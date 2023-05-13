@@ -129,7 +129,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
     }
 
     @Override
-    public void updateToken(HashMap<String, Token> token) {
+    public void updateToken(HashMap<String[], Token> token) {
 
     }
 

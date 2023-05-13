@@ -6,8 +6,9 @@ import Model.TileType;
 
 public class DiagonalPattern extends Shared {
 
-    public DiagonalPattern() {
+    public DiagonalPattern(String imagePath) {
         super();
+        setImagePath(imagePath);
         setName("Diagonal Pattern ");
         setDescription("""
 

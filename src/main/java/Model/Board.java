@@ -22,7 +22,7 @@ public class Board implements Serializable {
         listeners = new ArrayList<>();
         spaces = new Tile[dim][dim];
         bag = null;
-        endPoint = new Token(1,"endPoint");
+        endPoint = new Token(1,"endPoint","Elements/scoring tokens/end game.jpg");
 
         //placeholder to identify a non-usable cell
         placeholder = new TileSet(TileType.CAT, "");
@@ -60,6 +60,10 @@ public class Board implements Serializable {
 
 
     //BOARD
+    public String getImage() {
+        return "Elements/boards/livingroom.png";
+    }
+
     private void initSpaces(String coords){
         //coords contains to be set coordinates with placeholder
         for(int i=0; i<coords.length(); i=i+6){

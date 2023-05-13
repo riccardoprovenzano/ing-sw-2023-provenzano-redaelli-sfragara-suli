@@ -22,7 +22,7 @@ public interface ClientListener {
     void sendPersonalPoints(int personalPoints);
     void sendShared(String[] shareds);
     void theWinnerIs(String nickname);
-    void updateToken(HashMap<String, Token> token);
+    void updateToken(HashMap<String[],Token> token);
     void newMessage();
     void receiveShelf(ShelfView shelfView, int np);
 

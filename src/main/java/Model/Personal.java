@@ -10,6 +10,7 @@ public class Personal implements Serializable {
 
     private final HashMap<Coordinate, TileType> pattern;
     private final int[] PPOINTS = {0, 1, 2, 4, 6, 9, 12};
+    private String frontImage;
 
     public Personal(int randomIndex) {
         this.pattern = new HashMap<>();
@@ -28,6 +29,8 @@ public class Personal implements Serializable {
             }
 
             String[] cells = line.split(";");
+            frontImage = "Elements/personal goal cards/Personal_Goals"+ cells[0] +".png";
+            cells = Arrays.copyOfRange(cells, 1, cells.length);
 
             for (String cell : cells) {
                 String[] information = cell.split(",");
@@ -44,15 +47,21 @@ public class Personal implements Serializable {
         }
     }
     //PATTERN
+    public String getFrontImage() {
+        return frontImage;
+    }
+    public String getBackImage() {
+        return "Elements/personal goal cards/back.jpg";
+    }
     public HashMap<Coordinate, TileType> getPattern(){
         return this.pattern;
     }
+
     //POINTS
     public int getPoints(int counter){
         return this.PPOINTS[counter];
     }
     //CHECK PATTERN
-    //checks if the player matched the personal goal
     public int matchingTile(Shelf check){
         int countMatching = 0;
         for (Map.Entry<Coordinate, TileType> cell : pattern.entrySet()) {
@@ -68,4 +77,5 @@ public class Personal implements Serializable {
         }
         return getPoints(countMatching);
     }
+
 }

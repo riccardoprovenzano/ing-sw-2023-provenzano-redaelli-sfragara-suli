@@ -14,8 +14,9 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     private int indexPairTrack;
     private boolean[][] alreadyChecked;
 
-    public VerticalHorizontalPattern(PatternType type) {
+    public VerticalHorizontalPattern(PatternType type, String imagePath) {
         super();
+        setImagePath(imagePath);
         if(type.equals(PatternType.VH_2TILES)){
             setName("Six groups of at least 2 tiles ");
             setDescription(": six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape). \n" +

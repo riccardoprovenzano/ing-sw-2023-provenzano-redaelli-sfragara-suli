@@ -26,7 +26,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private String currentTurn;
     private final ArrayList<Token> achievement;
     private BoardView board;
-    private HashMap<String, Token> tokenInGame;
+    private HashMap<String[], Token> tokenInGame;
     private ClientState turnState;
     private String[] sharedGoals;
     private Personal pGoal;
@@ -39,6 +39,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public ClientControllerRMI() throws RemoteException {
         super();
         turnState = ClientState.READY;
+        iAmFirst = false;
         this.points = 0;
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
@@ -211,6 +212,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void run() {
+        view.clearScreen();
         view.run();
     }
 
@@ -277,14 +279,14 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void updateToken(HashMap<String, Token> token) {
-        this.tokenInGame= token;
+    public void updateToken(HashMap<String[], Token> token) {
+        this.tokenInGame = token;
         if(board!=null){
             view.showReceivedBoard(board);
         }
 
     }
-    public HashMap<String , Token> getTokenInGame(){
+    public HashMap<String[],Token> getTokenInGame(){
         return tokenInGame;
     }
 

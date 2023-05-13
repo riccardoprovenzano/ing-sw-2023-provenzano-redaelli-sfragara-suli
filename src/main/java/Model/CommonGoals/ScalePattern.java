@@ -6,8 +6,9 @@ import Model.Shelf;
 public class ScalePattern extends Shared {
     private final int COLUMNS = 5;
 
-    public ScalePattern(){
+    public ScalePattern(String imagePath){
         super();
+        setImagePath(imagePath);
         setName("Scale Pattern ");
         setDescription("""
 
