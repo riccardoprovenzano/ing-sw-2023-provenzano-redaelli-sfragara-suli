@@ -31,7 +31,7 @@ public class ServerSocketImpl {
                 socket = server.accept();
 
 
-                ObjectOutputStream out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));
+                ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
                 boolean locked = controller.isLocked();
                 boolean connected = controller.isGameCreated() || !locked;
                 if(connected) {

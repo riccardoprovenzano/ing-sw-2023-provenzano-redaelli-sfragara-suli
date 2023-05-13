@@ -23,7 +23,6 @@ import java.util.List;
 public class ClientControllerSocket implements ClientController, Client {
     private String address;
     private int port;
-    private boolean iAmFirst;
     private Socket socket = null;
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
@@ -43,7 +42,6 @@ public class ClientControllerSocket implements ClientController, Client {
 
 
     public ClientControllerSocket(String address, int port) {
-        this.iAmFirst = false;
         this.address = address;
         this.port = port;
         turnState = ClientState.READY;
@@ -51,7 +49,7 @@ public class ClientControllerSocket implements ClientController, Client {
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
         view.run();
-        new Thread(this::run).start();
+
     }
 
     public void run(){
@@ -85,9 +83,9 @@ public class ClientControllerSocket implements ClientController, Client {
             socket = new Socket(address, port);
             System.out.println("Connected");
 
-            in = new ObjectInputStream(new DataInputStream(socket.getInputStream()));
+            in = new ObjectInputStream(socket.getInputStream());
 
-            out = new ObjectOutputStream(new DataOutputStream(socket.getOutputStream()));
+            out = new ObjectOutputStream(socket.getOutputStream());
 
         } catch (IOException e) {
             throw new NotBoundException();
@@ -119,10 +117,16 @@ public class ClientControllerSocket implements ClientController, Client {
         try {
             out.writeObject(new SetNicknameMessage(nickname));
             out.flush();
+            out.reset();
+            System.out.println("dd");
             return in.readBoolean();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+        } catch (EOFException e) {
+            System.err.println("Serra");
         }
+        catch (IOException ev) {
+            ev.printStackTrace();
+        }
+        return true;
     }
 
     @Override
@@ -136,6 +140,7 @@ public class ClientControllerSocket implements ClientController, Client {
         try {
             out.writeObject(new TurnMessage());
             out.flush();
+            out.reset();
             result = in.readBoolean();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -145,7 +150,16 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean iAmFirst() {
-        return iAmFirst;
+        boolean result;
+        try {
+            out.writeObject(new IAmFirstMessage(nickname));
+            out.flush();
+            out.reset();
+            result = in.readBoolean();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        return result;
     }
 
     @Override
@@ -153,10 +167,12 @@ public class ClientControllerSocket implements ClientController, Client {
         try {
             out.writeObject(new SetupGameMessage(numOfPlayers));
             out.flush();
+            out.reset();
         } catch (IOException e) {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+
     }
 
     @Override
@@ -170,6 +186,7 @@ public class ClientControllerSocket implements ClientController, Client {
             try {
                 out.writeObject(new ChooseOrderMessage(column, listOfIndex));
                 out.flush();
+                out.reset();
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -184,6 +201,7 @@ public class ClientControllerSocket implements ClientController, Client {
         try{
             out.writeObject(pickTilesMessage);
             out.flush();
+            out.reset();
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -360,9 +378,4 @@ public class ClientControllerSocket implements ClientController, Client {
         view.receiveChat(chat);
     }
 
-    @Override
-    public void setFirstPlayer() {
-        this.iAmFirst = true;
-        view.setNumOfPlayers();
-    }
 }
