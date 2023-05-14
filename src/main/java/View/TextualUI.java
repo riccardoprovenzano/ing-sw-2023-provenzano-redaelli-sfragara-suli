@@ -2,8 +2,6 @@ package View;
 
 import Model.*;
 import Model.CommonGoals.Coordinate;
-import Model.ModelView.BoardView;
-import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 import Network.ClientController;
 import Network.ClientState;
@@ -173,7 +171,7 @@ public class TextualUI extends View {
                     }
                     case "-a" -> {showGoalsDone();
                                   System.out.print('>');}
-                    case "-g" -> {showSharedGoals();
+                    case "-g" -> {showSharedGoals(client.getSharedGoals());
                                   System.out.print('>');}
                     case "-s" -> {showCurrentPoints();
                                   System.out.print('>');}
@@ -197,7 +195,7 @@ public class TextualUI extends View {
 
 
     //SCREEN management
-    public void printScreen(){
+    public void updatePanel(){
         clearScreen();
         showTitle();
 
@@ -221,7 +219,7 @@ public class TextualUI extends View {
         }
 
         showBoard();
-        showShelf(client.getShelf());
+        updateShelf(client.getShelf());
         showPersonalGoal();
     }
     public void clearScreen() {
@@ -267,11 +265,7 @@ public class TextualUI extends View {
             System.out.println(space + "\u001b[30;45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
     }
     @Override
-    public void showReceivedBoard(BoardView boardView) {
-        showBoard();
-    }
-    @Override
-    public void showShelf(List<ShelfView> shelfView){
+    public void updateShelf(List<ShelfView> shelfView){
         if (shelfView.isEmpty()) {
             System.out.println("Shelves not received");
             return;
@@ -353,7 +347,6 @@ public class TextualUI extends View {
             }
         }
     }
-    @Override
     public void showPersonalGoal() {
         Tile[][] grill = new Tile[6][5];
         int personalPoints = client.getPersonalPoints();
@@ -424,17 +417,12 @@ public class TextualUI extends View {
         }
         System.out.println();
     }
-    @Override
-    public void visualizeTurn(GameView gameView) {
-        System.out.println("Now is "+gameView.getPlayerInTurn()+" turn");
-    }
     private void showChat() {
         client.showChat();
     }
 
     //COMMON GOALS
-    public void showSharedGoals(){
-        String[] shareds = client.getSharedGoals();
+    public void showSharedGoals(String[] shareds){
         for(String s: shareds){
             System.out.println(s);
         }
@@ -508,7 +496,7 @@ public class TextualUI extends View {
     }
 
     //GAME ENDING
-    public void theWinnerIs(String winner){
+    public void winnerPanel(String winner){
         isGameOver = true;
         if(winner.equals(client.getNickname()))
             System.out.println("You are the winner!");
@@ -531,7 +519,6 @@ public class TextualUI extends View {
         }
     }
 
-    @Override
     public void receiveChat(String chat){
         System.out.println("\u001b[32m" + chat);
         System.out.println("------------------------------------------------------" + RESET);

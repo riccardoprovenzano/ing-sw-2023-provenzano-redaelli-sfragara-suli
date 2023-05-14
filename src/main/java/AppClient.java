@@ -3,7 +3,6 @@ import Network.ClientControllerRMI;
 import Network.ClientControllerSocket;
 
 import java.rmi.RemoteException;
-import java.rmi.server.UnicastRemoteObject;
 import java.util.Scanner;
 
 public class AppClient {
@@ -28,13 +27,13 @@ public class AppClient {
         String s = in.nextLine();
         if(s.equals("1")){
             //client = (Client) UnicastRemoteObject.exportObject(new ClientControllerRMI());
-            client = new ClientControllerRMI();
+            client = new ClientControllerRMI('1');
         }
 
         else if(s.equals("2"))
             client = new ClientControllerSocket("localhost",5000);
         else
-            client = new ClientControllerRMI();
+            client = new ClientControllerRMI('1');
     }
 
 }

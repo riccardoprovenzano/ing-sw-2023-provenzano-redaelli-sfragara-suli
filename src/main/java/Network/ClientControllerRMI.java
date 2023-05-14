@@ -5,7 +5,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 import View.TextualUI;
-import View.View;
+import View.*;
 
 
 import java.io.IOException;
@@ -20,7 +20,7 @@ import java.util.List;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
-    private boolean iAmFirst;
+    private final boolean iAmFirst;
     private final View view;
     private String nickname;
     private String currentTurn;
@@ -36,13 +36,16 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private final List<ShelfView> shelfViews;
     private RemoteViewForClient rvc;
 
-    public ClientControllerRMI() throws RemoteException {
+    public ClientControllerRMI(char viewChoice) throws RemoteException {
         super();
         turnState = ClientState.READY;
         iAmFirst = false;
         this.points = 0;
         this.achievement = new ArrayList<>();
-        this.view = new TextualUI(this);
+        if(viewChoice == 2)
+            this.view = new GUIManager(this);
+        else
+            this.view = new TextualUI(this);
         rvc = null;
         this.shelfViews = new ArrayList<>();
         run();
@@ -81,7 +84,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void receivePoints(int points){
         this.points = points;
-        view.showPoints(points);
+        //view.showPoints(points);
     }
     public void receiveFinalPoints(int p,PointsType type){
         this.points += p;
@@ -89,8 +92,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
     public void receiveBoard(BoardView boardView){
         this.board = boardView;
-        view.printScreen();
-        //view.showReceivedBoard(boardView);
+        view.updatePanel();
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -98,14 +100,14 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showSelectedTiles(tiles);
     }
 
-    public void receiveUpdatedShelf(ShelfView shelfView) {
+    public void receiveUpdatedShelf(ShelfView shelfView) throws IOException, InterruptedException {
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){
                 if(s.getNickname().equals(shelfView.getNickname()))
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
-       view.printScreen();
-       //view.showShelf(shelfViews);
+       view.updatePanel();
+       view.updateShelf(shelfViews);
     }
 
 
@@ -126,7 +128,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 shelfViews.add(shelfView);
         }
         if(shelfViews.size() == np)
-            view.showShelf(shelfViews);
+            view.updateShelf(shelfViews);
     }
 
     public boolean setNickname(String nickname){
@@ -200,7 +202,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
-        view.visualizeTurn(gameView);
+        view.updatePanel();
     }
 
     public String getCurrentTurn() {
@@ -212,15 +214,13 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void run() {
-        view.clearScreen();
         view.run();
     }
 
     @Override
     public void addToken(Token newToken){
         achievement.add(newToken);
-        //showToken();
-        view.showAllTokens(newToken);
+        view.updatePanel();
     }
 
     public void lostToken(Token newToken, String player){
@@ -230,7 +230,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void receivePersonalGoal(Personal pGoal){
         setPGoal(pGoal);
-        view.showPersonalGoal();
     }
 
     public void setPGoal(Personal pGoal) {
@@ -246,7 +245,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     public void receiveSharedGoals(String[] shareds) {
         setSharedGoals(shareds);
-        view.showSharedGoals();
     }
 
     public String[] getSharedGoals() {
@@ -269,7 +267,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void theWinnerIs(String winner){
-        view.theWinnerIs(winner);
+        view.winnerPanel(winner);
     }
     public void setPersonalPoints(int personalPoints) {
         this.personalPoints = personalPoints;
@@ -281,10 +279,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void updateToken(HashMap<String[], Token> token) {
         this.tokenInGame = token;
-        if(board!=null){
-            view.showReceivedBoard(board);
-        }
-
+        view.updatePanel();
     }
     public HashMap<String[],Token> getTokenInGame(){
         return tokenInGame;

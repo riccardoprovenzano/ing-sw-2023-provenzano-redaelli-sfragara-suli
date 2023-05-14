@@ -1,8 +1,6 @@
 package View;
 
 import Model.*;
-import Model.ModelView.BoardView;
-import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
 import java.io.IOException;
@@ -10,44 +8,25 @@ import java.util.List;
 
 
 public abstract class View {
-
-    public void run() {
-        System.out.println("a");
-    }
-
-    public abstract void showReceivedBoard(BoardView boardView);
-
+    //TEXTUALUI
+    public abstract void run();
     public abstract void showSelectedTiles(Tile[] tiles);
-
-    public abstract void showShelf(List<ShelfView> shelfView) throws IOException, InterruptedException;
-
-    public abstract void visualizeTurn(GameView gameView);
+    public abstract void updateShelf(List<ShelfView> shelfView) throws IOException, InterruptedException;
     public abstract void showPoints(int points);
 
-    public void showAllTokens(Token achievement) {
-    }
+    //public void showAllTokens(Token achievement) {}
     public void lostToken(Token newToken, String player) {
     }
-    public void showPersonalGoal() {
+    //si salva per il momento
+    public void winnerPanel(String winner){
     }
-    public void showSharedGoals(){
-    }
-    public void theWinnerIs(String winner){
-    }
-
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
     }
-
     public void showException(String s, String nickname) {
     }
-
-    public void clearScreen(){}
-
-    public void printScreen(){
-
+    public void updatePanel(){
     }
 
-    public void receiveChat(String chat) {
-    }
-
+    //public void receiveChat(String chat) {}
+    //Might be useful
 }
