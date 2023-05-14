@@ -26,9 +26,8 @@ public class Bag implements Serializable {
             int MAX_TYPE = 22;
             for (int j = 0; j < MAX_TYPE; j++) { //loop on number of maximum tiles
                 unplacedTiles.add(new Tile(TileType.values()[i], paths[i][k])); //new tile creation
-                if(k<3)
-                    k++;
-                else
+                k++;
+                if(k>=3)
                     k=0;
             }
         }
