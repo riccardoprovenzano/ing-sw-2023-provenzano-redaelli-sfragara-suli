@@ -31,20 +31,23 @@ public class ServerSocketImpl {
                 socket = server.accept();
 
 
-                ObjectOutputStream out = new ObjectOutputStream(socket.getOutputStream());
                 boolean locked = controller.isLocked();
                 boolean connected = controller.isGameCreated() || !locked;
                 if(connected) {
                     System.out.println("Client accepted");
-                    listOfRemoteViewSocket.add(new RemoteViewSocket(controller, socket, out));
-                    out.writeInt(1); //player succesfully connected
-                } else if (locked) {
+                    //listOfRemoteViewSocket.add();
+                    new RemoteViewSocket(controller, socket);
+                     //player succesfully connected
+                }
+
+                /*else if (locked) {
                     out.writeInt(0); //server locked, someone else is creating the game
                 }
                 else
-                    out.writeInt(-1); //Game is full
+                    out.writeInt(-2); //Game is full
 
-                out.flush();
+
+                 */
 
             } catch (IOException e) {
                 e.printStackTrace();

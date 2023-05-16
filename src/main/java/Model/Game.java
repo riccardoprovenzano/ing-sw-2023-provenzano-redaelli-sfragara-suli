@@ -156,6 +156,7 @@ public class Game implements Serializable {
     private void notifyUpdateToken() {
         System.out.println("DINO");
         for(ClientListener listener : listeners) {
+
             listener.updateToken(token);
         }
     }
@@ -271,8 +272,11 @@ public class Game implements Serializable {
     }
 
     public void sendToken() {
+
         for(Shared sharedName: playersShared.keySet())
-            setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
+            setGameToken(null, null);
+
+
     }
 
     public String showChat() {

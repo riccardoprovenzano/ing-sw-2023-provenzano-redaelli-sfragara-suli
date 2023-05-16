@@ -11,10 +11,8 @@ import Model.PointsType;
 import Model.Token;
 import Network.Messages.*;
 
-import javax.naming.InsufficientResourcesException;
 import java.io.*;
 import java.net.Socket;
-import java.rmi.RemoteException;
 import java.util.HashMap;
 
 
@@ -27,8 +25,15 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     private String nickname;
 
-    public RemoteViewSocket(Match controller, Socket socket, ObjectOutputStream out) {
-        this.out = out;
+    public RemoteViewSocket(Match controller, Socket socket) {
+        try {
+            out = new ObjectOutputStream(socket.getOutputStream());
+            out.writeInt(1);
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
         this.controller = controller;
         this.socket = socket;
         this.start();
@@ -46,6 +51,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
         while(true){
             try {
                 Message msg = (Message) in.readObject();
+                System.out.println("Nickname received: "+msg);
                 msg.execute(this);
             } catch (IOException e) {
                 e.printStackTrace();
@@ -61,15 +67,24 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void removeTiles(BoardView boardView) {
         try {
             out.writeObject(new BoardViewMessage(boardView));
+            out.reset();
             out.flush();
         } catch (IOException e) {
             e.printStackTrace();
+            System.exit(1);
         }
     }
 
     @Override
     public void newTurn(GameView gameView) {
-
+        try{
+            out.writeObject(new NewTurnMessage(gameView));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 
 
@@ -87,6 +102,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void addPoints(int points) {
         try {
             out.writeObject(new UpdatePointsMessage(points));
+            out.reset();
             out.flush();
         } catch (IOException e) {
             e.printStackTrace();
@@ -110,7 +126,13 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void sendPersonalGoal(Personal pGoal) {
-
+        try{
+            out.writeObject(new PersonalGoalMessage(pGoal));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -120,7 +142,14 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void sendShared(String[] shareds) {
-
+        try{
+            out.writeObject(new SharedMessage(shareds));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 
     @Override
@@ -130,7 +159,14 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void updateToken(HashMap<String[], Token> token) {
-
+        try {
+            out.writeObject(new UpdateTokenMessage(token));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 
     @Override
@@ -162,11 +198,12 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void setNickname(String nickname) {
         this.nickname = nickname;
         try {
-            System.out.println("a");
-            out.writeBoolean(controller.setupPlayer(nickname, this));
-            out.flush();
+            if(controller.setupPlayer(nickname, this))
+                out.writeInt(1);
+            else
+                out.writeInt(0);
             out.reset();
-            System.out.println("b");
+            out.flush();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -177,9 +214,12 @@ public class RemoteViewSocket extends Thread implements ClientListener
     }
     public void areYouFirst(String nickname){
         try{
-            out.writeBoolean(controller.areYouFirst(nickname));
-            out.flush();
+            if(controller.areYouFirst(nickname))
+                out.writeInt(1);
+            else
+                out.writeInt(0);
             out.reset();
+            out.flush();
         }catch(IOException e){
            e.printStackTrace();
         }
@@ -188,7 +228,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     public void isNotMyTurn() {
         try {
-            out.writeBoolean(!controller.getTurn().getNickname().equals(nickname));
+            if(!controller.getTurn().getNickname().equals(nickname))
+                out.writeInt(1);
+            else
+                out.writeInt(0);
+            out.reset();
             out.flush();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -216,6 +260,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void getNewSelectedTiles(GameView gameView) {
         try {
             out.writeObject(new PickTilesMessage(gameView.getSelectedTiles()));
+            out.reset();
             out.flush();
         }catch(IOException e){
             e.printStackTrace();
@@ -224,6 +269,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void showChat(){
         try {
             out.writeObject(new ShowChatMessage(controller.showChat()));
+            out.reset();
             out.flush();
         }catch(IOException e){
            e.printStackTrace();

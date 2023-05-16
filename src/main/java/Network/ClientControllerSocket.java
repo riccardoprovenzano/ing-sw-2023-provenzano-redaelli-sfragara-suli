@@ -117,15 +117,20 @@ public class ClientControllerSocket implements ClientController, Client {
         this.nickname = nickname;
         try {
             out.writeObject(new SetNicknameMessage(nickname));
-            out.flush();
             out.reset();
-            System.out.println("dd");
-            return in.readBoolean();
+            out.flush();
+            int r = in.readInt();
+            System.out.println("nick: "+r);
+            if(r == 1)
+                return true;
+            return false;
         } catch (EOFException e) {
-            System.err.println("Serra");
+            e.printStackTrace();
+            System.exit(1);
         }
         catch (IOException ev) {
             ev.printStackTrace();
+            System.exit(1);
         }
         return true;
     }
@@ -140,9 +145,11 @@ public class ClientControllerSocket implements ClientController, Client {
         boolean result = false;
         try {
             out.writeObject(new TurnMessage());
-            out.flush();
             out.reset();
-            result = in.readBoolean();
+            out.flush();
+            int r = in.readInt();
+            if(r==1)
+                return true;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -151,24 +158,25 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean iAmFirst() {
-        boolean result;
+        boolean result = false;
         try {
             out.writeObject(new IAmFirstMessage(nickname));
-            out.flush();
             out.reset();
-            result = in.readBoolean();
+            out.flush();
+            if(in.readInt()==1)
+                return true;
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        return result;
+        return false;
     }
 
     @Override
     public void setupMatch(int numOfPlayers) {
         try {
             out.writeObject(new SetupGameMessage(numOfPlayers));
-            out.flush();
             out.reset();
+            out.flush();
         } catch (IOException e) {
             e.printStackTrace();
             throw new RuntimeException(e);
@@ -186,8 +194,8 @@ public class ClientControllerSocket implements ClientController, Client {
         if(selectedTilesLength == listOfIndex.length) {
             try {
                 out.writeObject(new ChooseOrderMessage(column, listOfIndex));
-                out.flush();
                 out.reset();
+                out.flush();
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -201,8 +209,8 @@ public class ClientControllerSocket implements ClientController, Client {
         Message pickTilesMessage = new PickTilesMessage(x, y, direction, num);
         try{
             out.writeObject(pickTilesMessage);
-            out.flush();
             out.reset();
+            out.flush();
         }catch (IOException e){
             e.printStackTrace();
         }
@@ -304,6 +312,11 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
+    public void sendChat(String chat) throws RemoteException {
+
+    }
+
+    @Override
     public BoardView getBoard() {
         return null;
     }
@@ -369,14 +382,17 @@ public class ClientControllerSocket implements ClientController, Client {
     public void showChat() {
         try {
             out.writeObject(new ShowChatMessage());
+            out.reset();
             out.flush();
         }catch (IOException e){
             e.printStackTrace();
         }
     }
 
-    public void sendChat(String chat){
+    /*public void sendChat(String chat){
        // view.receiveChat(chat);
     }
+
+     */
 
 }
