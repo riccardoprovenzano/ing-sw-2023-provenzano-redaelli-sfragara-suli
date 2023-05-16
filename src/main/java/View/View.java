@@ -9,9 +9,10 @@ import java.util.List;
 
 public abstract class View {
     //TEXTUALUI
-    public abstract void run();
+    public void run() {}
     public abstract void showSelectedTiles(Tile[] tiles);
     public abstract void updateShelf(List<ShelfView> shelfView) throws IOException, InterruptedException;
+
     public abstract void showPoints(int points);
 
     //public void showAllTokens(Token achievement) {}

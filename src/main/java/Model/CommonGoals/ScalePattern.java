@@ -9,7 +9,7 @@ public class ScalePattern extends Shared {
     public ScalePattern(String imagePath){
         super();
         setImagePath(imagePath);
-        setName("Scale Pattern ");
+        setName("Stairs Pattern ");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗
@@ -28,6 +28,21 @@ public class ScalePattern extends Shared {
                 ║                                                       ║
                 ╚═══════════════════════════════════════════════════════╝
                 """);
+
+        String[] smallDescr = {
+                        "╔═════════════════════╗" ,
+                        "║                     ║" ,
+                        "║  ╔══╗               ║" ,
+                        "║  ╠══╬══╗            ║" ,
+                        "║  ╠══╬══╬══╗         ║" ,
+                        "║  ╠══╬══╬══╬══╗      ║" ,
+                        "║  ╠══╬══╬══╬══╬══╗   ║" ,
+                        "║  ╚══╩══╩══╩══╩══╝   ║" ,
+                        "║        STAIRS       ║" ,
+                        "╚════════╦═══╦════════╝" ,
+                        "         ╚═══╝"
+        };
+        setSmallDescr(smallDescr);
     }
 
     private boolean checkScaleDesc(Shelf check, int firstTileFree){

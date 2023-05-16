@@ -49,6 +49,20 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
                     ║                                                       ║
                     ╚═══════════════════════════════════════════════════════╝
                     """);
+            String[] smallDescr = {
+                            "╔═════════════════════╗" ,
+                            "║       _ _ _ _       ║" ,
+                            "║      | ╔═══╗ |      ║" ,
+                            "║        ║ ═ ║        ║" ,
+                            "║   x6 | ╠═══╣ |      ║" ,
+                            "║        ║ ═ ║        ║" ,
+                            "║      | ╚═══╝ |      ║" ,
+                            "║       -------       ║" ,
+                            "║  SIX GROUPS OF TWO  ║" ,
+                            "╚════════╦═══╦════════╝" ,
+                            "         ╚═══╝"
+            };
+            setSmallDescr(smallDescr);
         } else if (type == PatternType.VH_4TILES) {
             setName("Four groups of four tiles ");
             setDescription("""
@@ -69,6 +83,21 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
                     ║                                                       ║
                     ╚═══════════════════════════════════════════════════════╝
                     """);
+
+            String[] smallDescr = {
+                            "╔═════════════════════╗" ,
+                            "║       _ _ _ _       ║" ,
+                            "║      | ╔══╗  |      ║" ,
+                            "║        ╠══╣         ║" ,
+                            "║      | ╠══╣  |  x4  ║" ,
+                            "║        ╠══╣         ║" ,
+                            "║      | ╚══╝  |      ║" ,
+                            "║       -------       ║" ,
+                            "║ FOUR GROUPS OF FOUR ║" ,
+                            "╚════════╦═══╦════════╝" ,
+                            "         ╚═══╝"
+            };
+            setSmallDescr(smallDescr);
         }
 
     }

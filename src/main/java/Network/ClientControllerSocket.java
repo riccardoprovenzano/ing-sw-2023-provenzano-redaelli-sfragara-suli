@@ -376,7 +376,7 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     public void sendChat(String chat){
-        view.receiveChat(chat);
+       // view.receiveChat(chat);
     }
 
 }

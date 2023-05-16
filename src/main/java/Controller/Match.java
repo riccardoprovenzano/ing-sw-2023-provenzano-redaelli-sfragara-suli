@@ -50,6 +50,7 @@ public class Match implements Serializable {
         }
         return true;
     }
+
     public boolean checkExistingPlayer(String nickname){
         for(Player p : model.getPlayers()) {
             if(p.getNickname().equals(nickname))

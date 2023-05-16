@@ -47,6 +47,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         return clientRemote.get(client);
 
     }
+
     public void setupMatch(Client client, int numOfPlayers){
         controller.setupMatch(numOfPlayers);
     }
