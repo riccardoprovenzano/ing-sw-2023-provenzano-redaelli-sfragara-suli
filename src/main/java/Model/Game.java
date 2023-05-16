@@ -154,6 +154,7 @@ public class Game implements Serializable {
     }
 
     private void notifyUpdateToken() {
+        System.out.println("DINO");
         for(ClientListener listener : listeners) {
             listener.updateToken(token);
         }
@@ -279,6 +280,7 @@ public class Game implements Serializable {
     }
 
     public void sendShelves(){
+        System.out.println(listeners.size());
         for(Player p : players){
             for(ClientListener listener : listeners){
                 p.getPlayerShelf().notifyShelf(listener,p.getNickname(),players.size());

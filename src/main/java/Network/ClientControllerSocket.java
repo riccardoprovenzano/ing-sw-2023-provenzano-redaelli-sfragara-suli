@@ -49,6 +49,7 @@ public class ClientControllerSocket implements ClientController, Client {
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
         view.run();
+        new Thread(this::run).start();
 
     }
 

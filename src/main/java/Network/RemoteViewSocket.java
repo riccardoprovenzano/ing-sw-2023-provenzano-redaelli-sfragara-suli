@@ -140,7 +140,14 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void receiveShelf(ShelfView shelfView, int np) {
-
+        try {
+            out.writeObject(new FirstShelfViewMessage(shelfView, np));
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 
     public void receiveOtherShelf(ShelfView shelfView) {
