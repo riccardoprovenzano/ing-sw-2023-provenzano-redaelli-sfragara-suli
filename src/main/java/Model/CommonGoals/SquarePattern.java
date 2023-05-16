@@ -33,6 +33,20 @@ public class SquarePattern extends Shared implements Serializable {
                 ║                                                       ║
                 ╚═══════════════════════════════════════════════════════╝
                 """);
+        String[] smallDescr = {
+                        "╔═════════════════════╗" ,
+                        "║                     ║" ,
+                        "║      ╔═══╦═══╗      ║" ,
+                        "║      ║ ═ ║ ═ ║      ║" ,
+                        "║   x2 ╠═══╬═══╣      ║" ,
+                        "║      ║ ═ ║ ═ ║      ║" ,
+                        "║      ╚═══╩═══╝      ║" ,
+                        "║                     ║" ,
+                        "║  TWO SQUARE OF FOUR ║" ,
+                        "╚════════╦═══╦════════╝" ,
+                        "         ╚═══╝"
+        };
+        setSmallDescr(smallDescr);
         count = 0;
     }
 

@@ -8,6 +8,7 @@ import View.TextualUI;
 import View.*;
 
 
+import javax.swing.*;
 import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -35,19 +36,21 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private int personalPoints;
     private final List<ShelfView> shelfViews;
     private RemoteViewForClient rvc;
+    private boolean gameReady;
 
-    public ClientControllerRMI(char viewChoice) throws RemoteException {
+    public ClientControllerRMI(ViewType viewType, JFrame frame) throws RemoteException {
         super();
         turnState = ClientState.READY;
         iAmFirst = false;
         this.points = 0;
         this.achievement = new ArrayList<>();
-        if(viewChoice == 2)
-            this.view = new GUIManager(this);
+        if(viewType == ViewType.GUI)
+            this.view = new GUIManager(this,frame);
         else
             this.view = new TextualUI(this);
         rvc = null;
         this.shelfViews = new ArrayList<>();
+        gameReady = false;
         run();
     }
 
@@ -90,13 +93,16 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         this.points += p;
         view.showFinalPoints(p, type, points);
     }
-    public void receiveBoard(BoardView boardView){
+    public void receiveBoard(BoardView boardView) throws RemoteException {
         this.board = boardView;
-        view.updatePanel();
+        System.out.println("ReceiveBoard");
+        if(gameReady)
+            view.updatePanel();
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
         selectedTilesLength = tiles.length;
+        System.out.println("ReceiveSelectedTiles");
         view.showSelectedTiles(tiles);
     }
 
@@ -106,8 +112,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 if(s.getNickname().equals(shelfView.getNickname()))
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
-       view.updatePanel();
-       view.updateShelf(shelfViews);
+        System.out.println("ReceiveUpdatedShelf");
+        if(gameReady)
+            view.updatePanel();
     }
 
 
@@ -127,8 +134,11 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             else
                 shelfViews.add(shelfView);
         }
-        if(shelfViews.size() == np)
-            view.updateShelf(shelfViews);
+        if(shelfViews.size() == np) {
+            System.out.println("ReceiveNewShelf");
+            if(gameReady)
+                view.updatePanel();
+        }
     }
 
     public boolean setNickname(String nickname){
@@ -202,6 +212,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
+        System.out.println("ReceiveCurrentTurn");
+        gameReady = true;
         view.updatePanel();
     }
 
@@ -218,12 +230,15 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void addToken(Token newToken){
+    public void addToken(Token newToken) throws RemoteException {
         achievement.add(newToken);
-        view.updatePanel();
+        System.out.println("addToken");
+        if(gameReady)
+            view.updatePanel();
     }
 
     public void lostToken(Token newToken, String player){
+        System.out.println("lostToken");
         view.lostToken(newToken, player);
     }
 
@@ -277,9 +292,11 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void updateToken(HashMap<String[], Token> token) {
+    public void updateToken(HashMap<String[], Token> token) throws RemoteException {
         this.tokenInGame = token;
-        view.updatePanel();
+        System.out.println("updateToken");
+        if(gameReady)
+            view.updatePanel();
     }
     public HashMap<String[],Token> getTokenInGame(){
         return tokenInGame;

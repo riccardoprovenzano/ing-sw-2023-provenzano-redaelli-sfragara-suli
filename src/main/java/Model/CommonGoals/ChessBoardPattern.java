@@ -38,7 +38,6 @@ public class ChessBoardPattern extends Shared {
                               "║    ╚═══╝   ╚═══╝    ║",
                               "║ CHESS BOARD PATTERN ║",
                               "╚════════╦═══╦════════╝",
-                              "         ║   ║         ",
                               "         ╚═══╝         "};
         setSmallDescr(smallDesc);
     }

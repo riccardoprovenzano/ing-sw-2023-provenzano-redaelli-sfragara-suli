@@ -28,6 +28,20 @@ public class DiagonalPattern extends Shared {
                 ║                                                       ║
                 ╚═══════════════════════════════════════════════════════╝
                 """);
+        String[] smallDescr = {
+                        "╔═════════════════════╗" ,
+                        "║                     ║" ,
+                        "║  ╔══╗               ║" ,
+                        "║  ╚══╬══╗            ║" ,
+                        "║     ╚══╬══╗         ║" ,
+                        "║        ╚══╬══╗      ║" ,
+                        "║           ╚══╬══╗   ║" ,
+                        "║              ╚══╝   ║" ,
+                        "║       DIAGONAL      ║" ,
+                        "╚════════╦═══╦════════╝" ,
+                        "         ╚═══╝"
+        };
+        setSmallDescr(smallDescr);
     }
 
     private boolean checkDiagonalDec(Shelf check, TileType type, int x) {

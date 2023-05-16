@@ -27,7 +27,7 @@ public class LinearPatterns extends Shared {
 
         if (direction=='v'){
             dir = "vertical";
-            if(minLines==3)
+            if(minLines==3){
                 setDescription("""
 
                         ╔═══════════════════════════════════════════════════════╗
@@ -46,7 +46,22 @@ public class LinearPatterns extends Shared {
                         ║    ╚════╝                                             ║
                         ╚═══════════════════════════════════════════════════════╝
                         """);
-            else if (minLines==2)
+                String[] smallDescr = {
+                                "╔═════════════════════╗",
+                                "║     ╔══╗            ║" ,
+                                "║     ╠══╣   MAX 3    ║" ,
+                                "║     ╠══╣   ╔══╗     ║" ,
+                                "║     ╠══╣   ╚══╝     ║" ,
+                                "║     ╠══╣    x3      ║" ,
+                                "║     ╠══╣            ║" ,
+                                "║     ╚══╝            ║" ,
+                                "║  COLUMNS MAX3 DIFF  ║" ,
+                                "╚════════╦═══╦════════╝" ,
+                                "         ╚═══╝"
+                };
+                setSmallDescr(smallDescr);
+            }
+            else if (minLines==2){
                 setDescription("""
 
                         ╔═══════════════════════════════════════════════════════╗
@@ -65,10 +80,26 @@ public class LinearPatterns extends Shared {
                         ║    ╚════╝                                             ║
                         ╚═══════════════════════════════════════════════════════╝
                         """);
+                String[] smallDescr = {
+                                "╔═════════════════════╗" ,
+                                "║     ╔══╗            ║" ,
+                                "║     ╠══╣            ║" ,
+                                "║     ╠══╣            ║" ,
+                                "║     ╠══╣   x2       ║" ,
+                                "║     ╠══╣            ║" ,
+                                "║     ╠══╣            ║" ,
+                                "║     ╚══╝            ║" ,
+                                "║COLUMNS WITH ALL DIFF║" ,
+                                "╚════════╦═══╦════════╝" ,
+                                "         ╚═══╝"
+                };
+
+                setSmallDescr(smallDescr);
+            }
         }
         else {
             dir = "horizontal";
-            if(minLines == 4)
+            if(minLines == 4){
                 setDescription("""
 
                         ╔═══════════════════════════════════════════════════════╗
@@ -87,7 +118,22 @@ public class LinearPatterns extends Shared {
                         ║                                                       ║
                         ╚═══════════════════════════════════════════════════════╝
                         """);
-            else if (minLines == 2)
+                String[] smallDescr = {
+                                "╔═════════════════════╗" ,
+                                "║                     ║" ,
+                                "║     ╔══╗ MAX 3      ║" ,
+                                "║     ╚══╝            ║" ,
+                                "║  ╔══╦══╦══╦══╦══╗   ║" ,
+                                "║  ╚══╩══╩══╩══╩══╝   ║" ,
+                                "║         x4          ║" ,
+                                "║                     ║" ,
+                                "║    ROWS MAX3 DIFF   ║" ,
+                                "╚════════╦═══╦════════╝" ,
+                                "         ╚═══╝"
+                };
+                setSmallDescr(smallDescr);
+            }
+            else if (minLines == 2){
                 setDescription("""
 
                         ╔═══════════════════════════════════════════════════════╗
@@ -106,6 +152,21 @@ public class LinearPatterns extends Shared {
                         ║                                                       ║
                         ╚═══════════════════════════════════════════════════════╝
                         """);
+                String[] smallDescr = {
+                                "╔═════════════════════╗" ,
+                                "║                     ║" ,
+                                "║                     ║" ,
+                                "║         x2          ║" ,
+                                "║  ╔══╦══╦══╦══╦══╗   ║" ,
+                                "║  ╚══╩══╩══╩══╩══╝   ║" ,
+                                "║                     ║" ,
+                                "║                     ║" ,
+                                "║ ROWS WITH ALL DIFF  ║" ,
+                                "╚════════╦═══╦════════╝" ,
+                                "         ╚═══╝"
+                };
+                setSmallDescr(smallDescr);
+            }
         }
         setName("Linear Patter with " + minLines+" "+ dir + " lines with maximum " + maxDiffTiles + " different types ");
     }
