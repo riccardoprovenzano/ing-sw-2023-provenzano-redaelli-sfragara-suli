@@ -4,6 +4,7 @@ import Listener.ClientListener;
 import Model.CommonGoals.*;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
+import org.w3c.dom.ls.LSOutput;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
@@ -272,11 +273,8 @@ public class Game implements Serializable {
     }
 
     public void sendToken() {
-
         for(Shared sharedName: playersShared.keySet())
             setGameToken(null, null);
-
-
     }
 
     public String showChat() {
@@ -300,6 +298,7 @@ public class Game implements Serializable {
 
     public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
+            System.out.println();
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
             notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){
