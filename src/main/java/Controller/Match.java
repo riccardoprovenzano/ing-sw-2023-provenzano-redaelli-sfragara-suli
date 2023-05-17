@@ -45,10 +45,14 @@ public class Match implements Serializable {
             model.getPlayers().get(0).setCouch();
             model.setTurn(model.getPlayers().get(0));   
         }
+
+        return true;
+    }
+
+    public void checkStartGame(){
         if(model.getPlayers().size() == numberOfPlayers){
             startGame();
         }
-        return true;
     }
 
     public boolean checkExistingPlayer(String nickname){
@@ -75,6 +79,8 @@ public class Match implements Serializable {
         model.sendShared();
         model.sendBoard();
         model.setTurn(model.getTurn());
+
+
     }
 
     public boolean areYouFirst(String nickname){

@@ -21,6 +21,7 @@ import java.util.List;
 
 
 public class ClientControllerSocket implements ClientController, Client {
+    private boolean iAmFirst = false;
     private String address;
     private int port;
     private Socket socket = null;
@@ -94,14 +95,18 @@ public class ClientControllerSocket implements ClientController, Client {
 
         try {
             int outcome = in.readInt();
+            System.out.println("Connessione: "+outcome);
             if(outcome==1) //client registered
                 return true;
             else if (outcome==0) //someone else is creating the lobby
                 return false;
             else if (outcome==-1){ //game already started
+                /*
                 in.close();
                 out.close();
                 socket.close();
+
+                 */
                 throw new FullGameException("The number of players is full");
             }
 
@@ -119,17 +124,14 @@ public class ClientControllerSocket implements ClientController, Client {
             out.writeObject(new SetNicknameMessage(nickname));
             out.reset();
             out.flush();
+            System.out.println("Client "+socket.isClosed());
             int r = in.readInt();
             System.out.println("nick: "+r);
-            if(r == 1)
-                return true;
-            return false;
-        } catch (EOFException e) {
+            if(r == 2)
+                iAmFirst = true;
+            return r == 1 || r == 2;
+        } catch (IOException e) {
             e.printStackTrace();
-            System.exit(1);
-        }
-        catch (IOException ev) {
-            ev.printStackTrace();
             System.exit(1);
         }
         return true;
@@ -158,13 +160,15 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean iAmFirst() {
-        boolean result = false;
+        /*
         try {
             out.writeObject(new IAmFirstMessage(nickname));
             out.reset();
             out.flush();
             if(in.readInt()==1)
                 return true;
+            }
+
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

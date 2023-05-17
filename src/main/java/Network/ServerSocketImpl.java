@@ -30,7 +30,6 @@ public class ServerSocketImpl {
                 System.out.println("Waiting for client");
                 socket = server.accept();
 
-
                 boolean locked = controller.isLocked();
                 boolean connected = controller.isGameCreated() || !locked;
                 if(connected) {

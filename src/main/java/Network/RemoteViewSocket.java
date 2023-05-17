@@ -51,7 +51,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
         while(true){
             try {
                 Message msg = (Message) in.readObject();
-                System.out.println("Nickname received: "+msg);
+                System.out.println("Message received: "+msg);
                 msg.execute(this);
             } catch (IOException e) {
                 e.printStackTrace();
@@ -198,10 +198,16 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void setNickname(String nickname) {
         this.nickname = nickname;
         try {
-            if(controller.setupPlayer(nickname, this))
-                out.writeInt(1);
-            else
+            if(controller.checkExistingPlayer(nickname))
                 out.writeInt(0);
+            else {
+                controller.setupPlayer(nickname, this);
+                if(controller.areYouFirst(nickname))
+                    out.writeInt(2);
+                else
+                    out.writeInt(1);
+                controller.checkStartGame();
+            }
             out.reset();
             out.flush();
         } catch (IOException e) {
@@ -213,16 +219,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
         controller.setupMatch(numOfPlayers);
     }
     public void areYouFirst(String nickname){
-        try{
-            if(controller.areYouFirst(nickname))
-                out.writeInt(1);
-            else
-                out.writeInt(0);
-            out.reset();
-            out.flush();
-        }catch(IOException e){
-           e.printStackTrace();
-        }
+
 
     }
 

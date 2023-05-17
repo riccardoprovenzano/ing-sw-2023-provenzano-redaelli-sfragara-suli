@@ -157,7 +157,6 @@ public class Game implements Serializable {
     private void notifyUpdateToken() {
         System.out.println("DINO");
         for(ClientListener listener : listeners) {
-
             listener.updateToken(token);
         }
     }
@@ -298,6 +297,7 @@ public class Game implements Serializable {
 
     public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
+            System.out.println();
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
             notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){
