@@ -49,20 +49,24 @@ public class ClientControllerSocket implements ClientController, Client {
         this.points = 0;
         this.achievement = new ArrayList<>();
         this.view = new TextualUI(this);
-        view.run();
-        new Thread(this::run).start();
-
+        new Thread(() ->view.run()).start();
     }
 
     public void run(){
         while(true){
+            System.out.println("Got till run");
             try {
+                System.out.println("Got till run");
                 Message msg = (Message) in.readObject();
+                System.out.println("Got till run 2");
                 msg.execute(this);
             } catch (IOException e) {
                 e.printStackTrace();
+                System.exit(1);
             } catch (ClassNotFoundException e) {
                 e.printStackTrace();
+                System.exit(1);
+
             }
         }
     }
@@ -165,14 +169,19 @@ public class ClientControllerSocket implements ClientController, Client {
             out.writeObject(new IAmFirstMessage(nickname));
             out.reset();
             out.flush();
-            if(in.readInt()==1)
+            if(in.readInt()==1) {
+                System.out.printf("ASA");
+                //new Thread(this::run).start();
                 return true;
             }
 
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        return false;
+       // new Thread(this::run).start();
+        return false;*/
+        new Thread(this::run).start();
+        return iAmFirst;
     }
 
     @Override
