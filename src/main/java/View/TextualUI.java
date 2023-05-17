@@ -205,21 +205,18 @@ public class TextualUI extends View {
             return;
 
         //TOKEN
-
-
-
         String[][] sharedGoals = new String[12][2];
+        int n=0;
         for (Map.Entry<String[], Token> token : client.getTokenInGame().entrySet()) {
-            for(int j=0; j<2; j++){
                 for(int i=0; i<11; i++){
                     if(i<10)
-                        sharedGoals[i][j] = token.getKey()[i];
+                        sharedGoals[i][n] = token.getKey()[i];
                     else if(i>10){
-                        sharedGoals[i][j] = token.getKey()[i-1];
+                        sharedGoals[i][n] = token.getKey()[i-1];
                     }
                 }
-                sharedGoals[10][j] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
-            }
+                sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
+                n++;
         }
 
         System.out.print("╔ y 0  1  2  3  4  5  6  7  8 ");
@@ -269,7 +266,6 @@ public class TextualUI extends View {
 
         showBoard();
         updateShelf(client.getShelf());
-        showPersonalGoal();
     }
     public void clearScreen() {
             try{
@@ -448,76 +444,6 @@ public class TextualUI extends View {
                 System.out.println();
             }
         }
-    }
-    public void showPersonalGoal() {/*
-        Tile[][] grill = new Tile[6][5];
-        int personalPoints = client.getPersonalPoints();
-
-        System.out.println("    PERSONAL GOAL");
-        for(Coordinate coord : client.getPGoal().getPattern().keySet()){
-            grill[coord.x()][coord.y()] = new Tile(client.getPGoal().getPattern().get(coord),"");
-        }
-        System.out.println(C_SHELF + "╔═══════════════════╗\n" +
-                                     "╠═══╦═══╦═══╦═══╦═══╣" + RESET);
-        //prints the pattern in a shelf
-        for(int i=0;i<6;i++) {
-            System.out.print(C_SHELF + "║" + RESET);
-            for (int j = 0; j < 5; j++) {
-                if (grill[i][j] != null) {
-                    System.out.print(bgColor(grill[i][j].getColor()) + " " + T_BLACK + grill[i][j].getType().toString().toUpperCase().charAt(0) + " " + RESET + C_SHELF + "║" + RESET);
-                } else
-                    System.out.print(C_SHELF + "   ║" + RESET);
-            }
-            if (i < 5)
-                System.out.print(C_SHELF + "\n╠───╬───╬───╬───╬───╣\n" + RESET);
-            else
-                System.out.print(C_SHELF + """
-
-                        ╠═══╩═══╩═══╩═══╩═══╣
-                        ╠══════╦═╦═╦═╦═╦═╦══╣
-                        """ + RESET);
-        }
-
-        switch(personalPoints) {
-
-            case 0 ->
-                    System.out.print(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET +"1" + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "3" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║\n"  + RESET +
-                                     C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET +"1" + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                     C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-            case 1 ->
-                    System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "3" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║\n"  + RESET +
-                                       C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                       C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-            case 2 ->
-                    System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "3" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║\n"  + RESET +
-                                       C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                       C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-            case 4 ->
-                    System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║\n"  + RESET +
-                                       C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                       C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);                                                                                             
-
-            case 6 ->
-                    System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║\n" + RESET +
-                                       C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6" + RESET + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n" + RESET +
-                                       C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-            case 9 ->
-                    System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m5" + RESET + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║\n" + RESET +
-                                       C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6" + RESET + C_SHELF + "│" + RESET + "\u001b[42m9" + RESET + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n" + RESET +
-                                       C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-            case 12 ->
-                    System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m5" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6 " + RESET + C_SHELF + "║\n" + RESET +
-                                       C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6" + RESET + C_SHELF + "│" + RESET + "\u001b[42m9" + RESET + C_SHELF + "│" + RESET + "\u001b[42m12" + RESET + C_SHELF + "║\n" + RESET +
-                                       C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-            default -> System.out.println("Something went wrong.");
-        }
-        System.out.println();*/
     }
     private void showChat() {
         client.showChat();

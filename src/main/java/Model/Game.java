@@ -274,7 +274,7 @@ public class Game implements Serializable {
 
     public void sendToken() {
         for(Shared sharedName: playersShared.keySet())
-            setGameToken(null, null);
+            setGameToken(sharedName.getSmallDescr(), sharedName.getToken());
     }
 
     public String showChat() {
@@ -298,7 +298,6 @@ public class Game implements Serializable {
 
     public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
-            System.out.println();
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
             notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){

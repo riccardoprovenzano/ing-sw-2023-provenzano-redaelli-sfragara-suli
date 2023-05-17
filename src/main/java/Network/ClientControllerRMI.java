@@ -38,20 +38,21 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private RemoteViewForClient rvc;
     private boolean gameReady;
 
-    public ClientControllerRMI(ViewType viewType, JFrame frame) throws RemoteException {
+    public ClientControllerRMI(ViewType viewType) throws RemoteException {
         super();
         turnState = ClientState.READY;
         iAmFirst = false;
         this.points = 0;
         this.achievement = new ArrayList<>();
         if(viewType == ViewType.GUI)
-            this.view = new GUIManager(this,frame);
+            this.view = new GUIManager();
         else
             this.view = new TextualUI(this);
         rvc = null;
         this.shelfViews = new ArrayList<>();
         gameReady = false;
-        run();
+        if(viewType == ViewType.CLI)
+            run();
     }
 
     @Override

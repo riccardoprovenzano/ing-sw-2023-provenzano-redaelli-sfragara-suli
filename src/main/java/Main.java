@@ -4,7 +4,7 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args ) throws IOException {
+    public static void main(String[] args ) throws Exception {
         System.out.println("Hi! Welcome to MyShelfie!\nWhat do you want to launch?");
         System.out.println("0. SERVER\n1. CLIENT (CLI INTERFACE)\n2. CLIENT (GUI INTERFACE)");
         System.out.println("\n>Type the number of the desired option!");
