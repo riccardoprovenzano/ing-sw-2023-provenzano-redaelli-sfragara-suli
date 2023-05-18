@@ -16,6 +16,16 @@ public class AppServer {
 
 
         Server serverRMI = new ServerRMIImpl(controller);
+
+        //Thread per controllare ogni 2 secondi se un client si è disconnesso
+        new Thread(() -> {
+            try {
+                serverRMI.disconnectedClient();
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
+
         Registry registry = LocateRegistry.createRegistry(1100);
         registry.rebind("server", serverRMI);
 

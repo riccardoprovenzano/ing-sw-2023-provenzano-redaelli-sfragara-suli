@@ -272,4 +272,15 @@ public class RemoteViewSocket extends Thread implements ClientListener
            e.printStackTrace();
         }
     }
+
+    @Override
+    public void notifyDisconnection() {
+
+    }
+
+    @Override
+    public boolean iAmConnected() {
+        return false;
+    }
+
 }

@@ -282,7 +282,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return this.shelfViews;
     }
 
-    public void theWinnerIs(String winner){
+    public void theWinnerIs(String winner) throws RemoteException {
         view.winnerPanel(winner);
     }
     public void setPersonalPoints(int personalPoints) {
@@ -338,6 +338,27 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 setState(ClientState.POP);
         else
             setState(ClientState.READY);
+    }
+
+    //metodo per verificare che un client sia ancora connesso, lancia RemoteException altrimenti
+    @Override
+    public boolean iAmConnected() {
+        return true;
+    }
+    //notifca disconnessione e disconnette il client
+    @Override
+    public void notifyDisconnection() throws RemoteException {
+        view.notifyDisconnection();
+        disconnect();
+    }
+    //fine del gioco: passo dal server per rimuovere client dalla lista e quando è vuota chiudo il server
+    @Override
+    public void close() throws RemoteException {
+        serverRMI.close();
+    }
+    //disconnetto client
+    public void disconnect(){
+        System.exit(0);
     }
 }
 

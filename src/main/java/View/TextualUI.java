@@ -9,12 +9,12 @@ import Network.FullGameException;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
 import java.util.*;
 
 public class TextualUI extends View {
     ClientController client;
     Scanner in;
-    private boolean isGameOver;
     private static final String RESET = "\u001B[0m";
     private static final String BG_CAT = "\u001B[48;2;131;160;44m";
     private static final String BG_TOY = "\u001B[48;2;215;159;36m";
@@ -30,7 +30,6 @@ public class TextualUI extends View {
     public TextualUI(ClientController client){
         this.client = client;
         in = new Scanner(System.in);
-        isGameOver = false;
     }
 
     //MENU's
@@ -55,6 +54,7 @@ public class TextualUI extends View {
         System.out.println("\u001b[1m-c" + RESET + ": Show Chat");
         System.out.println("\u001b[1m-t [text message]" + RESET + ": Send a message");
         System.out.println("\u001b[1m-h" + RESET + ": Show list of commands");
+        System.out.println("\u001b[1m-e" + RESET + ": Exit");
 
         System.out.println('>');
     }
@@ -63,6 +63,7 @@ public class TextualUI extends View {
     public void run() {
         boolean connected = false;
         boolean isServerReady = true;
+        int numOfPlayer=0;
         InitialMenu();
         String s;
         do {
@@ -89,32 +90,52 @@ public class TextualUI extends View {
         clearScreen();
         showTitle();
         System.out.println("Write your nickname: ");
-        System.out.print(">");
-        s = in.nextLine();
+        do{
+            System.out.print('>');
+            s = in.nextLine();
+            if(s.isEmpty()){
+                System.out.println("Insert a nickname please: ");
+            }
+        }while (s.isEmpty());
+
         while (!client.setNickname(s)) {
             System.out.println("Nickname already used. Choose another one.");
             System.out.println("Insert nickname: ");
-            System.out.print(">");
-            s = in.nextLine();
+
+            do{
+                System.out.print('>');
+                s = in.nextLine();
+                if(s.isEmpty()){
+                    System.out.println("Insert a nickname please: ");
+                }
+            }while (s.isEmpty());
+
         }
 
         if (client.iAmFirst()) {
             System.out.println("You're the first player. \n" +
                     "Please enter how many players will be");
-            System.out.print(">");
-            s = in.nextLine();
-            client.setupMatch(Integer.parseInt(s));
+
+            while (numOfPlayer<2 || numOfPlayer>4 ) {
+                System.out.print('>');
+                try {
+                    s = in.nextLine();
+                    numOfPlayer = Integer.parseInt(s);
+                    if(numOfPlayer<2 || numOfPlayer>4){
+                        System.out.println("Please insert a number between 2 and 4: ");
+                    }
+                } catch (NumberFormatException e) {
+                    System.out.println("Please insert a number between 2 and 4: ");
+                }
+            }
+            client.setupMatch(numOfPlayer);
+            System.out.println("Waiting for the players...");
         }
 
-        System.out.println("Waiting for the players...");
 
         while (true) {
             System.out.print(">");
             s = in.nextLine();
-            if (isGameOver) {
-                System.out.println("The game is already over.");
-                return;
-            }
             try {
                 switch (s.substring(0, 2)) {
                     case "-p" -> {
@@ -184,6 +205,8 @@ public class TextualUI extends View {
                                   System.out.print(">");}
                     case "-h" -> {GameMenu();
                                   System.out.print(">");}
+                    case "-e"->{client.disconnect();
+                    }
                     default -> {System.out.println("Command not found. Try again.");
                                 System.out.print(">");}
                 }
@@ -524,12 +547,12 @@ public class TextualUI extends View {
     }
 
     //GAME ENDING
-    public void winnerPanel(String winner){
-        isGameOver = true;
+    public void winnerPanel(String winner) throws RemoteException {
         if(winner.equals(client.getNickname()))
             System.out.println("You are the winner!");
         else
             System.out.println("The winner is "+winner);
+        client.close();
     }
     public void showLeaderboard(){}
 
@@ -550,6 +573,11 @@ public class TextualUI extends View {
     public void receiveChat(String chat){
         System.out.println("\u001b[32m" + chat);
         System.out.println("------------------------------------------------------" + RESET);
+    }
+
+    @Override
+    public void notifyDisconnection() {
+        System.err.println( "Someone disconnected. Game over.");
     }
 
 }

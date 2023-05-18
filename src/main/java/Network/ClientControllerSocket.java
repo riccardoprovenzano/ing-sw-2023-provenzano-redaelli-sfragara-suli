@@ -409,4 +409,24 @@ public class ClientControllerSocket implements ClientController, Client {
 
      */
 
+    //verifico se client è connesso
+    @Override
+    public boolean iAmConnected() throws RemoteException {
+        return true;
+    }
+    //disconnessione di un client: notifico
+    @Override
+    public void notifyDisconnection() throws RemoteException {
+
+    }
+    //fine gioco: chiudo connessione client
+    @Override
+    public void close() throws RemoteException {
+
+    }
+    //disconnetto client
+    @Override
+    public void disconnect() {
+
+    }
 }

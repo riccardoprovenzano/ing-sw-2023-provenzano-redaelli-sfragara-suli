@@ -173,8 +173,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     public void theWinnerIs(String winner) {
         try {
             client.theWinnerIs(winner);
-        } catch (RemoteException e) {
-            e.printStackTrace();
+        } catch (RemoteException ignored) {
         }
     }
 
@@ -207,5 +206,23 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
 
 
+    }
+
+    public boolean iAmConnected(){
+        try{
+            client.iAmConnected();
+            return true;
+        }catch (RemoteException e){
+            return false;
+        }
+    }
+
+    @Override
+    public void notifyDisconnection() {
+        try {
+            client.notifyDisconnection();
+        }catch (RemoteException e){
+            e.printStackTrace();
+        }
     }
 }

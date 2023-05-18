@@ -129,12 +129,11 @@ public class Game implements Serializable {
         return this.playersShared.get(s);
     }
     public void addPlayersShared(Player player, Shared s) {
-        this.playersShared.get(s).add(player);
-        Token t = s.getToken();
-        setGameToken(s.getSmallDescr(),s.getLastToken());
-        notifyListenersToken(t);
+        this.playersShared.get(s).add(player); //aggiungo giocatore che ha realizzato lo shared
+        Token t = s.getToken(); //token vinto dal player
+        setGameToken(s.getSmallDescr(),s.getLastToken()); //aggiorno token in gioco e lo notifico
+        notifyListenersToken(t); //notifico che il player ha realizzato lo shared
         player.addPoints(t.getPoint());
-        //add notify
     }
     public void sendShared() {
         String[] sharedInfo = new String[2];
@@ -165,7 +164,6 @@ public class Game implements Serializable {
         if(num > turn.getPlayerShelf().getAvailableSpaces()){
             notifyException("Please pick less tiles, you don't have enough space in your shelf.", turn.getNickname());
             return;
-            //throw new InsufficientResourcesException("Please pick less tiles, you don't have enough space in your shelf.");
         }
 
         try{
@@ -272,7 +270,7 @@ public class Game implements Serializable {
 
     public void sendToken() {
         for(Shared sharedName: playersShared.keySet())
-            setGameToken(sharedName.getSmallDescr(), sharedName.getToken());
+            setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
     }
 
     public String showChat() {
@@ -296,7 +294,6 @@ public class Game implements Serializable {
 
     public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
-            System.out.println();
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
             notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){

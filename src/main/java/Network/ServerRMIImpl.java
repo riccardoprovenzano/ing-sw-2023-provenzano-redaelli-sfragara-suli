@@ -7,6 +7,7 @@ import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serializable {
     List<RemoteViewRMI> remoteViewRMIS;
@@ -29,6 +30,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
             } catch (RemoteException e) {
                 e.printStackTrace();
             }
+            assert rv != null;
             rv.setClient(client);
             clients.add(client);
             clientRemote.put(client, rv);
@@ -61,5 +63,52 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     @Override
     public boolean isLocked() throws RemoteException{
         return controller.isLocked();
+    }
+
+    //DISCONNECTION MANAGEMENT: ogni 2 secondi controllo se qualche client si è disconnesso
+    public void disconnectedClient() throws RemoteException {
+        while (true) {
+            for (Client client : clientRemote.keySet()) {
+                if (!clientRemote.get(client).iAmConnected()) {
+                    clients.remove(client);
+                    clientRemote.remove(client);
+                    while (clients.size()>0) {
+                        try {
+                            notifyAllClients();
+                        } catch (RemoteException e) {
+                            if (clients.size() == 0) {
+                                System.exit(0);
+                            }
+                        }
+                    }
+                    return;
+                }
+            }
+            try {
+                TimeUnit.SECONDS.sleep(2);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    public void notifyAllClients() throws RemoteException {
+        for(Client c : clients){
+            clients.remove(c);
+            c.notifyDisconnection();
+        }
+    }
+
+    public void close() {
+        for(Client client: clients){
+            try{
+                clients.remove(client);
+                client.disconnect();
+            }catch (RemoteException e){
+                if(clients.size()==0){
+                    System.exit(0);
+                }
+            }
+        }
     }
 }

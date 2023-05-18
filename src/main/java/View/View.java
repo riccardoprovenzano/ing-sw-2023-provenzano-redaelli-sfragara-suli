@@ -4,6 +4,7 @@ import Model.*;
 import Model.ModelView.ShelfView;
 
 import java.io.IOException;
+import java.rmi.RemoteException;
 import java.util.List;
 
 
@@ -19,13 +20,16 @@ public abstract class View {
     public void lostToken(Token newToken, String player) {
     }
     //si salva per il momento
-    public void winnerPanel(String winner){
+    public void winnerPanel(String winner) throws RemoteException {
     }
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
     }
     public void showException(String s, String nickname) {
     }
     public void updatePanel(){
+    }
+
+    public void notifyDisconnection() {
     }
 
     //public void receiveChat(String chat) {}

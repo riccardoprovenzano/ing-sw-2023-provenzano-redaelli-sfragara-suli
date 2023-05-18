@@ -5,6 +5,7 @@ import Model.ModelView.BoardView;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
 
+import java.rmi.RemoteException;
 import java.util.HashMap;
 
 public interface ClientListener {
@@ -25,6 +26,9 @@ public interface ClientListener {
     void updateToken(HashMap<String[],Token> token);
     void newMessage();
     void receiveShelf(ShelfView shelfView, int np);
-
     void receiveException(String s, String nickname);
+
+    boolean iAmConnected();
+    void notifyDisconnection();
+
 }

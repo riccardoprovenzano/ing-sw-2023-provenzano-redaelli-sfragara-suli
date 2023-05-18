@@ -7,6 +7,7 @@ import Model.Personal;
 import Model.Token;
 
 import java.rmi.NotBoundException;
+import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -38,8 +39,10 @@ public interface ClientController {
     int getPersonalPoints();
     void sendChatMessage(String s);
     HashMap<String[] , Token> getTokenInGame();
-
     void resetState(ClientState state);
-
     void showChat();
+    //method close connection
+    void close() throws RemoteException;
+
+    void disconnect();
 }

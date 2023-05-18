@@ -27,10 +27,11 @@ public interface Client extends Remote {
     void updateToken(HashMap<String[], Token> token) throws RemoteException;
     HashMap<String[],Token> getTokenInGame() throws RemoteException;
     void notifyNewMessage() throws RemoteException;
-
     void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException;
-
     void receiveException(String s, String nickname) throws RemoteException;
-
     void sendChat(String chat) throws RemoteException;
+    //methods for disconnection
+    boolean iAmConnected() throws RemoteException;
+    void notifyDisconnection() throws RemoteException;
+    void disconnect() throws RemoteException;
 }
