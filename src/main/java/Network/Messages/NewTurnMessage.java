@@ -16,7 +16,6 @@ public class NewTurnMessage extends Message{
     public void execute(Client client) {
         try {
             client.receiveCurrentTurn(gameView);
-            System.out.println("L'ho letto");
         } catch (RemoteException e) {
             e.printStackTrace();
         }

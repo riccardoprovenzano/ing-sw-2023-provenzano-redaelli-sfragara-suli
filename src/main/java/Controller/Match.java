@@ -69,10 +69,8 @@ public class Match implements Serializable {
     }
 
     private void startGame() {
-        System.out.println("PALLE COME SCACCIAPENSIERI FUORI DALLA PORTA");
         model.createGame(numberOfPlayers);
         linkListeners();
-        System.out.println("Waiting listeners: "+waitingListeners.size());
         model.sendToken();
         model.sendShelves();
         model.sendPersonalGoal();

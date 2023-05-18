@@ -155,7 +155,6 @@ public class Game implements Serializable {
     }
 
     private void notifyUpdateToken() {
-        System.out.println("DINO");
         for(ClientListener listener : listeners) {
             listener.updateToken(token);
         }

@@ -40,9 +40,10 @@ public class ClientControllerSocket implements ClientController, Client {
     private int points;
     private int personalPoints;
     private ShelfView shelfView;
-
+    private boolean gameReady;
 
     public ClientControllerSocket(String address, int port) {
+        gameReady = true;
         this.address = address;
         this.port = port;
         turnState = ClientState.READY;
@@ -54,11 +55,8 @@ public class ClientControllerSocket implements ClientController, Client {
 
     public void run(){
         while(true){
-            System.out.println("Got till run");
             try {
-                System.out.println("Got till run");
                 Message msg = (Message) in.readObject();
-                System.out.println("Got till run 2");
                 msg.execute(this);
             } catch (IOException e) {
                 e.printStackTrace();
@@ -236,7 +234,10 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receiveBoard(BoardView boardView) throws RemoteException {
-
+        this.board = boardView;
+        System.out.println("ReceiveBoard");
+        if(gameReady)
+            view.updatePanel();
     }
 
     @Override

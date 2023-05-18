@@ -65,6 +65,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     public void setNickname(String nickname) {
         this.nickname = nickname;
         controller.setupPlayer(nickname, this);
+        controller.checkStartGame();
     }
     @Override
     public void removeTiles(BoardView boardView) {
