@@ -44,9 +44,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         iAmFirst = false;
         this.points = 0;
         this.achievement = new ArrayList<>();
-        if(viewType == ViewType.GUI)
+        /*if(viewType == ViewType.GUI)
             this.view = new GUIManager();
-        else
+        else*/
             this.view = new TextualUI(this);
         rvc = null;
         this.shelfViews = new ArrayList<>();
@@ -96,14 +96,12 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
     public void receiveBoard(BoardView boardView) throws RemoteException {
         this.board = boardView;
-        System.out.println("ReceiveBoard");
         if(gameReady)
             view.updatePanel();
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
         selectedTilesLength = tiles.length;
-        System.out.println("ReceiveSelectedTiles");
         view.showSelectedTiles(tiles);
     }
 
@@ -113,7 +111,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 if(s.getNickname().equals(shelfView.getNickname()))
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
-        System.out.println("ReceiveUpdatedShelf");
         if(gameReady)
             view.updatePanel();
     }
@@ -136,7 +133,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 shelfViews.add(shelfView);
         }
         if(shelfViews.size() == np) {
-            System.out.println("ReceiveNewShelf");
             if(gameReady)
                 view.updatePanel();
         }
@@ -213,7 +209,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
-        System.out.println("ReceiveCurrentTurn");
         gameReady = true;
         view.updatePanel();
     }
@@ -233,13 +228,11 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void addToken(Token newToken) throws RemoteException {
         achievement.add(newToken);
-        System.out.println("addToken");
         if(gameReady)
             view.updatePanel();
     }
 
     public void lostToken(Token newToken, String player){
-        System.out.println("lostToken");
         view.lostToken(newToken, player);
     }
 
@@ -295,7 +288,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
         this.tokenInGame = token;
-        System.out.println("updateToken");
         if(gameReady)
             view.updatePanel();
     }

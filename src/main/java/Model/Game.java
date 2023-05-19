@@ -68,7 +68,6 @@ public class Game implements Serializable {
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
-
     }
     public void endGame() {
         winner();

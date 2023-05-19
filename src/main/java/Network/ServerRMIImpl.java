@@ -34,7 +34,6 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
             rv.setClient(client);
             clients.add(client);
             clientRemote.put(client, rv);
-            System.out.println("Registered "+ client);
             return true;
         }
         return false;

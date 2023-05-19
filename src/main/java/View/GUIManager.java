@@ -1,3 +1,4 @@
+/*
 package View;
 
 import Model.ModelView.ShelfView;
@@ -78,3 +79,4 @@ public class GUIManager extends View {
     }
 
 }
+*/

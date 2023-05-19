@@ -30,5 +30,6 @@ public class AppServer {
         registry.rebind("server", serverRMI);
 
         ServerSocketImpl server = new ServerSocketImpl(controller, 5000);
+        System.out.println("Server started...");
     }
 }

@@ -24,16 +24,14 @@ public class ServerSocketImpl {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
-
         while(true){
             try {
-                System.out.println("Waiting for client");
+
                 socket = server.accept();
 
                 boolean locked = controller.isLocked();
                 boolean connected = controller.isGameCreated() || !locked;
                 if(connected) {
-                    System.out.println("Client accepted");
                     //listOfRemoteViewSocket.add();
                     new RemoteViewSocket(controller, socket);
                      //player succesfully connected

@@ -44,7 +44,7 @@ public class TextualUI extends View {
         System.out.print(">");
     }
 
-    public void GameMenu(){
+    public void gameMenu(){
         System.out.println("\u001b[1;4mCommands" + RESET);
         System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
         System.out.println("\u001b[1m-i [tiles order][column]" + RESET + ": Insert tiles in your shelf.");
@@ -77,7 +77,7 @@ public class TextualUI extends View {
                 connected = client.sendJoinRequest();
                 if (!connected && isServerReady)
                     System.out.println("Waiting for creation of the game...\n" +
-                            "Retry later.");
+                            "Retry later.\nu001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
             } catch (NotBoundException e) {
                 System.err.println("Server not found.");
                 isServerReady = false;
@@ -131,7 +131,6 @@ public class TextualUI extends View {
             client.setupMatch(numOfPlayer);
             System.out.println("Waiting for the players...");
         }
-
 
         while (true) {
             System.out.print(">");
@@ -203,7 +202,7 @@ public class TextualUI extends View {
                                   client.sendChatMessage(msg);
                                   showChat();
                                   System.out.print(">");}
-                    case "-h" -> {GameMenu();
+                    case "-h" -> {gameMenu();
                                   System.out.print(">");}
                     case "-e"->{client.disconnect();
                     }
@@ -289,6 +288,9 @@ public class TextualUI extends View {
 
         showBoard();
         updateShelf(client.getShelf());
+        System.out.println("Player turn: \u001b[1;4m"+client.getCurrentTurn()+RESET);
+        gameMenu();
+
     }
     public void clearScreen() {
             try{
