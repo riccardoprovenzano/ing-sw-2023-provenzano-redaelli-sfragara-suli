@@ -18,7 +18,6 @@ public interface ClientController {
     ClientState getState();
     boolean sendJoinRequest() throws NotBoundException, FullGameException;
     boolean setNickname(String nickname);
-    void setLocalNickname(String nickname);
     boolean isNotMyTurn();
     boolean iAmFirst();
     void setupMatch(int numOfPlayers);

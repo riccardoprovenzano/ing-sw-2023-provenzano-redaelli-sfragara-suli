@@ -89,7 +89,14 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void insertInShelf(ShelfView shelfView) {
-
+        try{
+            out.writeObject(new UpdateShelfMessage(shelfView));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 
     @Override
@@ -121,7 +128,13 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void youMadeNewGoal(Token t) {
-
+        try {
+            out.writeObject(new AddTokenMessage(t));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -148,7 +161,13 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void sendPersonalPoints(int personalPoints) {
-
+        try{
+            out.writeObject(new PersonalPointsMessage(personalPoints));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
@@ -189,7 +208,14 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void newMessage() {
-
+        try {
+            out.writeObject(new NewChatMessage());
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
     }
 
     @Override
@@ -202,10 +228,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
             e.printStackTrace();
             System.exit(1);
         }
-    }
-
-    public void receiveOtherShelf(ShelfView shelfView) {
-
     }
 
     @Override
@@ -282,7 +304,13 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void notifyDisconnection() {
-
+        try {
+            out.writeObject(new NotifyDisconnectionMessage());
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override

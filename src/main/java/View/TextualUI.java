@@ -98,6 +98,7 @@ public class TextualUI extends View {
             }
         }while (s.isEmpty());
 
+        //faccio in modo che la remoteview venga passata prima del setNickname
         while (!client.setNickname(s)) {
             System.out.println("Nickname already used. Choose another one.");
             System.out.println("Insert nickname: ");

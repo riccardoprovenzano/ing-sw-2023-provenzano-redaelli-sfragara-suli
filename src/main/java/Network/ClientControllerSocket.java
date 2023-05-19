@@ -33,6 +33,7 @@ public class ClientControllerSocket implements ClientController, Client {
     private BoardView board;
     private HashMap<String[], Token> tokenInGame;
     private ClientState turnState;
+    private String currentTurn;
     private String[] sharedGoals;
     private Personal pGoal;
     private int selectedTilesLength;
@@ -71,12 +72,12 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void setState(ClientState state) {
-
+        this.turnState = state;
     }
 
     @Override
     public ClientState getState() {
-        return null;
+        return this.turnState;
     }
 
     @Override
@@ -99,12 +100,10 @@ public class ClientControllerSocket implements ClientController, Client {
             else if (outcome==0) //someone else is creating the lobby
                 return false;
             else if (outcome==-1){ //game already started
-                /*
                 in.close();
                 out.close();
                 socket.close();
 
-                 */
                 throw new FullGameException("The number of players is full");
             }
 
@@ -133,10 +132,6 @@ public class ClientControllerSocket implements ClientController, Client {
         return true;
     }
 
-    @Override
-    public void setLocalNickname(String nickname) {
-
-    }
 
     @Override
     public boolean isNotMyTurn() {
@@ -166,6 +161,14 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void endTurn() {
+        try{
+            out.writeObject(new EndTurnMessage());
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
 
     }
 
@@ -198,7 +201,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public String getNickname() {
-        return null;
+        return nickname;
     }
 
     @Override
@@ -210,12 +213,19 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receiveSelectedTiles(Tile[] tiles) throws RemoteException {
-
+        selectedTilesLength = tiles.length;
+        view.showSelectedTiles(tiles);
     }
 
     @Override
     public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException {
-
+        if(shelfView != null)
+            for(ShelfView s : this.shelfViews){
+                if(s.getNickname().equals(shelfView.getNickname()))
+                    shelfViews.set(shelfViews.indexOf(s),shelfView);
+            }
+        if(gameReady)
+            view.updatePanel();
     }
 
     @Override
@@ -228,22 +238,27 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receivePoints(int points) throws RemoteException {
-
+        this.points = points;
+        if(gameReady)
+            view.updatePanel();
     }
 
     @Override
     public void receiveFinalPoints(int points, PointsType type) throws RemoteException {
-
+        this.points += points;
+        view.showFinalPoints(points, type, this.points);
     }
 
     @Override
     public void addToken(Token newToken) throws RemoteException {
-
+        achievement.add(newToken);
+        if(gameReady)
+            view.updatePanel();
     }
 
     @Override
     public void lostToken(Token t, String player) throws RemoteException {
-
+        view.lostToken(t, player);
     }
 
     @Override
@@ -255,7 +270,9 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receivePersonalPoints(int personalPoints) throws RemoteException {
-
+        this.personalPoints = personalPoints;
+        if(gameReady)
+            view.updatePanel();
     }
 
     @Override
@@ -267,7 +284,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void theWinnerIs(String winner) throws RemoteException {
-
+        view.winnerPanel(winner);
     }
 
     @Override
@@ -284,12 +301,15 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void resetState(ClientState state) {
-
+        if(state.equals(ClientState.READY))
+            setState(ClientState.POP);
+        else
+            setState(ClientState.READY);
     }
 
     @Override
     public void notifyNewMessage() throws RemoteException {
-
+        System.out.println("You received a new message");
     }
 
     @Override
@@ -318,7 +338,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receiveException(String s, String nickname) throws RemoteException {
-
+        view.showException(s,nickname);
     }
 
     @Override
@@ -333,7 +353,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void setPGoal(Personal pGoal) {
-
+        this.pGoal = pGoal;
     }
 
     @Override
@@ -348,12 +368,12 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void setSharedGoals(String[] sharedGoals) {
-
+        this.sharedGoals = sharedGoals;
     }
 
     @Override
     public int getCurrentPoints() {
-        return 0;
+        return this.points;
     }
     public String getCurrentTurn(){
         return currentTurn;
@@ -361,7 +381,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public ArrayList<Token> getGoalsDone() {
-        return null;
+        return this.achievement;
     }
 
     @Override
@@ -371,18 +391,19 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void setPersonalPoints(int personalPoints) {
-
+        this.personalPoints = personalPoints;
     }
 
     @Override
     public int getPersonalPoints() {
-        return 0;
+        return this.personalPoints;
     }
 
     @Override
     public void sendChatMessage(String s) {
         try {
             out.writeObject(new RequestChatMessage(s));
+            out.reset();
             out.flush();
         } catch (IOException e) {
             e.printStackTrace();
@@ -413,7 +434,8 @@ public class ClientControllerSocket implements ClientController, Client {
     //disconnessione di un client: notifico
     @Override
     public void notifyDisconnection() throws RemoteException {
-
+        view.notifyDisconnection();
+        disconnect();
     }
     //fine gioco: chiudo connessione client
     @Override
@@ -423,6 +445,6 @@ public class ClientControllerSocket implements ClientController, Client {
     //disconnetto client
     @Override
     public void disconnect() {
-
+        System.exit(0);
     }
 }

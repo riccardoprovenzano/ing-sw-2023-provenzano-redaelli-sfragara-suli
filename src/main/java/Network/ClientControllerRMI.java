@@ -21,7 +21,7 @@ import java.util.List;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
-    private final boolean iAmFirst;
+    private boolean iAmFirst = false;
     private final View view;
     private String nickname;
     private String currentTurn;
@@ -142,14 +142,13 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         this.nickname = nickname;
         try {
             this.rvc = serverRMI.setNickname(nickname, this);
+            if(rvc != null && rvc.areYouFirst()){
+                iAmFirst = true;
+            }
         } catch (RemoteException e) {
             e.printStackTrace();
         }
         return rvc != null;
-    }
-
-    public void setLocalNickname(String nickname){
-
     }
 
     public boolean isNotMyTurn() {
@@ -162,12 +161,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public boolean iAmFirst() {
-        try {
-            return rvc.areYouFirst();
-        } catch (RemoteException e) {
-            e.printStackTrace();
-        }
-        return false;
+        return iAmFirst;
     }
 
     public void setupMatch(int numOfPlayers) {
