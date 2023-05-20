@@ -4,7 +4,6 @@ import Listener.ClientListener;
 import Model.CommonGoals.*;
 import Model.ModelView.GameView;
 import Model.ModelView.ShelfView;
-import org.w3c.dom.ls.LSOutput;
 
 import javax.naming.InsufficientResourcesException;
 import java.io.Serializable;
@@ -45,18 +44,18 @@ public class Game implements Serializable {
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
         Shared[] allCGoal = new Shared[12];
-        allCGoal[0] = new CornersPattern("Elements/common goal cards/8.jpg");
-        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/11.jpg");
-        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/9.jpg");
-        allCGoal[3] = new ScalePattern("Elements/common goal cards/12.jpg");
-        allCGoal[4] = new SquarePattern("Elements/common goal cards/1.jpg");
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES,"Elements/common goal cards/4.jpg");
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES,"Elements/common goal cards/3.jpg");
-        allCGoal[7] = new LinearPatterns(3,3,'v',"Elements/common goal cards/5.jpg");
-        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/2.jpg");
-        allCGoal[9] = new LinearPatterns(3,4,'h',"Elements/common goal cards/7.jpg");
-        allCGoal[10] = new LinearPatterns(5,2,'h',"Elements/common goal cards/6.jpg");
-        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/10.jpg");
+        allCGoal[0] = new CornersPattern("Elements/common goal cards/Corners Pattern.jpg");
+        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/Diagonal Pattern.jpg");
+        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/Eight Tiles Pattern.jpg");
+        allCGoal[3] = new ScalePattern("Elements/common goal cards/Stairs Pattern.jpg");
+        allCGoal[4] = new SquarePattern("Elements/common goal cards/Square Pattern.jpg");
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES, "Elements/common goal cards/Six groups of two.jpg");
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES, "Elements/common goal cards/Four groups of four.jpg");
+        allCGoal[7] = new LinearPatterns(3,3,'v', "Elements/common goal cards/Columns max 3 diff.jpg");
+        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/Columns with all diff.jpg");
+        allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/Rows max 3 diff.jpg");
+        allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/Rows with all diff.jpg");
+        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/ChessBoard Pattern.jpg");
         int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{

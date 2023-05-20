@@ -26,8 +26,7 @@ public abstract class View {
     }
     public void showException(String s, String nickname) {
     }
-    public void updatePanel(){
-    }
+    public abstract void updateScene();
 
     public void notifyDisconnection() {
     }

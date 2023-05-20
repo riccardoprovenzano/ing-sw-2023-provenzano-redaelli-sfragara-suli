@@ -219,7 +219,7 @@ public class TextualUI extends View {
 
 
     //SCREEN management
-    public void updatePanel(){
+    public void updateScene(){
         clearScreen();
         showTitle();
 
@@ -311,16 +311,30 @@ public class TextualUI extends View {
 
     //SCREEN'S TEXTS
     public void showTitle(){
-        System.out.println("""
-                 __  __          _____  _            _   __  _      \s
-                |  \\/  |        / ____|| |          | | / _|(_)     \s
-                | \\  / | _   _ | (___  | |__    ___ | || |_  _   ___\s
-                | |\\/| || | | | \\___ \\ | '_ \\  / _ \\| ||  _|| | / _ \\
-                | |  | || |_| | ____) || | | ||  __/| || |  | ||  __/
-                |_|  |_| \\__, ||_____/ |_| |_| \\___||_||_|  |_| \\___|
-                          __/ |                                     \s
-                         |___/                                      \s
-                """);
+        System.out.println();
+        String CLIGHT = "\u001B[38;2;94;93;90m";
+        String CDARK = "\u001B[38;2;88;36;0m";
+        String[] letterColor = new String[]{"\u001B[38;2;239;224;181m","\u001B[38;2;241;224;178m","\u001B[38;2;235;213;164m","\u001B[38;2;226;201;147m","\u001B[38;2;222;197;140m","\u001B[38;2;212;184;121m"};
+        String[] title = new String[]{"███╗░░░███╗██╗░░░██╗  ░██████╗██╗░░██╗███████╗██╗░░░░░███████╗██╗███████╗",
+                                      "████╗░████║╚██╗░██╔╝  ██╔════╝██║░░██║██╔════╝██║░░░░░██╔════╝██║██╔════╝",
+                                      "██╔████╔██║░╚████╔╝░  ╚█████╗░███████║█████╗░░██║░░░░░█████╗░░██║█████╗░░",
+                                      "██║╚██╔╝██║░░╚██╔╝░░  ░╚═══██╗██╔══██║██╔══╝░░██║░░░░░██╔══╝░░██║██╔══╝░░",
+                                      "██║░╚═╝░██║░░░██║░░░  ██████╔╝██║░░██║███████╗███████╗██║░░░░░██║███████╗",
+                                      "╚═╝░░░░░╚═╝░░░╚═╝░░░  ╚═════╝░╚═╝░░╚═╝╚══════╝╚══════╝╚═╝░░░░░╚═╝╚══════╝"
+                            };
+        for (int i=0;i<title.length;i++) {
+            for (int j = 0; j < title[i].length(); j++) {
+                if (title[i].charAt(j) == '█')
+                    System.out.print(letterColor[i] + title[i].charAt(j) + RESET);
+                else if (title[i].charAt(j) == '░')
+                    System.out.print(CLIGHT + title[i].charAt(j) + RESET);
+                else if (title[i].charAt(j) == ' ')
+                    System.out.print(title[i].charAt(j));
+                else
+                    System.out.print(CDARK + title[i].charAt(j) + RESET);
+            }
+            System.out.println();
+        }
     }
     private void showBoard(){
 

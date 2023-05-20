@@ -20,7 +20,7 @@ public class Main {
         switch (input) {
             case 0 -> AppServer.main(null);
             case 1 -> AppClient.main(null);
-            //case 2 -> ClientGUI.main(null);
+            case 2 -> ClientGUI.main(null);
             default -> System.err.println("Invalid argument, please run the executable again with one of these options:\n0.server\n1.client");
         }
     }

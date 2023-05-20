@@ -8,7 +8,6 @@ import View.TextualUI;
 import View.*;
 
 
-import javax.swing.*;
 import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -44,9 +43,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         iAmFirst = false;
         this.points = 0;
         this.achievement = new ArrayList<>();
-        /*if(viewType == ViewType.GUI)
+        if(viewType == ViewType.GUI)
             this.view = new GUIManager();
-        else*/
+        else
             this.view = new TextualUI(this);
         rvc = null;
         this.shelfViews = new ArrayList<>();
@@ -97,7 +96,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void receiveBoard(BoardView boardView) throws RemoteException {
         this.board = boardView;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -112,7 +111,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
 
@@ -134,7 +133,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }
         if(shelfViews.size() == np) {
             if(gameReady)
-                view.updatePanel();
+                view.updateScene();
         }
     }
 
@@ -204,7 +203,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
         gameReady = true;
-        view.updatePanel();
+        view.updateScene();
     }
 
     public String getCurrentTurn() {
@@ -223,7 +222,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void addToken(Token newToken) throws RemoteException {
         achievement.add(newToken);
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     public void lostToken(Token newToken, String player){
@@ -283,7 +282,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
         this.tokenInGame = token;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
     public HashMap<String[],Token> getTokenInGame(){
         return tokenInGame;

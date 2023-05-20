@@ -208,7 +208,7 @@ public class ClientControllerSocket implements ClientController, Client {
     public void receiveBoard(BoardView boardView) throws RemoteException {
         this.board = boardView;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
@@ -225,7 +225,7 @@ public class ClientControllerSocket implements ClientController, Client {
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
@@ -233,14 +233,14 @@ public class ClientControllerSocket implements ClientController, Client {
         this.currentTurn = gameView.getPlayerInTurn();
         gameReady = true;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
     public void receivePoints(int points) throws RemoteException {
         this.points = points;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
@@ -253,7 +253,7 @@ public class ClientControllerSocket implements ClientController, Client {
     public void addToken(Token newToken) throws RemoteException {
         achievement.add(newToken);
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
@@ -265,21 +265,21 @@ public class ClientControllerSocket implements ClientController, Client {
     public void receivePersonalGoal(Personal pGoal) throws RemoteException {
         this.pGoal = pGoal;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
     public void receivePersonalPoints(int personalPoints) throws RemoteException {
         this.personalPoints = personalPoints;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
     public void receiveSharedGoals(String[] shareds) throws RemoteException {
         this.sharedGoals = shareds;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
@@ -291,7 +291,7 @@ public class ClientControllerSocket implements ClientController, Client {
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
         this.tokenInGame = token;
         if(gameReady)
-            view.updatePanel();
+            view.updateScene();
     }
 
     @Override
@@ -331,7 +331,7 @@ public class ClientControllerSocket implements ClientController, Client {
         }
         if(shelfViews.size() == np) {
             if(gameReady)
-                view.updatePanel();
+                view.updateScene();
         }
 
     }
