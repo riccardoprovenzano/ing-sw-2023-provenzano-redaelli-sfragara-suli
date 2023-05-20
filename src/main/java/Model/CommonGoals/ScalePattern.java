@@ -9,7 +9,7 @@ public class ScalePattern extends Shared {
     public ScalePattern(String imagePath){
         super();
         setImagePath(imagePath);
-        setName("Stairs Pattern ");
+        setName("Stairs Pattern");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗

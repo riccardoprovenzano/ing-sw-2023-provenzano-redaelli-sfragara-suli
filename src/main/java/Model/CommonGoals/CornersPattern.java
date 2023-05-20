@@ -9,7 +9,7 @@ public class CornersPattern extends Shared {
     public CornersPattern(String imagePath) {
         super();
         setImagePath(imagePath);
-        setName("Corners Pattern ");
+        setName("Corners Pattern");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗

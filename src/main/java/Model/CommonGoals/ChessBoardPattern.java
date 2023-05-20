@@ -9,7 +9,7 @@ public class ChessBoardPattern extends Shared {
     public ChessBoardPattern(String imagePath) {
         super();
         setImagePath(imagePath);
-        setName("ChessBoard Pattern ");
+        setName("ChessBoard Pattern");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗
