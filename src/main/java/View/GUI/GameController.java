@@ -31,6 +31,8 @@ public class GameController {
         setupGame();
     }
 
+    public void run(){}
+
     public void setupGame(){
         setupBoard();
         setupShelves();
@@ -67,26 +69,25 @@ public class GameController {
 
     private void buildShelf(ShelfView shelfView, GridPane buildGrid){
         Tile[][] shelf = shelfView.getGrill();
-
-
         for(int i=0;i<6;i++){
             for(int j=0;j<5;j++){
                 ImageView imageView = new ImageView(shelf[i][j].getImage());
                 imageView.setFitHeight(30);
                 imageView.setFitWidth(30);
                 GridPane.setConstraints(imageView, j, i);
-                boardGrid.getChildren().add(imageView);
+                buildGrid.getChildren().add(imageView);
             }
         }
 
         if(client.getCurrentTurn().equals(shelfView.getNickname())){
             //COUCH ENABLE
+            System.out.println();
         }
     }
 
     public void setupShared(){
         String[] shareds = client.getSharedGoals();
-        String[] info = new String[2];
+        String[] info;
         for(int i =0; i<2; i++){
             info = shareds[i].split(":");
             String name = info[0];
@@ -98,6 +99,4 @@ public class GameController {
                 secondShared.setImage(image);
         }
     }
-
-
 }

@@ -6,20 +6,14 @@ import Network.*;
 import View.GUI.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import org.w3c.dom.Text;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class GUIManager extends View {
     SceneController sceneController;
@@ -42,9 +36,6 @@ public class GUIManager extends View {
     @FXML
             ComboBox<Integer> numOfPlayers;
     Stage stage;
-
-
-
     ClientController client;
     private boolean isGameOver;
 
@@ -54,18 +45,22 @@ public class GUIManager extends View {
         sceneController = new SceneController();
     }
 
+    public void setIsGameOver(){
+        isGameOver = true;
+    }
+
     @FXML
         public void initialize() {
         connectionBox.getItems().addAll("RMI", "SOCKET");
         connectionBox.setValue("RMI");
         numOfPlayers.getItems().addAll(2,3,4);
     }
-    public void joinGame(ActionEvent actionEvent) throws IOException {
+    public void joinGame(ActionEvent actionEvent){
         String connectionType = connectionBox.getValue();
         String nickname = nicknameField.getText();
         System.out.println(connectionType);
         stage = (Stage) joinButton.getScene().getWindow();
-        //conessione
+        //connection
         if(connectionType.equals("SOCKET"))
             client = new ClientControllerSocket("localhost",5000);
         else{
@@ -81,7 +76,7 @@ public class GUIManager extends View {
             try {
                 connected = client.sendJoinRequest();
             } catch (NotBoundException | FullGameException e) {
-                //da sostituire con label
+                //must be substituted with label
                 System.err.println("Something went wrong.");
             }
         }while(!connected);
@@ -100,13 +95,9 @@ public class GUIManager extends View {
             loadingPane.setVisible(true);
             loadingPane.setDisable(false);
         }else{
-            //label ri-inserisci nickname
+            //insert again nickname
         }
-
-
-
-
-            //sceneController.switchScene(actionEvent);
+        //sceneController.switchScene(actionEvent);
     }
 
     public void setupMatch(){
@@ -129,6 +120,7 @@ public class GUIManager extends View {
     }
 
     public void run(){
+        gameController.run();
     }
 
     @Override

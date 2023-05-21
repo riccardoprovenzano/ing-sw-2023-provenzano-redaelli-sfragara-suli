@@ -7,8 +7,6 @@ import Model.ModelView.ShelfView;
 import View.TextualUI;
 import View.*;
 
-
-import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -20,7 +18,7 @@ import java.util.List;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
-    private boolean iAmFirst = false;
+    private boolean iAmFirst;
     private final View view;
     private String nickname;
     private String currentTurn;
@@ -104,7 +102,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showSelectedTiles(tiles);
     }
 
-    public void receiveUpdatedShelf(ShelfView shelfView) throws IOException, InterruptedException {
+    public void receiveUpdatedShelf(ShelfView shelfView){
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){
                 if(s.getNickname().equals(shelfView.getNickname()))
@@ -115,7 +113,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
 
-    public void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException {
+    public void receiveNewShelf(ShelfView shelfView, int np){
         boolean flag = false;
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){

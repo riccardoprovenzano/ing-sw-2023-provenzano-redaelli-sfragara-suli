@@ -17,13 +17,18 @@ public class TextualUI extends View {
     Scanner in;
     private static final String RESET = "\u001B[0m";
     private static final String BG_CAT = "\u001B[48;2;131;160;44m";
+    private static final String TXT_CAT = "\u001B[38;2;76;83;30m";
     private static final String BG_TOY = "\u001B[48;2;215;159;36m";
+    private static final String TXT_TOY = "\u001B[38;2;114;86;24m";
     private static final String BG_FRAME = "\u001B[48;2;39;95;144m";
+    private static final String TXT_FRAME = "\u001B[38;2;5;54;78m";
     private static final String BG_PLANT = "\u001B[48;2;198;46;121m";
+    private static final String TXT_PLANT = "\u001B[38;2;101;34;61m";
     private static final String BG_PRIZE = "\u001B[48;2;105;186;177m";
+    private static final String TXT_PRIZE = "\u001B[38;2;56;92;93m";
     private static final String BG_BOOK = "\u001B[48;2;237;229;182m";
+    private static final String TXT_BOOK = "\u001B[38;2;122;118;102m";
     private static final String BG_TOKEN = "\u001B[48;2;161;26;23m";
-    private static final String T_BLACK= "\u001B[30m";
     private static final String C_SHELF = "\u001b[38;2;171;90;29m";
 
 
@@ -53,7 +58,7 @@ public class TextualUI extends View {
         System.out.println("\u001b[1m-s" + RESET + ": Show your current score.");
         System.out.println("\u001b[1m-c" + RESET + ": Show Chat");
         System.out.println("\u001b[1m-t [text message]" + RESET + ": Send a message");
-        System.out.println("\u001b[1m-h" + RESET + ": Show list of commands");
+        System.out.println("\u001b[1m-h" + RESET + ": Show full list of commands");
         System.out.println("\u001b[1m-e" + RESET + ": Exit");
 
         System.out.println('>');
@@ -205,8 +210,7 @@ public class TextualUI extends View {
                                   System.out.print(">");}
                     case "-h" -> {gameMenu();
                                   System.out.print(">");}
-                    case "-e"->{client.disconnect();
-                    }
+                    case "-e"-> client.disconnect();
                     default -> {System.out.println("Command not found. Try again.");
                                 System.out.print(">");}
                 }
@@ -222,76 +226,10 @@ public class TextualUI extends View {
     public void updateScene(){
         clearScreen();
         showTitle();
-
-        //BOARD PRINT
-        if(client.getBoard() == null)
-            return;
-
-        //TOKEN
-        String[][] sharedGoals = new String[12][2];
-        int n=0;
-        for (Map.Entry<String[], Token> token : client.getTokenInGame().entrySet()) {
-                for(int i=0; i<11; i++){
-                    if(i<10)
-                        sharedGoals[i][n] = token.getKey()[i];
-                    else if(i>10){
-                        sharedGoals[i][n] = token.getKey()[i-1];
-                    }
-                }
-                sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
-                n++;
-        }
-
-        System.out.print("╔ y 0  1  2  3  4  5  6  7  8 ");
-        System.out.print("               ");
-        for(int k=0;k<2;k++){
-            System.out.print(sharedGoals[0][k] + "   ");
-        }
-        //ricordati \n alla fine della riga
-        System.out.print("\nx                             ");
-        System.out.print("               ");
-        for(int k=0;k<2;k++){
-            System.out.print(sharedGoals[1][k] + "   ");
-        }
-        System.out.println();
-        Tile[][] spaces = client.getBoard().getMatrix();
-        for(int i=0; i<9; i++) {
-            System.out.print(i + "  ");
-            for (int j = 0; j < 9; j++) {
-                if (spaces[i][j] != null) {
-                    if (spaces[i][j].isSettable())
-                        System.out.print(bgColor(spaces[i][j].getColor()) + T_BLACK + ' ' + spaces[i][j].getType().toString().toUpperCase().charAt(0) + ' ' + RESET);
-                    else{
-                            if (i==8 && j==8){
-                                if(client.getBoard().getEndPoint() != null)
-                                    System.out.print("\u001b[30;45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
-                            }
-                            else
-                                System.out.print("   ");
-                        }
-                } else
-                    System.out.print(" O ");
-            }
-            System.out.print("               ");
-
-            for(int j=0;j<2;j++){
-                if(i==8){
-                    System.out.print(sharedGoals[i+2][j] + "   ");
-                } else
-                    System.out.print(sharedGoals[i+2][j] + "   ");
-            }
-            System.out.println();
-        }
-        System.out.print("                                                      ╚═══╝                     ╚═══╝");
-        System.out.println();
-
-
-
         showBoard();
         updateShelf(client.getShelf());
-        System.out.println("Player turn: \u001b[1;4m"+client.getCurrentTurn()+RESET);
-        gameMenu();
-
+        System.out.println("Player in turn: \u001b[1;4m"+ client.getCurrentTurn().toUpperCase() + RESET);
+        smallMenu();
     }
     public void clearScreen() {
             try{
@@ -323,7 +261,7 @@ public class TextualUI extends View {
                                       "╚═╝░░░░░╚═╝░░░╚═╝░░░  ╚═════╝░╚═╝░░╚═╝╚══════╝╚══════╝╚═╝░░░░░╚═╝╚══════╝"
                             };
         for (int i=0;i<title.length;i++) {
-            for (int j = 0; j < title[i].length(); j++) {
+            for (int j=0; j < title[i].length(); j++) {
                 if (title[i].charAt(j) == '█')
                     System.out.print(letterColor[i] + title[i].charAt(j) + RESET);
                 else if (title[i].charAt(j) == '░')
@@ -335,10 +273,75 @@ public class TextualUI extends View {
             }
             System.out.println();
         }
+        System.out.println(letterColor[5] + "--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--" + RESET);
+    }
+    private void smallMenu(){
+        System.out.println("\u001b[1;4mCommands" + RESET);
+        System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
+        System.out.println("\u001b[1m-i [tiles order][column]" + RESET + ": Insert tiles in your shelf.");
+        System.out.println("\u001b[1m-h" + RESET + ": Show list of commands");
+        System.out.println("\u001b[1m-e" + RESET + ": Exit");
     }
     private void showBoard(){
+        //BOARD PRINT
+        if(client.getBoard() == null)
+            return;
 
+        //TOKEN
+        String[][] sharedGoals = new String[12][2];
+        int n=0;
+        for (Map.Entry<String[], Token> token : client.getTokenInGame().entrySet()) {
+            for(int i=0; i<11; i++){
+                if(i<10)
+                    sharedGoals[i][n] = token.getKey()[i];
+                else
+                    sharedGoals[i][n] = token.getKey()[i-1];
+            }
+            sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
+            n++;
+        }
 
+        System.out.print("╔ y 0  1  2  3  4  5  6  7  8 ");
+        System.out.print("               ");
+        for(int k=0;k<2;k++){
+            System.out.print(sharedGoals[0][k] + "   ");
+        }
+        System.out.print("\nx                             ");
+        System.out.print("               ");
+        for(int k=0;k<2;k++){
+            System.out.print(sharedGoals[1][k] + "   ");
+        }
+        System.out.println();
+        Tile[][] spaces = client.getBoard().getMatrix();
+        for(int i=0; i<9; i++) {
+            System.out.print(i + "  ");
+            for (int j = 0; j < 9; j++) {
+                if (spaces[i][j] != null) {
+                    if (spaces[i][j].isSettable())
+                        System.out.print(bgColor(spaces[i][j].getColor()) + txtColor(spaces[i][j].getColor()) + ' ' + spaces[i][j].getType().toString().toUpperCase().charAt(0) + ' ' + RESET);
+                    else{
+                        if (i==8 && j==8){
+                            if(client.getBoard().getEndPoint() != null)
+                                System.out.print("\u001b[45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
+                        }
+                        else
+                            System.out.print("   ");
+                    }
+                } else
+                    System.out.print(" O ");
+            }
+            System.out.print("               ");
+
+            for(int j=0;j<2;j++){
+                if(i==8){
+                    System.out.print(sharedGoals[i+2][j] + "   ");
+                } else
+                    System.out.print(sharedGoals[i+2][j] + "   ");
+            }
+            System.out.println();
+        }
+        System.out.print("                                                      ╚═══╝                     ╚═══╝");
+        System.out.println();
 
     }
     @Override
@@ -394,7 +397,7 @@ public class TextualUI extends View {
         for (int i = 0; i < 6; i++) {
             for (int k = 0; k < 5; k++) {
                 if (grill[i][k] != null) {
-                    System.out.print(C_SHELF + "║" + bgColor(grill[i][k].getColor()) + " " + T_BLACK + grill[i][k].getType().toString().toUpperCase().charAt(0) + " " + RESET);
+                    System.out.print(C_SHELF + "║" + bgColor(grill[i][k].getColor()) + " " + txtColor(grill[i][k].getColor()) + grill[i][k].getType().toString().toUpperCase().charAt(0) + " " + RESET);
                 } else
                     System.out.print(C_SHELF + "║   " + RESET);
 
@@ -403,7 +406,7 @@ public class TextualUI extends View {
             for (ShelfView s : shelfView) {
                 for (int j = 0; j < 5; j++) {
                         if (s.getGrill()[i][j] != null) {
-                            System.out.print(C_SHELF + "║" + bgColor(s.getGrill()[i][j].getColor()) + " " + s.getGrill()[i][j].getType().toString().toUpperCase().charAt(0) + " " + RESET);
+                            System.out.print(C_SHELF + "║" + RESET + bgColor(s.getGrill()[i][j].getColor()) + txtColor(s.getGrill()[i][j].getColor()) + " " + s.getGrill()[i][j].getType().toString().toUpperCase().charAt(0) + " " + RESET);
                         } else
                             System.out.print(C_SHELF + "║   " + RESET);
                     }
@@ -428,45 +431,7 @@ public class TextualUI extends View {
                     for (ShelfView ignored : shelfView) {
                         System.out.print(C_SHELF + "╚═══════════════════╝  " + RESET);}
                     System.out.println();
-                    switch(personalPoints) {
-
-                        case 0 ->
-                                System.out.print(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET +"1" + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "3" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║  \n"  + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET +"1" + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        case 1 ->
-                                System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "3" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║  \n"  + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "2" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        case 2 ->
-                                System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "3" + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║  \n"  + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        case 4 ->
-                                System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "4" + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║  \n"  + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "6" + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n"  + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        case 6 ->
-                                System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "5" + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║  \n" + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6" + RESET + C_SHELF + "│" + RESET + "9" + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n" + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        case 9 ->
-                                System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m5" + RESET + C_SHELF + "│" + RESET + "6 " + C_SHELF + "║  \n" + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6" + RESET + C_SHELF + "│" + RESET + "\u001b[42m9" + RESET + C_SHELF + "│" + RESET + "12" + C_SHELF + "║\n" + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        case 12 ->
-                                System.out.println(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m3" + RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m5" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6 " + RESET + C_SHELF + "║  \n" + RESET +
-                                        C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET + "\u001B[42m1" + RESET + C_SHELF + "│" + RESET + "\u001b[42m2"+ RESET + C_SHELF + "│" + RESET + "\u001b[42m4" + RESET + C_SHELF + "│" + RESET + "\u001b[42m6" + RESET + C_SHELF + "│" + RESET + "\u001b[42m9" + RESET + C_SHELF + "│" + RESET + "\u001b[42m12" + RESET + C_SHELF + "║\n" + RESET +
-                                        C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝\n" + RESET);
-
-                        default -> System.out.println("Something went wrong.");
-                    }
+                    showPersonalPoints(personalPoints);
                     System.out.println();
                 }
         }
@@ -484,6 +449,51 @@ public class TextualUI extends View {
                 System.out.println();
             }
         }
+    }
+
+    private void showPersonalPoints(int personalPoints){
+        int[] personalTiles = {0,1,2,4,6,9,12};
+        int index = 0;
+        for(int g=0;g<personalTiles.length;g++){
+            if(personalTiles[g] == personalPoints)
+                index = g;
+        }
+        System.out.print(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET );
+
+        for(int i=1;i<personalTiles.length;i++){
+            if(i <= index) {
+                System.out.print("\u001B[42m");
+                if (i == 6)
+                    System.out.print(" " + i + RESET);
+                else
+                    System.out.print(i + RESET);
+            }
+            else{
+                if (i == 6)
+                    System.out.print(" " + i);
+                else
+                    System.out.print(i);
+            }
+
+            if(i!=6)
+                System.out.print(C_SHELF + "│" + RESET);
+            else
+                System.out.print(C_SHELF + "║  \n" + RESET);
+        }
+
+        System.out.print(C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET );
+        for(int i=1;i<personalTiles.length;i++){
+            if(i <= index)
+                System.out.print("\u001B[42m" + personalTiles[i] + RESET);
+            else
+                System.out.print(personalTiles[i]);
+            if(i!=6)
+                System.out.print(C_SHELF + "│" + RESET);
+            else
+                System.out.print(C_SHELF + "║  \n" + RESET);
+        }
+
+        System.out.println(C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝" + RESET);
     }
     private void showChat() {
         client.showChat();
@@ -521,15 +531,6 @@ public class TextualUI extends View {
     }
 
     //TOKENS
-    public void showAllTokens(Token token){
-
-        //for (Token token : tokens) {
-        System.out.print("      \u001b[30;41m " + token.getPoint() +" \u001b[0;0m  ");
-        System.out.println("Achieved now: " + token.getTokenType() /*+ " - " + token.getPoint() + " points"*/); //modificare getTokenType (e gli shared) per mettergli il nome dello shared
-        //System.out.print("      \u001b[30;41m " + token.getPoint() +" \u001b[0;0m");
-        //}
-        System.out.println();
-    }
     public void lostToken(Token newToken, String player){
         System.out.println(player + " made this common goal: " + newToken.getTokenType());
     }
@@ -552,13 +553,29 @@ public class TextualUI extends View {
         else
             return null;
     }
+    private String txtColor(Colors color){
+        if (color.equals(Colors.LIGHTBLUE))
+            return TXT_PRIZE;
+        else if (color.equals(Colors.BLUE))
+            return TXT_FRAME;
+        else if (color.equals(Colors.PURPLE))
+            return TXT_PLANT;
+        else if (color.equals(Colors.GREEN))
+            return TXT_CAT;
+        else if (color.equals(Colors.WHITE))
+            return TXT_BOOK;
+        else if (color.equals(Colors.YELLOW))
+            return TXT_TOY;
+        else
+            return null;
+    }
 
 
     //OTHER
     public void showSelectedTiles(Tile[] tiles){
         System.out.println("Here you have your tiles picked: ");
         for(Tile tile : tiles){
-            System.out.print(bgColor(tile.getColor()) + " " + T_BLACK + tile.getType().toString().toUpperCase().charAt(0) + " " + RESET +"\t");
+            System.out.print(bgColor(tile.getColor()) + " " + txtColor(tile.getColor()) + tile.getType().toString().toUpperCase().charAt(0) + " " + RESET +"\t");
         }
         System.out.println();
     }
