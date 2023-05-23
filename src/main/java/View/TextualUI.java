@@ -79,10 +79,11 @@ public class TextualUI extends View {
             } while (!s.equals("-j"));
             clearScreen();
             try {
+
                 connected = client.sendJoinRequest();
                 if (!connected && isServerReady)
                     System.out.println("Waiting for creation of the game...\n" +
-                            "Retry later.\nu001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
+                            "Retry later");
             } catch (NotBoundException e) {
                 System.err.println("Server not found.");
                 isServerReady = false;
