@@ -38,13 +38,12 @@ public interface Client extends Remote {
     void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException;
     void receiveException(String s, String nickname) throws RemoteException;
     void sendChat(String chat) throws RemoteException;
-    //methods for disconnection
-    boolean iAmConnected() throws RemoteException;
-    void notifyDisconnection() throws RemoteException;
     void disconnect() throws RemoteException;
 
     void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException;
 
-    void disconnectedServer() throws RemoteException;
+    default void disconnectedServer() throws RemoteException{}
+    default boolean iAmConnected() throws RemoteException{return true;}
+    default void notifyDisconnection() throws RemoteException{}
 
 }

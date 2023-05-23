@@ -18,15 +18,17 @@ import java.util.LinkedHashMap;
 
 
 public class RemoteViewSocket extends Thread implements ClientListener
-        {
+{
     private Match controller;
     private Socket socket;
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
 
     private String nickname;
+    private ServerSocketImpl serverSocket;
 
-    public RemoteViewSocket(Match controller, Socket socket) {
+    public RemoteViewSocket(Match controller, Socket socket, ServerSocketImpl serverSocket) {
+        this.serverSocket = serverSocket; //riferimento a serverSocket
         try {
             out = new ObjectOutputStream(socket.getOutputStream());
             out.writeInt(1);
@@ -54,8 +56,8 @@ public class RemoteViewSocket extends Thread implements ClientListener
                 Message msg = (Message) in.readObject();
                 msg.execute(this);
             } catch (IOException e) {
-
-                //System.out.println("Someone disconnected.");
+                serverSocket.notifyServerRMI(); //passo per il serverSocket e notifico serverRMI
+                System.err.println("Someone disconnected. Game over.");
                 System.exit(1);
             } catch (ClassNotFoundException e) {
                 throw new RuntimeException(e);
@@ -300,7 +302,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.reset();
             out.flush();
         }catch(IOException e){
-           e.printStackTrace();
+            e.printStackTrace();
         }
     }
 
@@ -315,16 +317,9 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
-            @Override
-            public void notifyClassification(LinkedHashMap<String, Integer> classification) {
+    @Override
+    public void notifyClassification(LinkedHashMap<String, Integer> classification) {
 
-            }
-
-            @Override
-    public boolean iAmConnected() {
-        return false;
     }
-
-
 
 }
