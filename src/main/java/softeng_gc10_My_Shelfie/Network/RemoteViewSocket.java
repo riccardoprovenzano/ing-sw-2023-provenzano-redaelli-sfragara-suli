@@ -30,8 +30,20 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public RemoteViewSocket(Match controller, Socket socket, ServerSocketImpl serverSocket) {
         this.serverSocket = serverSocket; //riferimento a serverSocket
         try {
-            out = new ObjectOutputStream(socket.getOutputStream());
-            out.writeInt(1);
+            this.out = new ObjectOutputStream(socket.getOutputStream());
+            boolean locked = controller.isLocked();
+            boolean connected = controller.isGameCreated() || !locked;
+
+            if(connected)
+                out.writeInt(1);
+            //CAPIRE PERCHè è SEMPRE VERO
+            else if (locked) {
+                out.writeInt(0); //server locked, someone else is creating the game
+            }
+            else {
+                System.out.println("GAME FULL");
+                out.writeInt(-2);
+            }//Game is full
             out.reset();
             out.flush();
         } catch (IOException e) {

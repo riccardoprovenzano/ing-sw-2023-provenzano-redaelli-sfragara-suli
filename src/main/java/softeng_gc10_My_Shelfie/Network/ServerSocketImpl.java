@@ -30,26 +30,11 @@ public class ServerSocketImpl {
 
         while(true){
             try {
-
                 socket = server.accept();
 
-                boolean locked = controller.isLocked();
-                boolean connected = controller.isGameCreated() || !locked;
-                if(connected) {
-
-                    new RemoteViewSocket(controller, socket, this);
-                    //listOfRemoteViewSocket.add(remoteView);
-                    //player succesfully connected
-                }
-
-                /*else if (locked) {
-                    out.writeInt(0); //server locked, someone else is creating the game
-                }
-                else
-                    out.writeInt(-2); //Game is full
-
-
-                 */
+                //listOfRemoteViewSocket.add();
+                new RemoteViewSocket(controller, socket, this);
+                 //player succesfully connected
 
             } catch (IOException e) {
                 e.printStackTrace();

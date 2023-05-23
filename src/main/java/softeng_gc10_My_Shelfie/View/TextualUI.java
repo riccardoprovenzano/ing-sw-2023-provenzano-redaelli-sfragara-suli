@@ -1,11 +1,11 @@
-package View;
+package softeng_gc10_My_Shelfie.View;
 
-import Model.*;
-import Model.CommonGoals.Coordinate;
-import Model.ModelView.ShelfView;
-import Network.ClientController;
-import Network.ClientState;
-import Network.FullGameException;
+import softeng_gc10_My_Shelfie.Model.*;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
+import softeng_gc10_My_Shelfie.Network.ClientController;
+import softeng_gc10_My_Shelfie.Network.ClientState;
+import softeng_gc10_My_Shelfie.Network.FullGameException;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
