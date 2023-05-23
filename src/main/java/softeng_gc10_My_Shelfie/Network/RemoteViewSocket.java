@@ -1,0 +1,330 @@
+package softeng_gc10_My_Shelfie.Network;
+
+import softeng_gc10_My_Shelfie.Controller.Match;
+import softeng_gc10_My_Shelfie.Listener.ClientListener;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.ModelView.BoardView;
+import softeng_gc10_My_Shelfie.Model.ModelView.GameView;
+import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
+import softeng_gc10_My_Shelfie.Model.Personal;
+import softeng_gc10_My_Shelfie.Model.PointsType;
+import softeng_gc10_My_Shelfie.Model.Token;
+import softeng_gc10_My_Shelfie.Network.Messages.*;
+
+import java.io.*;
+import java.net.Socket;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+
+
+public class RemoteViewSocket extends Thread implements ClientListener
+        {
+    private Match controller;
+    private Socket socket;
+    private ObjectInputStream in = null;
+    private ObjectOutputStream out = null;
+
+    private String nickname;
+
+    public RemoteViewSocket(Match controller, Socket socket) {
+        try {
+            out = new ObjectOutputStream(socket.getOutputStream());
+            out.writeInt(1);
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        this.controller = controller;
+        this.socket = socket;
+        this.start();
+    }
+
+    @Override
+    public void run(){
+        try {
+            in = new ObjectInputStream(socket.getInputStream());
+        } catch (IOException e) {
+            e.printStackTrace();
+            throw new RuntimeException(e);
+        }
+
+        while(true){
+            try {
+                Message msg = (Message) in.readObject();
+                msg.execute(this);
+            } catch (IOException e) {
+
+                //System.out.println("Someone disconnected.");
+                System.exit(1);
+            } catch (ClassNotFoundException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+
+    @Override
+    public void removeTiles(BoardView boardView) {
+        try {
+            out.writeObject(new BoardViewMessage(boardView));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            //e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public void newTurn(GameView gameView) {
+        try{
+            out.writeObject(new NewTurnMessage(gameView));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+
+    @Override
+    public void insertInShelf(ShelfView shelfView) {
+        try{
+            out.writeObject(new UpdateShelfMessage(shelfView));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public String getNickname() {
+        return nickname;
+    }
+
+    @Override
+    public void addPoints(int points) {
+        try {
+            out.writeObject(new UpdatePointsMessage(points));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void addFinalPoints(int points, PointsType type) {
+        try {
+            out.writeObject(new FinalPointsMessage(points, type));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void youMadeNewGoal(Token t) {
+        try {
+            out.writeObject(new AddTokenMessage(t));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void theyMadeNewGoal(Token t, String player) {
+        try{
+            out.writeObject(new LostTokenMessage(t, player));
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void sendPersonalGoal(Personal pGoal) {
+        try{
+            out.writeObject(new PersonalGoalMessage(pGoal));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void sendPersonalPoints(int personalPoints) {
+        try{
+            out.writeObject(new PersonalPointsMessage(personalPoints));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void sendShared(String[] shareds) {
+        try{
+            out.writeObject(new SharedMessage(shareds));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public void theWinnerIs(String nickname) {
+        try{
+            out.writeObject(new WinnerMessage(nickname));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public void updateToken(HashMap<String[], Token> token) {
+        try {
+            out.writeObject(new UpdateTokenMessage(token));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public void newMessage() {
+        try {
+            out.writeObject(new NewChatMessage());
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public void receiveShelf(ShelfView shelfView, int np) {
+        try {
+            out.writeObject(new FirstShelfViewMessage(shelfView, np));
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    @Override
+    public void receiveException(String s, String nickname) {
+        try {
+            out.writeObject(new ExceptionMessage(s, nickname));
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
+
+    public void setNickname(String nickname) {
+        this.nickname = nickname;
+        try {
+            if(controller.checkExistingPlayer(nickname))
+                out.writeInt(0);
+            else {
+                controller.setupPlayer(nickname, this);
+                if(controller.areYouFirst(nickname))
+                    out.writeInt(2);
+                else
+                    out.writeInt(1);
+                controller.checkStartGame();
+            }
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
+    public void setupMatch(int numOfPlayers) {
+        controller.setupMatch(numOfPlayers);
+    }
+    public void pickTiles(int x, int y, char direction, int num) {
+        Coordinate c = new Coordinate(x,y);
+        controller.pickTiles(c, direction, num);
+    }
+
+    public void selectedOrder(int column, int[] listOfIndex){
+        controller.insertInShelf(column, listOfIndex);
+    }
+
+    public void endTurn(){
+        controller.advanceTurn();
+    }
+
+    public void receiveChatMessage(String message) {
+        controller.receiveChatMessage(message, nickname);
+    }
+
+    @Override
+    public void getNewSelectedTiles(GameView gameView) {
+        try {
+            out.writeObject(new PickTilesMessage(gameView.getSelectedTiles()));
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+    public void showChat(){
+        try {
+            out.writeObject(new ShowChatMessage(controller.showChat()));
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+           e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void notifyDisconnection() {
+        try {
+            out.writeObject(new NotifyDisconnectionMessage());
+            out.reset();
+            out.flush();
+        }catch(IOException e){
+            e.printStackTrace();
+        }
+    }
+
+            @Override
+            public void notifyClassification(LinkedHashMap<String, Integer> classification) {
+
+            }
+
+            @Override
+    public boolean iAmConnected() {
+        return false;
+    }
+
+
+
+}

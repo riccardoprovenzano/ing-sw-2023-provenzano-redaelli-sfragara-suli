@@ -1,0 +1,24 @@
+package softeng_gc10_My_Shelfie.Network.Messages;
+
+import softeng_gc10_My_Shelfie.Model.Token;
+import softeng_gc10_My_Shelfie.Network.Client;
+
+import java.rmi.RemoteException;
+import java.util.HashMap;
+
+public class UpdateTokenMessage extends Message{
+    private HashMap<String[], Token> token;
+
+    public UpdateTokenMessage(HashMap<String[], Token> token){
+        this.token = token;
+    }
+
+    @Override
+    public void execute(Client client) {
+        try {
+            client.updateToken(token);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+}

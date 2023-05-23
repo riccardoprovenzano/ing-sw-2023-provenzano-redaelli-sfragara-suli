@@ -1,9 +1,12 @@
 
 package Model;
 
-import Model.CommonGoals.PatternType;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.PatternType;
 import org.junit.*;
-import Model.CommonGoals.VerticalHorizontalPattern;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.VerticalHorizontalPattern;
+import softeng_gc10_My_Shelfie.Model.Shelf;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.TileType;
 
 import static org.junit.Assert.*;
 

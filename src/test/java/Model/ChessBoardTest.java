@@ -1,12 +1,12 @@
 package Model;
 
-import Model.CommonGoals.ChessBoardPattern;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.ChessBoardPattern;
 
-import Model.Shared;
-import Model.Shelf;
-import Model.Tile;
+import softeng_gc10_My_Shelfie.Model.Shelf;
+import softeng_gc10_My_Shelfie.Model.Tile;
 
 import org.junit.*;
+import softeng_gc10_My_Shelfie.Model.TileType;
 
 import static org.junit.Assert.*;
 

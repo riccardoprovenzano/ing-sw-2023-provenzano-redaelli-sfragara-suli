@@ -1,0 +1,36 @@
+package softeng_gc10_My_Shelfie.Network.Messages;
+
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Network.Client;
+import softeng_gc10_My_Shelfie.Network.RemoteViewSocket;
+
+import java.rmi.RemoteException;
+
+public class PickTilesMessage extends Message{
+    private int x, y, num;
+    private char direction;
+    private Tile[] tiles;
+    public PickTilesMessage(int x, int y, char direction, int num){
+        this.x = x;
+        this.y = y;
+        this.direction = direction;
+        this.num = num;
+    }
+    public PickTilesMessage(Tile[] tiles){
+        this.tiles = tiles;
+    }
+
+    @Override
+    public void execute(RemoteViewSocket remoteView) {
+        remoteView.pickTiles(this.x, this.y, this.direction, this.num);
+    }
+
+    @Override
+    public void execute(Client client) {
+            try {
+                client.receiveSelectedTiles(tiles);
+            } catch (RemoteException e) {
+                e.printStackTrace();
+            }
+    }
+}

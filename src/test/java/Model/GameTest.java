@@ -1,6 +1,8 @@
 package Model;
 
 import org.junit.*;
+import softeng_gc10_My_Shelfie.Model.Game;
+import softeng_gc10_My_Shelfie.Model.Player;
 
 
 import java.rmi.RemoteException;

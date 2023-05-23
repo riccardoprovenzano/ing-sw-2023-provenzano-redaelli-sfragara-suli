@@ -1,11 +1,14 @@
 package Model;
 
-import Model.CommonGoals.ScalePattern;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.ScalePattern;
 import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 
 import org.junit.jupiter.api.Assertions;
+import softeng_gc10_My_Shelfie.Model.Shelf;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.TileType;
 
 import javax.naming.InsufficientResourcesException;
 import java.rmi.RemoteException;
