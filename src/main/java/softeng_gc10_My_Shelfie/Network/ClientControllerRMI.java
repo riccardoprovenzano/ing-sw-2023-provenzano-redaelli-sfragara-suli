@@ -63,7 +63,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         rvc = null;
         this.shelfViews = new ArrayList<>();
         gameReady = false;
-        Client.clientRMI.add(this);
         if(viewType == ViewType.CLI)
             run();
 
@@ -346,9 +345,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     //notifca disconnessione e disconnette il client
     @Override
     public void notifyDisconnection() throws RemoteException {
-        for(ClientControllerSocket clientControllerSocket: Client.clientSocket){
-            clientControllerSocket.notifyDisconnection();
-        }
         view.notifyDisconnection();
         disconnect();
     }

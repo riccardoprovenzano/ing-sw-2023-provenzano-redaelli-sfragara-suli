@@ -51,7 +51,6 @@ public class ClientControllerSocket implements ClientController, Client {
         this.achievement = new ArrayList<>();
         this.shelfViews = new ArrayList<>();
         this.view = new TextualUI(this);
-        Client.clientSocket.add(this);
         new Thread(() ->view.run()).start();
     }
 
@@ -61,14 +60,7 @@ public class ClientControllerSocket implements ClientController, Client {
                 Message msg = (Message) in.readObject();
                 msg.execute(this);
             } catch (IOException | ClassNotFoundException e) {
-                for(ClientControllerRMI clientControllerRMI : Client.clientRMI){
-                    try {
-                        clientControllerRMI.notifyDisconnection();
-                    }catch (RemoteException ex){
-                        ex.printStackTrace();
-                    }
-                }
-                System.err.println("Someone disconnected.");
+                System.err.println("Someone disconnected. Game over.");
                 System.exit(1);
             }
         }
@@ -435,33 +427,10 @@ public class ClientControllerSocket implements ClientController, Client {
 
      */
 
-    //verifico se client è connesso
-    @Override
-    public boolean iAmConnected() throws RemoteException {
-        return true;
-    }
-    //disconnessione di un client: notifico
-    @Override
-    public void notifyDisconnection() throws RemoteException {
-        System.err.println("Someone disconnected.");
-        disconnect();
-    }
-    //fine gioco: chiudo connessione client
-    @Override
-    public void close() throws RemoteException {
-
-    }
-
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
 
     }
-
-    @Override
-    public void disconnectedServer() throws RemoteException {
-
-    }
-
     //disconnetto client
     @Override
     public void disconnect() {
