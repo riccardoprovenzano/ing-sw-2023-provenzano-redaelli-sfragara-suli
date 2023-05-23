@@ -17,8 +17,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 
 public interface Client extends Remote {
-    List<ClientControllerSocket> clientSocket = new ArrayList<>();
-    List<ClientControllerRMI> clientRMI = new ArrayList<>();
     String getNickname() throws RemoteException;
     void receiveBoard(BoardView boardView) throws RemoteException;
     void receiveSelectedTiles(Tile[] tiles) throws RemoteException;
