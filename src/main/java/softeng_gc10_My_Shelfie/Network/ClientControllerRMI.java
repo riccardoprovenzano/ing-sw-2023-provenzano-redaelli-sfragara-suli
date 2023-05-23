@@ -32,6 +32,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     public ClientControllerRMI(ViewType viewType) throws RemoteException {
         super();
+
         new Thread(() -> {
             try {
                 this.disconnectedServer();
@@ -84,8 +85,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
     @Override
     public void receivePoints(int points){
-        this.points = points;
-        //view.showPoints(points);
+            clientReceiver.receivePoints(points);
+
     }
     public void receiveFinalPoints(int p, PointsType type){
             clientReceiver.receiveFinalPoints(p, type);
@@ -334,7 +335,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void theWinnerIs(String winner) throws RemoteException {
-        //view.winnerPanel(winner);
+        clientReceiver.theWinnerIs(winner);
     }
 
 }
