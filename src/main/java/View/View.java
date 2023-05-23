@@ -5,6 +5,7 @@ import Model.ModelView.ShelfView;
 
 import java.io.IOException;
 import java.rmi.RemoteException;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 
@@ -29,6 +30,10 @@ public abstract class View {
     public abstract void updateScene();
 
     public void notifyDisconnection() {
+    }
+
+    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+
     }
 
     //public void receiveChat(String chat) {}

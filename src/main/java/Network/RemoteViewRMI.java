@@ -13,6 +13,7 @@ import java.io.Serializable;
 import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener, Serializable, RemoteViewForClient{
     String nickname;
@@ -169,13 +170,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
-    @Override
-    public void theWinnerIs(String winner) {
-        try {
-            client.theWinnerIs(winner);
-        } catch (RemoteException ignored) {
-        }
-    }
+
 
     @Override
     public void updateToken(HashMap<String[], Token> token) {
@@ -224,5 +219,21 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }catch (RemoteException e){
             e.printStackTrace();
         }
+    }
+
+    @Override
+    public void notifyClassification(LinkedHashMap<String, Integer> classification) {
+        try {
+            client.notifyClassification(classification);
+        } catch (RemoteException ignored) {
+        }
+    }
+
+    @Override
+    public void theWinnerIs(String winner) {
+        /*try {
+            client.theWinnerIs(winner);
+        } catch (RemoteException ignored) {
+        }*/
     }
 }

@@ -2,8 +2,11 @@ package Network;
 
 import java.rmi.Remote;
 import java.rmi.RemoteException;
+import java.util.ArrayList;
+import java.util.List;
 
 public interface Server extends Remote {
+    List<ServerSocketImpl> serverSocket=new ArrayList<>();
     boolean registerClient(Client client) throws RemoteException;
     void setupMatch(Client client, int numOfPlayers) throws RemoteException;
     RemoteViewForClient setNickname(String nickname, Client client) throws RemoteException;
@@ -13,4 +16,8 @@ public interface Server extends Remote {
     void disconnectedClient() throws RemoteException;
     void notifyAllClients() throws RemoteException;
     void close() throws RemoteException;
+    boolean connected() throws RemoteException;
+
+
+
 }

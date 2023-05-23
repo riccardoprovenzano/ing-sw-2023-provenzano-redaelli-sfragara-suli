@@ -7,6 +7,7 @@ import Model.ModelView.ShelfView;
 
 import java.rmi.RemoteException;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 public interface ClientListener {
     void removeTiles(BoardView boardView);
@@ -31,4 +32,5 @@ public interface ClientListener {
     boolean iAmConnected();
     void notifyDisconnection();
 
+    void notifyClassification(LinkedHashMap<String, Integer> classification);
 }

@@ -18,12 +18,14 @@ public class ServerSocketImpl {
     public ServerSocketImpl(Match controller, int port){
         listOfRemoteViewSocket = new ArrayList<>();
         this.controller = controller;
+        Server.serverSocket.add(this);
         try {
             server = new ServerSocket(port);
         } catch (IOException e) {
             e.printStackTrace();
             throw new RuntimeException(e);
         }
+
         while(true){
             try {
 
@@ -51,5 +53,8 @@ public class ServerSocketImpl {
                 throw new RuntimeException(e);
             }
         }
+    }
+    public void close(){
+        System.exit(1);
     }
 }

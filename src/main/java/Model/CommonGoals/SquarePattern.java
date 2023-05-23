@@ -14,7 +14,7 @@ public class SquarePattern extends Shared implements Serializable {
     public SquarePattern(String imagePath) {
         super();
         setImagePath(imagePath);
-        setName("Square Pattern");
+        setName("Square Pattern:");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗

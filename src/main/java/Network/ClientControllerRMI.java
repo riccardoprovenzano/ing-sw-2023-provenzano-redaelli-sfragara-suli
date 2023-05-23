@@ -7,6 +7,9 @@ import Model.ModelView.ShelfView;
 import View.TextualUI;
 import View.*;
 
+
+import javax.swing.*;
+import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
@@ -14,7 +17,9 @@ import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.concurrent.TimeUnit;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
@@ -37,6 +42,13 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     public ClientControllerRMI(ViewType viewType) throws RemoteException {
         super();
+        new Thread(() -> {
+            try {
+                this.disconnectedServer();
+            } catch (RemoteException e) {
+                throw new RuntimeException(e);
+            }
+        }).start();
         turnState = ClientState.READY;
         iAmFirst = false;
         this.points = 0;
@@ -48,8 +60,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         rvc = null;
         this.shelfViews = new ArrayList<>();
         gameReady = false;
+        Client.clientRMI.add(this);
         if(viewType == ViewType.CLI)
             run();
+
     }
 
     @Override
@@ -77,7 +91,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             }
             return false;
         } catch (RemoteException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
             System.err.println("Error remote.");
         }
         return false;
@@ -266,9 +280,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return this.shelfViews;
     }
 
-    public void theWinnerIs(String winner) throws RemoteException {
-        view.winnerPanel(winner);
-    }
+
     public void setPersonalPoints(int personalPoints) {
         this.personalPoints = personalPoints;
     }
@@ -331,6 +343,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     //notifca disconnessione e disconnette il client
     @Override
     public void notifyDisconnection() throws RemoteException {
+        for(ClientControllerSocket clientControllerSocket: Client.clientSocket){
+            clientControllerSocket.notifyDisconnection();
+        }
         view.notifyDisconnection();
         disconnect();
     }
@@ -343,6 +358,35 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void disconnect(){
         System.exit(0);
     }
+
+    @Override
+    public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+        view.showClassification(classification);
+    }
+
+    @Override
+    public void disconnectedServer() throws RemoteException {
+
+        while (true) {
+            try {
+                if(serverRMI!=null)
+                    serverRMI.connected();
+            }catch (RemoteException e){
+                view.notifyDisconnection();
+                disconnect();
+            }
+            try {
+                TimeUnit.SECONDS.sleep(2);
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }
+    }
+
+    public void theWinnerIs(String winner) throws RemoteException {
+        //view.winnerPanel(winner);
+    }
+
 }
 
 

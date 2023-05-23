@@ -24,6 +24,7 @@ public class Game implements Serializable {
     private final HashMap<String[],Token> token;
     private final ArrayList<ClientListener> listeners;
     private String chat;
+    private LinkedHashMap<String, Integer> classification;
 
 
     //GAME related methods
@@ -33,6 +34,7 @@ public class Game implements Serializable {
         players = new ArrayList<>();
         playersShared = new HashMap<>();
         token= new HashMap<>();
+        classification=new LinkedHashMap<>();
 
         lastRound = false;
         winner = null;
@@ -69,7 +71,8 @@ public class Game implements Serializable {
         playersShared.put(allCGoal[index2], new ArrayList<>());
     }
     public void endGame() {
-        winner();
+        //winner();
+        classification();
         notifyEndGame();
     }
     public Board getGameBoard(){ //per MatchTest
@@ -186,14 +189,28 @@ public class Game implements Serializable {
 
 
     //WINNER related methods
-    public void winner() {
-        this.winner = players.get(0);
+    public Player winner() {
+        Player winner = players.get(0);
         for(Player player: players){
             if(player.getPoints()>=winner.getPoints()){
-                this.winner=player;
+                winner=player;
             }
         }
-        System.out.println("The winner is... " + winner.getNickname());
+        players.remove(winner);
+        //System.out.println("The winner is... " + winner.getNickname());
+        return winner;
+    }
+
+    public void classification(){
+        int i=0;
+        while(players.size()>0){
+            Player player = winner();
+            if(i==0){
+                this.winner=player;
+            }
+            classification.put(player.getNickname(), player.getPoints());
+            i++;
+        }
     }
 
 
@@ -262,7 +279,8 @@ public class Game implements Serializable {
     }
     private void notifyEndGame() {
         for(ClientListener listener : listeners) {
-            listener.theWinnerIs(winner.getNickname());
+            listener.notifyClassification(classification);
+            //listener.theWinnerIs(winner.getNickname());
         }
     }
 
@@ -303,4 +321,5 @@ public class Game implements Serializable {
         turn.getPlayerShelf().setEndPoint(endPoint);
         notifyShelf();
     }
+
 }

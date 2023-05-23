@@ -17,6 +17,7 @@ import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 
 
@@ -50,7 +51,7 @@ public class ClientControllerSocket implements ClientController, Client {
         this.achievement = new ArrayList<>();
         this.shelfViews = new ArrayList<>();
         this.view = new TextualUI(this);
-
+        Client.clientSocket.add(this);
         new Thread(() ->view.run()).start();
     }
 
@@ -59,13 +60,16 @@ public class ClientControllerSocket implements ClientController, Client {
             try {
                 Message msg = (Message) in.readObject();
                 msg.execute(this);
-            } catch (IOException e) {
-                e.printStackTrace();
+            } catch (IOException | ClassNotFoundException e) {
+                for(ClientControllerRMI clientControllerRMI : Client.clientRMI){
+                    try {
+                        clientControllerRMI.notifyDisconnection();
+                    }catch (RemoteException ex){
+                        ex.printStackTrace();
+                    }
+                }
+                System.err.println("Someone disconnected.");
                 System.exit(1);
-            } catch (ClassNotFoundException e) {
-                e.printStackTrace();
-                System.exit(1);
-
             }
         }
     }
@@ -195,7 +199,12 @@ public class ClientControllerSocket implements ClientController, Client {
             out.reset();
             out.flush();
         }catch (IOException e){
-            e.printStackTrace();
+            try {
+                out.writeObject(new NotifyDisconnectionMessage());
+                e.printStackTrace();
+            }catch (IOException ex){
+                System.exit(1);
+            }
         }
     }
 
@@ -434,7 +443,7 @@ public class ClientControllerSocket implements ClientController, Client {
     //disconnessione di un client: notifico
     @Override
     public void notifyDisconnection() throws RemoteException {
-        view.notifyDisconnection();
+        System.err.println("Someone disconnected.");
         disconnect();
     }
     //fine gioco: chiudo connessione client
@@ -442,9 +451,21 @@ public class ClientControllerSocket implements ClientController, Client {
     public void close() throws RemoteException {
 
     }
+
+    @Override
+    public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+
+    }
+
+    @Override
+    public void disconnectedServer() throws RemoteException {
+
+    }
+
     //disconnetto client
     @Override
     public void disconnect() {
         System.exit(0);
     }
+
 }

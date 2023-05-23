@@ -11,7 +11,7 @@ public class EightTilesPattern extends Shared {
         super();
         setImagePath(imagePath);
         count = 0;
-        setName("Eight Tiles Pattern");
+        setName("Eight Tiles Pattern:");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗

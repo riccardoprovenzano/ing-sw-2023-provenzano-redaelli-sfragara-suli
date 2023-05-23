@@ -9,7 +9,7 @@ public class DiagonalPattern extends Shared {
     public DiagonalPattern(String imagePath) {
         super();
         setImagePath(imagePath);
-        setName("Diagonal Pattern");
+        setName("Diagonal Pattern:");
         setDescription("""
 
                 ╔═══════════════════════════════════════════════════════╗

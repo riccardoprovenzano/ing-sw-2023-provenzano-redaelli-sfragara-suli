@@ -60,7 +60,7 @@ public class LinearPatterns extends Shared {
                                 "         ╚═══╝"
                 };
                 setSmallDescr(smallDescr);
-                setName("Columns max3 diff");
+                setName("Columns max3 diff:");
             }
             else if (minLines==2){
                 setDescription("""
@@ -96,7 +96,7 @@ public class LinearPatterns extends Shared {
                 };
 
                 setSmallDescr(smallDescr);
-                setName("Columns with all diff");
+                setName("Columns with all diff:");
             }
         }
         else {
@@ -134,7 +134,7 @@ public class LinearPatterns extends Shared {
                                 "         ╚═══╝"
                 };
                 setSmallDescr(smallDescr);
-                setName("Rows max3 diff");
+                setName("Rows max3 diff:");
             }
             else if (minLines == 2){
                 setDescription("""
@@ -169,7 +169,7 @@ public class LinearPatterns extends Shared {
                                 "         ╚═══╝"
                 };
                 setSmallDescr(smallDescr);
-                setName("Rows with all diff");
+                setName("Rows with all diff:");
             }
         }
 

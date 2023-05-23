@@ -71,6 +71,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
                 if (!clientRemote.get(client).iAmConnected()) {
                     clients.remove(client);
                     clientRemote.remove(client);
+                    Server.serverSocket.get(0).close();
                     while (clients.size()>0) {
                         try {
                             notifyAllClients();
@@ -110,4 +111,10 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
             }
         }
     }
+
+    @Override
+    public boolean connected() throws RemoteException {
+        return true;
+    }
+
 }

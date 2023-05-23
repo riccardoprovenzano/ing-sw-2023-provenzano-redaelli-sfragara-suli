@@ -80,15 +80,19 @@ public class TextualUI extends View {
             clearScreen();
             try {
                 connected = client.sendJoinRequest();
-                if (!connected && isServerReady)
+                if (!connected && isServerReady){
                     System.out.println("Waiting for creation of the game...\n" +
-                            "Retry later.\nu001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
+                            "Retry later.");
+                    System.exit(1);
+                }
             } catch (NotBoundException e) {
                 System.err.println("Server not found.");
                 isServerReady = false;
+                System.exit(1);
             } catch (FullGameException e) {
                 System.err.println(e.getMsg());
                 System.out.println("Come back for the next game.");
+                System.exit(1);
             }
         } while (!connected);
 
@@ -291,14 +295,16 @@ public class TextualUI extends View {
         String[][] sharedGoals = new String[12][2];
         int n=0;
         for (Map.Entry<String[], Token> token : client.getTokenInGame().entrySet()) {
-            for(int i=0; i<11; i++){
-                if(i<10)
-                    sharedGoals[i][n] = token.getKey()[i];
-                else
-                    sharedGoals[i][n] = token.getKey()[i-1];
-            }
-            sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
-            n++;
+                for(int i=0; i<11; i++){
+                    if(i<10)
+                        sharedGoals[i][n] = token.getKey()[i];
+                    else if(i>10){
+                        sharedGoals[i][n] = token.getKey()[i-1];
+                    }
+                }
+                if(token.getValue()!= null)
+                    sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
+                n++;
         }
 
         System.out.print("╔ y 0  1  2  3  4  5  6  7  8 ");
@@ -580,14 +586,6 @@ public class TextualUI extends View {
         System.out.println();
     }
 
-    //GAME ENDING
-    public void winnerPanel(String winner) throws RemoteException {
-        if(winner.equals(client.getNickname()))
-            System.out.println("You are the winner!");
-        else
-            System.out.println("The winner is "+winner);
-        client.close();
-    }
     public void showLeaderboard(){}
 
 
@@ -612,6 +610,34 @@ public class TextualUI extends View {
     @Override
     public void notifyDisconnection() {
         System.err.println( "Someone disconnected. Game over.");
+    }
+
+    @Override
+    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+        int i=1;
+
+        System.out.println("--------- CLASSIFICATION ---------");
+        for(Map.Entry<String, Integer> player : classification.entrySet()){
+            if(i==1) {
+                if (player.getKey().equals(client.getNickname()))
+                    System.out.println("You win!");
+                else
+                    System.out.println("You lose!");
+            }
+            System.out.println(i+"° place: "+ player.getKey()+" with "+player.getValue()+" points");
+            i++;
+        }
+        client.close();
+    }
+
+
+    //GAME ENDING
+    public void winnerPanel(String winner) throws RemoteException {
+        /*if(winner.equals(client.getNickname()))
+            System.out.println("You are the winner!");
+        else
+            System.out.println("The winner is "+winner);*/
+
     }
 
 }

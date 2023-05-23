@@ -14,6 +14,7 @@ import Network.Messages.*;
 import java.io.*;
 import java.net.Socket;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 
 
 public class RemoteViewSocket extends Thread implements ClientListener
@@ -53,8 +54,9 @@ public class RemoteViewSocket extends Thread implements ClientListener
                 Message msg = (Message) in.readObject();
                 msg.execute(this);
             } catch (IOException e) {
-                e.printStackTrace();
-                throw new RuntimeException(e);
+
+                //System.out.println("Someone disconnected.");
+                System.exit(1);
             } catch (ClassNotFoundException e) {
                 throw new RuntimeException(e);
             }
@@ -69,7 +71,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.reset();
             out.flush();
         } catch (IOException e) {
-            e.printStackTrace();
+            //e.printStackTrace();
             System.exit(1);
         }
     }
@@ -313,9 +315,16 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
-    @Override
+            @Override
+            public void notifyClassification(LinkedHashMap<String, Integer> classification) {
+
+            }
+
+            @Override
     public boolean iAmConnected() {
         return false;
     }
+
+
 
 }

@@ -8,9 +8,14 @@ import Model.ModelView.ShelfView;
 import java.io.IOException;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
 
 public interface Client extends Remote {
+    List<ClientControllerSocket> clientSocket = new ArrayList<>();
+    List<ClientControllerRMI> clientRMI = new ArrayList<>();
     String getNickname() throws RemoteException;
     void receiveBoard(BoardView boardView) throws RemoteException;
     void receiveSelectedTiles(Tile[] tiles) throws RemoteException;
@@ -34,4 +39,9 @@ public interface Client extends Remote {
     boolean iAmConnected() throws RemoteException;
     void notifyDisconnection() throws RemoteException;
     void disconnect() throws RemoteException;
+
+    void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException;
+
+    void disconnectedServer() throws RemoteException;
+
 }

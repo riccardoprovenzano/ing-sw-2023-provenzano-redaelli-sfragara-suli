@@ -18,11 +18,11 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         super();
         setImagePath(imagePath);
         if(type.equals(PatternType.VH_2TILES)){
-            setName("Six groups of two");
+            setName("Six groups of two:");
             setDescription(": six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape). \n" +
                     "The tiles of one group can be different from those of another group");
         }else{
-            setName("Four groups of four");
+            setName("Four groups of four:");
             setDescription(": four groups each containing at least 4 tiles of the same type (not necessarily in the depicted shape). \n" +
                     "The tiles of one group can be different from those of another group.");
         }
