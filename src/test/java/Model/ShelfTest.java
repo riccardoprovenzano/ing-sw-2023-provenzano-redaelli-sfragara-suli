@@ -3,19 +3,22 @@ package Model;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import softeng_gc10_My_Shelfie.Model.Shelf;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.TileType;
 
 import javax.naming.InsufficientResourcesException;
 
 import java.rmi.RemoteException;
 
-import static Model.TileType.*;
+import static softeng_gc10_My_Shelfie.Model.TileType.*;
 
 
 public class ShelfTest {
 
     Shelf s;
     Shelf s1;
-    Tile [] column1;
+    Tile[] column1;
     Tile[] column2;
     @BeforeEach
     public void setUp(){
