@@ -23,22 +23,18 @@ public class GUIManager extends View {
     SceneController sceneController;
     GameController gameController;
 
-    @FXML
-            Button joinButton;
-    @FXML
-            Button setupMatchButton;
-    @FXML
-            ComboBox<String> connectionBox;
-    @FXML
-            TextField nicknameField;
-    @FXML
-            Pane numberPlayers;
-    @FXML
-            Pane loadingPane;
-    @FXML
-            Pane rootPane;
-    @FXML
-            ComboBox<Integer> numOfPlayers;
+    //NICKNAME and CONNECTION PANE
+    @FXML   ComboBox<String> connectionBox;
+    @FXML   Button joinButton;
+    @FXML   TextField nicknameField;
+    @FXML   Pane initialPane;
+
+
+    //NUM OF PLAYERS PANE
+    @FXML   Button setupMatchButton;
+    @FXML   Pane numberPlayers;
+    @FXML   Pane loadingPane;
+    @FXML   ComboBox<Integer> numOfPlayers;
     Stage stage;
     ClientController client;
     private boolean isGameOver;
@@ -55,32 +51,32 @@ public class GUIManager extends View {
 
     @FXML
         public void initialize() {
-        connectionBox.getItems().addAll("RMI", "SOCKET");
-        connectionBox.setValue("RMI");
-        numOfPlayers.getItems().addAll(2,3,4);
+        connectionBox.getItems().addAll("RMI","SOCKET");
+        //numOfPlayers.getItems().addAll(2,3,4);
     }
-    public void joinGame(ActionEvent actionEvent){
-        String connectionType = connectionBox.getValue();
-        String nickname = nicknameField.getText();
-        System.out.println(connectionType);
-        stage = (Stage) joinButton.getScene().getWindow();
-        //connection
-        if(connectionType.equals("SOCKET"))
-            client = new ClientControllerSocket("localhost",5000);
-        else{
-            try {
-                client = new ClientControllerRMI(ViewType.GUI);
-            }catch (RemoteException e){
-                e.printStackTrace();
-            }
-        }
 
+    //CONNECTION Methods
+    public void createRMIClient(ActionEvent actionEvent) {
+        try{
+                System.out.println("mmh");
+                client = new ClientControllerRMI(ViewType.GUI);
+            }catch(RemoteException e){
+                System.err.println("Try again.");
+            }
+    }
+    public void createSocketClient(ActionEvent actionEvent) {
+        client = new ClientControllerSocket("localhost",5000);
+    }
+
+    //SET NICKNAME
+    //stage = (Stage) joinButton.getScene().getWindow();
+    public void joinGame(ActionEvent actionEvent){
+        String nickname = nicknameField.getText();
         boolean connected = false;
         do{
             try {
                 connected = client.sendJoinRequest();
             } catch (NotBoundException | FullGameException e) {
-                //must be substituted with label
                 System.err.println("Something went wrong.");
             }
         }while(!connected);
@@ -88,10 +84,12 @@ public class GUIManager extends View {
         if(nickname.isEmpty()){
             //label error
         }
+
         boolean outcome = client.setNickname(nickname);
-        rootPane.setVisible(false);
-        rootPane.setDisable(true);
-        System.out.println(client.iAmFirst() + " " + outcome);
+
+        initialPane.setVisible(false);
+        initialPane.setDisable(true);
+
         if(client.iAmFirst() && outcome){
             numberPlayers.setVisible(true);
             numberPlayers.setDisable(false);
@@ -99,9 +97,8 @@ public class GUIManager extends View {
             loadingPane.setVisible(true);
             loadingPane.setDisable(false);
         }else{
-            //insert again nickname
+            System.err.println("Try Again");
         }
-        //sceneController.switchScene(actionEvent);
     }
 
     public void setupMatch(){
@@ -140,4 +137,5 @@ public class GUIManager extends View {
     public void showPoints(int points) {
 
     }
+
 }
