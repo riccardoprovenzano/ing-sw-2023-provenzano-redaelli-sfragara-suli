@@ -145,11 +145,11 @@ public class GUIManager extends View {
         nextScene();
     }
     public void nextScene(){
-        System.out.println("GUIManager -> nextScene: 144");
-        boolean flag = false;
-        while(!flag){
-            flag = client.getGameReady();
-        }
+        //System.out.println("GUIManager -> nextScene: 144");
+        //boolean flag = false;
+        //while(!flag){
+        //    flag = client.getGameReady();
+        //}
         System.out.println("GUIManager -> nextScene: 149");
         try{
             gameController = sceneController.switchScene(currentScene);

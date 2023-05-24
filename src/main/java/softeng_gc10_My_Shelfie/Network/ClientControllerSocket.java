@@ -216,7 +216,7 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     public boolean getGameReady(){
-        return gameReady;
+        return clientReceiver.getGameReady();
     }
 
     @Override
