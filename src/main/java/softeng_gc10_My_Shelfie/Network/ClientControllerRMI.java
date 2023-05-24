@@ -87,6 +87,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         try {
             registry = LocateRegistry.getRegistry("localhost",1100);
             this.serverRMI = (Server) registry.lookup("server");
+
             if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
                 if(!serverRMI.registerClient(this))
                     throw new FullGameException("The number of players is full");
@@ -110,8 +111,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
     public void receiveBoard(BoardView boardView) throws RemoteException {
         this.board = boardView;
-        if(gameReady)
-            view.updateScene();
+        //if(gameReady)
+        //    view.updateScene();
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -125,8 +126,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 if(s.getNickname().equals(shelfView.getNickname()))
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
-        if(gameReady)
-            view.updateScene();
+        //if(gameReady)
+        //    view.updateScene();
     }
 
 
@@ -146,10 +147,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             else
                 shelfViews.add(shelfView);
         }
-        if(shelfViews.size() == np) {
-            if(gameReady)
-                view.updateScene();
-        }
+        //if(shelfViews.size() == np) {
+        //    if(gameReady)
+        //        view.updateScene();
+        //}
     }
 
     public boolean setNickname(String nickname){
@@ -218,7 +219,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
         gameReady = true;
-        view.updateScene();
+    }
+
+    public boolean getGameReady(){
+        return gameReady;
     }
 
     public String getCurrentTurn() {
@@ -236,8 +240,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void addToken(Token newToken) throws RemoteException {
         achievement.add(newToken);
-        if(gameReady)
-            view.updateScene();
+        //if(gameReady)
+        //    view.updateScene();
     }
 
     public void lostToken(Token newToken, String player){
@@ -294,8 +298,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
         this.tokenInGame = token;
-        if(gameReady)
-            view.updateScene();
+        //if(gameReady)
+        //    view.updateScene();
     }
     public HashMap<String[],Token> getTokenInGame(){
         return tokenInGame;

@@ -44,4 +44,6 @@ public interface ClientController {
     void close() throws RemoteException;
 
     void disconnect();
+
+    boolean getGameReady();
 }

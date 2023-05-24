@@ -245,6 +245,10 @@ public class ClientControllerSocket implements ClientController, Client {
             view.updateScene();
     }
 
+    public boolean getGameReady(){
+        return gameReady;
+    }
+
     @Override
     public void receivePoints(int points) throws RemoteException {
         this.points = points;

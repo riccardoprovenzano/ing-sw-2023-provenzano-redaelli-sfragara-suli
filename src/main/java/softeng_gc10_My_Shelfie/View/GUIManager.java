@@ -1,8 +1,10 @@
 package softeng_gc10_My_Shelfie.View;
 
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Scene;
 import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
 import softeng_gc10_My_Shelfie.Model.Tile;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
@@ -14,7 +16,9 @@ import softeng_gc10_My_Shelfie.Network.FullGameException;
 import softeng_gc10_My_Shelfie.View.GUI.GameController;
 import softeng_gc10_My_Shelfie.View.GUI.SceneController;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
+import java.net.URL;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.*;
@@ -28,95 +32,136 @@ public class GUIManager extends View {
     @FXML   Button joinButton;
     @FXML   TextField nicknameField;
     @FXML   Pane initialPane;
-
+    @FXML   Label errorLabel;
 
     //NUM OF PLAYERS PANE
-    @FXML   Button setupMatchButton;
+    @FXML   Button submitButton;
     @FXML   Pane numberPlayers;
-    @FXML   Pane loadingPane;
     @FXML   ComboBox<Integer> numOfPlayers;
-    Stage stage;
+
+    //LOADING PANE
+    @FXML   Pane loadingPane;
+    Scene currentScene;
     ClientController client;
-    private boolean isGameOver;
+    //private boolean isGameOver;
 
     //all function for components management
     public GUIManager(){
-        isGameOver = false;
+        //isGameOver = false;
         sceneController = new SceneController();
+        this.connectionBox = new ComboBox<>();
+        this.numOfPlayers = new ComboBox<>();
     }
 
-    public void setIsGameOver(){
-        isGameOver = true;
-    }
+    //public void setIsGameOver(){isGameOver = true;}
 
     @FXML
         public void initialize() {
         connectionBox.getItems().addAll("RMI","SOCKET");
-        //numOfPlayers.getItems().addAll(2,3,4);
+        numOfPlayers.getItems().addAll(2,3,4);
     }
 
     //CONNECTION Methods
-    public void createRMIClient(ActionEvent actionEvent) {
+    public void createRMIClient() {
         try{
-                System.out.println("mmh");
                 client = new ClientControllerRMI(ViewType.GUI);
             }catch(RemoteException e){
                 System.err.println("Try again.");
             }
     }
-    public void createSocketClient(ActionEvent actionEvent) {
+    public void createSocketClient() {
         client = new ClientControllerSocket("localhost",5000);
     }
 
     //SET NICKNAME
-    //stage = (Stage) joinButton.getScene().getWindow();
-    public void joinGame(ActionEvent actionEvent){
-        String nickname = nicknameField.getText();
+    public void joinGame(javafx.event.ActionEvent actionEvent){
+        //CONNECTION
+        String connectionType;
+        do{
+            connectionType = connectionBox.getValue();
+            if(connectionType.equals("RMI"))
+                createRMIClient();
+            else if(connectionType.equals("SOCKET"))
+                createSocketClient();
+            else
+                errorLabel.setText("Please select an option");
+        }while(connectionType.isEmpty());
+        System.out.println("GUIManager -> joinGame: 89");
+
         boolean connected = false;
         do{
             try {
                 connected = client.sendJoinRequest();
             } catch (NotBoundException | FullGameException e) {
-                System.err.println("Something went wrong.");
+                errorLabel.setText("Connection failed. Try again.");
             }
         }while(!connected);
+        System.out.println("GUIManager -> joinGame: 99");
 
-        if(nickname.isEmpty()){
-            //label error
-        }
+        //NICKNAME
+        String nickname;
+        do {
+            nickname = nicknameField.getText();
+            if (nickname.isEmpty()) {
+                errorLabel.setText("GUIManager -> Insert a nickname please.");
+            }
+        }while(nickname.isEmpty());
 
+        System.out.println("GUIManager -> joinGame: 109");
         boolean outcome = client.setNickname(nickname);
+        System.out.println("GUIManager -> joinGame: 112");
 
-        initialPane.setVisible(false);
-        initialPane.setDisable(true);
-
+        //NEXT PANE
         if(client.iAmFirst() && outcome){
-            numberPlayers.setVisible(true);
-            numberPlayers.setDisable(false);
+            sceneController.changePane(initialPane,numberPlayers);
         }else if(outcome){
-            loadingPane.setVisible(true);
-            loadingPane.setDisable(false);
+            sceneController.changePane(initialPane,loadingPane);
+            this.currentScene = joinButton.getScene();
+            System.out.println("GUIManager -> joinGame: 120");
+            nextScene();
         }else{
-            System.err.println("Try Again");
+            errorLabel.setText("Something went wrong. Try again.");
         }
     }
 
     public void setupMatch(){
-        Integer numPlayers = numOfPlayers.getValue();
-        numberPlayers.setVisible(false);
-        numberPlayers.setDisable(true);
-        loadingPane.setVisible(true);
-        loadingPane.setDisable(false);
-        client.setupMatch(numPlayers);
+        //NEXT PANE
+        sceneController.changePane(numberPlayers,loadingPane);
+        this.currentScene = joinButton.getScene();
+        System.out.println("GUIManager -> " + currentScene.toString() + ": 125");
+
+        //NUMBER OF PLAYERS
+        Integer numPlayers;
+        do{
+            numPlayers = numOfPlayers.getValue();
+            System.out.println("GUIManager -> setupMatch: 137");
+            if(numPlayers != null)
+                client.setupMatch(numPlayers);
+            else
+                errorLabel.setText("Please select an option");
+            System.out.println("GUIManager -> setupMatch: 142");
+        }while(numPlayers == null);
+
+        nextScene();
+    }
+    public void nextScene(){
+        System.out.println("GUIManager -> nextScene: 144");
+        boolean flag = false;
+        while(!flag){
+            flag = client.getGameReady();
+        }
+        System.out.println("GUIManager -> nextScene: 149");
+        try{
+            gameController = sceneController.switchScene(currentScene);
+            System.out.println("GUIManager -> nextScene: 152");
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void updateScene(){
-        try{
-            gameController = sceneController.switchScene(stage);
-            }catch (IOException e){
-            e.printStackTrace();
-        }
+
     }
 
     public void run(){
