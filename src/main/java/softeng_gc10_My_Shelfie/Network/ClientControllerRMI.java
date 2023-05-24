@@ -28,7 +28,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private Server serverRMI;
     private final View view;
     private RemoteViewForClient rvc;
-    private ClientReceiver clientReceiver;
+    private final ClientReceiver clientReceiver;
 
     public ClientControllerRMI(ViewType viewType) throws RemoteException {
         super();
@@ -50,7 +50,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         clientReceiver = new ClientReceiver(view);
         if(viewType == ViewType.CLI)
             run();
-
     }
 
     @Override
@@ -179,7 +178,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return clientReceiver.getCurrentTurn();
     }
     public boolean getGameReady(){
-        return clientReceiver.getGameReady;
+        return clientReceiver.getGameReady();
     }
 
     public BoardView getBoard(){
@@ -321,7 +320,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     @Override
     public void disconnectedServer() throws RemoteException {
 
-        while (true) {
+        while(true) {
             try {
                 if(serverRMI!=null)
                     serverRMI.connected();
@@ -340,8 +339,4 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void theWinnerIs(String winner) throws RemoteException {
         clientReceiver.theWinnerIs(winner);
     }
-
 }
-
-
-// show chat deve seguire il pattern mvc come tutti
