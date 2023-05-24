@@ -34,7 +34,7 @@ public abstract class View {
     public void notifyDisconnection() {
     }
 
-    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+    public void showClassification(LinkedHashMap<String, Integer> classification)  {
 
     }
 

@@ -41,7 +41,7 @@ public interface ClientController {
     void resetState(ClientState state);
     void showChat();
     //method close connection
-    void close() throws RemoteException;
+    default void close() throws RemoteException{}
 
     void disconnect();
 

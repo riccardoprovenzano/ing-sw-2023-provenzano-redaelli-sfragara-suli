@@ -15,6 +15,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     List<Client> clients;
     HashMap<Client, RemoteViewRMI> clientRemote;
     Match controller;
+    ServerSocketImpl serverSocket;
     public ServerRMIImpl(Match controller) throws RemoteException {
         this.controller = controller;
         remoteViewRMIS = new ArrayList<>();
@@ -22,6 +23,9 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         clientRemote = new HashMap<>();
     }
 
+    public void setServerSocket(ServerSocketImpl serverSocket){
+        this.serverSocket = serverSocket;
+    }
     @Override
     public boolean registerClient(Client client){
         if(clientRemote.keySet().size() == 0 || clientRemote.keySet().size() < controller.getNumberOfPlayers()){
@@ -72,16 +76,8 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
                 if (!clientRemote.get(client).iAmConnected()) {
                     clients.remove(client);
                     clientRemote.remove(client);
-                    Server.serverSocket.get(0).close();
-                    while (clients.size()>0) {
-                        try {
-                            notifyAllClients();
-                        } catch (RemoteException e) {
-                            if (clients.size() == 0) {
-                                System.exit(0);
-                            }
-                        }
-                    }
+                    serverSocket.close(); //chiudo Server Socket e tutti i client Socket
+                    notifyAllClients();
                     return;
                 }
             }
@@ -94,10 +90,19 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     }
 
     public void notifyAllClients() throws RemoteException {
-        for(Client c : clients){
-            clients.remove(c);
-            c.notifyDisconnection();
+        while(clients.size()>0) {
+            for (Client c : clients) {
+                clients.remove(c);
+                try {
+                    c.notifyDisconnection();
+                } catch (RemoteException e) {
+                    if (clients.size() == 0) {
+                        System.exit(0);
+                    }
+                }
+            }
         }
+        System.exit(0);
     }
 
     public void close() {

@@ -10,8 +10,11 @@ import softeng_gc10_My_Shelfie.Model.Token;
 import softeng_gc10_My_Shelfie.Network.Messages.*;
 import softeng_gc10_My_Shelfie.View.TextualUI;
 import softeng_gc10_My_Shelfie.View.View;
+import softeng_gc10_My_Shelfie.View.TextualUI;
 
-import java.io.*;
+import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
@@ -29,29 +32,14 @@ public class ClientControllerSocket implements ClientController, Client {
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
     private View view;
-    private String nickname;
-    private ArrayList<Token> achievement;
-    private BoardView board;
-    private HashMap<String[], Token> tokenInGame;
-    private ClientState turnState;
-    private String currentTurn;
-    private String[] sharedGoals;
-    private Personal pGoal;
-    private int selectedTilesLength;
-    private int points;
-    private int personalPoints;
-    private  List<ShelfView> shelfViews;
-    private boolean gameReady;
+    private ClientReceiver clientReceiver;
 
     public ClientControllerSocket(String address, int port) {
         this.address = address;
         this.port = port;
-        turnState = ClientState.READY;
-        this.points = 0;
-        this.achievement = new ArrayList<>();
-        this.shelfViews = new ArrayList<>();
         this.view = new TextualUI(this);
-        Client.clientSocket.add(this);
+        clientReceiver = new ClientReceiver(view);
+        //Client.clientSocket.add(this);
         new Thread(() ->view.run()).start();
     }
 
@@ -61,14 +49,7 @@ public class ClientControllerSocket implements ClientController, Client {
                 Message msg = (Message) in.readObject();
                 msg.execute(this);
             } catch (IOException | ClassNotFoundException e) {
-                for(ClientControllerRMI clientControllerRMI : Client.clientRMI){
-                    try {
-                        clientControllerRMI.notifyDisconnection();
-                    }catch (RemoteException ex){
-                        ex.printStackTrace();
-                    }
-                }
-                System.err.println("Someone disconnected.");
+                System.err.println("Someone disconnected. Game over.");
                 System.exit(1);
             }
         }
@@ -76,12 +57,12 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void setState(ClientState state) {
-        this.turnState = state;
+        clientReceiver.setState(state);
     }
 
     @Override
     public ClientState getState() {
-        return this.turnState;
+        return clientReceiver.getState();
     }
 
     @Override
@@ -103,11 +84,12 @@ public class ClientControllerSocket implements ClientController, Client {
                 return true;
             else if (outcome==0) //someone else is creating the lobby
                 return false;
-            else if (outcome==-1){ //game already started
+            else if (outcome==-2){ //game already started
+                System.out.println("inizio chiusura");
                 in.close();
                 out.close();
                 socket.close();
-
+                System.out.println("Fine chiusura");
                 throw new FullGameException("The number of players is full");
             }
 
@@ -120,14 +102,14 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean setNickname(String nickname) {
-        this.nickname = nickname;
+        clientReceiver.setLocalNickname(nickname);
         try {
             out.writeObject(new SetNicknameMessage(nickname));
             out.reset();
             out.flush();
             int r = in.readInt();
             if(r == 2)
-                iAmFirst = true;
+                clientReceiver.setIAmFirst(true);
             return r == 1 || r == 2;
         } catch (IOException e) {
             e.printStackTrace();
@@ -139,7 +121,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean isNotMyTurn() {
-        if(currentTurn.equals(nickname))
+        if(clientReceiver.getCurrentTurn().equals(clientReceiver.getNickname()))
             return false;
         return true;
     }
@@ -147,7 +129,7 @@ public class ClientControllerSocket implements ClientController, Client {
     @Override
     public boolean iAmFirst() {
         new Thread(this::run).start();
-        return iAmFirst;
+        return clientReceiver.getIAmFirst();
     }
 
     @Override
@@ -178,7 +160,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean selectedOrder(int column, int[] listOfIndex) {
-        if(selectedTilesLength == listOfIndex.length) {
+        if(clientReceiver.getSelectedTilesLength() == listOfIndex.length) {
             try {
                 out.writeObject(new ChooseOrderMessage(column, listOfIndex));
                 out.reset();
@@ -209,40 +191,28 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
+    public void receiveCurrentTurn(GameView gameView) {
+        clientReceiver.receiveCurrentTurn(gameView);
+    }
+
+    @Override
     public String getNickname() {
-        return nickname;
+        return clientReceiver.getNickname();
     }
 
     @Override
     public void receiveBoard(BoardView boardView) throws RemoteException {
-        this.board = boardView;
-        if(gameReady)
-            view.updateScene();
+        clientReceiver.receiveBoard(boardView);
     }
 
     @Override
     public void receiveSelectedTiles(Tile[] tiles) throws RemoteException {
-        selectedTilesLength = tiles.length;
-        view.showSelectedTiles(tiles);
+        clientReceiver.receiveSelectedTiles(tiles);
     }
 
     @Override
     public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException {
-        if(shelfView != null)
-            for(ShelfView s : this.shelfViews){
-                if(s.getNickname().equals(shelfView.getNickname()))
-                    shelfViews.set(shelfViews.indexOf(s),shelfView);
-            }
-        if(gameReady)
-            view.updateScene();
-    }
-
-    @Override
-    public void receiveCurrentTurn(GameView gameView) {
-        this.currentTurn = gameView.getPlayerInTurn();
-        gameReady = true;
-        if(gameReady)
-            view.updateScene();
+        clientReceiver.receiveUpdatedShelf(shelfView);
     }
 
     public boolean getGameReady(){
@@ -251,73 +221,57 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receivePoints(int points) throws RemoteException {
-        this.points = points;
-        if(gameReady)
-            view.updateScene();
+        clientReceiver.receivePoints(points);
     }
 
     @Override
     public void receiveFinalPoints(int points, PointsType type) throws RemoteException {
-        this.points += points;
-        view.showFinalPoints(points, type, this.points);
+        clientReceiver.receiveFinalPoints(points, type);
     }
 
     @Override
     public void addToken(Token newToken) throws RemoteException {
-        achievement.add(newToken);
-        if(gameReady)
-            view.updateScene();
+        clientReceiver.addToken(newToken);
     }
 
     @Override
     public void lostToken(Token t, String player) throws RemoteException {
-        view.lostToken(t, player);
+        clientReceiver.lostToken(t,player);
     }
 
     @Override
     public void receivePersonalGoal(Personal pGoal) throws RemoteException {
-        this.pGoal = pGoal;
-        if(gameReady)
-            view.updateScene();
+        clientReceiver.receivePersonalGoal(pGoal);
     }
 
     @Override
     public void receivePersonalPoints(int personalPoints) throws RemoteException {
-        this.personalPoints = personalPoints;
-        if(gameReady)
-            view.updateScene();
+       clientReceiver.receivePersonalPoints(personalPoints);
     }
 
     @Override
     public void receiveSharedGoals(String[] shareds) throws RemoteException {
-        this.sharedGoals = shareds;
-        if(gameReady)
-            view.updateScene();
+        clientReceiver.receiveSharedGoals(shareds);
     }
 
     @Override
     public void theWinnerIs(String winner) throws RemoteException {
-        view.winnerPanel(winner);
+       clientReceiver.theWinnerIs(winner);
     }
 
     @Override
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
-        this.tokenInGame = token;
-        if(gameReady)
-            view.updateScene();
+       clientReceiver.updateToken(token);
     }
 
     @Override
     public HashMap<String[], Token> getTokenInGame() {
-        return tokenInGame;
+        return clientReceiver.getTokenInGame();
     }
 
     @Override
     public void resetState(ClientState state) {
-        if(state.equals(ClientState.READY))
-            setState(ClientState.POP);
-        else
-            setState(ClientState.READY);
+       clientReceiver.resetState(state);
     }
 
     @Override
@@ -327,25 +281,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void receiveNewShelf(ShelfView shelfView, int np) throws RemoteException {
-        boolean flag = false;
-        if(shelfView != null)
-            for(ShelfView s : this.shelfViews){
-                if (s.getNickname().equals(shelfView.getNickname())) {
-                    flag = true;
-                    break;
-                }
-            }
-        if(!flag) {
-            assert shelfView != null;
-            if (shelfView.getNickname().equals(nickname))
-                shelfViews.add(0, shelfView);
-            else
-                shelfViews.add(shelfView);
-        }
-        if(shelfViews.size() == np) {
-            if(gameReady)
-                view.updateScene();
-        }
+        clientReceiver.receiveNewShelf(shelfView, np);
 
     }
 
@@ -361,55 +297,55 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public BoardView getBoard() {
-        return board;
+        return clientReceiver.getBoard();
     }
 
     @Override
     public void setPGoal(Personal pGoal) {
-        this.pGoal = pGoal;
+        clientReceiver.setPGoal(pGoal);
     }
 
     @Override
     public Personal getPGoal() {
-        return pGoal;
+        return clientReceiver.getPGoal();
     }
 
     @Override
     public String[] getSharedGoals() {
-        return sharedGoals;
+        return clientReceiver.getSharedGoals();
     }
 
     @Override
     public void setSharedGoals(String[] sharedGoals) {
-        this.sharedGoals = sharedGoals;
+        clientReceiver.setSharedGoals(sharedGoals);
     }
 
     @Override
     public int getCurrentPoints() {
-        return this.points;
+        return clientReceiver.getPoints();
     }
     public String getCurrentTurn(){
-        return currentTurn;
+        return clientReceiver.getCurrentTurn();
     }
 
     @Override
     public ArrayList<Token> getGoalsDone() {
-        return this.achievement;
+        return clientReceiver.getAchievement();
     }
 
     @Override
     public List<ShelfView> getShelf() {
-        return shelfViews;
+        return clientReceiver.getShelfViews();
     }
 
     @Override
     public void setPersonalPoints(int personalPoints) {
-        this.personalPoints = personalPoints;
+        clientReceiver.setPersonalPoints(personalPoints);
     }
 
     @Override
     public int getPersonalPoints() {
-        return this.personalPoints;
+        return clientReceiver.getPersonalPoints();
     }
 
     @Override

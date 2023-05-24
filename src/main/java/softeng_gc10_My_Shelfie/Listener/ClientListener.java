@@ -30,8 +30,7 @@ public interface ClientListener {
     void receiveShelf(ShelfView shelfView, int np);
     void receiveException(String s, String nickname);
 
-    boolean iAmConnected();
+    default boolean iAmConnected(){return true;}
     void notifyDisconnection();
-
     void notifyClassification(LinkedHashMap<String, Integer> classification);
 }
