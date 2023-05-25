@@ -1,6 +1,7 @@
 package Model;
 
-import Model.CommonGoals.SquarePattern;
+import softeng_gc10_My_Shelfie.Model.*;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.SquarePattern;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 

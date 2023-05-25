@@ -1,0 +1,23 @@
+package softeng_gc10_My_Shelfie.Network.Messages;
+
+import softeng_gc10_My_Shelfie.Model.Personal;
+import softeng_gc10_My_Shelfie.Network.Client;
+
+import java.rmi.RemoteException;
+
+public class PersonalGoalMessage extends Message{
+    private Personal personal;
+
+    public PersonalGoalMessage(Personal personal){
+        this.personal = personal;
+    }
+
+    @Override
+    public void execute(Client client) {
+        try {
+            client.receivePersonalGoal(personal);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+}

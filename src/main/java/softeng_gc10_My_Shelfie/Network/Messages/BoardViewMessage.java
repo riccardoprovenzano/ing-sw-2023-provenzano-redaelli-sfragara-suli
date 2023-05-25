@@ -1,0 +1,23 @@
+package softeng_gc10_My_Shelfie.Network.Messages;
+
+import softeng_gc10_My_Shelfie.Model.ModelView.BoardView;
+import softeng_gc10_My_Shelfie.Network.Client;
+
+import java.rmi.RemoteException;
+
+public class BoardViewMessage extends Message{
+    private BoardView boardView;
+
+    public BoardViewMessage(BoardView boardView){
+        this.boardView = boardView;
+    }
+
+    @Override
+    public void execute(Client client) {
+        try {
+            client.receiveBoard(boardView);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+}

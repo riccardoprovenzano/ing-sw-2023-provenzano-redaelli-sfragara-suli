@@ -1,6 +1,7 @@
 package Model;
 
 import org.junit.Test;
+import softeng_gc10_My_Shelfie.Model.Bag;
 
 import static org.junit.Assert.*;
 

@@ -1,7 +1,10 @@
 package Model;
 
-import Model.CommonGoals.SquarePattern;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.SquarePattern;
 import org.junit.*;
+import softeng_gc10_My_Shelfie.Model.Shelf;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.TileType;
 
 import static org.junit.Assert.*;
 

@@ -2,10 +2,13 @@ package Model;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import softeng_gc10_My_Shelfie.Model.Player;
+import softeng_gc10_My_Shelfie.Model.Shelf;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.TileType;
 
 import javax.naming.InsufficientResourcesException;
 
-import java.io.IOException;
 import java.rmi.RemoteException;
 
 import static org.junit.jupiter.api.Assertions.*;
