@@ -405,6 +405,7 @@ public class ClientControllerSocket implements ClientController, Client {
             out.writeObject(new RequestChatMessage(s));
             out.reset();
             out.flush();
+            out.reset();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -415,6 +416,7 @@ public class ClientControllerSocket implements ClientController, Client {
             out.writeObject(new ShowChatMessage());
             out.reset();
             out.flush();
+            out.reset();
         }catch (IOException e){
             e.printStackTrace();
         }

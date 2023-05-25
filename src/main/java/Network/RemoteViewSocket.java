@@ -31,6 +31,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.writeInt(1);
             out.reset();
             out.flush();
+            out.reset();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -110,6 +111,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.writeObject(new UpdatePointsMessage(points));
             out.reset();
             out.flush();
+            out.reset();
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -257,6 +259,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             }
             out.reset();
             out.flush();
+            out.reset();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -288,6 +291,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.writeObject(new PickTilesMessage(gameView.getSelectedTiles()));
             out.reset();
             out.flush();
+            out.reset();
         }catch(IOException e){
             e.printStackTrace();
         }
@@ -297,6 +301,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.writeObject(new ShowChatMessage(controller.showChat()));
             out.reset();
             out.flush();
+            out.reset();
         }catch(IOException e){
            e.printStackTrace();
         }
