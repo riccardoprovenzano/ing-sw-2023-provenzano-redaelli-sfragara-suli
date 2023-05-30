@@ -106,6 +106,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void receiveUpdatedShelf(ShelfView shelfView){
+        System.out.println("Stampa");
             clientReceiver.receiveUpdatedShelf(shelfView);
     }
 

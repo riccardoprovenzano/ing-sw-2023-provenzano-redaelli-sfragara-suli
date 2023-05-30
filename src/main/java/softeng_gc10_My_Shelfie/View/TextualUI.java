@@ -148,7 +148,9 @@ public class TextualUI extends View {
                         if (!client.getState().equals(ClientState.READY)) {
                             printUnavailableService();
                             break;
-                        } else if (client.isNotMyTurn()) {
+                        }
+                        //sarebbe da controllare lato server
+                        else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
                             System.out.print(">");
                             break;
