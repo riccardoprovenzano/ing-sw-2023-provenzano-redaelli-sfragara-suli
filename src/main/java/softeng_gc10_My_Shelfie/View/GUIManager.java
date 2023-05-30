@@ -143,10 +143,4 @@ public class GUIManager extends View {
         //Code for doing it.
         //It will be called from GameController.
     }
-
-    //EXIT GAME
-    public void disconnect() {
-        client.disconnect();
-    }
-
 }

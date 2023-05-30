@@ -5,6 +5,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
@@ -72,6 +73,7 @@ public class GameController {
     List<Label> orderLabels;
     int assignOrder = 0;
     int[] listIndex;
+    String[] idSelect = {"First","Second","Third"};
 
     public GameController(){
         this.numOfPlayers = new ComboBox<>();
@@ -277,7 +279,7 @@ public class GameController {
         else if (tiles.length == 3)
             x = new int[]{483, 693, 903};
 
-        int i=0;
+        int i=0, j=0;
         for(Tile t : tiles){
                 assert x != null;
             Image image = new Image(t.getImage());
@@ -286,16 +288,18 @@ public class GameController {
             imageView.setFitHeight(150);
             imageView.setX(x[i]);
             imageView.setY(46);
+            Label newLabel = new Label();
+
+            newLabel.setLayoutX(imageView.getX()+75);
+            newLabel.setLayoutY(imageView.getY()+75);
+            newLabel.setId(idSelect[j]);
 
             imageView.setCursor(Cursor.HAND);
             imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
                 assignOrder++;
-                orderLabels.add(new Label(String.valueOf(assignOrder)));
-                double X = imageView.getX(), Y = imageView.getY();
-                orderLabels.get(orderLabels.size()-1).setLayoutX(X+75);
-                orderLabels.get(orderLabels.size()-1).setLayoutY(Y+75);
-                orderLabels.get(orderLabels.size()-1).setStyle("-fx-background-color: white;");
-                orderPane.getChildren().add(orderLabels.get(orderLabels.size()-1));
+                newLabel.setText(String.valueOf(assignOrder));
+                newLabel.setStyle("-fx-background-color: white;");
+                orderPane.getChildren().add(newLabel);
 
                 event.consume();
             });
@@ -303,6 +307,7 @@ public class GameController {
             Platform.runLater(() -> orderPane.getChildren().add(imageView));
 
             i++;
+            j++;
         }
     }
     public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
@@ -341,15 +346,23 @@ public class GameController {
     }
 
     public void disconnect() {
-        guiManager.disconnect();
+        client.disconnect();
     }
 
-    public void buildOrder() {
-        int[] listIndex = new int[selectedTiles.size()];
-        for(int i=0;i < listIndex.length; i++){
-            listIndex[i] = Integer.parseInt(orderLabels.get(i).getText());
+    public void buildOrder(ActionEvent actionEvent) {
+        listIndex = new int[selectedTiles.size()];
+        Scene scene = ((Node) actionEvent.getSource()).getScene();
+        int k = 0;
+        for (String s : idSelect) {
+            Node node = scene.lookup("#" + s);
+            if (node instanceof Label label) {
+                String labelText = label.getText();
+                listIndex[k] = Integer.parseInt(labelText);
+            }
+            k++;
         }
-        this.listIndex = listIndex;
+        orderPane.getChildren().removeIf(node -> node instanceof ImageView);
+        orderPane.getChildren().removeIf(node -> node instanceof Label);
 
         Tile[][] matrix = client.getShelf().get(0).getGrill();
         for(int i=0;i<6;i++){
@@ -375,12 +388,12 @@ public class GameController {
             id = node.getId();
         int column;
         switch(Objects.requireNonNull(id)) {
-            case "One" -> column = 1;
-            case "Two" -> column = 2;
-            case "Three" -> column = 3;
-            case "Four" -> column = 4;
-            case "Five" -> column = 5;
-            default -> column = 0;
+            case "One" -> column = 0;
+            case "Two" -> column = 1;
+            case "Three" -> column = 2;
+            case "Four" -> column = 3;
+            case "Five" -> column = 4;
+            default -> column = -1;
         }
 
         if(!client.selectedOrder(column, listIndex)){
