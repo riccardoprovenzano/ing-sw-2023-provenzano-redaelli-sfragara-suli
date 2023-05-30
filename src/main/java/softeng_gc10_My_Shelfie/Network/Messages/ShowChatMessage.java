@@ -7,17 +7,18 @@ import java.rmi.RemoteException;
 
 public class ShowChatMessage extends Message{
     String chat;
-    public ShowChatMessage(){
-
+    String nickname;
+    public ShowChatMessage(String nickname){
+        this.nickname = nickname;
     }
 
-    public ShowChatMessage(String chat){
+    public ShowChatMessage(String chat, String additiveMessage){
         this.chat = chat;
     }
 
     @Override
     public void execute(RemoteViewSocket remoteView) {
-        remoteView.showChat();
+        remoteView.showChat(nickname);
     }
 
     @Override

@@ -31,7 +31,7 @@ public abstract class View {
     public void updateTokenShared(Token t, String nickname){}
 
     //BOTH
-
+    public abstract void showChat(String chat);
     public abstract void showPoints(int points);
     public abstract void lostToken(Token newToken, String player);
 

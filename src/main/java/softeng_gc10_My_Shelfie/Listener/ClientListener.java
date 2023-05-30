@@ -33,4 +33,6 @@ public interface ClientListener {
     default boolean iAmConnected(){return true;}
     void notifyDisconnection();
     void notifyClassification(LinkedHashMap<String, Integer> classification);
+
+    void sendChat(String chat);
 }

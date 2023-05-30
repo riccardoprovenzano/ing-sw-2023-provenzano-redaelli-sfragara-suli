@@ -308,14 +308,8 @@ public class RemoteViewSocket extends Thread implements ClientListener
             e.printStackTrace();
         }
     }
-    public void showChat(){
-        try {
-            out.writeObject(new ShowChatMessage(controller.showChat()));
-            out.reset();
-            out.flush();
-        }catch(IOException e){
-            e.printStackTrace();
-        }
+    public void showChat(String nickname){
+            controller.showChat(nickname);
     }
 
     @Override
@@ -332,6 +326,17 @@ public class RemoteViewSocket extends Thread implements ClientListener
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) {
 
+    }
+
+    @Override
+    public void sendChat(String chat) {
+        try {
+            out.writeObject(new ShowChatMessage(chat, ""));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
 }

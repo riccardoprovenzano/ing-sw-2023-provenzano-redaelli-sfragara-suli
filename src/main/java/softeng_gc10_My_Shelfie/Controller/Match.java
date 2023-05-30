@@ -166,8 +166,8 @@ public class Match implements Serializable {
             }
         }
     }
-    public String showChat(){
-        return model.showChat();
+    public void showChat(String nickname){
+         model.showChat(nickname);
     }
     public Player getTurn(){
         return model.getTurn();

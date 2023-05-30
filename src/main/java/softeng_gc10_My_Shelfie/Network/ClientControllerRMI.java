@@ -273,11 +273,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             e.printStackTrace();
         }
     }
-
-
     public void showChat() {
         try {
-            rvc.showChat();
+             rvc.showChat(clientReceiver.getNickname());
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -286,9 +284,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showException(s,nickname);
     }
 
-    @Override
     public void sendChat(String chat) {
-
+        view.showChat(chat);
     }
 
     public void resetState(ClientState s){

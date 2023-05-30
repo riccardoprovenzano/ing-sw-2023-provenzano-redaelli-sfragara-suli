@@ -192,9 +192,19 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
     @Override
-    public String showChat(){
-        return controller.showChat();
+    public void showChat(String nickname){
+         controller.showChat(nickname);
     }
+
+    @Override
+    public void sendChat(String chat) {
+        try {
+            client.sendChat(chat);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void receiveException(String s, String nickname){
         try{
             client.receiveException(s,nickname);

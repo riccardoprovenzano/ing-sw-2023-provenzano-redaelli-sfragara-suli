@@ -93,7 +93,7 @@ public class GUIManager extends View {
         String nickname;
         do {
             nickname = nicknameField.getText();
-            if (nickname.isEmpty()) {
+             if (nickname.isEmpty()) {
                 errorLabel.setText("GUIManager -> Insert a nickname please.");
             }
         }while(nickname.isEmpty());
@@ -120,6 +120,11 @@ public class GUIManager extends View {
     }
     public void updateTokenShared(Token t, String nickname){
         System.out.println();
+    }
+
+    @Override
+    public void showChat(String chat) {
+
     }
 
     public void showSelectedTiles(Tile[] tiles){

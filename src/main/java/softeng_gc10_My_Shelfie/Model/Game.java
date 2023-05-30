@@ -239,6 +239,7 @@ public class Game implements Serializable {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
         chat += dtf.format(now) + " "+ nickname + ": " + s + "\n";
+        System.out.println(chat);
         notifyNewChatMessage(nickname);
     }
 
@@ -290,8 +291,11 @@ public class Game implements Serializable {
             setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
     }
 
-    public String showChat() {
-        return chat;
+    public void showChat(String nickname) {
+        for(ClientListener listener : listeners){
+           if(listener.getNickname().equals(nickname))
+               listener.sendChat(chat);
+        }
     }
 
     public void sendShelves(){

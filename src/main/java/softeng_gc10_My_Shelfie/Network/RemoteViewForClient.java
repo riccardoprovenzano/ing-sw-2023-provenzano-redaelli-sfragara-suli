@@ -10,7 +10,7 @@ public interface RemoteViewForClient extends Remote {
     void pickTiles(int x, int y, char direction, int num) throws RemoteException;
     void selectedOrder(int column, int[] listOfIndex) throws RemoteException;
     void receiveChatMessage(String message) throws RemoteException;
-    String showChat() throws RemoteException;
+    void showChat(String nickname) throws RemoteException;
 
     void receiveException(String s, String nickname) throws RemoteException;
 }
