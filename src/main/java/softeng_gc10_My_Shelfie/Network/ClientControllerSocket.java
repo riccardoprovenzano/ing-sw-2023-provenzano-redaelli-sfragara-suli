@@ -298,11 +298,6 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void sendChat(String chat) throws RemoteException {
-
-    }
-
-    @Override
     public BoardView getBoard() {
         return clientReceiver.getBoard();
     }
@@ -368,7 +363,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     public void showChat() {
         try {
-            out.writeObject(new ShowChatMessage());
+            out.writeObject(new ShowChatMessage(getNickname()));
             out.reset();
             out.flush();
         }catch (IOException e){
@@ -376,11 +371,11 @@ public class ClientControllerSocket implements ClientController, Client {
         }
     }
 
-    /*public void sendChat(String chat){
-       // view.receiveChat(chat);
+
+    public void sendChat(String chat){
+       view.showChat(chat);
     }
 
-     */
 
     //verifico se client è connesso
     @Override

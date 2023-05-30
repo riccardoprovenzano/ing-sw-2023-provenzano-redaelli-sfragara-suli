@@ -8,6 +8,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class Match implements Serializable {
@@ -18,12 +20,15 @@ public class Match implements Serializable {
     private boolean someoneHasFinished;
     private boolean createGameLock;
 
+    ExecutorService executor;
+
     //constructor
     public Match(Game model) {
         this.model = model;
         this.waitingListeners = new ArrayList<>();
         this.numberOfPlayers = 0;
         this.someoneHasFinished = false;
+        executor = Executors.newSingleThreadExecutor();
     }
 
     //methods
@@ -43,7 +48,7 @@ public class Match implements Serializable {
         if(model.getPlayers().size() == 1){
             model.getPlayers().get(0).setFirstPlayer();
             model.getPlayers().get(0).setCouch();
-            model.setTurn(model.getPlayers().get(0));   
+            model.setTurn(model.getPlayers().get(0));
         }
 
         return true;
@@ -111,38 +116,43 @@ public class Match implements Serializable {
     }
 
     public void pickTiles(Coordinate coordinate, char dir, int num) {
-         model.popBoard(coordinate, dir, num);
+        executor.submit(() -> model.popBoard(coordinate, dir, num));
     }
 
     public void insertInShelf(int column, int [] toBeInserted) {
-        Player playerTurn = model.getTurn();
-        HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
+        final Player playerTurn = model.getTurn();
+        executor.submit(() -> {
 
-        model.insertInShelf(column, toBeInserted, playerTurn);
-        model.sendPersonalPoints(playerTurn);
+            HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
-        //create methods to check pattern e array loop
-        for (Shared value : shared.keySet()) {
-            checkSharedGoal(value);
-        }
+            model.insertInShelf(column, toBeInserted, playerTurn);
+            model.sendPersonalPoints(playerTurn);
 
-        if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
-            model.getTurn().addFinalPoints(1, PointsType.COMPLETESHELF);
-            model.setEndPoint(model.getGameBoard().takeEndPoint());
-
-            model.setLastRound();
-            someoneHasFinished = true;
-        }
-
-        if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
-            for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
-                int personalPoints = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
-                player.addFinalPoints(personalPoints, PointsType.PERSONAL);
-                int adjacentPoints = player.getPlayerShelf().assignPoints();
-                player.addFinalPoints(adjacentPoints, PointsType.ADJACENT);
+            //create methods to check pattern e array loop
+            for (Shared value : shared.keySet()) {
+                checkSharedGoal(value);
             }
-            //model.endGame(); //game ends
-        }
+
+            if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
+                model.getTurn().addFinalPoints(1, PointsType.COMPLETESHELF);
+                model.setEndPoint(model.getGameBoard().takeEndPoint());
+
+                model.setLastRound();
+                someoneHasFinished = true;
+            }
+
+            if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
+                for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
+                    int personalPoints = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
+                    player.addFinalPoints(personalPoints, PointsType.PERSONAL);
+                    int adjacentPoints = player.getPlayerShelf().assignPoints();
+                    player.addFinalPoints(adjacentPoints, PointsType.ADJACENT);
+                }
+                //model.endGame(); //game ends
+            }
+            System.out.println("END EXECUTE");
+        });
+        System.out.println("END METHOD");
     }
 
     public void advanceTurn() {
@@ -155,7 +165,8 @@ public class Match implements Serializable {
     }
 
     public void receiveChatMessage(String m, String nickname) {
-        model.receiveChatMessage(m,nickname);
+        executor.submit(() -> model.receiveChatMessage(m,nickname));
+
     }
 
     private void checkSharedGoal(Shared shared){
@@ -166,8 +177,8 @@ public class Match implements Serializable {
             }
         }
     }
-    public String showChat(){
-        return model.showChat();
+    public void showChat(String nickname){
+        executor.submit(() -> model.showChat(nickname));
     }
     public Player getTurn(){
         return model.getTurn();

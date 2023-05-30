@@ -148,7 +148,9 @@ public class TextualUI extends View {
                         if (!client.getState().equals(ClientState.READY)) {
                             printUnavailableService();
                             break;
-                        } else if (client.isNotMyTurn()) {
+                        }
+                        //sarebbe da controllare lato server
+                        else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
                             System.out.print(">");
                             break;
@@ -203,11 +205,11 @@ public class TextualUI extends View {
                                   System.out.print(">");}
                     case "-s" -> {showCurrentPoints();
                                   System.out.print(">");}
-                    case "-c" -> {showChat();
+                    case "-c" -> {requestChat();
                                   System.out.print(">");}
                     case "-t" -> {String msg = s.substring(4,s.length()-1);
                                   client.sendChatMessage(msg);
-                                  showChat();
+                                  requestChat();
                                   System.out.print(">");}
                     case "-h" -> {gameMenu();
                                   System.out.print(">");}
@@ -496,7 +498,11 @@ public class TextualUI extends View {
 
         System.out.println(C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝" + RESET);
     }
-    private void showChat() {
+    public void showChat(String chat) {
+        System.out.println(chat);
+    }
+
+    private void requestChat(){
         client.showChat();
     }
 

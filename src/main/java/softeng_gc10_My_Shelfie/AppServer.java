@@ -9,10 +9,11 @@ import softeng_gc10_My_Shelfie.Network.ServerSocketImpl;
 import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
+import java.util.Scanner;
 
 public class AppServer {
     public static void main(String[] args) throws RemoteException {
-
+        Scanner s = new Scanner(System.in);
         Game model = new Game();
         Match controller = new Match(model);
 
@@ -27,7 +28,9 @@ public class AppServer {
                 throw new RuntimeException(e);
             }
         }).start();
-
+        System.out.println("Insert server's ip address");
+        String ip = s.nextLine();
+        System.setProperty("java.rmi.server.hostname", ip);
         Registry registry = LocateRegistry.createRegistry(1100);
         registry.rebind("server", serverRMI);
 

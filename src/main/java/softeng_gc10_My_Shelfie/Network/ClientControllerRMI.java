@@ -26,13 +26,14 @@ import java.util.concurrent.TimeUnit;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
+    private String ip;
     private final View view;
     private RemoteViewForClient rvc;
     private final ClientReceiver clientReceiver;
 
-    public ClientControllerRMI(ViewType viewType, GUIManager viewGUI) throws RemoteException {
+    public ClientControllerRMI(ViewType viewType, GUIManager viewGUI, String ip) throws RemoteException {
         super();
-
+        this.ip = ip;
         new Thread(() -> {
             try {
                 this.disconnectedServer();
@@ -72,8 +73,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public boolean sendJoinRequest() throws NotBoundException, FullGameException{
         Registry registry;
         try {
-            registry = LocateRegistry.getRegistry("localhost",1100);
+            registry = LocateRegistry.getRegistry(ip,1100);
+            System.out.println("no lookup");
             this.serverRMI = (Server) registry.lookup("server");
+            System.out.println("lookup");
             if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
                 if(!serverRMI.registerClient(this))
                     throw new FullGameException("The number of players is full");
@@ -81,6 +84,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             }
             return false;
         } catch (RemoteException e) {
+            e.printStackTrace();
             System.err.println("Error remote.");
         }
         return false;
@@ -102,6 +106,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void receiveUpdatedShelf(ShelfView shelfView){
+        System.out.println("Stampa");
             clientReceiver.receiveUpdatedShelf(shelfView);
     }
 
@@ -269,11 +274,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             e.printStackTrace();
         }
     }
-
-
     public void showChat() {
         try {
-            rvc.showChat();
+             rvc.showChat(clientReceiver.getNickname());
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -282,9 +285,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showException(s,nickname);
     }
 
-    @Override
     public void sendChat(String chat) {
-
+        view.showChat(chat);
     }
 
     public void resetState(ClientState s){
