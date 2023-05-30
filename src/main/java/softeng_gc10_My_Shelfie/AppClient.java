@@ -42,13 +42,13 @@ public class AppClient {
         System.out.print('>');
         String s = in.nextLine();
         if(s.equals("1")){
-            new ClientControllerRMI(ViewType.CLI);
+            new ClientControllerRMI(ViewType.CLI,null);
         }
 
         else if(s.equals("2"))
             new ClientControllerSocket("localhost",5000);
         else
-            new ClientControllerRMI(ViewType.CLI);
+            new ClientControllerRMI(ViewType.CLI,null);
     }
 
 }

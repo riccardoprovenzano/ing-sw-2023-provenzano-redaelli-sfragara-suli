@@ -11,7 +11,6 @@ public interface Server extends Remote {
     RemoteViewForClient setNickname(String nickname, Client client) throws RemoteException;
     boolean isGameCreated() throws RemoteException;
     boolean isLocked() throws RemoteException;
-
     void disconnectedClient() throws RemoteException;
     void notifyAllClients() throws RemoteException;
     void close() throws RemoteException;

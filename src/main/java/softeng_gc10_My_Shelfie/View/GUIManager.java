@@ -1,14 +1,13 @@
 package softeng_gc10_My_Shelfie.View;
 
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Scene;
-import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
-import softeng_gc10_My_Shelfie.Model.Tile;
 import javafx.fxml.FXML;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.Pane;
-import javafx.stage.Stage;
+
+import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.Token;
 import softeng_gc10_My_Shelfie.Network.ClientController;
 import softeng_gc10_My_Shelfie.Network.ClientControllerRMI;
 import softeng_gc10_My_Shelfie.Network.ClientControllerSocket;
@@ -16,17 +15,19 @@ import softeng_gc10_My_Shelfie.Network.FullGameException;
 import softeng_gc10_My_Shelfie.View.GUI.GameController;
 import softeng_gc10_My_Shelfie.View.GUI.SceneController;
 
-import java.awt.event.ActionEvent;
 import java.io.IOException;
-import java.net.URL;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
-import java.util.*;
+import java.util.List;
 
 public class GUIManager extends View {
+    //GENERAL
     SceneController sceneController;
+    Scene currentScene;
     GameController gameController;
+    ClientController client;
 
+    //HOME SCENE
     //NICKNAME and CONNECTION PANE
     @FXML   ComboBox<String> connectionBox;
     @FXML   Button joinButton;
@@ -34,37 +35,22 @@ public class GUIManager extends View {
     @FXML   Pane initialPane;
     @FXML   Label errorLabel;
 
-    //NUM OF PLAYERS PANE
-    @FXML   Button submitButton;
-    @FXML   Pane numberPlayers;
-    @FXML   ComboBox<Integer> numOfPlayers;
-
-    //LOADING PANE
-    @FXML   Pane loadingPane;
-    Scene currentScene;
-    ClientController client;
-    //private boolean isGameOver;
-
-    //all function for components management
     public GUIManager(){
-        //isGameOver = false;
+        //GENERAL
         sceneController = new SceneController();
+        //FXML
         this.connectionBox = new ComboBox<>();
-        this.numOfPlayers = new ComboBox<>();
     }
 
-    //public void setIsGameOver(){isGameOver = true;}
-
     @FXML
-        public void initialize() {
+    public void initialize() {
         connectionBox.getItems().addAll("RMI","SOCKET");
-        numOfPlayers.getItems().addAll(2,3,4);
     }
 
     //CONNECTION Methods
     public void createRMIClient() {
         try{
-                client = new ClientControllerRMI(ViewType.GUI);
+                client = new ClientControllerRMI(ViewType.GUI,this);
             }catch(RemoteException e){
                 System.err.println("Try again.");
             }
@@ -74,7 +60,7 @@ public class GUIManager extends View {
     }
 
     //SET NICKNAME
-    public void joinGame(javafx.event.ActionEvent actionEvent){
+    public void joinGame(){
         //CONNECTION
         String connectionType;
         do{
@@ -86,7 +72,6 @@ public class GUIManager extends View {
             else
                 errorLabel.setText("Please select an option");
         }while(connectionType.isEmpty());
-        System.out.println("GUIManager -> joinGame: 89");
 
         boolean connected = false;
         do{
@@ -96,7 +81,10 @@ public class GUIManager extends View {
                 errorLabel.setText("Connection failed. Try again.");
             }
         }while(!connected);
-        System.out.println("GUIManager -> joinGame: 99");
+
+        //NEXT SCENE
+        this.currentScene = joinButton.getScene();
+        nextScene();
 
         //NICKNAME
         String nickname;
@@ -107,80 +95,58 @@ public class GUIManager extends View {
             }
         }while(nickname.isEmpty());
 
-        System.out.println("GUIManager -> joinGame: 109");
-        boolean outcome = client.setNickname(nickname);
-        System.out.println("GUIManager -> joinGame: 112");
+        client.setNickname(nickname);
 
-        //NEXT PANE
-        if(client.iAmFirst() && outcome){
-            sceneController.changePane(initialPane,numberPlayers);
-        }else if(outcome){
-            sceneController.changePane(initialPane,loadingPane);
-            this.currentScene = joinButton.getScene();
-            System.out.println("GUIManager -> joinGame: 120");
-            nextScene();
-        }else{
-            errorLabel.setText("Something went wrong. Try again.");
-        }
+        if(!client.iAmFirst())
+            sceneController.changePane(gameController.getNumberPlayers(),gameController.getLoadingPane());
     }
 
-    public void setupMatch(){
-        //NEXT PANE
-        sceneController.changePane(numberPlayers,loadingPane);
-        this.currentScene = joinButton.getScene();
-        System.out.println("GUIManager -> " + currentScene.toString() + ": 125");
-
-        //NUMBER OF PLAYERS
-        Integer numPlayers;
-        do{
-            numPlayers = numOfPlayers.getValue();
-            System.out.println("GUIManager -> setupMatch: 137");
-            if(numPlayers != null)
-                client.setupMatch(numPlayers);
-            else
-                errorLabel.setText("Please select an option");
-            System.out.println("GUIManager -> setupMatch: 142");
-        }while(numPlayers == null);
-
-        nextScene();
+    //SETUP
+    public void createScene(){
+        gameController.updateBoard();
+        gameController.createShelves(client.getShelf().size());
+        gameController.addSharedGoals(client.getTokenInGame());
+        gameController.addPersonalGoals(client.getPGoal());
     }
+
+    public void updateBoard(){
+        gameController.reDoBoard();
+    }
+    public void updateShelf(List<ShelfView> shelfViews){
+        gameController.fillShelf();
+    }
+    public void updateTokenShared(Token t, String nickname){
+        System.out.println();
+    }
+
+    public void showSelectedTiles(Tile[] tiles){
+        gameController.fillSelectedTilesPane(tiles);
+    }
+
+    //GO TO GAME SCENE
     public void nextScene(){
-        //System.out.println("GUIManager -> nextScene: 144");
-        //boolean flag = false;
-        //while(!flag){
-        //    flag = client.getGameReady();
-        //}
-        System.out.println("GUIManager -> nextScene: 149");
         try{
             gameController = sceneController.switchScene(currentScene);
-            System.out.println("GUIManager -> nextScene: 152");
+            gameController.setClient(client);
         }catch (IOException e){
             e.printStackTrace();
         }
     }
 
+    //FUNCTION FOR THE BACK
     @Override
-    public void updateScene(){
+    public void lostToken(Token newToken, String player) {}
 
-    }
-
-    public void run(){
-        gameController.run();
-    }
-
-    @Override
-    public void showSelectedTiles(Tile[] tiles) {
-
-    }
-
-    @Override
-    public void updateShelf(List<ShelfView> shelfView) {
-
-    }
-
+    //FUNCTION FOR THE FRONT
     @Override
     public void showPoints(int points) {
+        //Code for doing it.
+        //It will be called from GameController.
+    }
 
+    //EXIT GAME
+    public void disconnect() {
+        client.disconnect();
     }
 
 }

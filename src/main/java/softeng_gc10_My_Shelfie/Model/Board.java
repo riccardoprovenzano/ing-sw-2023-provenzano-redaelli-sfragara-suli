@@ -104,7 +104,7 @@ public class Board implements Serializable {
         }
 
         //checks that the position is not null or invalid
-        if(coordinate == null || coordinate.x() < 0 || coordinate.x() >= dim || coordinate.y() < 0 || coordinate.y() >= dim){
+        if(coordinate.x() < 0 || coordinate.x() >= dim || coordinate.y() < 0 || coordinate.y() >= dim){
             System.err.println("Invalid coordinate");
             throw new NullPointerException("Invalid coordinate");
             //return null;

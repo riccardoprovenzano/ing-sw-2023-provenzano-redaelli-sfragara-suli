@@ -228,7 +228,7 @@ public class TextualUI extends View {
         clearScreen();
         showTitle();
         showBoard();
-        updateShelf(client.getShelf());
+        printShelf(client.getShelf());
         System.out.println("Player in turn: \u001b[1;4m"+ client.getCurrentTurn().toUpperCase() + RESET);
         smallMenu();
     }
@@ -345,8 +345,8 @@ public class TextualUI extends View {
         System.out.println();
 
     }
-    @Override
-    public void updateShelf(List<ShelfView> shelfView){
+
+    public void printShelf(List<ShelfView> shelfView){
         Tile[][] grill = new Tile[6][5];
         int personalPoints = client.getPersonalPoints();
 
@@ -532,6 +532,7 @@ public class TextualUI extends View {
     }
 
     //TOKENS
+    @Override
     public void lostToken(Token newToken, String player){
         System.out.println(player + " made this common goal: " + newToken.getTokenType());
     }
@@ -614,5 +615,4 @@ public class TextualUI extends View {
     public void notifyDisconnection() {
         System.err.println( "Someone disconnected. Game over.");
     }
-
 }

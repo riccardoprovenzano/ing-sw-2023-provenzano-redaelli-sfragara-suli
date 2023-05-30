@@ -30,7 +30,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private RemoteViewForClient rvc;
     private final ClientReceiver clientReceiver;
 
-    public ClientControllerRMI(ViewType viewType) throws RemoteException {
+    public ClientControllerRMI(ViewType viewType, GUIManager viewGUI) throws RemoteException {
         super();
 
         new Thread(() -> {
@@ -42,7 +42,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }).start();
 
         if(viewType == ViewType.GUI)
-            this.view = new GUIManager();
+            this.view = viewGUI;
         else
             this.view = new TextualUI(this);
         rvc = null;
@@ -50,6 +50,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         clientReceiver = new ClientReceiver(view);
         if(viewType == ViewType.CLI)
             run();
+    }
+
+    public void run() {
+        view.run();
     }
 
     @Override
@@ -77,7 +81,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             }
             return false;
         } catch (RemoteException e) {
-            //e.printStackTrace();
             System.err.println("Error remote.");
         }
         return false;
@@ -91,7 +94,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             clientReceiver.receiveFinalPoints(p, type);
     }
     public void receiveBoard(BoardView boardView) throws RemoteException {
-       clientReceiver.receiveBoard(boardView);
+        clientReceiver.receiveBoard(boardView);
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -140,7 +143,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             e.printStackTrace();
         }
     }
-
     public void endTurn() {
         try {
             rvc.endTurn();
@@ -185,9 +187,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return clientReceiver.getBoard();
     }
 
-    public void run() {
-        view.run();
-    }
+
 
     @Override
     public void addToken(Token newToken) throws RemoteException {

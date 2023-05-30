@@ -2,9 +2,11 @@ package softeng_gc10_My_Shelfie.View.GUI;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.control.Button;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.Scene;
+import javafx.scene.layout.RowConstraints;
 
 import java.io.IOException;
 
@@ -15,13 +17,12 @@ public class SceneController {
     
     public GameController switchScene(Scene scene) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/GameScene.fxml"));
-        System.out.println("pre-load");
         Parent root = loader.load();
-        System.out.println("post-load");
-        GameController gameController = loader.getController();
         scene.setRoot(root);
-        return gameController;
+        return loader.getController();
     }
+
+
 
     public void changePane(Pane previous, Pane next){
         previous.setDisable(true);
@@ -29,5 +30,27 @@ public class SceneController {
 
         next.setDisable(false);
         next.setVisible(true);
+    }
+
+    public GridPane createGridPane(int y, int x, int dim, String nickname) {
+        GridPane shelfGrid = new GridPane();
+        shelfGrid.setLayoutX(x);
+        shelfGrid.setLayoutY(y);
+        shelfGrid.setPrefWidth(dim);
+        shelfGrid.setPrefHeight(dim);
+        shelfGrid.setId(nickname);
+
+        for (int col = 0; col < 5; col++) {
+            ColumnConstraints columnConstraints = new ColumnConstraints();
+            columnConstraints.setPercentWidth((double) 100 / 5);
+            shelfGrid.getColumnConstraints().add(columnConstraints);
+        }
+        for (int row = 0; row < 6; row++) {
+            RowConstraints rowConstraints = new RowConstraints();
+            rowConstraints.setPercentHeight((double) 100 / 6);
+            shelfGrid.getRowConstraints().add(rowConstraints);
+        }
+
+        return shelfGrid;
     }
 }

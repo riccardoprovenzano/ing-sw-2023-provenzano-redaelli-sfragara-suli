@@ -14,6 +14,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     List<RemoteViewRMI> remoteViewRMIS;
     List<Client> clients;
     HashMap<Client, RemoteViewRMI> clientRemote;
+    int numOfPlayers;
     Match controller;
     ServerSocketImpl serverSocket;
     public ServerRMIImpl(Match controller) throws RemoteException {
@@ -55,10 +56,9 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     }
 
     public void setupMatch(Client client, int numOfPlayers){
+        this.numOfPlayers = numOfPlayers;
         controller.setupMatch(numOfPlayers);
     }
-
-
     @Override
     public boolean isGameCreated() {
         return controller.isGameCreated();

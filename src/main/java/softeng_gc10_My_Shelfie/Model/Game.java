@@ -46,18 +46,18 @@ public class Game implements Serializable {
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
         Shared[] allCGoal = new Shared[12];
-        allCGoal[0] = new CornersPattern("Elements/common goal cards/Corners Pattern.jpg");
-        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/Diagonal Pattern.jpg");
-        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/Eight Tiles Pattern.jpg");
-        allCGoal[3] = new ScalePattern("Elements/common goal cards/Stairs Pattern.jpg");
-        allCGoal[4] = new SquarePattern("Elements/common goal cards/Square Pattern.jpg");
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES, "Elements/common goal cards/Six groups of two.jpg");
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES, "Elements/common goal cards/Four groups of four.jpg");
-        allCGoal[7] = new LinearPatterns(3,3,'v', "Elements/common goal cards/Columns max 3 diff.jpg");
-        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/Columns with all diff.jpg");
-        allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/Rows max 3 diff.jpg");
-        allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/Rows with all diff.jpg");
-        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/ChessBoard Pattern.jpg");
+        allCGoal[0] = new CornersPattern("Elements/common goal cards/samecorners.jpg");
+        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/diagonal.jpg");
+        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/eighttiles.jpg");
+        allCGoal[3] = new ScalePattern("Elements/common goal cards/stairs.jpg");
+        allCGoal[4] = new SquarePattern("Elements/common goal cards/twosquareoffour.jpg");
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES, "Elements/common goal cards/sixgroupsoftwo.jpg");
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES, "Elements/common goal cards/fourgroupsoffour.jpg");
+        allCGoal[7] = new LinearPatterns(3,3,'v', "Elements/common goal cards/columnsmax3diff.jpg");
+        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/columnswithalldiff.jpg");
+        allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/rowsmax3diff.jpg");
+        allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/rowswithalldiff.jpg");
+        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/chessboardpattern.jpg");
         int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{
@@ -69,6 +69,7 @@ public class Game implements Serializable {
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
+
     }
     public void endGame() {
         //winner();
@@ -294,7 +295,6 @@ public class Game implements Serializable {
     }
 
     public void sendShelves(){
-        System.out.println(listeners.size());
         for(Player p : players){
             for(ClientListener listener : listeners){
                 p.getPlayerShelf().notifyShelf(listener,p.getNickname(),players.size());

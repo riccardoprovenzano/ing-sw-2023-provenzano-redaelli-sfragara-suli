@@ -1,20 +1,410 @@
 package softeng_gc10_My_Shelfie.View.GUI;
 
+import javafx.application.Platform;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Cursor;
+import javafx.scene.Node;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import softeng_gc10_My_Shelfie.Network.ClientController;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.Pane;
 
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
+import softeng_gc10_My_Shelfie.Model.Personal;
+import softeng_gc10_My_Shelfie.Model.Tile;
+import softeng_gc10_My_Shelfie.Model.Token;
+import softeng_gc10_My_Shelfie.Network.ClientController;
+import softeng_gc10_My_Shelfie.Network.ClientState;
+import softeng_gc10_My_Shelfie.View.GUIManager;
+
+import java.util.*;
 
 public class GameController {
-    @FXML    Label labelTest;
+    //NUM OF PLAYERS PANE
+    //@FXML   Button submitButton;
+    @FXML   Pane numberPlayers;
+    @FXML   ComboBox<Integer> numOfPlayers;
+
+    //LOADING PANE
+    @FXML    Pane loadingPane;
+
+    //GAME PANE
+    @FXML    Pane gamePane;
+    @FXML    GridPane boardGrid;
+    @FXML    ImageView endToken;
+    @FXML    Pane bottomPane;
+        //LEFT
+        @FXML    ImageView sharedOne;
+        @FXML    ImageView sharedTwo;
+        @FXML    ImageView tokenOne;
+        @FXML    ImageView tokenTwo;
+        //RIGHT
+        @FXML    ImageView personalGoal;
+        @FXML    Button chatButton;
+        @FXML    Button soundButton;
+        @FXML    Button exitButton;
+        //CENTER
+        @FXML    Button pickStop;
+        @FXML    Label pickError;
+        //BOTTOM
+        List<GridPane> shelvesGrid;
+
+    //ORDER PANE
+    @FXML    Pane orderPane;
+
+    //INSERT PANE
+    @FXML    Pane insertPane;
+    @FXML    GridPane myShelfGrid;
+
+
+    //GENERAL
+    GUIManager guiManager;
+    ClientController client;
+    SceneController sceneController;
+    HashMap<Coordinate,Tile> selectedTiles;
+    List<Label> orderLabels;
+    int assignOrder = 0;
+    int[] listIndex;
+
     public GameController(){
+        this.numOfPlayers = new ComboBox<>();
+        sceneController = new SceneController();
+        shelvesGrid = new ArrayList<>();
+        selectedTiles = new HashMap<>();
+        orderLabels = new ArrayList<>();
     }
-
-
-
     @FXML
     public void initialize() {
+        numOfPlayers.getItems().addAll(2,3,4);
+    }
+    public void setClient(ClientController client){
+        this.client = client;
     }
 
-    public void run(){}
+    public void updateBoard(){
+        sceneController.changePane(loadingPane,gamePane);
+        newBoard();
+    }
+
+    public void newBoard(){
+        Tile[][] matrix = client.getBoard().getMatrix();
+        for(int i=0;i<9;i++) {
+            for(int j=0;j<9;j++) {
+                if(matrix[i][j] != null && matrix[i][j].isSettable()) {
+                    Image image = new Image(matrix[i][j].getImage());
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(54);
+                    imageView.setFitHeight(54);
+                    int finalI = i, finalJ = j;
+                    Platform.runLater(() -> boardGrid.add(imageView, finalJ, finalI));
+                    boolean isInvalidCell = matrix[i + 1][j] == null || !matrix[i + 1][j].isSettable()
+                            || matrix[i - 1][j] == null || !matrix[i - 1][j].isSettable()
+                            || matrix[i][j + 1] == null || !matrix[i][j + 1].isSettable()
+                            || matrix[i][j - 1] == null || !matrix[i][j - 1].isSettable();
+                    if (isInvalidCell) {
+                        imageView.setCursor(Cursor.HAND);
+                        imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+                            manageSelection(matrix, finalI, finalJ);
+                            event.consume();
+                        });
+                    }
+                }
+            }
+        }
+    }
+
+    public void reDoBoard(){
+        Platform.runLater(() -> boardGrid.getChildren().clear());
+        newBoard();
+    }
+
+    private void manageSelection(Tile[][] matrix,int x, int y){
+        client.setState(ClientState.POP);
+        pickError.setText(" ");
+        if(!client.isNotMyTurn()) {
+            if(selectedTiles.size() == 0) {
+                selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
+            }
+            else if(selectedTiles.size() == 1){
+                for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
+                    if((tile.getKey().x() == x && tile.getKey().y() != y) || (tile.getKey().x() != x && tile.getKey().y() == y)) {
+                        selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
+                    }
+                    else
+                        pickError.setText("This tile can't be selected.");
+                }
+            } else if (selectedTiles.size() == 2) {
+                Coordinate[] coords = new Coordinate[2];
+                int i=0;
+                for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
+                    coords[i] = tile.getKey();
+                    i++;
+                }
+                if((coords[0].x() == coords[1].x() && coords[1].x() == x) || (coords[0].y() == coords[1].y() && coords[1].y() == y)){
+                    selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
+                    //showSelectedTiles();
+                }
+                else
+                    pickError.setText("This tile can't be selected.");
+            }
+        } else {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Information");
+            alert.setHeaderText("Pick tiles error");
+            alert.setContentText("It's not your turn.");
+            alert.showAndWait();
+        }
+    }
+
+    public void createShelves(int numP){
+        int dim=300,dx;
+        if(numP != 0)
+            dim = 1536 / numP;
+        dx = (dim-300)/2;
+
+        for(int i=0;i<numP;i++){
+            int x=i*dim + dx;
+            Image image = new Image("Elements/boards/bookshelf.png");
+            ImageView imageView = new ImageView(image);
+            imageView.setFitWidth(300);
+            imageView.setFitHeight(300);
+            imageView.setX(x);
+            imageView.setY(0);
+            String nickname = client.getShelf().get(i).getNickname();
+            GridPane shelfGrid = sceneController.createGridPane(20,x+32,240,nickname);
+            Platform.runLater(() -> {
+                bottomPane.getChildren().add(shelfGrid);
+                bottomPane.getChildren().add(imageView);
+            });
+            shelvesGrid.add(shelfGrid);
+        }
+    }
+
+    public void fillShelf(){
+        for(GridPane shelf : shelvesGrid){
+            ShelfView shelfView = null;
+            for(ShelfView s : client.getShelf()){
+                if(s.getNickname().equals(shelf.getId())) {
+                    shelfView = s;
+                    break;
+                }
+            }
+            assert shelfView != null;
+            Tile[][] matrix = shelfView.getGrill();
+
+            for(int i=0; i<6; i++){
+                for(int j=0; j<5; j++){
+                    if(matrix[i][j] != null) {
+                        Image image = new Image(matrix[i][j].getImage());
+                        ImageView imageView = new ImageView(image);
+                        imageView.setFitWidth(42);
+                        imageView.setFitHeight(42);
+                        int finalI = i, finalJ = j;
+                        Platform.runLater(() -> shelf.add(imageView, finalJ, finalI));
+                    }
+                }
+            }
+        }
+    }
+
+    public void setupMatch() {
+        Integer numP;
+        do{
+            numP = numOfPlayers.getValue();
+            if(numP == null)
+                System.err.println("Insert a number please");
+        }while(numP == null);
+
+        client.setupMatch(numP);
+        sceneController.changePane(numberPlayers,loadingPane);
+    }
+    public Pane getNumberPlayers() {
+        return numberPlayers;
+    }
+    public Pane getLoadingPane() {
+        return loadingPane;
+    }
+
+    public void showSelectedTiles(){
+        pickError.setText(" ");
+
+        int dim = selectedTiles.size();
+        int xCoord = -1, yCoord = -1;
+        boolean flagX = true, flagY = true;
+
+        for (Map.Entry<Coordinate, Tile> entry : selectedTiles.entrySet()) {
+            Coordinate coordinate = entry.getKey();
+            if (xCoord == -1)
+                xCoord = coordinate.x();
+            else if (xCoord != coordinate.x()) {
+                flagX = false;
+                xCoord = Math.min(xCoord,coordinate.x());
+            }
+            if (yCoord == -1)
+                yCoord = coordinate.y();
+            else if (yCoord != coordinate.y()) {
+                flagY = false;
+                yCoord = Math.min(yCoord,coordinate.y());
+            }
+        }
+
+        char dir = ' ';
+        if (flagX && !flagY)
+            dir = 'E';
+        else if (!flagX && flagY)
+            dir = 'S';
+        client.setState(ClientState.POP);
+        client.pickTiles(xCoord,yCoord,dir,dim);
+
+        //if(dim == 1)
+        //    sceneController.changePane(gamePane,insertPane);
+        //else
+        //    fillSelectedTilesPane();
+    }
+    public void fillSelectedTilesPane(Tile[] tiles){
+        sceneController.changePane(gamePane,orderPane);
+
+        int[] x = null;
+        if(tiles.length == 2)
+            x = new int[]{588, 795};
+        else if (tiles.length == 3)
+            x = new int[]{483, 693, 903};
+
+        int i=0;
+        for(Tile t : tiles){
+                assert x != null;
+            Image image = new Image(t.getImage());
+            ImageView imageView = new ImageView(image);
+            imageView.setFitWidth(150);
+            imageView.setFitHeight(150);
+            imageView.setX(x[i]);
+            imageView.setY(46);
+
+            imageView.setCursor(Cursor.HAND);
+            imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+                assignOrder++;
+                orderLabels.add(new Label(String.valueOf(assignOrder)));
+                double X = imageView.getX(), Y = imageView.getY();
+                orderLabels.get(orderLabels.size()-1).setLayoutX(X+75);
+                orderLabels.get(orderLabels.size()-1).setLayoutY(Y+75);
+                orderLabels.get(orderLabels.size()-1).setStyle("-fx-background-color: white;");
+                orderPane.getChildren().add(orderLabels.get(orderLabels.size()-1));
+
+                event.consume();
+            });
+
+            Platform.runLater(() -> orderPane.getChildren().add(imageView));
+
+            i++;
+        }
+    }
+    public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
+        String[] pathShared = new String[2], pathToken = new String[2];
+        int i = 0;
+        for (Map.Entry<String[], Token> token : tokenInGame.entrySet()) {
+            pathShared[i] = token.getKey()[8].substring(1, token.getKey()[8].length() - 1);
+            pathShared[i] = pathShared[i].replaceAll("\\s", "");
+            pathShared[i] = "Elements/common goal cards/" + pathShared[i].toLowerCase() + ".jpg";
+            pathToken[i] = token.getValue().getImage();
+            i++;
+        }
+        sharedOne.setImage(new Image(pathShared[0]));
+        tokenOne.setImage(new Image(pathToken[0]));
+        sharedTwo.setImage(new Image(pathShared[1]));
+        tokenTwo.setImage(new Image(pathToken[1]));
+    }
+    public void addPersonalGoals(Personal pGoal) {
+        personalGoal.setImage(new Image(pGoal.getFrontImage()));
+    }
+
+    public void showChat() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Information");
+        alert.setHeaderText("Chat communication");
+        alert.setContentText("This feature is not ready yet, hold on a little longer.");
+        alert.showAndWait();
+    }
+
+    public void turnMusic() {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Information");
+        alert.setHeaderText("Music communication");
+        alert.setContentText("This feature is not ready yet, hold on a little longer.");
+        alert.showAndWait();
+    }
+
+    public void disconnect() {
+        guiManager.disconnect();
+    }
+
+    public void buildOrder() {
+        int[] listIndex = new int[selectedTiles.size()];
+        for(int i=0;i < listIndex.length; i++){
+            listIndex[i] = Integer.parseInt(orderLabels.get(i).getText());
+        }
+        this.listIndex = listIndex;
+
+        Tile[][] matrix = client.getShelf().get(0).getGrill();
+        for(int i=0;i<6;i++){
+            for(int j=0;j<5;j++){
+                if(matrix[i][j] != null) {
+                    Image image = new Image(matrix[i][j].getImage());
+                    ImageView imageView = new ImageView(image);
+                    imageView.setFitWidth(70);
+                    imageView.setFitHeight(70);
+                    int finalI = i, finalJ = j;
+                    Platform.runLater(() -> myShelfGrid.add(imageView, finalJ, finalI));
+                }
+            }
+        }
+        sceneController.changePane(orderPane,insertPane);
+    }
+
+    public void insertInShelf(ActionEvent actionEvent) {
+        client.setState(ClientState.READY);
+        Object source = actionEvent.getSource();
+        String id = null;
+        if (source instanceof Node node)
+            id = node.getId();
+        int column;
+        switch(Objects.requireNonNull(id)) {
+            case "One" -> column = 1;
+            case "Two" -> column = 2;
+            case "Three" -> column = 3;
+            case "Four" -> column = 4;
+            case "Five" -> column = 5;
+            default -> column = 0;
+        }
+
+        if(!client.selectedOrder(column, listIndex)){
+            client.setState(ClientState.POP);
+            System.err.println("Something went wrong.");
+        }
+        else{
+            client.setState(ClientState.READY);
+            client.endTurn();
+            resetParameters();
+        }
+
+        for(GridPane ignored : shelvesGrid) {
+            Platform.runLater(() -> ignored.getChildren().clear());
+        }
+
+        fillShelf();
+        sceneController.changePane(insertPane,gamePane);
+    }
+
+    private void resetParameters(){
+        selectedTiles.clear();
+        orderLabels.clear();
+        assignOrder = 0;
+        listIndex = null;
+    }
 }
