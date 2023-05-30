@@ -19,6 +19,7 @@ import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
 import java.util.List;
+import java.util.Scanner;
 
 public class GUIManager extends View {
     //GENERAL
@@ -48,27 +49,29 @@ public class GUIManager extends View {
     }
 
     //CONNECTION Methods
-    public void createRMIClient() {
+    public void createRMIClient(String ip) {
         try{
-                client = new ClientControllerRMI(ViewType.GUI,this);
+                client = new ClientControllerRMI(ViewType.GUI,this, ip);
             }catch(RemoteException e){
                 System.err.println("Try again.");
             }
     }
-    public void createSocketClient() {
-        client = new ClientControllerSocket("localhost",5000);
+    public void createSocketClient(String ip) {
+        client = new ClientControllerSocket(ip,5000);
     }
 
     //SET NICKNAME
     public void joinGame(){
         //CONNECTION
+        Scanner in = new Scanner(System.in);
         String connectionType;
+        String ip = in.nextLine();
         do{
             connectionType = connectionBox.getValue();
             if(connectionType.equals("RMI"))
-                createRMIClient();
+                createRMIClient(ip);
             else if(connectionType.equals("SOCKET"))
-                createSocketClient();
+                createSocketClient(ip);
             else
                 errorLabel.setText("Please select an option");
         }while(connectionType.isEmpty());
