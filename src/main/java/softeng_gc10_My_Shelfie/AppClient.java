@@ -46,7 +46,7 @@ public class AppClient {
         }
 
         else if(s.equals("2"))
-            new ClientControllerSocket("localhost",5000);
+            new ClientControllerSocket("localhost",5000, ViewType.CLI, null);
         else
             new ClientControllerRMI(ViewType.CLI,null);
     }

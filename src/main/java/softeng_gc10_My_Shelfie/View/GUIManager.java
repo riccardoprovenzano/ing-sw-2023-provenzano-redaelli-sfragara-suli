@@ -56,7 +56,7 @@ public class GUIManager extends View {
             }
     }
     public void createSocketClient() {
-        client = new ClientControllerSocket("localhost",5000);
+        client = new ClientControllerSocket("localhost",5000, ViewType.GUI, this);
     }
 
     //SET NICKNAME
@@ -115,8 +115,9 @@ public class GUIManager extends View {
     public void updateShelf(List<ShelfView> shelfViews){
         gameController.fillShelf();
     }
+
     public void updateTokenShared(Token t, String nickname){
-        System.out.println();
+        gameController.updateToken(t, nickname);
     }
 
     public void showSelectedTiles(Tile[] tiles){
@@ -135,7 +136,9 @@ public class GUIManager extends View {
 
     //FUNCTION FOR THE BACK
     @Override
-    public void lostToken(Token newToken, String player) {}
+    public void lostToken(Token newToken, String player) {
+
+    }
 
     //FUNCTION FOR THE FRONT
     @Override

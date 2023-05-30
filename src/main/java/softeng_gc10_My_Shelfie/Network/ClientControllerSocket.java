@@ -8,8 +8,7 @@ import softeng_gc10_My_Shelfie.Model.PointsType;
 import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.Token;
 import softeng_gc10_My_Shelfie.Network.Messages.*;
-import softeng_gc10_My_Shelfie.View.TextualUI;
-import softeng_gc10_My_Shelfie.View.View;
+import softeng_gc10_My_Shelfie.View.*;
 import softeng_gc10_My_Shelfie.View.TextualUI;
 
 import java.io.IOException;
@@ -34,13 +33,21 @@ public class ClientControllerSocket implements ClientController, Client {
     private View view;
     private ClientReceiver clientReceiver;
 
-    public ClientControllerSocket(String address, int port) {
+    public ClientControllerSocket(String address, int port, ViewType typeView , GUIManager viewGui) {
         this.address = address;
         this.port = port;
-        this.view = new TextualUI(this);
+        if(typeView.equals(ViewType.CLI)){
+            this.view = new TextualUI(this);
+        }else{
+            this.view = viewGui;
+        }
+
         clientReceiver = new ClientReceiver(view);
         //Client.clientSocket.add(this);
-        new Thread(() ->view.run()).start();
+        if(typeView.equals(ViewType.CLI)){
+            new Thread(() ->view.run()).start();
+        }
+
     }
 
     public void run(){
