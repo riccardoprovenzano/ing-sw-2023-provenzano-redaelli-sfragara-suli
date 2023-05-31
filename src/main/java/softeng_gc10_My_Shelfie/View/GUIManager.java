@@ -33,6 +33,7 @@ public class GUIManager extends View {
     @FXML   ComboBox<String> connectionBox;
     @FXML   Button joinButton;
     @FXML   TextField nicknameField;
+    @FXML   TextField ipAddressField;
     @FXML   Pane initialPane;
     @FXML   Label errorLabel;
 
@@ -56,16 +57,20 @@ public class GUIManager extends View {
                 System.err.println("Try again.");
             }
     }
-    public void createSocketClient() {
+    public void createSocketClient(String ip) {
         client = new ClientControllerSocket(ip,5000, ViewType.GUI, this);
     }
 
     //SET NICKNAME
     public void joinGame(){
         //CONNECTION
-        Scanner in = new Scanner(System.in);
         String connectionType;
-        String ip = in.nextLine();
+        String ip;
+        
+        do{
+            ip = ipAddressField.getText();
+            }while(ip.isEmpty());
+
         do{
             connectionType = connectionBox.getValue();
             if(connectionType.equals("RMI"))

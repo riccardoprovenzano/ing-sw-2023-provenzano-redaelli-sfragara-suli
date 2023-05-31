@@ -58,11 +58,12 @@ public class Game implements Serializable {
         allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/rowsmax3diff.jpg");
         allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/rowswithalldiff.jpg");
         allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/chessboardpattern.jpg");
-        int index1 = (int) (Math.random() * allCGoal.length);
-        int index2;
-        do{
+        int index1 = 7;
+                //(int) (Math.random() * allCGoal.length);
+        int index2 = 2;
+        /*do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 == index2);
+        }while(index1 == index2);*/
 
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
