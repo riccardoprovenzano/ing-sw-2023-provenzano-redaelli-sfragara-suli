@@ -42,6 +42,7 @@ public class GameController {
     @FXML    ImageView endToken;
     @FXML    Pane bottomPane;
         //LEFT
+        @FXML    Pane leftPane;
         @FXML    ImageView sharedOne;
         @FXML    ImageView sharedTwo;
         @FXML    ImageView tokenOne;
@@ -321,8 +322,9 @@ public class GameController {
                 newLabel.setStyle("-fx-background-color: white;");
                 orderPane.getChildren().add(newLabel);
                 imageView.setDisable(true);
+                System.out.println(assignOrder + " " + selectedTiles.size());
                 if(assignOrder == selectedTiles.size())
-                    confirmOrder.setDisable(false);
+                    confirmOrder.setVisible(true);
                 event.consume();
             });
 
@@ -333,6 +335,9 @@ public class GameController {
         }
     }
     public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
+        Scene scene = sharedTwo.getScene();
+
+        String[] newID = new String[2];
         String[] pathShared = new String[2], pathToken = new String[2];
         int i = 0;
         for (Map.Entry<String[], Token> token : tokenInGame.entrySet()) {
@@ -340,12 +345,17 @@ public class GameController {
             pathShared[i] = pathShared[i].replaceAll("\\s", "");
             pathShared[i] = "Elements/common goal cards/" + pathShared[i].toLowerCase() + ".jpg";
             pathToken[i] = token.getValue().getImage();
+            newID[i] = token.getValue().getTokenType();
             i++;
         }
         sharedOne.setImage(new Image(pathShared[0]));
         tokenOne.setImage(new Image(pathToken[0]));
+        Node node1 = scene.lookup("#tokenOne");
+        node1.setId(newID[0]);
         sharedTwo.setImage(new Image(pathShared[1]));
         tokenTwo.setImage(new Image(pathToken[1]));
+        Node node2 = scene.lookup("#tokenOne");
+        node2.setId(newID[1]);
     }
     public void addPersonalGoals(Personal pGoal) {
         personalGoal.setImage(new Image(pGoal.getFrontImage()));
@@ -372,6 +382,7 @@ public class GameController {
     }
 
     public void buildOrder(ActionEvent actionEvent) {
+        confirmOrder.setVisible(false);
         listIndex = new int[selectedTiles.size()];
         Scene scene = ((Node) actionEvent.getSource()).getScene();
         int k = 0;
@@ -457,6 +468,11 @@ public class GameController {
             }
         }
         tokenI ++;
+    }
+
+    public void updateToken(){
+        leftPane.getChildren().clear();
+        addSharedGoals(client.getTokenInGame());
     }
 
     public void notifyTurn(){
