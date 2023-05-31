@@ -59,6 +59,7 @@ public class GameController {
 
     //ORDER PANE
     @FXML    Pane orderPane;
+    @FXML    Button confirmOrder;
 
     //INSERT PANE
     @FXML    Pane insertPane;
@@ -295,6 +296,8 @@ public class GameController {
             x = new int[]{588, 795};
         else if (tiles.length == 3)
             x = new int[]{483, 693, 903};
+        else if(tiles.length == 1)
+            x = new int[]{693};
 
         int i=0, j=0;
         for(Tile t : tiles){
@@ -318,6 +321,8 @@ public class GameController {
                 newLabel.setStyle("-fx-background-color: white;");
                 orderPane.getChildren().add(newLabel);
                 imageView.setDisable(true);
+                if(assignOrder == selectedTiles.size())
+                    confirmOrder.setDisable(false);
                 event.consume();
             });
 
@@ -455,10 +460,13 @@ public class GameController {
     }
 
     public void notifyTurn(){
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Player in Turn");
-        alert.setHeaderText("Turn");
-        alert.setContentText("It's " + client.getCurrentTurn() + "'s turn.");
-        alert.showAndWait();
+        Platform.runLater(() -> {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Player in Turn");
+            alert.setHeaderText("Turn");
+            alert.setContentText("It's " + client.getCurrentTurn() + "'s turn.");
+            alert.showAndWait();
+        });
+
     }
 }
