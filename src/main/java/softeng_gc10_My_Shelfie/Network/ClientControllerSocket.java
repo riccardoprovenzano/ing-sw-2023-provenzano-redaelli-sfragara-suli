@@ -85,11 +85,9 @@ public class ClientControllerSocket implements ClientController, Client {
             else if (outcome==0) //someone else is creating the lobby
                 return false;
             else if (outcome==-2){ //game already started
-                System.out.println("inizio chiusura");
                 in.close();
                 out.close();
                 socket.close();
-                System.out.println("Fine chiusura");
                 throw new FullGameException("The number of players is full");
             }
 

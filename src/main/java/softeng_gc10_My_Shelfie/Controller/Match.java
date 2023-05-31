@@ -20,15 +20,12 @@ public class Match implements Serializable {
     private boolean someoneHasFinished;
     private boolean createGameLock;
 
-    ExecutorService executor;
-
     //constructor
     public Match(Game model) {
         this.model = model;
         this.waitingListeners = new ArrayList<>();
         this.numberOfPlayers = 0;
         this.someoneHasFinished = false;
-        executor = Executors.newSingleThreadExecutor();
     }
 
     //methods
@@ -116,43 +113,38 @@ public class Match implements Serializable {
     }
 
     public void pickTiles(Coordinate coordinate, char dir, int num) {
-        executor.submit(() -> model.popBoard(coordinate, dir, num));
+        model.popBoard(coordinate, dir, num);
     }
 
     public void insertInShelf(int column, int [] toBeInserted) {
         final Player playerTurn = model.getTurn();
-        executor.submit(() -> {
+        HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
-            HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
+        model.insertInShelf(column, toBeInserted, playerTurn);
+        model.sendPersonalPoints(playerTurn);
 
-            model.insertInShelf(column, toBeInserted, playerTurn);
-            model.sendPersonalPoints(playerTurn);
+        //create methods to check pattern e array loop
+        for (Shared value : shared.keySet()) {
+            checkSharedGoal(value);
+        }
 
-            //create methods to check pattern e array loop
-            for (Shared value : shared.keySet()) {
-                checkSharedGoal(value);
+        if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
+            model.getTurn().addFinalPoints(1, PointsType.COMPLETESHELF);
+            model.setEndPoint(model.getGameBoard().takeEndPoint());
+
+            model.setLastRound();
+            someoneHasFinished = true;
+        }
+
+        if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
+            for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
+                int personalPoints = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
+                player.addFinalPoints(personalPoints, PointsType.PERSONAL);
+                int adjacentPoints = player.getPlayerShelf().assignPoints();
+                player.addFinalPoints(adjacentPoints, PointsType.ADJACENT);
             }
-
-            if(!someoneHasFinished && playerTurn.getPlayerShelf().isFull()){ //winner found
-                model.getTurn().addFinalPoints(1, PointsType.COMPLETESHELF);
-                model.setEndPoint(model.getGameBoard().takeEndPoint());
-
-                model.setLastRound();
-                someoneHasFinished = true;
-            }
-
-            if(model.lastRound() && model.advanceTurn().isFirstPlayer()) {
-                for(Player player : model.getPlayers()){ //controls all personal goals and updates the score
-                    int personalPoints = player.getPersonalGoal().matchingTile(player.getPlayerShelf());
-                    player.addFinalPoints(personalPoints, PointsType.PERSONAL);
-                    int adjacentPoints = player.getPlayerShelf().assignPoints();
-                    player.addFinalPoints(adjacentPoints, PointsType.ADJACENT);
-                }
-                //model.endGame(); //game ends
-            }
-            System.out.println("END EXECUTE");
-        });
-        System.out.println("END METHOD");
+            //model.endGame(); //game ends
+        }
     }
 
     public void advanceTurn() {
@@ -165,7 +157,7 @@ public class Match implements Serializable {
     }
 
     public void receiveChatMessage(String m, String nickname) {
-        executor.submit(() -> model.receiveChatMessage(m,nickname));
+        model.receiveChatMessage(m,nickname);
 
     }
 
@@ -178,7 +170,7 @@ public class Match implements Serializable {
         }
     }
     public void showChat(String nickname){
-        executor.submit(() -> model.showChat(nickname));
+        model.showChat(nickname);
     }
     public Player getTurn(){
         return model.getTurn();

@@ -308,7 +308,6 @@ public class Game implements Serializable {
 
     private void notifyShelf(){
         for(ClientListener listener : listeners){
-            System.out.println("inizio trasmissione per: "+listener.getNickname());
             listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname()));
         }
     }

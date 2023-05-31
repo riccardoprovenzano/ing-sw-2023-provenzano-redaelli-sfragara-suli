@@ -74,9 +74,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         Registry registry;
         try {
             registry = LocateRegistry.getRegistry(ip,1100);
-            System.out.println("no lookup");
             this.serverRMI = (Server) registry.lookup("server");
-            System.out.println("lookup");
             if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
                 if(!serverRMI.registerClient(this))
                     throw new FullGameException("The number of players is full");
