@@ -201,9 +201,15 @@ public class ClientReceiver {
 
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
+        //GUI
+        if(!gameReady)
+            view.createScene();
+        else
+            view.notifyTurn();
         gameReady = true;
+        //CLI
         view.updateScene();
-        view.createScene();
+
     }
 
     public void addToken(Token newToken) {

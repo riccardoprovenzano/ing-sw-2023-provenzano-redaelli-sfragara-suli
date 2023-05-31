@@ -29,6 +29,7 @@ public abstract class View {
     public void updateBoard(){}
     public void updateShelf(List<ShelfView> shelfViews){}
     public void updateTokenShared(Token t, String nickname){}
+    public void notifyTurn() {}
 
     //BOTH
     public abstract void showChat(String chat);

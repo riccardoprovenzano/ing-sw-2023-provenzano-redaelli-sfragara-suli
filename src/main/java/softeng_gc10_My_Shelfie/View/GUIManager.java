@@ -120,6 +120,9 @@ public class GUIManager extends View {
     public void updateBoard(){
         gameController.reDoBoard();
     }
+    public void notifyTurn(){
+        gameController.notifyTurn();
+    }
     public void updateShelf(List<ShelfView> shelfViews){
         gameController.fillShelf();
     }

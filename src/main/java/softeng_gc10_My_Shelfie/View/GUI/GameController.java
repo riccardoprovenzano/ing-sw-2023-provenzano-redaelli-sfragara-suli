@@ -274,17 +274,18 @@ public class GameController {
         }
 
         char dir = ' ';
+        client.setState(ClientState.POP);
+
+        if(dim == 1){
+            client.pickTiles(xCoord,yCoord,'S',1);
+            return;
+        }
         if (flagX && !flagY)
             dir = 'E';
         else if (!flagX && flagY)
             dir = 'S';
-        client.setState(ClientState.POP);
-        client.pickTiles(xCoord,yCoord,dir,dim);
 
-        //if(dim == 1)
-        //    sceneController.changePane(gamePane,insertPane);
-        //else
-        //    fillSelectedTilesPane();
+        client.pickTiles(xCoord,yCoord,dir,dim);
     }
     public void fillSelectedTilesPane(Tile[] tiles){
         sceneController.changePane(gamePane,orderPane);
@@ -316,7 +317,7 @@ public class GameController {
                 newLabel.setText(String.valueOf(assignOrder));
                 newLabel.setStyle("-fx-background-color: white;");
                 orderPane.getChildren().add(newLabel);
-
+                imageView.setDisable(true);
                 event.consume();
             });
 
@@ -451,5 +452,13 @@ public class GameController {
             }
         }
         tokenI ++;
+    }
+
+    public void notifyTurn(){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Player in Turn");
+        alert.setHeaderText("Turn");
+        alert.setContentText("It's " + client.getCurrentTurn() + "'s turn.");
+        alert.showAndWait();
     }
 }
