@@ -8,7 +8,7 @@ import java.io.Serializable;
 public class ShelfView implements Serializable {
     private final Tile[][] grill;
     private final Token endPoint;
-   private final String nickname;
+    private final String nickname;
 
     //private final List<Token> sharedTokens;
 

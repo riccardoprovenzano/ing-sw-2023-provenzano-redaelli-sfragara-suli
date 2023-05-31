@@ -16,6 +16,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
+import javafx.scene.text.Font;
 import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
 import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
 import softeng_gc10_My_Shelfie.Model.Personal;
@@ -23,7 +24,6 @@ import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.Token;
 import softeng_gc10_My_Shelfie.Network.ClientController;
 import softeng_gc10_My_Shelfie.Network.ClientState;
-import softeng_gc10_My_Shelfie.View.GUIManager;
 
 import java.util.*;
 
@@ -66,11 +66,9 @@ public class GameController {
 
 
     //GENERAL
-    GUIManager guiManager;
     ClientController client;
     SceneController sceneController;
     HashMap<Coordinate,Tile> selectedTiles;
-    List<Label> orderLabels;
     int assignOrder = 0;
     int[] listIndex;
     String[] idSelect = {"First","Second","Third"};
@@ -80,7 +78,6 @@ public class GameController {
         sceneController = new SceneController();
         shelvesGrid = new ArrayList<>();
         selectedTiles = new HashMap<>();
-        orderLabels = new ArrayList<>();
     }
     @FXML
     public void initialize() {
@@ -105,15 +102,21 @@ public class GameController {
                     imageView.setFitWidth(54);
                     imageView.setFitHeight(54);
                     int finalI = i, finalJ = j;
+
                     Platform.runLater(() -> boardGrid.add(imageView, finalJ, finalI));
+
                     boolean isInvalidCell = matrix[i + 1][j] == null || !matrix[i + 1][j].isSettable()
                             || matrix[i - 1][j] == null || !matrix[i - 1][j].isSettable()
                             || matrix[i][j + 1] == null || !matrix[i][j + 1].isSettable()
                             || matrix[i][j - 1] == null || !matrix[i][j - 1].isSettable();
+
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
                         imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                            manageSelection(matrix, finalI, finalJ);
+                            System.out.println("newBoard: 116");
+                            imageView.setOpacity(0.5);
+                            System.out.println("newBoard: 118");
+                            manageSelection(imageView,matrix, finalI, finalJ);
                             event.consume();
                         });
                     }
@@ -127,20 +130,23 @@ public class GameController {
         newBoard();
     }
 
-    private void manageSelection(Tile[][] matrix,int x, int y){
+    private void manageSelection(ImageView image,Tile[][] matrix,int x, int y){
         client.setState(ClientState.POP);
         pickError.setText(" ");
         if(!client.isNotMyTurn()) {
             if(selectedTiles.size() == 0) {
                 selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
+
             }
             else if(selectedTiles.size() == 1){
                 for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
                     if((tile.getKey().x() == x && tile.getKey().y() != y) || (tile.getKey().x() != x && tile.getKey().y() == y)) {
                         selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
                     }
-                    else
+                    else{
                         pickError.setText("This tile can't be selected.");
+                        image.setOpacity(1);
+                    }
                 }
             } else if (selectedTiles.size() == 2) {
                 Coordinate[] coords = new Coordinate[2];
@@ -151,10 +157,13 @@ public class GameController {
                 }
                 if((coords[0].x() == coords[1].x() && coords[1].x() == x) || (coords[0].y() == coords[1].y() && coords[1].y() == y)){
                     selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
-                    //showSelectedTiles();
+
                 }
-                else
+                else{
                     pickError.setText("This tile can't be selected.");
+                    image.setOpacity(1);
+                }
+
             }
         } else {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -186,6 +195,13 @@ public class GameController {
                 bottomPane.getChildren().add(imageView);
             });
             shelvesGrid.add(shelfGrid);
+            Label nicknameShelf = new Label(nickname);
+            nicknameShelf.setLayoutX(x + ((double) (300 - nickname.length()) /2));
+            nicknameShelf.setLayoutY(0);
+            nicknameShelf.setStyle("-fx-background-color: white;");
+            nicknameShelf.setFont(new Font(nicknameShelf.getFont().getName(), 15));
+            Platform.runLater(() -> bottomPane.getChildren().add(nicknameShelf));
+
         }
     }
 
@@ -402,8 +418,8 @@ public class GameController {
         }
         else{
             client.setState(ClientState.READY);
-            client.endTurn();
             resetParameters();
+            client.endTurn();
         }
 
         for(GridPane ignored : shelvesGrid) {
@@ -416,8 +432,24 @@ public class GameController {
 
     private void resetParameters(){
         selectedTiles.clear();
-        orderLabels.clear();
         assignOrder = 0;
         listIndex = null;
+    }
+
+    int tokenI = 0;
+    int[] refX= {27,96,165};
+    public void updateToken(Token t, String nickname) {
+        for(GridPane shelf : shelvesGrid){
+            if(nickname.equals(shelf.getId())){
+                Image imageToken = new Image(t.getImage());
+                ImageView imageViewToken = new ImageView(imageToken);
+                imageViewToken.setFitHeight(40);
+                imageViewToken.setFitWidth(40);
+                imageViewToken.setY(273);
+                imageViewToken.setX(shelf.getLayoutX() + refX[tokenI]);
+                Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
+            }
+        }
+        tokenI ++;
     }
 }

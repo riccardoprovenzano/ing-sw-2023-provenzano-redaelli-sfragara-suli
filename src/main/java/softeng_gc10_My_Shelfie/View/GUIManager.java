@@ -56,8 +56,8 @@ public class GUIManager extends View {
                 System.err.println("Try again.");
             }
     }
-    public void createSocketClient(String ip) {
-        client = new ClientControllerSocket(ip,5000);
+    public void createSocketClient() {
+        client = new ClientControllerSocket(ip,5000, ViewType.GUI, this);
     }
 
     //SET NICKNAME
@@ -118,8 +118,9 @@ public class GUIManager extends View {
     public void updateShelf(List<ShelfView> shelfViews){
         gameController.fillShelf();
     }
+
     public void updateTokenShared(Token t, String nickname){
-        System.out.println();
+        gameController.updateToken(t, nickname);
     }
 
     @Override
@@ -143,7 +144,9 @@ public class GUIManager extends View {
 
     //FUNCTION FOR THE BACK
     @Override
-    public void lostToken(Token newToken, String player) {}
+    public void lostToken(Token newToken, String player) {
+
+    }
 
     //FUNCTION FOR THE FRONT
     @Override
