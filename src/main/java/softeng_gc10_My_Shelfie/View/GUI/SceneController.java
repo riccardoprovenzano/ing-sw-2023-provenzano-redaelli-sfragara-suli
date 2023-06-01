@@ -53,4 +53,18 @@ public class SceneController {
 
         return shelfGrid;
     }
+
+    public void addOverlayScene(Pane back,Pane front){
+        back.setDisable(true);
+
+        front.setDisable(false);
+        front.setVisible(true);
+    }
+
+    public void removeOverlayScene(Pane exFront,Pane exBack){
+        exBack.setDisable(false);
+
+        exFront.setDisable(true);
+        exFront.setVisible(false);
+    }
 }

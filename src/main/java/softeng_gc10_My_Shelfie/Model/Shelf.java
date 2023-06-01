@@ -173,7 +173,7 @@ public class Shelf implements Serializable {
         }
     }*/
 
-    public void notifyShelf(ClientListener listener, String nickname, int np) {
-            listener.receiveShelf(new ShelfView(this, nickname),np);
+    public void notifyShelf(ClientListener listener, String nickname,boolean isFirst, int np) {
+            listener.receiveShelf(new ShelfView(this, nickname,isFirst),np);
     }
 }

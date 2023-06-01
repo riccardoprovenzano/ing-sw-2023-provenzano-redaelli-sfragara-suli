@@ -302,14 +302,14 @@ public class Game implements Serializable {
     public void sendShelves(){
         for(Player p : players){
             for(ClientListener listener : listeners){
-                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),players.size());
+                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),p.isFirstPlayer(),players.size());
             }
         }
     }
 
     private void notifyShelf(){
         for(ClientListener listener : listeners){
-            listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname()));
+            listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname(), turn.isFirstPlayer()));
         }
     }
 

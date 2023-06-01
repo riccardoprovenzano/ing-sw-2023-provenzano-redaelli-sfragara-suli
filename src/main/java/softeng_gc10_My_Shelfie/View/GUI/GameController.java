@@ -73,6 +73,7 @@ public class GameController {
     HashMap<Coordinate,Tile> selectedTiles;
     int assignOrder = 0;
     int[] listIndex;
+    int[] tokenI;
     String[] idSelect = {"First","Second","Third"};
 
     public GameController(){
@@ -142,9 +143,9 @@ public class GameController {
             }
             else if(selectedTiles.size() == 1){
                 for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
-                    if((tile.getKey().x() == x && tile.getKey().y() != y) || (tile.getKey().x() != x && tile.getKey().y() == y)) {
+                    boolean check = (tile.getKey().x() == x && (tile.getKey().y() == y+1 || tile.getKey().y() == y-1)) || ((tile.getKey().x() == x+1 || tile.getKey().x() == x-1) && tile.getKey().y() == y);
+                    if(check)
                         selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
-                    }
                     else{
                         pickError.setText("This tile can't be selected.");
                         image.setOpacity(1);
@@ -157,15 +158,13 @@ public class GameController {
                     coords[i] = tile.getKey();
                     i++;
                 }
-                if((coords[0].x() == coords[1].x() && coords[1].x() == x) || (coords[0].y() == coords[1].y() && coords[1].y() == y)){
+                boolean check = (coords[0].x() == coords[1].x() && coords[1].x() == x && (coords[0].y() == y+1 || coords[0].y() == y-1 || coords[1].y() == y+1 || coords[1].y() == y-1)) || (coords[0].y() == coords[1].y() && coords[1].y() == y && (coords[0].x() == x+1 || coords[0].x() == x-1 || coords[1].x() == x+1 || coords[1].x() == x-1));
+                if(check)
                     selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
-
-                }
                 else{
                     pickError.setText("This tile can't be selected.");
                     image.setOpacity(1);
                 }
-
             }
         } else {
             Alert alert = new Alert(Alert.AlertType.INFORMATION);
@@ -203,7 +202,29 @@ public class GameController {
             nicknameShelf.setStyle("-fx-background-color: white;");
             nicknameShelf.setFont(new Font(nicknameShelf.getFont().getName(), 15));
             Platform.runLater(() -> bottomPane.getChildren().add(nicknameShelf));
+        }
+        tokenI = new int[client.getShelf().size()];
+        addCouch();
+    }
 
+    private void addCouch(){
+        for(ShelfView s : client.getShelf()){
+            if(s.isFirst()){
+                Image image = new Image("Elements/misc/firstplayertoken.png");
+                ImageView imageView = new ImageView(image);
+                imageView.setFitWidth(60);
+                imageView.setFitHeight(60);
+                double x = 0;
+                for(GridPane gp : shelvesGrid){
+                    if(gp.getId().equals(s.getNickname()))
+                        x = gp.getLayoutX();
+                }
+
+                imageView.setX(x+233);
+                imageView.setY(240);
+                Platform.runLater(() -> bottomPane.getChildren().add(imageView));
+                break;
+            }
         }
     }
 
@@ -290,7 +311,7 @@ public class GameController {
         client.pickTiles(xCoord,yCoord,dir,dim);
     }
     public void fillSelectedTilesPane(Tile[] tiles){
-        sceneController.changePane(gamePane,orderPane);
+        sceneController.addOverlayScene(gamePane,orderPane);
 
         int[] x = null;
         if(tiles.length == 2)
@@ -335,9 +356,6 @@ public class GameController {
         }
     }
     public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
-        Scene scene = sharedTwo.getScene();
-
-        String[] newID = new String[2];
         String[] pathShared = new String[2], pathToken = new String[2];
         int i = 0;
         for (Map.Entry<String[], Token> token : tokenInGame.entrySet()) {
@@ -345,17 +363,12 @@ public class GameController {
             pathShared[i] = pathShared[i].replaceAll("\\s", "");
             pathShared[i] = "Elements/common goal cards/" + pathShared[i].toLowerCase() + ".jpg";
             pathToken[i] = token.getValue().getImage();
-            newID[i] = token.getValue().getTokenType();
             i++;
         }
         sharedOne.setImage(new Image(pathShared[0]));
         tokenOne.setImage(new Image(pathToken[0]));
-        Node node1 = scene.lookup("#tokenOne");
-        node1.setId(newID[0]);
         sharedTwo.setImage(new Image(pathShared[1]));
         tokenTwo.setImage(new Image(pathToken[1]));
-        Node node2 = scene.lookup("#tokenOne");
-        node2.setId(newID[1]);
     }
     public void addPersonalGoals(Personal pGoal) {
         personalGoal.setImage(new Image(pGoal.getFrontImage()));
@@ -444,7 +457,7 @@ public class GameController {
         }
 
         fillShelf();
-        sceneController.changePane(insertPane,gamePane);
+        sceneController.removeOverlayScene(insertPane,gamePane);
     }
 
     private void resetParameters(){
@@ -453,9 +466,9 @@ public class GameController {
         listIndex = null;
     }
 
-    int tokenI = 0;
     int[] refX= {27,96,165};
     public void updateToken(Token t, String nickname) {
+        int i=0;
         for(GridPane shelf : shelvesGrid){
             if(nickname.equals(shelf.getId())){
                 Image imageToken = new Image(t.getImage());
@@ -463,11 +476,13 @@ public class GameController {
                 imageViewToken.setFitHeight(40);
                 imageViewToken.setFitWidth(40);
                 imageViewToken.setY(273);
-                imageViewToken.setX(shelf.getLayoutX() + refX[tokenI]);
+                imageViewToken.setX(shelf.getLayoutX() + refX[tokenI[i]]);
                 Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
+                tokenI[i]++;
+                break;
             }
+            i++;
         }
-        tokenI ++;
     }
 
     public void updateToken(){
