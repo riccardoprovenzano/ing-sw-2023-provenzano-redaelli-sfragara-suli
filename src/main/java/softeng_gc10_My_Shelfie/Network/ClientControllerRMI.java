@@ -49,8 +49,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         rvc = null;
         //Client.clientRMI.add(this);
         clientReceiver = new ClientReceiver(view);
-        if(viewType == ViewType.CLI)
-            run();
+
+        run();
     }
 
     public void run() {

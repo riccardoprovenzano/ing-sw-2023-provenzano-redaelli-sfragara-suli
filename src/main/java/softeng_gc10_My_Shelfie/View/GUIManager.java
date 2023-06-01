@@ -27,6 +27,7 @@ public class GUIManager extends View {
     Scene currentScene;
     GameController gameController;
     ClientController client;
+    boolean isServerReady;
 
     //HOME SCENE
     //NICKNAME and CONNECTION PANE
@@ -42,11 +43,16 @@ public class GUIManager extends View {
         sceneController = new SceneController();
         //FXML
         this.connectionBox = new ComboBox<>();
+        isServerReady = false;
     }
 
     @FXML
     public void initialize() {
         connectionBox.getItems().addAll("RMI","SOCKET");
+    }
+
+    public void run(){
+        isServerReady = true;
     }
 
     //CONNECTION Methods
@@ -85,6 +91,8 @@ public class GUIManager extends View {
         do{
             try {
                 connected = client.sendJoinRequest();
+                if (!connected && isServerReady)
+                    errorLabel.setText("Waiting for creation of the game. Retry later...");
             } catch (NotBoundException | FullGameException e) {
                 errorLabel.setText("Connection failed. Try again.");
             }

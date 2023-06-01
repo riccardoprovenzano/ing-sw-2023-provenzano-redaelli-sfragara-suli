@@ -20,6 +20,9 @@ public class Shelf implements Serializable {
     public Shelf() {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
+        for(int j=0;j<ROWS;j++){
+            grill[j][0] = new Tile(TileType.CAT,"Elements/item tiles/Gatti1.2.png");
+        }
     }
 
     //SHELF

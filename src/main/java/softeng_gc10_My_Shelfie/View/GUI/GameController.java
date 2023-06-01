@@ -362,15 +362,22 @@ public class GameController {
             pathShared[i] = token.getKey()[8].substring(1, token.getKey()[8].length() - 1);
             pathShared[i] = pathShared[i].replaceAll("\\s", "");
             pathShared[i] = "Elements/common goal cards/" + pathShared[i].toLowerCase() + ".jpg";
-            pathToken[i] = token.getValue().getImage();
+            if(token.getValue() != null)
+                pathToken[i] = token.getValue().getImage();
+            else
+                pathShared[i] = "Elements/common goal cards/back.jpg";
             i++;
         }
         sharedOne.setImage(new Image(pathShared[0]));
-        System.out.println(pathToken[0]);
-        tokenOne.setImage(new Image(pathToken[0]));
-        System.out.println(pathToken[1]);
+        if(!pathShared[0].equals("Elements/common goal cards/back.jpg"))
+            tokenOne.setImage(new Image(pathToken[0]));
+        else
+            tokenOne.setVisible(false);
         sharedTwo.setImage(new Image(pathShared[1]));
-        tokenTwo.setImage(new Image(pathToken[1]));
+        if(!pathShared[1].equals("Elements/common goal cards/back.jpg"))
+            tokenTwo.setImage(new Image(pathToken[1]));
+        else
+            tokenTwo.setVisible(false);
     }
     public void addPersonalGoals(Personal pGoal) {
         personalGoal.setImage(new Image(pGoal.getFrontImage()));
@@ -485,7 +492,6 @@ public class GameController {
             }
             i++;
         }
-        Platform.runLater(()-> leftPane.getChildren().clear());
         addSharedGoals(client.getTokenInGame());
     }
 

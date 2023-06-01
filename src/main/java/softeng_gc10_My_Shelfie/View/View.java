@@ -13,7 +13,6 @@ import java.util.List;
 
 public abstract class View {
     //TEXTUAL UI
-    public void run() {}
     public void winnerPanel(String winner) throws RemoteException {}
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
     }
@@ -32,6 +31,7 @@ public abstract class View {
     public void notifyTurn() {}
 
     //BOTH
+    public abstract void run();
     public abstract void showChat(String chat);
     public abstract void showPoints(int points);
     public abstract void lostToken(Token newToken, String player);

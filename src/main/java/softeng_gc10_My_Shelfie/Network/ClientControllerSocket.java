@@ -46,7 +46,8 @@ public class ClientControllerSocket implements ClientController, Client {
         //Client.clientSocket.add(this);
         if(typeView.equals(ViewType.CLI)){
             new Thread(() ->view.run()).start();
-        }
+        }else
+            view.run();
 
     }
 
