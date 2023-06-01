@@ -134,8 +134,6 @@ public class ClientReceiver {
         this.shelfViews = shelfViews;
     }
 
-
-
     public HashMap<String[], Token> getTokenInGame() {
         return tokenInGame;
     }

@@ -11,10 +11,8 @@ import softeng_gc10_My_Shelfie.Model.Token;
 import java.io.IOException;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 
 public interface Client extends Remote {
     String getNickname() throws RemoteException;

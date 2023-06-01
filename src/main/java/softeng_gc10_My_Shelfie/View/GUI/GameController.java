@@ -366,7 +366,9 @@ public class GameController {
             i++;
         }
         sharedOne.setImage(new Image(pathShared[0]));
+        System.out.println(pathToken[0]);
         tokenOne.setImage(new Image(pathToken[0]));
+        System.out.println(pathToken[1]);
         sharedTwo.setImage(new Image(pathShared[1]));
         tokenTwo.setImage(new Image(pathToken[1]));
     }
@@ -483,10 +485,7 @@ public class GameController {
             }
             i++;
         }
-    }
-
-    public void updateToken(){
-        leftPane.getChildren().clear();
+        Platform.runLater(()-> leftPane.getChildren().clear());
         addSharedGoals(client.getTokenInGame());
     }
 
