@@ -1,6 +1,8 @@
 package softeng_gc10_My_Shelfie;
 
 import javafx.application.Application;
+import javafx.geometry.Rectangle2D;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -16,9 +18,20 @@ public class ClientGUI extends Application {
     }
     @Override
     public void start(Stage primaryStage) throws Exception{
+        primaryStage.setOnCloseRequest(e -> {
+            // Handle the window close event
+            System.exit(0);
+        });
+        primaryStage.setResizable(true);
+        Screen screen = Screen.getPrimary();
+        Rectangle2D screenBounds = screen.getBounds();
+
+        double screenWidth = screenBounds.getWidth();
+        double screenHeight = screenBounds.getHeight();
+        screenHeight -= 10;
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/Scenes/HomeScene.fxml")));
         primaryStage.setTitle("My Shelfie");
-        primaryStage.setScene(new Scene(root));
+        primaryStage.setScene(new Scene(root,screenWidth,screenHeight));
         InputStream iconStream = ClientGUI.class.getResourceAsStream("/Elements/HomeScene/Icon 50x50px.png");
         assert iconStream != null;
         primaryStage.getIcons().add(new Image(iconStream));

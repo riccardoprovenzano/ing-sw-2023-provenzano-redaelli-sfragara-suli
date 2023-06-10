@@ -26,23 +26,26 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     private String nickname;
     private ServerSocketImpl serverSocket;
+    private boolean clientDeprecated;
 
     public RemoteViewSocket(Match controller, Socket socket, ServerSocketImpl serverSocket) {
         this.serverSocket = serverSocket; //riferimento a serverSocket
+        clientDeprecated = false;
         try {
             this.out = new ObjectOutputStream(socket.getOutputStream());
             boolean locked = controller.isLocked();
             boolean connected = controller.isGameCreated() || !locked;
-
             if(connected)
                 out.writeInt(1);
             //CAPIRE PERCHè è SEMPRE VERO
             else if (locked) {
                 out.writeInt(0); //server locked, someone else is creating the game
+                clientDeprecated = true;
             }
             else {
                 System.out.println("GAME FULL");
                 out.writeInt(-2);
+                clientDeprecated = true;
             }//Game is full
             out.reset();
             out.flush();
@@ -68,10 +71,13 @@ public class RemoteViewSocket extends Thread implements ClientListener
                 Message msg = (Message) in.readObject();
                 msg.execute(this);
             } catch (IOException e) {
-                serverSocket.notifyServerRMI(); //passo per il serverSocket e notifico serverRMI
-                System.err.println("Someone disconnected. Game over.");
-                System.exit(1);
+                if(!clientDeprecated) {
+                    serverSocket.notifyServerRMI(); //passo per il serverSocket e notifico serverRMI
+                    System.err.println("Someone disconnected. Game over.");
+                    System.exit(1);
+                }
             } catch (ClassNotFoundException e) {
+
                 throw new RuntimeException(e);
             }
         }
@@ -85,7 +91,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.reset();
             out.flush();
         } catch (IOException e) {
-            //e.printStackTrace();
             System.exit(1);
         }
     }
@@ -199,18 +204,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
     }
 
     @Override
-    public void theWinnerIs(String nickname) {
-        try{
-            out.writeObject(new WinnerMessage(nickname));
-            out.reset();
-            out.flush();
-        }catch (IOException e){
-            e.printStackTrace();
-            System.exit(1);
-        }
-    }
-
-    @Override
     public void updateToken(HashMap<String[], Token> token) {
         try {
             out.writeObject(new UpdateTokenMessage(token));
@@ -290,10 +283,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
         controller.insertInShelf(column, listOfIndex);
     }
 
-    public void endTurn(){
-        controller.advanceTurn();
-    }
-
     public void receiveChatMessage(String message) {
         controller.receiveChatMessage(message, nickname);
     }
@@ -325,6 +314,14 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) {
+        try{
+            out.writeObject(new WinnerMessage(classification));
+            out.reset();
+            out.flush();
+        }catch (IOException e){
+            e.printStackTrace();
+            System.exit(1);
+        }
 
     }
 

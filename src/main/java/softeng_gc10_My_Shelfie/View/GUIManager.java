@@ -28,6 +28,9 @@ public class GUIManager extends View {
     GameController gameController;
     ClientController client;
     boolean isServerReady;
+    boolean connected ;
+    boolean startGame;
+    boolean created;
 
     //HOME SCENE
     //NICKNAME and CONNECTION PANE
@@ -44,6 +47,9 @@ public class GUIManager extends View {
         //FXML
         this.connectionBox = new ComboBox<>();
         isServerReady = false;
+        connected = false;
+        startGame = false;
+        created = false;
     }
 
     @FXML
@@ -68,57 +74,99 @@ public class GUIManager extends View {
     }
 
     //SET NICKNAME
-    public void joinGame(){
+    public void joinGame() {
         //CONNECTION
         String connectionType;
         String ip;
-        
-        do{
-            ip = ipAddressField.getText();
-            }while(ip.isEmpty());
 
-        do{
-            connectionType = connectionBox.getValue();
-            if(connectionType.equals("RMI"))
-                createRMIClient(ip);
-            else if(connectionType.equals("SOCKET"))
-                createSocketClient(ip);
-            else
+        ip = ipAddressField.getText();
+        if(ip.isEmpty()){
+            errorLabel.setText("Insert ip address, please.");
+            return;
+        }
+        ipAddressField.setVisible(false);
+
+
+        connectionType = connectionBox.getValue();
+        if(!created) {
+            if(connectionType == null){
                 errorLabel.setText("Please select an option");
-        }while(connectionType.isEmpty());
+                return;
+            }
+            if (connectionType.equals("RMI")){
+                createRMIClient(ip);
+                created = true;
+            }
 
-        boolean connected = false;
-        do{
+            else if (connectionType.equals("SOCKET")){
+                createSocketClient(ip);
+                created = true;
+            }
+
+            else {
+                errorLabel.setText("Please select an option");
+                return;
+            }
+            connectionBox.setVisible(false);
+        }
+        if(!connected) {
             try {
                 connected = client.sendJoinRequest();
-                if (!connected && isServerReady)
+                if (!connected && isServerReady) {
                     errorLabel.setText("Waiting for creation of the game. Retry later...");
-            } catch (NotBoundException | FullGameException e) {
-                errorLabel.setText("Connection failed. Try again.");
+                    return;
+                }
+            } catch (NotBoundException e) {
+                errorLabel.setText("Server not found");
+                isServerReady = false;
+                return;
             }
-        }while(!connected);
-
+            catch( FullGameException e){
+                errorLabel.setText("Come back for the next game");
+            }
+        }
         //NEXT SCENE
         this.currentScene = joinButton.getScene();
-        nextScene();
 
         //NICKNAME
         String nickname;
-        do {
-            nickname = nicknameField.getText();
-             if (nickname.isEmpty()) {
-                errorLabel.setText("GUIManager -> Insert a nickname please.");
-            }
-        }while(nickname.isEmpty());
 
-        client.setNickname(nickname);
+        nickname = nicknameField.getText();
+         if (nickname.isEmpty()) {
+            errorLabel.setText("Insert a nickname please.");
+            return;
+        }
+        boolean flag = client.setNickname(nickname);
 
-        if(!client.iAmFirst())
-            sceneController.changePane(gameController.getNumberPlayers(),gameController.getLoadingPane());
+         if(!flag){
+             errorLabel.setText("Nickname already used. Choose another one.");
+             return;
+         }
+
+
+        if(!startGame){
+            nextScene();
+            if(!client.iAmFirst() )
+                sceneController.changePane(gameController.getNumberPlayers(), gameController.getLoadingPane());
+        }
+
+
     }
+
+    /*public void setStartGame(){
+        synchronized (this) {
+            startGame = true;
+            notify();
+        }
+    }*/
 
     //SETUP
     public void createScene(){
+        startGame = true;
+        if(gameController == null) {
+            nextScene();
+            sceneController.changePane(gameController.getNumberPlayers(), gameController.getLoadingPane());
+        }
         gameController.updateBoard();
         gameController.createShelves(client.getShelf().size());
         gameController.addSharedGoals(client.getTokenInGame());

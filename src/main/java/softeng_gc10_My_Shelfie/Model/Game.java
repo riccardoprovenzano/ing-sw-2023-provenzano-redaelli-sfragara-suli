@@ -16,12 +16,12 @@ public class Game implements Serializable {
     private Board gameBoard;
     private final Bag gameBag;
     private Player turn;
-    private final HashMap<Shared, ArrayList<Player>> playersShared;
+    private final LinkedHashMap<Shared, ArrayList<Player>> playersShared;
     private boolean lastRound;
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private final HashMap<String[],Token> token;
+    private final LinkedHashMap<String[],Token> token;
     private final ArrayList<ClientListener> listeners;
     private String chat;
     private LinkedHashMap<String, Integer> classification;
@@ -32,8 +32,8 @@ public class Game implements Serializable {
         listeners = new ArrayList<>();
         gameBag = new Bag();
         players = new ArrayList<>();
-        playersShared = new HashMap<>();
-        token= new HashMap<>();
+        playersShared = new LinkedHashMap<>();
+        token= new LinkedHashMap<>();
         classification=new LinkedHashMap<>();
 
         lastRound = false;
@@ -58,12 +58,11 @@ public class Game implements Serializable {
         allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/rowsmax3diff.jpg");
         allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/rowswithalldiff.jpg");
         allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/chessboardpattern.jpg");
-        int index1 = 7;
-                //(int) (Math.random() * allCGoal.length);
-        int index2 = 2;
-        /*do{
+        int index1 = (int) (Math.random() * allCGoal.length);
+        int index2;
+        do{
             index2 = (int) (Math.random() * allCGoal.length);
-        }while(index1 == index2);*/
+        }while(index1 == index2);
 
         allCGoal[index1].setsPoints(numOfPlayers,allCGoal[index1].getName());
         allCGoal[index2].setsPoints(numOfPlayers,allCGoal[index2].getName());
@@ -73,7 +72,6 @@ public class Game implements Serializable {
 
     }
     public void endGame() {
-        //winner();
         classification();
         notifyEndGame();
     }
@@ -134,8 +132,10 @@ public class Game implements Serializable {
     public void addPlayersShared(Player player, Shared s) {
         this.playersShared.get(s).add(player); //aggiungo giocatore che ha realizzato lo shared
         Token t = s.getToken(); //token vinto dal player
+        player.getPlayerShelf().addSharedToken(t);
         setGameToken(s.getSmallDescr(),s.getLastToken()); //aggiorno token in gioco e lo notifico
         notifyListenersToken(t); //notifico che il player ha realizzato lo shared
+        notifyShelf();
         player.addPoints(t.getPoint());
     }
     public void sendShared() {
@@ -199,7 +199,6 @@ public class Game implements Serializable {
             }
         }
         players.remove(winner);
-        //System.out.println("The winner is... " + winner.getNickname());
         return winner;
     }
 
@@ -313,13 +312,15 @@ public class Game implements Serializable {
         }
     }
 
-    public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
+    public boolean insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
             notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){
             notifyException(e.getMessage(), playerTurn.getNickname());
+            return false;
         }
+        return true;
     }
 
     public void setEndPoint(Token endPoint){

@@ -104,7 +104,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     public void receiveUpdatedShelf(ShelfView shelfView){
-        System.out.println("Stampa");
             clientReceiver.receiveUpdatedShelf(shelfView);
     }
 
@@ -142,13 +141,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void setupMatch(int numOfPlayers) {
         try {
             serverRMI.setupMatch(this, numOfPlayers);
-        } catch (RemoteException e) {
-            e.printStackTrace();
-        }
-    }
-    public void endTurn() {
-        try {
-            rvc.endTurn();
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -302,11 +294,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.notifyDisconnection();
         disconnect();
     }
-    //fine del gioco: passo dal server per rimuovere client dalla lista e quando è vuota chiudo il server
-    @Override
-    public void close() throws RemoteException {
-        serverRMI.close();
-    }
+
     //disconnetto client
     public void disconnect(){
         System.exit(0);
@@ -336,7 +324,4 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }
     }
 
-    public void theWinnerIs(String winner) throws RemoteException {
-        clientReceiver.theWinnerIs(winner);
-    }
 }

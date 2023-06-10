@@ -46,11 +46,6 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     @Override
-    public void endTurn() {
-        controller.advanceTurn();
-    }
-
-    @Override
     public void pickTiles(int x, int y, char direction, int num) {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
@@ -247,11 +242,4 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
-    @Override
-    public void theWinnerIs(String winner) {
-        /*try {
-            client.theWinnerIs(winner);
-        } catch (RemoteException ignored) {
-        }*/
-    }
 }

@@ -116,9 +116,7 @@ public class GameController {
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
                         imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                            System.out.println("newBoard: 116");
                             imageView.setOpacity(0.5);
-                            System.out.println("newBoard: 118");
                             manageSelection(imageView,matrix, finalI, finalJ);
                             event.consume();
                         });
@@ -343,7 +341,6 @@ public class GameController {
                 newLabel.setStyle("-fx-background-color: white;");
                 orderPane.getChildren().add(newLabel);
                 imageView.setDisable(true);
-                System.out.println(assignOrder + " " + selectedTiles.size());
                 if(assignOrder == selectedTiles.size())
                     confirmOrder.setVisible(true);
                 event.consume();
@@ -458,7 +455,7 @@ public class GameController {
         else{
             client.setState(ClientState.READY);
             resetParameters();
-            client.endTurn();
+            //client.endTurn();
         }
 
         for(GridPane ignored : shelvesGrid) {

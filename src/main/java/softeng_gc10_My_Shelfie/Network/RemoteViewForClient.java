@@ -6,11 +6,9 @@ import java.rmi.RemoteException;
 public interface RemoteViewForClient extends Remote {
     boolean areYouFirst() throws RemoteException;
     String getTurn() throws RemoteException;
-    void endTurn() throws RemoteException;
     void pickTiles(int x, int y, char direction, int num) throws RemoteException;
     void selectedOrder(int column, int[] listOfIndex) throws RemoteException;
     void receiveChatMessage(String message) throws RemoteException;
     void showChat(String nickname) throws RemoteException;
-
     void receiveException(String s, String nickname) throws RemoteException;
 }

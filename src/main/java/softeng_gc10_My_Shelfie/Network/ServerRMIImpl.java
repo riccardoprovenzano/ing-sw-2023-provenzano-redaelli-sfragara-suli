@@ -102,7 +102,6 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
                 }
             }
         }
-        System.exit(0);
     }
 
     public void close() {

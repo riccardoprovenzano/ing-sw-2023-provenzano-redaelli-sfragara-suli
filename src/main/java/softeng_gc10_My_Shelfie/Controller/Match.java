@@ -79,8 +79,6 @@ public class Match implements Serializable {
         model.sendShared();
         model.sendBoard();
         model.setTurn(model.getTurn());
-
-
     }
 
     public boolean areYouFirst(String nickname){
@@ -120,8 +118,7 @@ public class Match implements Serializable {
         final Player playerTurn = model.getTurn();
         HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
-        model.insertInShelf(column, toBeInserted, playerTurn);
-        model.sendPersonalPoints(playerTurn);
+        boolean insert = model.insertInShelf(column, toBeInserted, playerTurn);
 
         //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {
@@ -145,6 +142,13 @@ public class Match implements Serializable {
             }
             //model.endGame(); //game ends
         }
+
+        model.sendPersonalPoints(playerTurn);
+
+        if(insert){
+            advanceTurn();
+        }
+
     }
 
     public void advanceTurn() {

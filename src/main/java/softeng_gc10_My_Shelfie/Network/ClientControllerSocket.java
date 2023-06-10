@@ -152,19 +152,6 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void endTurn() {
-        try{
-            out.writeObject(new EndTurnMessage());
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.exit(1);
-        }
-
-    }
-
-    @Override
     public boolean selectedOrder(int column, int[] listOfIndex) {
         if(clientReceiver.getSelectedTilesLength() == listOfIndex.length) {
             try {
@@ -187,12 +174,12 @@ public class ClientControllerSocket implements ClientController, Client {
             out.reset();
             out.flush();
         }catch (IOException e){
-            try {
-                out.writeObject(new NotifyDisconnectionMessage());
+            //try {
+                //out.writeObject(new NotifyDisconnectionMessage());
                 e.printStackTrace();
-            }catch (IOException ex){
-                System.exit(1);
-            }
+            //}catch (IOException ex){
+            //    System.exit(1);
+            //}
         }
     }
 
@@ -258,11 +245,6 @@ public class ClientControllerSocket implements ClientController, Client {
     @Override
     public void receiveSharedGoals(String[] shareds) throws RemoteException {
         clientReceiver.receiveSharedGoals(shareds);
-    }
-
-    @Override
-    public void theWinnerIs(String winner) throws RemoteException {
-       clientReceiver.theWinnerIs(winner);
     }
 
     @Override
@@ -387,15 +369,10 @@ public class ClientControllerSocket implements ClientController, Client {
         System.err.println("Someone disconnected.");
         disconnect();
     }
-    //fine gioco: chiudo connessione client
-    @Override
-    public void close() throws RemoteException {
-
-    }
 
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
-
+        view.showClassification(classification);
     }
 
     @Override

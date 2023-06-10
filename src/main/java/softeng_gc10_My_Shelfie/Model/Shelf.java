@@ -15,14 +15,14 @@ public class Shelf implements Serializable {
     private final Tile[][] grill;
     private Token endPoint;
     private int countNearBy;
+    private List<Token> sharedTokens;
     private final ArrayList<ClientListener> listeners;
 
     public Shelf() {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
-        for(int j=0;j<ROWS;j++){
-            grill[j][0] = new Tile(TileType.CAT,"Elements/item tiles/Gatti1.2.png");
-        }
+
+        sharedTokens = new ArrayList<>();
     }
 
     //SHELF
@@ -178,5 +178,12 @@ public class Shelf implements Serializable {
 
     public void notifyShelf(ClientListener listener, String nickname,boolean isFirst, int np) {
             listener.receiveShelf(new ShelfView(this, nickname,isFirst),np);
+    }
+    public void addSharedToken(Token t){
+        sharedTokens.add(t);
+    }
+
+    public List<Token> getSharedTokens(){
+        return sharedTokens;
     }
 }
