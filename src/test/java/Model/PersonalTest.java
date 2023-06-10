@@ -16,7 +16,7 @@ class PersonalTest {
     Player P1,P2;
 
     {
-        P1 = new Player("Jeff",6);
+        P1 = new Player("Jeff",0);
         P2 = new Player("Lola",2);
     }
 
@@ -78,7 +78,7 @@ class PersonalTest {
     void matchingTile() {
         //P1.getPersonalGoal().printPattern();
         int actual = P1.getPersonalGoal().matchingTile(P1.getPlayerShelf());
-        Assertions.assertEquals(6,actual);
+        Assertions.assertEquals(2,actual);
     }
 
 
