@@ -1,6 +1,7 @@
 package Model;
 
 import softeng_gc10_My_Shelfie.Model.*;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.EightTilesPattern;
 import softeng_gc10_My_Shelfie.Model.CommonGoals.SquarePattern;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -13,16 +14,24 @@ class SharedTest {
 
     ArrayList<Player> sharedQueue = new ArrayList<>();
     Shared targetGoal1 = new SquarePattern(" ");
-    Shared targetGoal2 = new SquarePattern(" ");
-    Shared targetGoal3 = new SquarePattern(" ");
+    Shared targetGoal2 = new EightTilesPattern(" ");
 
 
 
     @Test
-    void checkPattern() throws InsufficientResourcesException, IOException {
+    void checkPattern() throws InsufficientResourcesException {
         Shelf s1 = new Shelf();
         Player P1 = new Player("Jeff",0);
+        Player P2 = new Player("Pippo",1);
+        Player P3 = new Player("Topolino",2);
+        Player P4 = new Player("James",3);
         sharedQueue.add(P1);
+        sharedQueue.add(P2);
+        sharedQueue.add(P3);
+        sharedQueue.add(P4);
+
+        targetGoal1.setsPoints(sharedQueue.size(), targetGoal1.getName());
+        targetGoal2.setsPoints(sharedQueue.size(), targetGoal2.getName());
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.TOY, "");
@@ -65,16 +74,22 @@ class SharedTest {
         s1.insert(3, new int[]{1,2,3,4},column4);
         s1.insert(4, new int[]{1,2,3,4,5,6},column5);
 
+        if(targetGoal2.checkPattern(s1)) {
+            Assertions.assertEquals(8, targetGoal2.getToken().getPoint());
+            Assertions.assertEquals(6, targetGoal2.getLastToken().getPoint());
+        }
         if(targetGoal1.checkPattern(s1))
-            Assertions.assertEquals(4,targetGoal1.getToken().getPoint());
-        if(targetGoal2.checkPattern(s1))
-            Assertions.assertEquals(6,targetGoal2.getToken().getPoint());
+            Assertions.assertEquals(8,targetGoal1.getToken().getPoint());
+        else {
+            Assertions.assertEquals(8, targetGoal1.getLastToken().getPoint());
+        }
+        targetGoal2.getToken();
+        Assertions.assertEquals(4, targetGoal2.getLastToken().getPoint());
+        targetGoal2.getToken();
+        Assertions.assertEquals(2, targetGoal2.getLastToken().getPoint());
+        targetGoal2.getToken();
+        Assertions.assertNull(targetGoal2.getLastToken());
         sharedQueue.clear();
-        if(targetGoal3.checkPattern(s1))
-            Assertions.assertEquals(8,targetGoal3.getToken().getPoint());
-
-
-
     }
 
 }

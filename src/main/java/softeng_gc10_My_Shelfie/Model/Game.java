@@ -146,7 +146,8 @@ public class Game implements Serializable {
             i++;
         }
         for(ClientListener listener: listeners){
-            listener.sendShared(sharedInfo);
+            if(listener!=null)
+                listener.sendShared(sharedInfo);
         }
     }
 
@@ -158,7 +159,8 @@ public class Game implements Serializable {
 
     private void notifyUpdateToken() {
         for(ClientListener listener : listeners) {
-            listener.updateToken(token);
+            if(listener!=null)
+                listener.updateToken(token);
         }
     }
 
@@ -181,7 +183,8 @@ public class Game implements Serializable {
 
     private void notifyException(String s, String nickname) {
         for(ClientListener listener: listeners){
-            listener.receiveException(s,nickname);
+            if(listener!=null)
+                listener.receiveException(s,nickname);
         }
     }
 
@@ -251,7 +254,8 @@ public class Game implements Serializable {
 
     private void notifyAllListeners() {
         for(ClientListener listener : listeners){
-            listener.newTurn(new GameView(this));
+            if(listener!=null)
+                listener.newTurn(new GameView(this));
         }
     }
 
@@ -264,7 +268,7 @@ public class Game implements Serializable {
 
     private void notifySingleListeners() {
         for(ClientListener listener : listeners) {
-            if (listener.getNickname().equals(getTurn().getNickname())) {
+            if (listener!=null && listener.getNickname().equals(getTurn().getNickname())) {
                 listener.getNewSelectedTiles(new GameView(this));
             }
         }
@@ -308,7 +312,8 @@ public class Game implements Serializable {
 
     private void notifyShelf(){
         for(ClientListener listener : listeners){
-            listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname(), turn.isFirstPlayer()));
+            if(listener!= null)
+                listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname(), turn.isFirstPlayer()));
         }
     }
 

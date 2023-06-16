@@ -50,9 +50,6 @@ public class Personal implements Serializable {
     public String getFrontImage() {
         return frontImage;
     }
-    public String getBackImage() {
-        return "Elements/personal goal cards/back.jpg";
-    }
     public HashMap<Coordinate, TileType> getPattern(){
         return this.pattern;
     }

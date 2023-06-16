@@ -6,11 +6,13 @@ import org.junit.jupiter.api.Test;
 import softeng_gc10_My_Shelfie.Model.Shelf;
 import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.TileType;
+import softeng_gc10_My_Shelfie.Model.Token;
 
 import javax.naming.InsufficientResourcesException;
 
 import java.rmi.RemoteException;
 
+import static softeng_gc10_My_Shelfie.Model.Colors.YELLOW;
 import static softeng_gc10_My_Shelfie.Model.TileType.*;
 
 
@@ -50,15 +52,28 @@ public class ShelfTest {
         s.insert(2,new int[]{1,2},column1);
 
         Assertions.assertEquals(TOY, s.getTile(5,0).getType());
+        Assertions.assertEquals(YELLOW, s.getTile(5,0).getColor());
         Assertions.assertEquals(CAT, s.getTile(5,1).getType());
         Assertions.assertEquals(PLANT, s.getTile(1,1).getType());
 
     }
 
     @Test
-    public void throwException() throws InsufficientResourcesException, RemoteException {
+    public void Points() {
+        s.addSharedToken(new Token(2, "shared1", null));
+        s.addSharedToken(new Token(4, "shared2", null));
+        Assertions.assertEquals(2, s.getSharedTokens().size());
+        s.setEndPoint(new Token(1, "endPoint", null));
+        Assertions.assertEquals(1, s.getEndPoint().getPoint());
+    }
+
+    @Test
+    public void throwException() throws InsufficientResourcesException {
         s1.insert(0,new int[]{1,2},column1);
         Assertions.assertThrows(InsufficientResourcesException.class, ()-> s1.insert(0,new int[]{1,2,3,4,5,6},column2) );
+        Assertions.assertThrows(ArrayIndexOutOfBoundsException.class, ()-> s1.insert(8,new int[]{1,2,3,4,5,6},column2) );
+        Assertions.assertThrows(ArrayIndexOutOfBoundsException.class, ()-> s1.insert(0,new int[]{1,9,3,4,5,6},column2) );
+
     }
     @Test
     public void shelfIsFull() throws InsufficientResourcesException, RemoteException {

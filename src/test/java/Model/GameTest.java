@@ -1,6 +1,7 @@
 package Model;
 
 import org.junit.*;
+import org.junit.jupiter.api.Assertions;
 import softeng_gc10_My_Shelfie.Model.Game;
 import softeng_gc10_My_Shelfie.Model.Player;
 
@@ -36,4 +37,5 @@ public class GameTest {
     public void testTurn() {
         assertEquals("pluto", game.getTurn().getNickname());
     }
+
 }

@@ -95,7 +95,7 @@ public class Match implements Serializable {
             model.addListener(listener);
             for (Player player : players) {
                 player.getPlayerShelf().addListener(listener);
-                if (listener.getNickname().equals(player.getNickname())) {
+                if (listener!= null && listener.getNickname().equals(player.getNickname())) {
                     player.addListener(listener);
                 }
             }

@@ -3,6 +3,7 @@ package Model;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
 import softeng_gc10_My_Shelfie.Model.Player;
 import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.TileType;
@@ -76,7 +77,8 @@ class PersonalTest {
     }
     @Test
     void matchingTile() {
-        //P1.getPersonalGoal().printPattern();
+        Assertions.assertEquals("Elements/personal goal cards/Personal_Goals12.png", P1.getPersonalGoal().getFrontImage());
+        Assertions.assertEquals(TileType.CAT, P1.getPersonalGoal().getPattern().get(new Coordinate(5,0)));
         int actual = P1.getPersonalGoal().matchingTile(P1.getPlayerShelf());
         Assertions.assertEquals(2,actual);
     }

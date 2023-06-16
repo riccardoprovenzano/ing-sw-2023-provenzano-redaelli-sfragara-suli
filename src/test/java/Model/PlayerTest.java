@@ -2,10 +2,7 @@ package Model;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import softeng_gc10_My_Shelfie.Model.Player;
-import softeng_gc10_My_Shelfie.Model.Shelf;
-import softeng_gc10_My_Shelfie.Model.Tile;
-import softeng_gc10_My_Shelfie.Model.TileType;
+import softeng_gc10_My_Shelfie.Model.*;
 
 import javax.naming.InsufficientResourcesException;
 
@@ -35,7 +32,7 @@ class PlayerTest {
     }
 
     @Test
-    void getPlayerShelf() throws InsufficientResourcesException, RemoteException {
+    void getPlayerShelf() throws InsufficientResourcesException {
         Shelf temp = new Shelf();
 
         Tile[] column1= new Tile[6];
@@ -87,13 +84,15 @@ class PlayerTest {
         }
     }
     @Test
-    void getPoints() throws RemoteException {
+    void getPoints() {
 
         P4.addPoints(4);
         P4.addPoints(6);
         P4.addPoints(7);
 
         Assertions.assertEquals(17,P4.getPoints());
+        P4.addFinalPoints(2, PointsType.ADJACENT);
+        Assertions.assertEquals(19,P4.getPoints());
 
     }
 

@@ -177,6 +177,7 @@ public class Shelf implements Serializable {
     }*/
 
     public void notifyShelf(ClientListener listener, String nickname,boolean isFirst, int np) {
+        if(listener!=null)
             listener.receiveShelf(new ShelfView(this, nickname,isFirst),np);
     }
     public void addSharedToken(Token t){

@@ -33,6 +33,7 @@ public class BoardTest {
             assertNotNull(board.pop(new Coordinate(2,2),'E',3));
             assertNotNull(board.pop(new Coordinate(2,6),'W',2));
             Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(5,5),'E',1) );
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(-3,8),'E',1) );
             assertNotNull(board.pop(new Coordinate(3,2),'E',3));
             assertNotNull(board.pop(new Coordinate(3,7),'S',2));
             assertNotNull(board.pop(new Coordinate(3,5),'E',2));
@@ -87,7 +88,12 @@ public class BoardTest {
             board.refill();
         }
         board.refill();
-
+    }
+    @Test
+    public void endPoint(){
+        assertNotNull(board.getEndPoint());
+        board.takeEndPoint();
+        assertNull(board.getEndPoint());
     }
 
 }

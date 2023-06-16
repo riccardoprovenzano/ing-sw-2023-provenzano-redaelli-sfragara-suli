@@ -62,14 +62,16 @@ public class Player implements Serializable {
         return this.pGoal;
     }
     public void sendPersonalGoal() {
-        listener.sendPersonalGoal(pGoal);
+        if(listener!=null)
+            listener.sendPersonalGoal(pGoal);
     }
     public void setPersonalPoints(){
         this.personalPoints = pGoal.matchingTile(pShelf);
     }
     public void sendPersonalPoints() {
         setPersonalPoints();
-        listener.sendPersonalPoints(this.personalPoints);
+        if(listener!=null)
+            listener.sendPersonalPoints(this.personalPoints);
     }
 
     //LISTENERS
@@ -83,6 +85,7 @@ public class Player implements Serializable {
         }
     }
     private void notifyFinalPoints(int addPoints, PointsType type){
-        listener.addFinalPoints(addPoints, type);
+        if(listener!= null)
+            listener.addFinalPoints(addPoints, type);
     }
 }

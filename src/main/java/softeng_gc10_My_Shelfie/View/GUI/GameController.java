@@ -108,10 +108,10 @@ public class GameController {
 
                     Platform.runLater(() -> boardGrid.add(imageView, finalJ, finalI));
 
-                    boolean isInvalidCell = matrix[i + 1][j] == null || !matrix[i + 1][j].isSettable()
-                            || matrix[i - 1][j] == null || !matrix[i - 1][j].isSettable()
-                            || matrix[i][j + 1] == null || !matrix[i][j + 1].isSettable()
-                            || matrix[i][j - 1] == null || !matrix[i][j - 1].isSettable();
+                    boolean isInvalidCell = (i<8 && matrix[i + 1][j] == null) || (i<8 && !matrix[i + 1][j].isSettable())
+                            || (i > 0 && matrix[i - 1][j] == null) || (i>0 && !matrix[i - 1][j].isSettable())
+                            || (j<8 && matrix[i][j + 1] == null) || (j<8 && !matrix[i][j + 1].isSettable())
+                            || (j>0 && matrix[i][j - 1] == null) || (j>0 && !matrix[i][j - 1].isSettable());
 
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
