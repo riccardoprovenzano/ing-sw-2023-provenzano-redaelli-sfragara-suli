@@ -264,7 +264,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public void notifyNewMessage() throws RemoteException {
-        System.out.println("You received a new message");
+        view.receiveNewMessage();
     }
 
     @Override

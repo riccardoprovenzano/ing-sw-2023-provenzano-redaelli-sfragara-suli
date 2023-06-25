@@ -110,6 +110,10 @@ public class Match implements Serializable {
         return numberOfPlayers != 0;
     }
 
+    public boolean isGameFull(){
+        return numberOfPlayers == model.numPlayers() && isGameCreated();
+    }
+
     public void pickTiles(Coordinate coordinate, char dir, int num) {
         model.popBoard(coordinate, dir, num);
     }

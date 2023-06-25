@@ -13,19 +13,21 @@ import softeng_gc10_My_Shelfie.Network.ClientControllerRMI;
 import softeng_gc10_My_Shelfie.Network.ClientControllerSocket;
 import softeng_gc10_My_Shelfie.Network.FullGameException;
 import softeng_gc10_My_Shelfie.View.GUI.GameController;
+import softeng_gc10_My_Shelfie.View.GUI.GameOverController;
 import softeng_gc10_My_Shelfie.View.GUI.SceneController;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Scanner;
 
 public class GUIManager extends View {
     //GENERAL
     SceneController sceneController;
     Scene currentScene;
     GameController gameController;
+    GameOverController gameOverController;
     ClientController client;
     boolean isServerReady;
     boolean connected ;
@@ -57,6 +59,11 @@ public class GUIManager extends View {
         connectionBox.getItems().addAll("RMI","SOCKET");
     }
 
+    @Override
+    public void showException(String s,String nickname){
+        gameController.showException(s,nickname);
+    }
+
     public void run(){
         isServerReady = true;
     }
@@ -84,8 +91,6 @@ public class GUIManager extends View {
             errorLabel.setText("Insert ip address, please.");
             return;
         }
-        ipAddressField.setVisible(false);
-
 
         connectionType = connectionBox.getValue();
         if(!created) {
@@ -118,12 +123,15 @@ public class GUIManager extends View {
                 }
             } catch (NotBoundException e) {
                 errorLabel.setText("Server not found");
+                created = false;
                 isServerReady = false;
                 return;
             }
-            catch( FullGameException e){
+            catch(FullGameException e){
                 errorLabel.setText("Come back for the next game");
+                return;
             }
+            ipAddressField.setVisible(false);
         }
         //NEXT SCENE
         this.currentScene = joinButton.getScene();
@@ -153,13 +161,6 @@ public class GUIManager extends View {
 
     }
 
-    /*public void setStartGame(){
-        synchronized (this) {
-            startGame = true;
-            notify();
-        }
-    }*/
-
     //SETUP
     public void createScene(){
         startGame = true;
@@ -171,6 +172,7 @@ public class GUIManager extends View {
         gameController.createShelves(client.getShelf().size());
         gameController.addSharedGoals(client.getTokenInGame());
         gameController.addPersonalGoals(client.getPGoal());
+        gameController.notifyTurn();
     }
 
     public void updateBoard(){
@@ -189,7 +191,11 @@ public class GUIManager extends View {
 
     @Override
     public void showChat(String chat) {
-
+        gameController.showChat(chat);
+    }
+    @Override
+    public void receiveNewMessage(){
+        gameController.receiveNewMessage();
     }
 
     public void showSelectedTiles(Tile[] tiles){
@@ -199,7 +205,7 @@ public class GUIManager extends View {
     //GO TO GAME SCENE
     public void nextScene(){
         try{
-            gameController = sceneController.switchScene(currentScene);
+            gameController = (GameController) sceneController.switchScene(currentScene,"/Scenes/GameScene.fxml");
             gameController.setClient(client);
         }catch (IOException e){
             e.printStackTrace();
@@ -215,7 +221,10 @@ public class GUIManager extends View {
     //FUNCTION FOR THE FRONT
     @Override
     public void showPoints(int points) {
-        //Code for doing it.
-        //It will be called from GameController.
+
+    }
+    @Override
+    public void showClassification(LinkedHashMap<String,Integer> classification) {
+        gameController.endGame(classification);
     }
 }

@@ -35,18 +35,19 @@ public class RemoteViewSocket extends Thread implements ClientListener
             this.out = new ObjectOutputStream(socket.getOutputStream());
             boolean locked = controller.isLocked();
             boolean connected = controller.isGameCreated() || !locked;
-            if(connected)
-                out.writeInt(1);
-            //CAPIRE PERCHè è SEMPRE VERO
+            if(connected){
+                if(!controller.isGameFull())
+                    out.writeInt(1);
+                else {
+                    System.out.println("GAME FULL");
+                    out.writeInt(-2);
+                    clientDeprecated = true;
+                }
+            }
             else if (locked) {
                 out.writeInt(0); //server locked, someone else is creating the game
                 clientDeprecated = true;
             }
-            else {
-                System.out.println("GAME FULL");
-                out.writeInt(-2);
-                clientDeprecated = true;
-            }//Game is full
             out.reset();
             out.flush();
         } catch (IOException e) {

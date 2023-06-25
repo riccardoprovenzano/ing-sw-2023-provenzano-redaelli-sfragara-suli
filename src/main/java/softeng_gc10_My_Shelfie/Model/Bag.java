@@ -12,7 +12,7 @@ public class Bag implements Serializable {
         String[] typePath = {"Cornici","Gatti","Giochi","Libri","Piante","Trofei"};
         for(int i = 0; i<6; i++){
             for(int j = 0; j<3; j++){
-                paths[i][j] = "Elements/item tiles/" + typePath[i] +"1."+ (j+1) + ".png";
+                paths[i][j] = "Elements/item tiles/" + typePath[i] + (j+1) + ".png";
             }
         }
         for(int i = 0; i<6; i++){

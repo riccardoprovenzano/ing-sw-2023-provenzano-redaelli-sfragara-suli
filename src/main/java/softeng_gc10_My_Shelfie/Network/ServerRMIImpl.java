@@ -29,7 +29,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     }
     @Override
     public boolean registerClient(Client client){
-        if(clientRemote.keySet().size() == 0 || clientRemote.keySet().size() < controller.getNumberOfPlayers()){
+        if(clientRemote.keySet().size() + serverSocket.getRMVSize() == 0 || clientRemote.keySet().size() + serverSocket.getRMVSize() < controller.getNumberOfPlayers()){
             RemoteViewRMI rv = null;
             try {
                 rv = new RemoteViewRMI(controller);
