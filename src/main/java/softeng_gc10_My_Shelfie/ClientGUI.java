@@ -2,6 +2,7 @@ package softeng_gc10_My_Shelfie;
 
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.control.ScrollPane;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
@@ -30,8 +31,14 @@ public class ClientGUI extends Application {
         double screenHeight = screenBounds.getHeight();
         screenHeight -= 10;
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/Scenes/HomeScene.fxml")));
+
+        ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setContent(root);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+
         primaryStage.setTitle("My Shelfie");
-        primaryStage.setScene(new Scene(root,screenWidth,screenHeight));
+        primaryStage.setScene(new Scene(scrollPane,screenWidth,screenHeight));
         InputStream iconStream = ClientGUI.class.getResourceAsStream("/Elements/HomeScene/Icon 50x50px.png");
         assert iconStream != null;
         primaryStage.getIcons().add(new Image(iconStream));

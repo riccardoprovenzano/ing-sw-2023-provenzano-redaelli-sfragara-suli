@@ -13,7 +13,6 @@ import softeng_gc10_My_Shelfie.Network.ClientControllerRMI;
 import softeng_gc10_My_Shelfie.Network.ClientControllerSocket;
 import softeng_gc10_My_Shelfie.Network.FullGameException;
 import softeng_gc10_My_Shelfie.View.GUI.GameController;
-import softeng_gc10_My_Shelfie.View.GUI.GameOverController;
 import softeng_gc10_My_Shelfie.View.GUI.SceneController;
 
 import java.io.IOException;
@@ -27,7 +26,6 @@ public class GUIManager extends View {
     SceneController sceneController;
     Scene currentScene;
     GameController gameController;
-    GameOverController gameOverController;
     ClientController client;
     boolean isServerReady;
     boolean connected ;
@@ -91,7 +89,6 @@ public class GUIManager extends View {
             errorLabel.setText("Insert ip address, please.");
             return;
         }
-
         connectionType = connectionBox.getValue();
         if(!created) {
             if(connectionType == null){
@@ -118,6 +115,7 @@ public class GUIManager extends View {
             try {
                 connected = client.sendJoinRequest();
                 if (!connected && isServerReady) {
+                    ipAddressField.setVisible(false);
                     errorLabel.setText("Waiting for creation of the game. Retry later...");
                     return;
                 }
@@ -128,6 +126,7 @@ public class GUIManager extends View {
                 return;
             }
             catch(FullGameException e){
+                connectionBox.setVisible(true);
                 errorLabel.setText("Come back for the next game");
                 return;
             }
