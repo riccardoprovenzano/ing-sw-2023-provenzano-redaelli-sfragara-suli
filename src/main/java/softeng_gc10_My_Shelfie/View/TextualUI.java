@@ -15,6 +15,7 @@ import java.util.*;
 public class TextualUI extends View {
     ClientController client;
     Scanner in;
+    private boolean isGameOver;
     private static final String RESET = "\u001B[0m";
     private static final String BG_CAT = "\u001B[48;2;131;160;44m";
     private static final String TXT_CAT = "\u001B[38;2;76;83;30m";
@@ -35,6 +36,7 @@ public class TextualUI extends View {
     public TextualUI(ClientController client){
         this.client = client;
         in = new Scanner(System.in);
+        isGameOver = false;
     }
 
     //MENU's
@@ -142,13 +144,26 @@ public class TextualUI extends View {
         while (true) {
             System.out.print(">");
             s = in.nextLine();
+            if(isGameOver){
+                System.out.println("The game is already over. Press -e to exit");
+                do {
+                    s = in.nextLine();
+                    if(!s.equals("-e"))
+                        System.out.print(">");
+                } while (!s.equals("-e"));
+
+                client.disconnect();
+                return;
+            }
             try {
                 switch (s.substring(0, 2)) {
                     case "-p" -> {
                         if (!client.getState().equals(ClientState.READY)) {
                             printUnavailableService();
                             break;
-                        } else if (client.isNotMyTurn()) {
+                        }
+                        //sarebbe da controllare lato server
+                        else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
                             System.out.print(">");
                             break;
@@ -190,8 +205,8 @@ public class TextualUI extends View {
                                 client.setState(ClientState.POP);
                                 break;
                             }
-                            if (client.getState().equals(ClientState.READY))
-                                client.endTurn();
+                            //if (client.getState().equals(ClientState.READY))
+                                //client.endTurn();
                         } catch (NumberFormatException e) {
                             System.out.println("Error in the format.");
                             System.out.print(">");
@@ -203,11 +218,11 @@ public class TextualUI extends View {
                                   System.out.print(">");}
                     case "-s" -> {showCurrentPoints();
                                   System.out.print(">");}
-                    case "-c" -> {showChat();
+                    case "-c" -> {requestChat();
                                   System.out.print(">");}
                     case "-t" -> {String msg = s.substring(4,s.length()-1);
                                   client.sendChatMessage(msg);
-                                  showChat();
+                                  requestChat();
                                   System.out.print(">");}
                     case "-h" -> {gameMenu();
                                   System.out.print(">");}
@@ -228,7 +243,7 @@ public class TextualUI extends View {
         clearScreen();
         showTitle();
         showBoard();
-        updateShelf(client.getShelf());
+        printShelf(client.getShelf());
         System.out.println("Player in turn: \u001b[1;4m"+ client.getCurrentTurn().toUpperCase() + RESET);
         smallMenu();
     }
@@ -298,7 +313,11 @@ public class TextualUI extends View {
                 else
                     sharedGoals[i][n] = token.getKey()[i-1];
             }
-            sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
+            if(token.getValue()!=null) {
+                sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
+            }else{
+                sharedGoals[10][n] = "         ║   ║         ";
+            }
             n++;
         }
 
@@ -324,6 +343,8 @@ public class TextualUI extends View {
                         if (i==8 && j==8){
                             if(client.getBoard().getEndPoint() != null)
                                 System.out.print("\u001b[45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
+                            else
+                                System.out.print("   ");
                         }
                         else
                             System.out.print("   ");
@@ -345,8 +366,8 @@ public class TextualUI extends View {
         System.out.println();
 
     }
-    @Override
-    public void updateShelf(List<ShelfView> shelfView){
+
+    public void printShelf(List<ShelfView> shelfView){
         Tile[][] grill = new Tile[6][5];
         int personalPoints = client.getPersonalPoints();
 
@@ -438,18 +459,29 @@ public class TextualUI extends View {
         }
 
         //Token printing
+        System.out.print("                       ");
+
         for(ShelfView s : shelfView){
-            if(s.getNickname().equals(client.getNickname())) {
-                System.out.print("    ");
-                for (Token t : client.getGoalsDone()) {
+            int i=0;
+            if(s.getSharedTokens()!=null && !s.getSharedTokens().isEmpty()) {
+                for (Token t : s.getSharedTokens()) {
                     System.out.print("\u001b[30;41m " + t.getPoint() + " \u001b[0m  ");
+                    i++;
+                }
+                if(i==1){
+                    System.out.print("   ");
                 }
                 if (s.getEndPoint() != null) {
-                    System.out.print("\u001b[30;45m " + s.getEndPoint().getPoint() +" \u001b[0m\n");
+                    System.out.print("\u001b[30;45m " + s.getEndPoint().getPoint() + " \u001b[0m");
+                }else{
+                    System.out.print("   ");
                 }
-                System.out.println();
+                System.out.print("          ");
+            }else{
+                System.out.print("                       ");
             }
         }
+        System.out.println();
     }
 
     private void showPersonalPoints(int personalPoints){
@@ -496,7 +528,11 @@ public class TextualUI extends View {
 
         System.out.println(C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝" + RESET);
     }
-    private void showChat() {
+    public void showChat(String chat) {
+        System.out.println(chat);
+    }
+
+    private void requestChat(){
         client.showChat();
     }
 
@@ -532,6 +568,7 @@ public class TextualUI extends View {
     }
 
     //TOKENS
+    @Override
     public void lostToken(Token newToken, String player){
         System.out.println(player + " made this common goal: " + newToken.getTokenType());
     }
@@ -581,16 +618,6 @@ public class TextualUI extends View {
         System.out.println();
     }
 
-    //GAME ENDING
-    public void winnerPanel(String winner) throws RemoteException {
-        if(winner.equals(client.getNickname()))
-            System.out.println("You are the winner!");
-        else
-            System.out.println("The winner is "+winner);
-        client.close();
-    }
-    public void showLeaderboard(){}
-
 
     //WARNINGS
     private void printUnavailableService(){
@@ -615,4 +642,13 @@ public class TextualUI extends View {
         System.err.println( "Someone disconnected. Game over.");
     }
 
+    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+        updateScene();
+        int i=0;
+        for(Map.Entry c : classification.entrySet()){
+            i++;
+            System.out.println(i + "° : " + c.getKey() + " with " + c.getValue());
+        }
+        isGameOver = true;
+    }
 }

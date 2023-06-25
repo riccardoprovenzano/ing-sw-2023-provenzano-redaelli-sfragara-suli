@@ -61,14 +61,6 @@ public class ClientReceiver {
         this.turnState = state;
     }
 
-    public void setCurrentTurn(String currentTurn){
-        this.currentTurn = currentTurn;
-    }
-
-    public void setSelectedTilesLength(int selectedTilesLength){
-        this.selectedTilesLength = selectedTilesLength;
-    }
-
     public int getSelectedTilesLength(){
         return this.selectedTilesLength;
     }
@@ -130,26 +122,20 @@ public class ClientReceiver {
         return shelfViews;
     }
 
-    public void setShelfViews(List<ShelfView> shelfViews) {
-        this.shelfViews = shelfViews;
-    }
-
-
-
     public HashMap<String[], Token> getTokenInGame() {
         return tokenInGame;
     }
 
     public void receiveBoard(BoardView boardView) {
         this.board = boardView;
-        //if(gameReady)
-        //    view.updateScene();
+        if(gameReady) {
+            view.updateScene();
+            view.updateBoard();
+        }
     }
 
     public void receivePoints(int points)  {
         this.points = points;
-        //if(gameReady)
-        //    view.updateScene();
     }
 
     public void receiveFinalPoints(int points, PointsType type) {
@@ -168,8 +154,9 @@ public class ClientReceiver {
                 if(s.getNickname().equals(shelfView.getNickname()))
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
-        //if(gameReady)
-        //    view.updateScene();
+        if(gameReady){
+            view.updateShelf(shelfViews);
+        }
     }
 
     public void receiveNewShelf(ShelfView shelfView, int np) {
@@ -188,46 +175,44 @@ public class ClientReceiver {
             else
                 shelfViews.add(shelfView);
         }
-        //if(shelfViews.size() == np) {
-        //    if(gameReady)
-        //        view.updateScene();
-        //}
 
     }
 
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
+        //GUI
+        if(!gameReady)
+            view.createScene();
+        else
+            view.notifyTurn();
         gameReady = true;
-        //if(gameReady)
-        //    view.updateScene();
+        //CLI
+        view.updateScene();
+
     }
 
     public void addToken(Token newToken) {
         achievement.add(newToken);
-        //if(gameReady)
-        //    view.updateScene();
+        if(gameReady) {
+            view.updateTokenShared(newToken, nickname);
+        }
     }
 
     public void lostToken(Token t, String player) {
         view.lostToken(t, player);
+        view.updateTokenShared(t,player);
     }
 
     public void receivePersonalPoints(int personalPoints) {
         this.personalPoints = personalPoints;
-        //if(gameReady)
-        //    view.updateScene();
     }
 
     public void receiveSharedGoals(String[] shareds) {
         this.sharedGoals = shareds;
-        //if(gameReady)
-        //    view.updateScene();
     }
 
     public void receivePersonalGoal(Personal pGoal) throws RemoteException {
         this.pGoal = pGoal;
-        //if(gameReady)
-        //    view.updateScene();
     }
 
     public void resetState(ClientState state) {
@@ -237,13 +222,8 @@ public class ClientReceiver {
             setState(ClientState.READY);
     }
 
-    public void theWinnerIs(String winner) throws RemoteException {
-        view.winnerPanel(winner);
-    }
 
     public void updateToken(HashMap<String[], Token> token) {
         this.tokenInGame = token;
-        //if(gameReady)
-        //    view.updateScene();
     }
 }

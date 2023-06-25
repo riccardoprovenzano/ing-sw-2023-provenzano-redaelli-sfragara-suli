@@ -35,9 +35,6 @@ public abstract class Shared implements Serializable {
     public void setImagePath(String imagePath) {
         this.imagePath = imagePath;
     }
-    public String getImagePath() {
-        return imagePath;
-    }
     public String getName(){
         return this.name;
     }

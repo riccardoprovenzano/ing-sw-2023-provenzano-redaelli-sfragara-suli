@@ -10,39 +10,23 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="softeng_gc10_My_Shelfie.View.GUIManager">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="864.0" prefWidth="1536.0" xmlns="http://javafx.com/javafx/19" xmlns:fx="http://javafx.com/fxml/1" fx:controller="softeng_gc10_My_Shelfie.View.GUIManager">
    <children>
-      <Pane fx:id="initialPane" prefHeight="400.0" prefWidth="600.0">
+      <Pane fx:id="initialPane" layoutX="14.0" layoutY="14.0" prefHeight="864.0" prefWidth="1536.0">
          <children>
-            <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="208.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="451.0" fitWidth="734.0" layoutX="405.0" layoutY="113.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../Elements/HomeScene/Title 2000x618px.png" />
                </image>
             </ImageView>
-            <TextField fx:id="nicknameField" layoutX="233.0" layoutY="147.0" promptText="Insert nickname..." />
-            <Button fx:id="joinButton" layoutX="262.0" layoutY="243.0" mnemonicParsing="false" onAction="#joinGame" prefHeight="34.0" prefWidth="92.0" text="PLAY" />
-            <ComboBox fx:id="connectionBox" layoutX="232.0" layoutY="200.0" prefWidth="150.0" promptText="Choose your connection..." />
-            <Label fx:id="errorLabel" alignment="CENTER" layoutX="294.0" layoutY="172.0" text=" " textFill="RED" />
-         </children>
-      </Pane>
-      <Pane fx:id="numberPlayers" disable="true" prefHeight="400.0" prefWidth="600.0" visible="false">
-         <children>
-            <ImageView fitHeight="150.0" fitWidth="200.0" layoutX="208.0" layoutY="64.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../Elements/HomeScene/Title 2000x618px.png" />
-               </image>
-            </ImageView>
-            <ComboBox fx:id="numOfPlayers" layoutX="217.0" layoutY="188.0" prefHeight="25.0" prefWidth="182.0" promptText="Select number of players..." />
-            <Button fx:id="submitButton" layoutX="262.0" layoutY="243.0" mnemonicParsing="false" onAction="#setupMatch" prefHeight="34.0" prefWidth="92.0" text="LET'S GO" />
-         </children>
-      </Pane>
-      <Pane fx:id="loadingPane" disable="true" visible="false" prefHeight="400.0" prefWidth="600.0">
-         <children>
-            <Label alignment="CENTER" layoutX="156.0" layoutY="180.0" text="WAITING FOR PLAYERS">
+            <TextField fx:id="nicknameField" layoutX="626.0" layoutY="367.0" prefHeight="42.0" prefWidth="270.0" promptText="Insert nickname..." />
+            <Button fx:id="joinButton" layoutX="660.0" layoutY="658.0" mnemonicParsing="false" onAction="#joinGame" prefHeight="52.0" prefWidth="202.0" text="PLAY">
                <font>
-                  <Font size="28.0" />
-               </font>
-            </Label>
+                  <Font size="25.0" />
+               </font></Button>
+            <ComboBox fx:id="connectionBox" layoutX="626.0" layoutY="500.0" prefHeight="42.0" prefWidth="270.0" promptText="Choose your connection..." />
+            <Label fx:id="errorLabel" alignment="CENTER" layoutX="622.0" layoutY="585.0" prefHeight="17.0" prefWidth="301.0" text=" " textFill="RED" />
+            <TextField fx:id="ipAddressField" layoutX="626.0" layoutY="432.0" prefHeight="42.0" prefWidth="270.0" promptText="IP address..." />
          </children>
       </Pane>
    </children>

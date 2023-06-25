@@ -8,6 +8,8 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 
 public class Match implements Serializable {
@@ -43,7 +45,7 @@ public class Match implements Serializable {
         if(model.getPlayers().size() == 1){
             model.getPlayers().get(0).setFirstPlayer();
             model.getPlayers().get(0).setCouch();
-            model.setTurn(model.getPlayers().get(0));   
+            model.setTurn(model.getPlayers().get(0));
         }
 
         return true;
@@ -77,8 +79,6 @@ public class Match implements Serializable {
         model.sendShared();
         model.sendBoard();
         model.setTurn(model.getTurn());
-
-
     }
 
     public boolean areYouFirst(String nickname){
@@ -95,7 +95,7 @@ public class Match implements Serializable {
             model.addListener(listener);
             for (Player player : players) {
                 player.getPlayerShelf().addListener(listener);
-                if (listener.getNickname().equals(player.getNickname())) {
+                if (listener!= null && listener.getNickname().equals(player.getNickname())) {
                     player.addListener(listener);
                 }
             }
@@ -111,15 +111,14 @@ public class Match implements Serializable {
     }
 
     public void pickTiles(Coordinate coordinate, char dir, int num) {
-         model.popBoard(coordinate, dir, num);
+        model.popBoard(coordinate, dir, num);
     }
 
     public void insertInShelf(int column, int [] toBeInserted) {
-        Player playerTurn = model.getTurn();
+        final Player playerTurn = model.getTurn();
         HashMap<Shared, ArrayList<Player>> shared = model.getSharedGoal();
 
-        model.insertInShelf(column, toBeInserted, playerTurn);
-        model.sendPersonalPoints(playerTurn);
+        boolean insert = model.insertInShelf(column, toBeInserted, playerTurn);
 
         //create methods to check pattern e array loop
         for (Shared value : shared.keySet()) {
@@ -143,6 +142,13 @@ public class Match implements Serializable {
             }
             //model.endGame(); //game ends
         }
+
+        model.sendPersonalPoints(playerTurn);
+
+        if(insert){
+            advanceTurn();
+        }
+
     }
 
     public void advanceTurn() {
@@ -156,6 +162,7 @@ public class Match implements Serializable {
 
     public void receiveChatMessage(String m, String nickname) {
         model.receiveChatMessage(m,nickname);
+
     }
 
     private void checkSharedGoal(Shared shared){
@@ -166,8 +173,8 @@ public class Match implements Serializable {
             }
         }
     }
-    public String showChat(){
-        return model.showChat();
+    public void showChat(String nickname){
+        model.showChat(nickname);
     }
     public Player getTurn(){
         return model.getTurn();

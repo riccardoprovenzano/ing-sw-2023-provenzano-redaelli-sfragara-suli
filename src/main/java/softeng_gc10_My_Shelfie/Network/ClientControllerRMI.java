@@ -26,13 +26,14 @@ import java.util.concurrent.TimeUnit;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
+    private String ip;
     private final View view;
     private RemoteViewForClient rvc;
     private final ClientReceiver clientReceiver;
 
-    public ClientControllerRMI(ViewType viewType) throws RemoteException {
+    public ClientControllerRMI(ViewType viewType, GUIManager viewGUI, String ip) throws RemoteException {
         super();
-
+        this.ip = ip;
         new Thread(() -> {
             try {
                 this.disconnectedServer();
@@ -42,14 +43,18 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }).start();
 
         if(viewType == ViewType.GUI)
-            this.view = new GUIManager();
+            this.view = viewGUI;
         else
             this.view = new TextualUI(this);
         rvc = null;
         //Client.clientRMI.add(this);
         clientReceiver = new ClientReceiver(view);
-        if(viewType == ViewType.CLI)
-            run();
+
+        run();
+    }
+
+    public void run() {
+        view.run();
     }
 
     @Override
@@ -68,7 +73,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public boolean sendJoinRequest() throws NotBoundException, FullGameException{
         Registry registry;
         try {
-            registry = LocateRegistry.getRegistry("localhost",1100);
+            registry = LocateRegistry.getRegistry(ip,1100);
             this.serverRMI = (Server) registry.lookup("server");
             if(serverRMI.isGameCreated() || !serverRMI.isLocked()){
                 if(!serverRMI.registerClient(this))
@@ -77,7 +82,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             }
             return false;
         } catch (RemoteException e) {
-            //e.printStackTrace();
+            e.printStackTrace();
             System.err.println("Error remote.");
         }
         return false;
@@ -91,7 +96,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             clientReceiver.receiveFinalPoints(p, type);
     }
     public void receiveBoard(BoardView boardView) throws RemoteException {
-       clientReceiver.receiveBoard(boardView);
+        clientReceiver.receiveBoard(boardView);
     }
 
     public void receiveSelectedTiles(Tile[] tiles){
@@ -141,14 +146,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }
     }
 
-    public void endTurn() {
-        try {
-            rvc.endTurn();
-        } catch (RemoteException e) {
-            e.printStackTrace();
-        }
-    }
-
     public boolean selectedOrder(int column, int[] listOfIndex) {
         if(clientReceiver.getSelectedTilesLength() == listOfIndex.length) {
             try {
@@ -185,9 +182,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         return clientReceiver.getBoard();
     }
 
-    public void run() {
-        view.run();
-    }
+
 
     @Override
     public void addToken(Token newToken) throws RemoteException {
@@ -269,11 +264,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
             e.printStackTrace();
         }
     }
-
-
     public void showChat() {
         try {
-            rvc.showChat();
+             rvc.showChat(clientReceiver.getNickname());
         } catch (RemoteException e) {
             e.printStackTrace();
         }
@@ -282,9 +275,8 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.showException(s,nickname);
     }
 
-    @Override
     public void sendChat(String chat) {
-
+        view.showChat(chat);
     }
 
     public void resetState(ClientState s){
@@ -302,11 +294,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         view.notifyDisconnection();
         disconnect();
     }
-    //fine del gioco: passo dal server per rimuovere client dalla lista e quando è vuota chiudo il server
-    @Override
-    public void close() throws RemoteException {
-        serverRMI.close();
-    }
+
     //disconnetto client
     public void disconnect(){
         System.exit(0);
@@ -336,7 +324,4 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         }
     }
 
-    public void theWinnerIs(String winner) throws RemoteException {
-        clientReceiver.theWinnerIs(winner);
-    }
 }

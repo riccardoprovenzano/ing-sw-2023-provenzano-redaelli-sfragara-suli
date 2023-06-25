@@ -1,10 +1,12 @@
 package Model;
 
+import org.junit.jupiter.api.Assertions;
 import softeng_gc10_My_Shelfie.Model.Bag;
 import softeng_gc10_My_Shelfie.Model.Board;
 import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
 import org.junit.*;
 
+import javax.naming.InsufficientResourcesException;
 import java.rmi.RemoteException;
 
 import static org.junit.Assert.*;
@@ -26,11 +28,12 @@ public class BoardTest {
         for(int i=0; i<3; i++){
             //rimuovo la prima tessera
             assertNotNull(board.pop(new Coordinate(0,3),'E',1));
-            assertNull(board.pop(new Coordinate(1,3),'E',3));
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(1,3),'E',3) );
             assertNotNull(board.pop(new Coordinate(1,3),'E',2));
             assertNotNull(board.pop(new Coordinate(2,2),'E',3));
             assertNotNull(board.pop(new Coordinate(2,6),'W',2));
-            assertNull(board.pop(new Coordinate(5,5),'E',1));
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(5,5),'E',1) );
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(-3,8),'E',1) );
             assertNotNull(board.pop(new Coordinate(3,2),'E',3));
             assertNotNull(board.pop(new Coordinate(3,7),'S',2));
             assertNotNull(board.pop(new Coordinate(3,5),'E',2));
@@ -45,10 +48,11 @@ public class BoardTest {
             //chiamato refill
             assertNotNull(board.getTile(0,3));
             //ne prendo più di 3
-            assertNull(board.pop(new Coordinate(0,3),'E',5));
-            assertNull(board.pop(null,'E',1));
-            assertNull(board.pop(new Coordinate(0,3),'X',1));
-            assertNull(board.pop(new Coordinate(0,3),'N',2));
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(0,3),'E',5));
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(null,'E',1) );
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(0,3),'X',1) );
+            Assertions.assertThrows(NullPointerException.class, ()-> board.pop(new Coordinate(0,3),'N',2) );
+
         }
 
 
@@ -84,7 +88,12 @@ public class BoardTest {
             board.refill();
         }
         board.refill();
-
+    }
+    @Test
+    public void endPoint(){
+        assertNotNull(board.getEndPoint());
+        board.takeEndPoint();
+        assertNull(board.getEndPoint());
     }
 
 }

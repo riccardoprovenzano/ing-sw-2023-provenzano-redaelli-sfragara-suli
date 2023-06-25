@@ -8,8 +8,7 @@ import softeng_gc10_My_Shelfie.Model.PointsType;
 import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.Token;
 import softeng_gc10_My_Shelfie.Network.Messages.*;
-import softeng_gc10_My_Shelfie.View.TextualUI;
-import softeng_gc10_My_Shelfie.View.View;
+import softeng_gc10_My_Shelfie.View.*;
 import softeng_gc10_My_Shelfie.View.TextualUI;
 
 import java.io.IOException;
@@ -34,13 +33,22 @@ public class ClientControllerSocket implements ClientController, Client {
     private View view;
     private ClientReceiver clientReceiver;
 
-    public ClientControllerSocket(String address, int port) {
+    public ClientControllerSocket(String address, int port, ViewType typeView , GUIManager viewGui) {
         this.address = address;
         this.port = port;
-        this.view = new TextualUI(this);
+        if(typeView.equals(ViewType.CLI)){
+            this.view = new TextualUI(this);
+        }else{
+            this.view = viewGui;
+        }
+
         clientReceiver = new ClientReceiver(view);
         //Client.clientSocket.add(this);
-        new Thread(() ->view.run()).start();
+        if(typeView.equals(ViewType.CLI)){
+            new Thread(() ->view.run()).start();
+        }else
+            view.run();
+
     }
 
     public void run(){
@@ -85,11 +93,9 @@ public class ClientControllerSocket implements ClientController, Client {
             else if (outcome==0) //someone else is creating the lobby
                 return false;
             else if (outcome==-2){ //game already started
-                System.out.println("inizio chiusura");
                 in.close();
                 out.close();
                 socket.close();
-                System.out.println("Fine chiusura");
                 throw new FullGameException("The number of players is full");
             }
 
@@ -146,19 +152,6 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void endTurn() {
-        try{
-            out.writeObject(new EndTurnMessage());
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.exit(1);
-        }
-
-    }
-
-    @Override
     public boolean selectedOrder(int column, int[] listOfIndex) {
         if(clientReceiver.getSelectedTilesLength() == listOfIndex.length) {
             try {
@@ -181,12 +174,12 @@ public class ClientControllerSocket implements ClientController, Client {
             out.reset();
             out.flush();
         }catch (IOException e){
-            try {
-                out.writeObject(new NotifyDisconnectionMessage());
+            //try {
+                //out.writeObject(new NotifyDisconnectionMessage());
                 e.printStackTrace();
-            }catch (IOException ex){
-                System.exit(1);
-            }
+            //}catch (IOException ex){
+            //    System.exit(1);
+            //}
         }
     }
 
@@ -255,11 +248,6 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void theWinnerIs(String winner) throws RemoteException {
-       clientReceiver.theWinnerIs(winner);
-    }
-
-    @Override
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
        clientReceiver.updateToken(token);
     }
@@ -288,11 +276,6 @@ public class ClientControllerSocket implements ClientController, Client {
     @Override
     public void receiveException(String s, String nickname) throws RemoteException {
         view.showException(s,nickname);
-    }
-
-    @Override
-    public void sendChat(String chat) throws RemoteException {
-
     }
 
     @Override
@@ -362,7 +345,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     public void showChat() {
         try {
-            out.writeObject(new ShowChatMessage());
+            out.writeObject(new ShowChatMessage(getNickname()));
             out.reset();
             out.flush();
             out.reset();
@@ -371,11 +354,11 @@ public class ClientControllerSocket implements ClientController, Client {
         }
     }
 
-    /*public void sendChat(String chat){
-       // view.receiveChat(chat);
+
+    public void sendChat(String chat){
+       view.showChat(chat);
     }
 
-     */
 
     //verifico se client è connesso
     @Override
@@ -388,15 +371,10 @@ public class ClientControllerSocket implements ClientController, Client {
         System.err.println("Someone disconnected.");
         disconnect();
     }
-    //fine gioco: chiudo connessione client
-    @Override
-    public void close() throws RemoteException {
-
-    }
 
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
-
+        view.showClassification(classification);
     }
 
     @Override

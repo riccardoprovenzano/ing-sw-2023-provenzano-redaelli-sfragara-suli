@@ -41,14 +41,16 @@ public class AppClient {
                 \u001b[1m2\u001b[0m: Socket""");
         System.out.print('>');
         String s = in.nextLine();
+        System.out.println("Insert server's ip address");
+        String ip = in.nextLine();
         if(s.equals("1")){
-            new ClientControllerRMI(ViewType.CLI);
+            new ClientControllerRMI(ViewType.CLI,null, ip);
         }
 
         else if(s.equals("2"))
-            new ClientControllerSocket("localhost",5000);
+            new ClientControllerSocket(ip,5000, ViewType.CLI, null);
         else
-            new ClientControllerRMI(ViewType.CLI);
+            new ClientControllerRMI(ViewType.CLI,null, ip);
     }
 
 }

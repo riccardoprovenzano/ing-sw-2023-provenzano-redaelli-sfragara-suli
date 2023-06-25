@@ -21,7 +21,6 @@ public interface ClientController {
     boolean isNotMyTurn();
     boolean iAmFirst();
     void setupMatch(int numOfPlayers);
-    void endTurn();
     boolean selectedOrder(int column, int[] listOfIndex);
     void pickTiles(int x, int y, char direction, int num);
     void receiveCurrentTurn(GameView gameView);
@@ -40,8 +39,6 @@ public interface ClientController {
     HashMap<String[] , Token> getTokenInGame();
     void resetState(ClientState state);
     void showChat();
-    //method close connection
-    default void close() throws RemoteException{}
 
     void disconnect();
 

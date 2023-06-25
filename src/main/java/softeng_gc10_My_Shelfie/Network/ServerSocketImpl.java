@@ -31,7 +31,6 @@ public class ServerSocketImpl {
         while(true){
             try {
                 socket = server.accept();
-
                 //listOfRemoteViewSocket.add();
                 new RemoteViewSocket(controller, socket, this);
                  //player succesfully connected

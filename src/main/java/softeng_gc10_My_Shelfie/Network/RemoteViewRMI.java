@@ -16,11 +16,16 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener, Serializable, RemoteViewForClient{
     String nickname;
     Match controller;
     Client client;
+
+
+
 
     public RemoteViewRMI(Match controller) throws RemoteException {
         super();
@@ -38,11 +43,6 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     @Override
     public String getTurn() {
         return controller.getTurn().getNickname();
-    }
-
-    @Override
-    public void endTurn() {
-        controller.advanceTurn();
     }
 
     @Override
@@ -67,7 +67,8 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
     public void setNickname(String nickname) {
         this.nickname = nickname;
-        controller.setupPlayer(nickname, this);
+        RemoteViewRMI rmr = this;
+        controller.setupPlayer(nickname, rmr);
         controller.checkStartGame();
     }
     @Override
@@ -192,9 +193,19 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
     @Override
-    public String showChat(){
-        return controller.showChat();
+    public void showChat(String nickname){
+        controller.showChat(nickname);
     }
+
+    @Override
+    public void sendChat(String chat) {
+        try {
+            client.sendChat(chat);
+        } catch (RemoteException e) {
+            throw new RuntimeException(e);
+        }
+    }
+
     public void receiveException(String s, String nickname){
         try{
             client.receiveException(s,nickname);
@@ -231,11 +242,4 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
-    @Override
-    public void theWinnerIs(String winner) {
-        /*try {
-            client.theWinnerIs(winner);
-        } catch (RemoteException ignored) {
-        }*/
-    }
 }

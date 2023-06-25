@@ -24,7 +24,6 @@ public interface ClientListener {
     void sendPersonalGoal(Personal pGoal);
     void sendPersonalPoints(int personalPoints);
     void sendShared(String[] shareds);
-    void theWinnerIs(String nickname);
     void updateToken(HashMap<String[],Token> token);
     void newMessage();
     void receiveShelf(ShelfView shelfView, int np);
@@ -33,4 +32,6 @@ public interface ClientListener {
     default boolean iAmConnected(){return true;}
     void notifyDisconnection();
     void notifyClassification(LinkedHashMap<String, Integer> classification);
+
+    void sendChat(String chat);
 }

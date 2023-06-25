@@ -16,12 +16,12 @@ public class Game implements Serializable {
     private Board gameBoard;
     private final Bag gameBag;
     private Player turn;
-    private final HashMap<Shared, ArrayList<Player>> playersShared;
+    private final LinkedHashMap<Shared, ArrayList<Player>> playersShared;
     private boolean lastRound;
     private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
-    private final HashMap<String[],Token> token;
+    private final LinkedHashMap<String[],Token> token;
     private final ArrayList<ClientListener> listeners;
     private String chat;
     private LinkedHashMap<String, Integer> classification;
@@ -32,8 +32,8 @@ public class Game implements Serializable {
         listeners = new ArrayList<>();
         gameBag = new Bag();
         players = new ArrayList<>();
-        playersShared = new HashMap<>();
-        token= new HashMap<>();
+        playersShared = new LinkedHashMap<>();
+        token= new LinkedHashMap<>();
         classification=new LinkedHashMap<>();
 
         lastRound = false;
@@ -46,18 +46,18 @@ public class Game implements Serializable {
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
         Shared[] allCGoal = new Shared[12];
-        allCGoal[0] = new CornersPattern("Elements/common goal cards/Corners Pattern.jpg");
-        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/Diagonal Pattern.jpg");
-        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/Eight Tiles Pattern.jpg");
-        allCGoal[3] = new ScalePattern("Elements/common goal cards/Stairs Pattern.jpg");
-        allCGoal[4] = new SquarePattern("Elements/common goal cards/Square Pattern.jpg");
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES, "Elements/common goal cards/Six groups of two.jpg");
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES, "Elements/common goal cards/Four groups of four.jpg");
-        allCGoal[7] = new LinearPatterns(3,3,'v', "Elements/common goal cards/Columns max 3 diff.jpg");
-        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/Columns with all diff.jpg");
-        allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/Rows max 3 diff.jpg");
-        allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/Rows with all diff.jpg");
-        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/ChessBoard Pattern.jpg");
+        allCGoal[0] = new CornersPattern("Elements/common goal cards/samecorners.jpg");
+        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/diagonal.jpg");
+        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/eighttiles.jpg");
+        allCGoal[3] = new ScalePattern("Elements/common goal cards/stairs.jpg");
+        allCGoal[4] = new SquarePattern("Elements/common goal cards/twosquareoffour.jpg");
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES, "Elements/common goal cards/sixgroupsoftwo.jpg");
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES, "Elements/common goal cards/fourgroupsoffour.jpg");
+        allCGoal[7] = new LinearPatterns(3,3,'v', "Elements/common goal cards/columnsmax3diff.jpg");
+        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/columnswithalldiff.jpg");
+        allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/rowsmax3diff.jpg");
+        allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/rowswithalldiff.jpg");
+        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/chessboardpattern.jpg");
         int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{
@@ -69,9 +69,9 @@ public class Game implements Serializable {
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
+
     }
     public void endGame() {
-        //winner();
         classification();
         notifyEndGame();
     }
@@ -132,8 +132,10 @@ public class Game implements Serializable {
     public void addPlayersShared(Player player, Shared s) {
         this.playersShared.get(s).add(player); //aggiungo giocatore che ha realizzato lo shared
         Token t = s.getToken(); //token vinto dal player
+        player.getPlayerShelf().addSharedToken(t);
         setGameToken(s.getSmallDescr(),s.getLastToken()); //aggiorno token in gioco e lo notifico
         notifyListenersToken(t); //notifico che il player ha realizzato lo shared
+        notifyShelf();
         player.addPoints(t.getPoint());
     }
     public void sendShared() {
@@ -144,7 +146,8 @@ public class Game implements Serializable {
             i++;
         }
         for(ClientListener listener: listeners){
-            listener.sendShared(sharedInfo);
+            if(listener!=null)
+                listener.sendShared(sharedInfo);
         }
     }
 
@@ -156,7 +159,8 @@ public class Game implements Serializable {
 
     private void notifyUpdateToken() {
         for(ClientListener listener : listeners) {
-            listener.updateToken(token);
+            if(listener!=null)
+                listener.updateToken(token);
         }
     }
 
@@ -179,7 +183,8 @@ public class Game implements Serializable {
 
     private void notifyException(String s, String nickname) {
         for(ClientListener listener: listeners){
-            listener.receiveException(s,nickname);
+            if(listener!=null)
+                listener.receiveException(s,nickname);
         }
     }
 
@@ -197,7 +202,6 @@ public class Game implements Serializable {
             }
         }
         players.remove(winner);
-        //System.out.println("The winner is... " + winner.getNickname());
         return winner;
     }
 
@@ -238,6 +242,7 @@ public class Game implements Serializable {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
         chat += dtf.format(now) + " "+ nickname + ": " + s + "\n";
+        System.out.println(chat);
         notifyNewChatMessage(nickname);
     }
 
@@ -249,7 +254,8 @@ public class Game implements Serializable {
 
     private void notifyAllListeners() {
         for(ClientListener listener : listeners){
-            listener.newTurn(new GameView(this));
+            if(listener!=null)
+                listener.newTurn(new GameView(this));
         }
     }
 
@@ -262,7 +268,7 @@ public class Game implements Serializable {
 
     private void notifySingleListeners() {
         for(ClientListener listener : listeners) {
-            if (listener.getNickname().equals(getTurn().getNickname())) {
+            if (listener!=null && listener.getNickname().equals(getTurn().getNickname())) {
                 listener.getNewSelectedTiles(new GameView(this));
             }
         }
@@ -289,32 +295,37 @@ public class Game implements Serializable {
             setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
     }
 
-    public String showChat() {
-        return chat;
+    public void showChat(String nickname) {
+        for(ClientListener listener : listeners){
+           if(listener.getNickname().equals(nickname))
+               listener.sendChat(chat);
+        }
     }
 
     public void sendShelves(){
-        System.out.println(listeners.size());
         for(Player p : players){
             for(ClientListener listener : listeners){
-                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),players.size());
+                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),p.isFirstPlayer(),players.size());
             }
         }
     }
 
     private void notifyShelf(){
         for(ClientListener listener : listeners){
-            listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname()));
+            if(listener!= null)
+                listener.insertInShelf(new ShelfView(turn.getPlayerShelf(), turn.getNickname(), turn.isFirstPlayer()));
         }
     }
 
-    public void insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
+    public boolean insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);
             notifyShelf();
         }catch (InsufficientResourcesException | ArrayIndexOutOfBoundsException e){
             notifyException(e.getMessage(), playerTurn.getNickname());
+            return false;
         }
+        return true;
     }
 
     public void setEndPoint(Token endPoint){

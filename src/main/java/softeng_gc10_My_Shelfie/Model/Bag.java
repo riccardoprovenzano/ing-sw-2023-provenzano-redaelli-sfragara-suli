@@ -50,12 +50,5 @@ public class Bag implements Serializable {
         return removed;  //return extracted tile
     }
 
-    //IMAGE
-    public String getImageClose() {
-        return "Elements/misc/Sacchetto Chiuso.png";
-    }
-    public String getImageOpen() {
-        return "Elements/misc/Sacchetto Aperto.png";
-    }
 }
 

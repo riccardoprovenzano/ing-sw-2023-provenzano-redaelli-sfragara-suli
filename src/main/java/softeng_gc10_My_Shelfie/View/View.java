@@ -12,31 +12,34 @@ import java.util.List;
 
 
 public abstract class View {
-    //TEXTUALUI
-    public void run() {}
-    public abstract void showSelectedTiles(Tile[] tiles);
-    public abstract void updateShelf(List<ShelfView> shelfView) throws IOException, InterruptedException;
-
-    public abstract void showPoints(int points);
-
-    //public void showAllTokens(Token achievement) {}
-    public void lostToken(Token newToken, String player) {
-    }
-    //si salva per il momento
-    public void winnerPanel(String winner) throws RemoteException {
-    }
+    //TEXTUAL UI
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
     }
     public void showException(String s, String nickname) {
     }
-    public abstract void updateScene();
+    public void notifyDisconnection() {}
+    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {}
+    public void showSelectedTiles(Tile[] tiles) {}
+    public void updateScene(){}
 
-    public void notifyDisconnection() {
-    }
+    //GUI MANAGER
+    public void createScene(){}
+    public void setStartGame(){}
+    public void updateBoard(){}
+    public void updateShelf(List<ShelfView> shelfViews){}
+    public void updateTokenShared(Token t, String nickname){}
+    public void notifyTurn() {}
 
-    public void showClassification(LinkedHashMap<String, Integer> classification)  {
+    //BOTH
+    public abstract void run();
+    public abstract void showChat(String chat);
+    public abstract void showPoints(int points);
+    public abstract void lostToken(Token newToken, String player);
 
-    }
+
+
+
+
 
     //public void receiveChat(String chat) {}
     //Might be useful

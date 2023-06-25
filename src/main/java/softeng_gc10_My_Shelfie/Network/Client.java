@@ -11,10 +11,8 @@ import softeng_gc10_My_Shelfie.Model.Token;
 import java.io.IOException;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.List;
 
 public interface Client extends Remote {
     String getNickname() throws RemoteException;
@@ -29,7 +27,6 @@ public interface Client extends Remote {
     void receivePersonalGoal(Personal pGoal) throws RemoteException;
     void receivePersonalPoints(int personalPoints) throws RemoteException;
     void receiveSharedGoals(String[] shareds) throws RemoteException;
-    void theWinnerIs(String winner) throws RemoteException;
     void updateToken(HashMap<String[], Token> token) throws RemoteException;
     HashMap<String[],Token> getTokenInGame() throws RemoteException;
     void notifyNewMessage() throws RemoteException;

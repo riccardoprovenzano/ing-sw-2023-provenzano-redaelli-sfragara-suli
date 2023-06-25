@@ -58,12 +58,6 @@ public class Board implements Serializable {
         this.bag = bag;
     }
 
-
-    //BOARD
-    public String getImage() {
-        return "Elements/boards/livingroom.png";
-    }
-
     private void initSpaces(String coords){
         //coords contains to be set coordinates with placeholder
         for(int i=0; i<coords.length(); i=i+6){
@@ -90,7 +84,8 @@ public class Board implements Serializable {
     }
     public void sendBoard() {
         for(ClientListener listener : listeners){
-            listener.removeTiles(new BoardView(this));
+            if(listener!=null)
+                listener.removeTiles(new BoardView(this));
         }
     }
 
@@ -104,7 +99,7 @@ public class Board implements Serializable {
         }
 
         //checks that the position is not null or invalid
-        if(coordinate == null || coordinate.x() < 0 || coordinate.x() >= dim || coordinate.y() < 0 || coordinate.y() >= dim){
+        if(coordinate.x() < 0 || coordinate.x() >= dim || coordinate.y() < 0 || coordinate.y() >= dim){
             System.err.println("Invalid coordinate");
             throw new NullPointerException("Invalid coordinate");
             //return null;
@@ -226,7 +221,8 @@ public class Board implements Serializable {
     }
     private void notifyListeners() {
         for(ClientListener listener : listeners){
-            listener.removeTiles(new BoardView(this));
+            if(listener!=null)
+                listener.removeTiles(new BoardView(this));
         }
     }
 }

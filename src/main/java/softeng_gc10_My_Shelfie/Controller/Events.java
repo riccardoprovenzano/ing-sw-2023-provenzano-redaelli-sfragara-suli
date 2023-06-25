@@ -1,4 +1,4 @@
-package softeng_gc10_My_Shelfie.Controller;
+/*package softeng_gc10_My_Shelfie.Controller;
 
 public enum Events {
 
@@ -8,4 +8,4 @@ public enum Events {
     //FINISH_PICK,
     //CHOOSE_ORDER_TILES,  //VIEW
     INSERT_TILES //checks shared(se success, add to list in shared!!!), next turn, end game?
-}
+}*/
