@@ -114,7 +114,7 @@
                               <Font size="15.0" />
                            </font>
                         </Button>
-                        <Label fx:id="turnLabel" layoutX="270.0" layoutY="506.0" style="-fx-background-color: WHITE;">
+                        <Label fx:id="turnLabel" alignment="CENTER" layoutX="270.0" layoutY="506.0" style="-fx-background-color: WHITE;">
                            <font>
                               <Font name="High Tower Text" size="20.0" />
                            </font>
@@ -157,7 +157,8 @@
                                  <children>
                                     <TextArea fx:id="chatContent" editable="false" layoutX="1.0" prefHeight="410.0" prefWidth="230.0" wrapText="true" />
                                     <Button layoutX="193.0" layoutY="410.0" mnemonicParsing="false" onAction="#sendMessage" prefHeight="51.0" prefWidth="38.0" text=":&gt;" />
-                                    <TextArea fx:id="msgToSend" layoutX="1.0" layoutY="410.0" prefHeight="52.0" prefWidth="193.0" />
+                                    <TextArea fx:id="msgToSend" layoutX="1.0" layoutY="410.0" onKeyPressed="#handleKeyPressed" prefHeight="52.0" prefWidth="193.0" />
+                                    <ComboBox fx:id="sendTo" layoutY="385.0" prefHeight="25.0" prefWidth="231.0" />
                                  </children>
                               </Pane>
                            </children>
@@ -209,11 +210,6 @@
             <Button fx:id="Five" layoutX="910.0" layoutY="125.0" mnemonicParsing="false" onAction="#insertInShelf" text="INSERT" />
          </children>
       </Pane>
-       <Label fx:id="errorLabel" layoutX="253.0" style="-fx-background-color: white;" textAlignment="CENTER" textFill="RED">
-           <font>
-               <Font name="Times New Roman Bold" size="15.0" />
-           </font>
-       </Label>
        <Pane fx:id="endPane" disable="true" prefHeight="864.0" prefWidth="1536.0" visible="false">
            <children>
                <ImageView fitHeight="175.0" fitWidth="1036.0" layoutX="337.0" layoutY="79.0" pickOnBounds="true" preserveRatio="true">

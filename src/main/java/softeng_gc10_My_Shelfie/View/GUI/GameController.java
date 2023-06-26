@@ -3,12 +3,14 @@ package softeng_gc10_My_Shelfie.View.GUI;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.geometry.Pos;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
@@ -52,8 +54,8 @@ public class GameController {
         @FXML    Button exitButton;
         //CENTER
         @FXML    Button pickStop;
-        @FXML    Label errorLabel;
         @FXML    Label turnLabel;
+        @FXML    ComboBox<String> sendTo;
         //BOTTOM
         @FXML    AnchorPane chatPane;
         @FXML    TextArea chatContent;
@@ -94,6 +96,8 @@ public class GameController {
     @FXML
     public void initialize() {
         numOfPlayers.getItems().addAll(2,3,4);
+        sendTo.getItems().addAll("Everyone");
+        sendTo.setValue("Everyone");
     }
     public void setClient(ClientController client){
         this.client = client;
@@ -102,17 +106,11 @@ public class GameController {
     public void showException(String error, String nickError){
         errorFlag = true;
         if(nickError.equals(client.getNickname())){
-            Platform.runLater(() -> errorLabel.setText(error));
-            errorLabel.setVisible(true);
-            errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
+            showAlert(error);
             newBoard();
-            if(selectedTiles != null)
-                selectedTiles.clear();
-        }else{
-            Platform.runLater(() -> errorLabel.setText(nickError + " made a mistake."));
-            errorLabel.setVisible(true);
-            errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
-        }
+            selectedTiles.clear();
+        }else
+            showAlert(nickError + " made a mistake.");
     }
 
     public void updateBoard(){
@@ -141,14 +139,21 @@ public class GameController {
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
                         imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                            errorLabel.setVisible(false);
-                            imageView.setOpacity(0.5);
-                            manageSelection(imageView,matrix, finalI, finalJ);
+                            if(imageView.getOpacity() == 0.5){
+                                selectedTiles.remove(new Coordinate(finalI, finalJ));
+                                imageView.setOpacity(1);
+                            }else{
+                                imageView.setOpacity(0.5);
+                                manageSelection(imageView,matrix, finalI, finalJ);
+                            }
                             event.consume();
                         });
                     }
                 }
             }
+        }
+        if(client.getBoard().getEndPoint() == null){
+            endToken.setVisible(false);
         }
     }
 
@@ -169,10 +174,7 @@ public class GameController {
                     if(check)
                         selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
                     else{
-                        errorLabel.setLayoutY(1);
-                        errorLabel.setText("This tile can't be selected.");
-                        errorLabel.setVisible(true);
-                        errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
+                        showAlert("This tile can't be selected.");
                         image.setOpacity(1);
                     }
                 }
@@ -187,9 +189,7 @@ public class GameController {
                 if(check)
                     selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
                 else{
-                    errorLabel.setText("This tile can't be selected.");
-                    errorLabel.setVisible(true);
-                    errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
+                    showAlert("This tile can't be selected.");
                     image.setOpacity(1);
                 }
             }
@@ -232,6 +232,11 @@ public class GameController {
         }
         tokenI = new int[client.getShelf().size()];
         addCouch();
+
+        for(ShelfView s: client.getShelf()){
+            if(!s.getNickname().equals(client.getNickname()))
+                sendTo.getItems().add(s.getNickname());
+        }
     }
 
     private void addCouch(){
@@ -279,7 +284,17 @@ public class GameController {
                     }
                 }
             }
+            if(shelfView.getEndPoint()!=null){
+                Image imageToken = new Image(shelfView.getEndPoint().getImage());
+                ImageView imageViewToken = new ImageView(imageToken);
+                imageViewToken.setFitHeight(40);
+                imageViewToken.setFitWidth(40);
+                imageViewToken.setY(273);
+                imageViewToken.setX(shelf.getLayoutX() + 165);
+                Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
+            }
         }
+
     }
 
     public void setupMatch() {
@@ -421,14 +436,17 @@ public class GameController {
         }
     }
     public void showChat(String chat){
-        String chatText = chat.substring(54);
-        Platform.runLater(() -> chatContent.setText(chatText));
+        Platform.runLater(() -> chatContent.setText(chat));
     }
 
     @FXML
     public void sendMessage() {
         String msg = msgToSend.getText();
-        client.sendChatMessage(msg, null); //null se va mandata a tutti, nome del giocatore a cui mandare il messaggio altrimenti
+        String msgTo = sendTo.getValue();
+        if(msgTo.equals("Everyone"))
+            client.sendChatMessage(msg, null); //null se va mandata a tutti, nome del giocatore a cui mandare il messaggio altrimenti
+        else
+            client.sendChatMessage(msg, msgTo);
         msgToSend.setText(null);
         client.showChat();
     }
@@ -484,7 +502,6 @@ public class GameController {
     }
 
     public void insertInShelf(ActionEvent actionEvent) {
-        errorLabel.setVisible(false);
         errorFlag = false;
         client.setState(ClientState.READY);
         Object source = actionEvent.getSource();
@@ -523,7 +540,7 @@ public class GameController {
             listIndex = null;
     }
 
-    int[] refX= {27,96,165};
+    int[] refX= {27,96};
     public void updateToken(Token t, String nickname) {
         int i=0;
         for(GridPane shelf : shelvesGrid){
@@ -540,7 +557,8 @@ public class GameController {
             }
             i++;
         }
-        addSharedGoals(client.getTokenInGame());
+        if(!t.getTokenType().equals("endPoint"))
+            addSharedGoals(client.getTokenInGame());
     }
 
     public void notifyTurn(){
@@ -551,7 +569,6 @@ public class GameController {
     }
 
     public void endGame(LinkedHashMap<String,Integer> classification) {
-        errorLabel.setVisible(false);
         sceneController.changePane(gamePane,endPane);
         Map.Entry<String, Integer> firstPlace = classification.entrySet().iterator().next();
         if(firstPlace.getKey().equals(client.getNickname())){
@@ -571,6 +588,28 @@ public class GameController {
         }
         labelContent.append("\n");
         Platform.runLater(() -> leaderBoardLabel.setText(labelContent.toString()));
-        leaderBoardLabel.setLayoutX((1536 - leaderBoardLabel.getWidth())/2);
+        leaderBoardLabel.setAlignment(Pos.CENTER);
+    }
+
+    private void showAlert(String messageError){
+        Platform.runLater(()->{
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning");
+            alert.setHeaderText(messageError);
+            alert.showAndWait();
+        });
+    }
+
+    public void handleKeyPressed(KeyEvent keyEvent) {
+        if(keyEvent.getCode().getName().equals("Enter")){
+            String msg = msgToSend.getText();
+            String msgTo = sendTo.getValue();
+            if(msgTo.equals("Everyone"))
+                client.sendChatMessage(msg, null); //null se va mandata a tutti, nome del giocatore a cui mandare il messaggio altrimenti
+            else
+                client.sendChatMessage(msg, msgTo);
+            msgToSend.setText(null);
+            client.showChat();
+        }
     }
 }

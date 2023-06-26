@@ -86,14 +86,6 @@ public class Shelf implements Serializable {
                 throw new ArrayIndexOutOfBoundsException("Error in the values.");
             }
 
-            /*
-            for(int j=0;j < orderTile.length;j++){
-                if(orderTile[j] == i+1){
-                    index = j;
-                    break;
-                }
-            }*/
-            //chosenTile[index] = popTiles[i];
             chosenTile[orderTile[i]-1] = popTiles[i];
         }
         if (this.getTile(chosenTile.length - 1, columnIndex) != null)
