@@ -45,6 +45,12 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         return false;
     }
 
+    /**
+     * Check if the nickname given is available, if it is, then is setted.
+     * @param nickname nickname choosen by the user
+     * @param client client to be connected to the nickname
+     * @return null if the nickname is already taken, the RemoteView of the client otherwise.
+     */
     @Override
     public RemoteViewForClient setNickname(String nickname, Client client) {
         if(controller.checkExistingPlayer(nickname))
@@ -55,21 +61,39 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
 
     }
 
-    public void setupMatch(Client client, int numOfPlayers){
+    /**
+     * Set the number of players
+     * @param numOfPlayers number of players to be setted for the game.
+     */
+    public void setupMatch(int numOfPlayers){
         this.numOfPlayers = numOfPlayers;
         controller.setupMatch(numOfPlayers);
     }
+
+    /**
+     * Check if the game has already been created
+     * @return true if the game is already been created, false otherwise.
+     */
     @Override
     public boolean isGameCreated() {
         return controller.isGameCreated();
     }
 
+    /**
+     * Check if someone is creating the game
+     * @return true if the someone is still creating the game, false otherwise
+     */
     @Override
     public boolean isLocked() throws RemoteException{
         return controller.isLocked();
     }
 
     //DISCONNECTION MANAGEMENT: ogni 2 secondi controllo se qualche client si è disconnesso
+
+    /**
+     * Check if some client is disconnected, then return
+     * @throws RemoteException exception that can be thrown by "notifyAllClients()"
+     */
     public void disconnectedClient() throws RemoteException {
         while (true) {
             for (Client client : clientRemote.keySet()) {
@@ -89,7 +113,11 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         }
     }
 
-    public void notifyAllClients() throws RemoteException {
+    /**
+     * Notify all the clients in case of a disconnection
+     * @throws RemoteException
+     */
+    public void notifyAllClients() throws RemoteException{
         while(clients.size()>0) {
             for (Client c : clients) {
                 clients.remove(c);
@@ -104,6 +132,9 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         }
     }
 
+    /**
+     * Method use to close the server, it disconnect all the clients, and then disconnect itself
+     */
     public void close() {
         for(Client client: clients){
             try{
@@ -117,6 +148,11 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         }
     }
 
+    /**
+     * Method used to check if a client is still connected
+     * @return true
+     * @throws RemoteException
+     */
     @Override
     public boolean connected() throws RemoteException {
         return true;

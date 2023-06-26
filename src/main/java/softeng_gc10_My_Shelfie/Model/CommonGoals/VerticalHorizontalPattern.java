@@ -6,7 +6,6 @@ import softeng_gc10_My_Shelfie.Model.Shelf;
 import softeng_gc10_My_Shelfie.Model.TileType;
 
 import java.io.Serializable;
-import java.security.InvalidParameterException;
 import java.util.ArrayList;
 
 public class VerticalHorizontalPattern extends Shared implements Serializable {
