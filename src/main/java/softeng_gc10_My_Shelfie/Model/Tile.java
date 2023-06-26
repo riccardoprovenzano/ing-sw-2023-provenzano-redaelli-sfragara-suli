@@ -11,7 +11,7 @@ public class Tile implements Serializable {
     private boolean flag;
 
     /**
-     *
+     * Set color, type and path image of the Tile
      * @param type type of the tile
      * @param imagePath image path
      */

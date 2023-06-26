@@ -16,6 +16,14 @@ public class ServerSocketImpl {
     private List<RemoteViewSocket> listOfRemoteViewSocket;
     private ServerRMIImpl serverRMI;
 
+    /**
+     * Create a new ServerSocket on the specified port and remain listening for new connections.
+     * For every accept() connection it creates a new RemoteViewSocket (Thread) that handle that specify connection.
+     * After that the server return listening for new connection
+     * @param controller controller reference
+     * @param port socket port
+     * @param serverRMI RMI server reference
+     */
     public ServerSocketImpl(Match controller, int port, ServerRMIImpl serverRMI){
         listOfRemoteViewSocket = new ArrayList<>();
         this.controller = controller;
@@ -38,17 +46,28 @@ public class ServerSocketImpl {
             }
         }
     }
+
+    /**
+     * @return number of RemoteViewSocket created
+     */
     public int getRMVSize(){
         if(listOfRemoteViewSocket != null)
             return listOfRemoteViewSocket.size();
         else
             return 0;
     }
+
+    /**
+     * Close the server after a disconnection
+     */
     public void close(){
         System.out.println("Someone disconnected");
         System.exit(1);
     }
 
+    /**
+     * Notify all the RMI client the disconnection caused by a Socket Client
+     */
     public void notifyServerRMI() {
         try {
             serverRMI.notifyAllClients(); //notifica tutti i clientRMI

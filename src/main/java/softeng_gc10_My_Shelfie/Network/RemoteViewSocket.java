@@ -23,13 +23,20 @@ public class RemoteViewSocket extends Thread implements ClientListener
     private Socket socket;
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
-
     private String nickname;
     private ServerSocketImpl serverSocket;
     private boolean clientDeprecated;
 
+    /**
+     * Open the OutputStream and check if the game is:
+     * Full, Opened but in creation phase, Opened and usable
+     * Then notify the result to the client
+     * @param controller controller reference
+     * @param socket socket instance
+     * @param serverSocket serverSocket reference
+     */
     public RemoteViewSocket(Match controller, Socket socket, ServerSocketImpl serverSocket) {
-        this.serverSocket = serverSocket; //riferimento a serverSocket
+        this.serverSocket = serverSocket;
         clientDeprecated = false;
         try {
             this.out = new ObjectOutputStream(socket.getOutputStream());
@@ -58,6 +65,9 @@ public class RemoteViewSocket extends Thread implements ClientListener
         this.start();
     }
 
+    /**
+     * Always waiting for an incoming Message that will be executed with execute() method
+     */
     @Override
     public void run(){
         try {
@@ -84,7 +94,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
-
+    /**
+     * Send to the client the updated board via socket
+     * @param boardView safe copy of Board
+     */
     @Override
     public void removeTiles(BoardView boardView) {
         try {
@@ -92,6 +105,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
             out.reset();
             out.flush();
         } catch (IOException e) {
+            e.printStackTrace();
             System.exit(1);
         }
     }
