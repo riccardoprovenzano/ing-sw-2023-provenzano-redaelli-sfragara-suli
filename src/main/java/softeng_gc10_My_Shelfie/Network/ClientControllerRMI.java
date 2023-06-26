@@ -254,7 +254,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     @Override
     public void notifyNewMessage() {
-        System.out.println("You received a new message");
+        view.receiveNewMessage();
     }
 
     public void sendChatMessage(String s) {
@@ -301,7 +301,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+    public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException{
         view.showClassification(classification);
     }
 

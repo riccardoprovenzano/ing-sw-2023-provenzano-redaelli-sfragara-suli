@@ -15,32 +15,23 @@ public abstract class View {
     //TEXTUAL UI
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
     }
-    public void showException(String s, String nickname) {
-    }
     public void notifyDisconnection() {}
-    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {}
     public void showSelectedTiles(Tile[] tiles) {}
     public void updateScene(){}
 
     //GUI MANAGER
     public void createScene(){}
-    public void setStartGame(){}
     public void updateBoard(){}
     public void updateShelf(List<ShelfView> shelfViews){}
     public void updateTokenShared(Token t, String nickname){}
     public void notifyTurn() {}
 
     //BOTH
+    public abstract void showException(String s, String nickname);
     public abstract void run();
     public abstract void showChat(String chat);
+    public abstract void receiveNewMessage();
     public abstract void showPoints(int points);
     public abstract void lostToken(Token newToken, String player);
-
-
-
-
-
-
-    //public void receiveChat(String chat) {}
-    //Might be useful
+    public abstract void showClassification(LinkedHashMap<String,Integer> classification) throws RemoteException;
 }

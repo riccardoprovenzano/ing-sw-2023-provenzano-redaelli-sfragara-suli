@@ -528,6 +528,10 @@ public class TextualUI extends View {
 
         System.out.println(C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝" + RESET);
     }
+
+    public void receiveNewMessage(){
+        System.out.println("\u001B[32m You received a new message \u001B[0m");
+    }
     public void showChat(String chat) {
         System.out.println(chat);
     }
@@ -632,16 +636,12 @@ public class TextualUI extends View {
         }
     }
 
-    public void receiveChat(String chat){
-        System.out.println("\u001b[32m" + chat);
-        System.out.println("------------------------------------------------------" + RESET);
-    }
-
     @Override
     public void notifyDisconnection() {
         System.err.println( "Someone disconnected. Game over.");
     }
 
+    @Override
     public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
         updateScene();
         int i=0;

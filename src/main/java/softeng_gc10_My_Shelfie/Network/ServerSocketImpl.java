@@ -31,15 +31,18 @@ public class ServerSocketImpl {
         while(true){
             try {
                 socket = server.accept();
-                //listOfRemoteViewSocket.add();
-                new RemoteViewSocket(controller, socket, this);
-                 //player succesfully connected
-
+                listOfRemoteViewSocket.add(new RemoteViewSocket(controller, socket, this));
             } catch (IOException e) {
                 e.printStackTrace();
                 throw new RuntimeException(e);
             }
         }
+    }
+    public int getRMVSize(){
+        if(listOfRemoteViewSocket != null)
+            return listOfRemoteViewSocket.size();
+        else
+            return 0;
     }
     public void close(){
         System.out.println("Someone disconnected");

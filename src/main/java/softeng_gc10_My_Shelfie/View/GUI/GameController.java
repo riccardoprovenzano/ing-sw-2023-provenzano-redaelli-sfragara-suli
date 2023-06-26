@@ -6,13 +6,11 @@ import javafx.fxml.FXML;
 import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
@@ -54,8 +52,12 @@ public class GameController {
         @FXML    Button exitButton;
         //CENTER
         @FXML    Button pickStop;
-        @FXML    Label pickError;
+        @FXML    Label errorLabel;
+        @FXML    Label turnLabel;
         //BOTTOM
+        @FXML    AnchorPane chatPane;
+        @FXML    TextArea chatContent;
+        @FXML    TextArea msgToSend;
         List<GridPane> shelvesGrid;
 
     //ORDER PANE
@@ -66,6 +68,11 @@ public class GameController {
     @FXML    Pane insertPane;
     @FXML    GridPane myShelfGrid;
 
+    //END PANE
+    @FXML    Pane endPane;
+    @FXML    Label winLabel;
+    @FXML    Label loseLabel;
+    @FXML    Label leaderBoardLabel;
 
     //GENERAL
     ClientController client;
@@ -75,12 +82,14 @@ public class GameController {
     int[] listIndex;
     int[] tokenI;
     String[] idSelect = {"First","Second","Third"};
+    boolean errorFlag;
 
     public GameController(){
         this.numOfPlayers = new ComboBox<>();
         sceneController = new SceneController();
         shelvesGrid = new ArrayList<>();
         selectedTiles = new HashMap<>();
+        errorFlag = false;
     }
     @FXML
     public void initialize() {
@@ -88,6 +97,22 @@ public class GameController {
     }
     public void setClient(ClientController client){
         this.client = client;
+    }
+
+    public void showException(String error, String nickError){
+        errorFlag = true;
+        if(nickError.equals(client.getNickname())){
+            Platform.runLater(() -> errorLabel.setText(error));
+            errorLabel.setVisible(true);
+            errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
+            newBoard();
+            if(selectedTiles != null)
+                selectedTiles.clear();
+        }else{
+            Platform.runLater(() -> errorLabel.setText(nickError + " made a mistake."));
+            errorLabel.setVisible(true);
+            errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
+        }
     }
 
     public void updateBoard(){
@@ -116,6 +141,7 @@ public class GameController {
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
                         imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+                            errorLabel.setVisible(false);
                             imageView.setOpacity(0.5);
                             manageSelection(imageView,matrix, finalI, finalJ);
                             event.consume();
@@ -132,8 +158,6 @@ public class GameController {
     }
 
     private void manageSelection(ImageView image,Tile[][] matrix,int x, int y){
-        client.setState(ClientState.POP);
-        pickError.setText(" ");
         if(!client.isNotMyTurn()) {
             if(selectedTiles.size() == 0) {
                 selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
@@ -145,7 +169,10 @@ public class GameController {
                     if(check)
                         selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
                     else{
-                        pickError.setText("This tile can't be selected.");
+                        errorLabel.setLayoutY(1);
+                        errorLabel.setText("This tile can't be selected.");
+                        errorLabel.setVisible(true);
+                        errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
                         image.setOpacity(1);
                     }
                 }
@@ -160,7 +187,9 @@ public class GameController {
                 if(check)
                     selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
                 else{
-                    pickError.setText("This tile can't be selected.");
+                    errorLabel.setText("This tile can't be selected.");
+                    errorLabel.setVisible(true);
+                    errorLabel.setLayoutX((1536 - errorLabel.getWidth())/2);
                     image.setOpacity(1);
                 }
             }
@@ -272,8 +301,6 @@ public class GameController {
     }
 
     public void showSelectedTiles(){
-        pickError.setText(" ");
-
         int dim = selectedTiles.size();
         int xCoord = -1, yCoord = -1;
         boolean flagX = true, flagY = true;
@@ -295,7 +322,6 @@ public class GameController {
         }
 
         char dir = ' ';
-        client.setState(ClientState.POP);
 
         if(dim == 1){
             client.pickTiles(xCoord,yCoord,'S',1);
@@ -380,12 +406,37 @@ public class GameController {
         personalGoal.setImage(new Image(pGoal.getFrontImage()));
     }
 
-    public void showChat() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Information");
-        alert.setHeaderText("Chat communication");
-        alert.setContentText("This feature is not ready yet, hold on a little longer.");
-        alert.showAndWait();
+    @FXML
+    public void requestChat() {
+        chatButton.setStyle("-fx-background-color: #ffffff;");
+
+        if(!chatPane.isVisible() && chatPane.isDisable()) {
+            client.showChat();
+            chatPane.setVisible(true);
+            chatPane.setDisable(false);
+        } else {
+            chatPane.setDisable(true);
+            chatPane.setVisible(false);
+            chatContent.setText(null);
+        }
+    }
+    public void showChat(String chat){
+        String chatText = chat.substring(54);
+        Platform.runLater(() -> chatContent.setText(chatText));
+    }
+
+    @FXML
+    public void sendMessage() {
+        String msg = msgToSend.getText();
+        client.sendChatMessage(msg);
+        msgToSend.setText(null);
+        client.showChat();
+    }
+    public void receiveNewMessage(){
+        if(!chatPane.isVisible())
+            chatButton.setStyle("-fx-background-color: #2EF000;");
+        else
+            client.showChat();
     }
 
     public void turnMusic() {
@@ -433,6 +484,8 @@ public class GameController {
     }
 
     public void insertInShelf(ActionEvent actionEvent) {
+        errorLabel.setVisible(false);
+        errorFlag = false;
         client.setState(ClientState.READY);
         Object source = actionEvent.getSource();
         String id = null;
@@ -449,27 +502,25 @@ public class GameController {
         }
 
         if(!client.selectedOrder(column, listIndex)){
-            client.setState(ClientState.POP);
             System.err.println("Something went wrong.");
-        }
-        else{
-            client.setState(ClientState.READY);
+        } else {
+            for (GridPane ignored : shelvesGrid) {
+                Platform.runLater(() -> ignored.getChildren().clear());
+            }
+            fillShelf();
+            sceneController.removeOverlayScene(insertPane, gamePane);
+            if(errorFlag)
+                sceneController.addOverlayScene(gamePane,insertPane);
             resetParameters();
-            //client.endTurn();
         }
-
-        for(GridPane ignored : shelvesGrid) {
-            Platform.runLater(() -> ignored.getChildren().clear());
-        }
-
-        fillShelf();
-        sceneController.removeOverlayScene(insertPane,gamePane);
     }
+
 
     private void resetParameters(){
         selectedTiles.clear();
         assignOrder = 0;
-        listIndex = null;
+        if(!errorFlag)
+            listIndex = null;
     }
 
     int[] refX= {27,96,165};
@@ -494,12 +545,32 @@ public class GameController {
 
     public void notifyTurn(){
         Platform.runLater(() -> {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Player in Turn");
-            alert.setHeaderText("Turn");
-            alert.setContentText("It's " + client.getCurrentTurn() + "'s turn.");
-            alert.showAndWait();
+            turnLabel.setText("Player in turn: " + client.getCurrentTurn());
+            turnLabel.setLayoutX((536-turnLabel.getWidth())/2);
         });
+    }
 
+    public void endGame(LinkedHashMap<String,Integer> classification) {
+        errorLabel.setVisible(false);
+        sceneController.changePane(gamePane,endPane);
+        Map.Entry<String, Integer> firstPlace = classification.entrySet().iterator().next();
+        if(firstPlace.getKey().equals(client.getNickname())){
+            sceneController.changeLabel(loseLabel,winLabel);
+        }
+        buildLeaderboard(classification);
+    }
+
+    private void buildLeaderboard(LinkedHashMap<String,Integer> classification){
+        StringBuilder labelContent = new StringBuilder();
+        int i = 0;
+        for (Map.Entry<String, Integer> entry : classification.entrySet()) {
+            String key = entry.getKey();
+            int value = entry.getValue();
+            i++;
+            labelContent.append(String.format("%n%d° : %s   %d points", i, key.toUpperCase(), value));
+        }
+        labelContent.append("\n");
+        Platform.runLater(() -> leaderBoardLabel.setText(labelContent.toString()));
+        leaderBoardLabel.setLayoutX((1536 - leaderBoardLabel.getWidth())/2);
     }
 }

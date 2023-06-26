@@ -2,6 +2,8 @@ package softeng_gc10_My_Shelfie.View.GUI;
 
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.Label;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -15,16 +17,26 @@ public class SceneController {
     public SceneController(){
     }
     
-    public GameController switchScene(Scene scene) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/Scenes/GameScene.fxml"));
+    public Object switchScene(Scene scene,String newScene) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(newScene));
         Parent root = loader.load();
-        scene.setRoot(root);
+        ScrollPane scrollPane = new ScrollPane();
+        scrollPane.setContent(root);
+        scrollPane.setFitToWidth(true);
+        scrollPane.setFitToHeight(true);
+        scene.setRoot(scrollPane);
         return loader.getController();
     }
 
-
-
     public void changePane(Pane previous, Pane next){
+        previous.setDisable(true);
+        previous.setVisible(false);
+
+        next.setDisable(false);
+        next.setVisible(true);
+    }
+
+    public void changeLabel(Label previous, Label next){
         previous.setDisable(true);
         previous.setVisible(false);
 
