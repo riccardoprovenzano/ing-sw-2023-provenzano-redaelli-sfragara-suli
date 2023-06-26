@@ -26,6 +26,10 @@ public class Shelf implements Serializable {
     }
 
     //SHELF
+    /**
+     * Check if this object have no more cells left.
+     * @return true, if the Shelf is full, false otherwise
+     */
     public boolean isFull() {
         int i, j;
         for (i = ROWS - 1; i >= 0; i--) {
@@ -36,6 +40,12 @@ public class Shelf implements Serializable {
         }
         return true;
     }
+
+    /**
+     * Find the first element free for a given column
+     * @param column column where to find the first element free
+     * @return the index of the row of the first free element
+     */
     public int getFirstFree(int column) {
         for (int i = 0; i < ROWS; i++) {
             if (this.getTile(i, column) != null)
@@ -43,6 +53,11 @@ public class Shelf implements Serializable {
         }
         return 5;
     }
+
+    /**
+     * Count and return the number of free spaces in the Shelf
+     * @return the number of free spaces in the Shelf
+     */
     public int getAvailableSpaces() {
         int max=0;
         for(int i=0; i<COLUMNS; i++){
