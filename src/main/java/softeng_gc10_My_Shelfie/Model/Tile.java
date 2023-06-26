@@ -10,6 +10,11 @@ public class Tile implements Serializable {
 
     private boolean flag;
 
+    /**
+     *
+     * @param type type of the tile
+     * @param imagePath image path
+     */
     public Tile(TileType type,String imagePath){
         this.type = type;
         this.isSettable = true;

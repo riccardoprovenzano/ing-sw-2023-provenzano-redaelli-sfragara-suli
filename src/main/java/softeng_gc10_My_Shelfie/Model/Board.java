@@ -17,6 +17,10 @@ public class Board implements Serializable {
     private Token endPoint;
     private final List<ClientListener> listeners;
 
+    /**
+     * Initialize the Board based on how many players the game has
+     * @param numOfPlayers number of players
+     */
     public Board(int numOfPlayers) {
         super();
         listeners = new ArrayList<>();
@@ -54,10 +58,19 @@ public class Board implements Serializable {
     }
 
     //BAG
+
+    /**
+     * Set the bag
+     * @param bag Bag with tiles
+     */
     public void setBag(Bag bag){
         this.bag = bag;
     }
 
+    /**
+     * Initialize unusable cells, setting them a placeholder (Tile with isSettable = false)
+     * @param coords Coordinates containing unusable cells
+     */
     private void initSpaces(String coords){
         //coords contains to be set coordinates with placeholder
         for(int i=0; i<coords.length(); i=i+6){
@@ -66,6 +79,10 @@ public class Board implements Serializable {
             spaces[Integer.parseInt(String.valueOf(x))][Integer.parseInt(String.valueOf(y))] = placeholder;
         }
     }
+
+    /**
+     * Refill the board when is empty (or only single tiles), picking tiles from Bag
+     */
     public void refill() {
         if(bag == null){
             System.err.println("Bag not found");
@@ -82,6 +99,10 @@ public class Board implements Serializable {
             }
         }
     }
+
+    /**
+     * Notify listeners of a Board change
+     */
     public void sendBoard() {
         for(ClientListener listener : listeners){
             if(listener!=null)
@@ -91,6 +112,15 @@ public class Board implements Serializable {
 
 
     //PICK TILES
+
+    /**
+     * Picking board tiles from a minimum of 1 to a maximum of 3.
+     * Accepts only correct spaces: cells with a tile on it
+     * @param coordinate Starting coordinate
+     * @param direction Selection direction ('N','S','E','W')
+     * @param num How many tiles to pick
+     * @return Tiles picked from board
+     */
     public Tile[] pop(Coordinate coordinate, char direction, int num) {
         if(num <= 0 || num > 3){
             System.err.println("You can take maximum 3 tiles and minimum 1");
@@ -163,6 +193,13 @@ public class Board implements Serializable {
         notifyListeners();
         return result;
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return Tile placed in (x,y) coordinate
+     */
     public Tile getTile(int x, int y) {
         //returns a new tile to make the board immutable
         TileSet placeholder = new TileSet(TileType.CAT, null);
@@ -174,24 +211,71 @@ public class Board implements Serializable {
         }
         return null;
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return if the top space is free
+     */
     private boolean isTopEmpty(int x, int y){
         return x - 1 < 0 || spaces[x - 1][y] == null || !spaces[x - 1][y].isSettable();
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return if the bottom space is free
+     */
     private boolean isBottomEmpty(int x, int y){
         return x + 1 >= dim || spaces[x + 1][y] == null || !spaces[x + 1][y].isSettable();
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return if the left space is free
+     */
     private boolean isLeftEmpty(int x, int y){
         return y - 1 < 0 || spaces[x][y - 1] == null || !spaces[x][y - 1].isSettable();
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return if the right space is free
+     */
     private boolean isRightEmpty(int x, int y){
         return y + 1 >= dim || spaces[x][y + 1] == null || !spaces[x][y + 1].isSettable();
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return if there is at least one side of the cell free
+     */
     private boolean atLeastOneSideEmpty(int x, int y){
         return isTopEmpty(x,y) || isBottomEmpty(x,y) || isLeftEmpty(x,y) || isRightEmpty(x,y);
     }
+
+    /**
+     *
+     * @param x coordinate x
+     * @param y coordinate y
+     * @return if the cell has at least one side occupied
+     */
     private boolean atLeastOneSideOcc(int x, int y){
         return !isTopEmpty(x,y) || !isBottomEmpty(x,y) || !isLeftEmpty(x,y) || !isRightEmpty(x,y);
     }
+
+    /**
+     * Check Emptiness of the board
+     * @return if every cell on board is empty or every tiles on it is isolated
+     */
     public boolean checkEmptiness() {
         for(int i=0; i<dim; i++){
             for(int j=0; j<dim; j++){
@@ -205,9 +289,18 @@ public class Board implements Serializable {
     }
 
     //END POINT
+
+    /**
+     * @return End game Token
+     */
     public Token getEndPoint() {
         return endPoint;
     }
+
+    /**
+     * Remove ending point from board and notify to all listeners
+     * @return endPoint token
+     */
     public Token takeEndPoint() {
         Token end = endPoint;
         this.endPoint = null;
@@ -216,9 +309,18 @@ public class Board implements Serializable {
     }
 
     //LISTENERS
+
+    /**
+     * Adding listener
+     * @param listener Client Listener
+     */
     public void addListener(ClientListener listener){
         listeners.add(listener);
     }
+
+    /**
+     * Notify changes to all listeners sending them a BoardView
+     */
     private void notifyListeners() {
         for(ClientListener listener : listeners){
             if(listener!=null)

@@ -7,6 +7,9 @@ public class Bag implements Serializable {
     private final List<Tile> unplacedTiles;
     int[][] numTiles = new int[6][3];
 
+    /**
+     * Initialize Bag by creating all the tiles, linked with the correct image path.
+     */
     public Bag() {
         String[][] paths = new String[6][3];
         String[] typePath = {"Cornici","Gatti","Giochi","Libri","Piante","Trofei"};
@@ -34,11 +37,21 @@ public class Bag implements Serializable {
     }
 
     //BAG FILL
+
+    /**
+     * @return Number of unplaced tiles remained in the Bag
+     */
     public int numberTile() {
         return unplacedTiles.size(); // list length
     }
 
     //BOARD FILL
+
+    /**
+     * Pick a random tile from bag and delete it from the unplacedTiles list.
+     * If there's no tiles left return null
+     * @return Tile picked
+     */
     public Tile pickTile() {
         if(numberTile()==0){
             System.err.println("You cannot pick tiles, the bag is empty");

@@ -24,7 +24,7 @@ public class Game implements Serializable {
     private final LinkedHashMap<String[],Token> token;
     private final ArrayList<ClientListener> listeners;
     private String chat;
-    private LinkedHashMap<String, Integer> classification;
+    private final LinkedHashMap<String, Integer> classification;
 
 
     //GAME related methods
@@ -41,6 +41,11 @@ public class Game implements Serializable {
         pIndex = new ArrayList<>();
         chat = "-------------------------CHAT-------------------------\n";
     }
+
+    /**
+     * Setup of Board (based on the num of players chosen) and the two random Shared Goals
+     * @param numOfPlayers number of players for the game
+     */
     public void createGame(int numOfPlayers) {
         this.gameBoard = new Board(numOfPlayers);
         this.gameBoard.setBag(gameBag);
@@ -71,6 +76,7 @@ public class Game implements Serializable {
         playersShared.put(allCGoal[index2], new ArrayList<>());
 
     }
+
     public void endGame() {
         classification();
         notifyEndGame();
