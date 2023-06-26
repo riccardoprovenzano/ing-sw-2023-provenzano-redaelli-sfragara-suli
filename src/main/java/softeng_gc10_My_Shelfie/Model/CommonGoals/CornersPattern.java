@@ -42,6 +42,11 @@ public class CornersPattern extends Shared {
         setSmallDescr(smallDescr);
     }
 
+    /**
+     * Check the corners of the Shelf, if there are four tiles of the same type in the four corners of the bookshelf, the pattern is verified
+     * @param check Shelf where to check the pattern
+     * @return true if the pattern is verified, false otherwise
+     */
     @Override
     public boolean checkPattern(Shelf check) {
         Tile reference = check.getTile(0, 0);

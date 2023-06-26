@@ -47,6 +47,11 @@ public class EightTilesPattern extends Shared {
         setSmallDescr(smallDescr);
     }
 
+    /**
+     * Check if there are eight tiles of the same type, so the pattern is verified (There’s no restriction  about the position of these  tiles).
+     * @param check Shelf where to check the pattern
+     * @return true if the pattern is verified, false otherwise
+     */
     @Override
     public boolean checkPattern(Shelf check) {
         count =0;

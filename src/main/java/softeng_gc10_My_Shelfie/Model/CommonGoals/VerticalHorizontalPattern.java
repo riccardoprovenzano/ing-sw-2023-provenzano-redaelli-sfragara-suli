@@ -102,7 +102,13 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
 
     }
 
-    public boolean checkPattern(Shelf check) throws IllegalArgumentException {
+    /**
+     * Count the number of occurrency of the pattern selected (six groups each containing at least 2 tiles of the same type
+     * or four groups each containing at least 4 tiles of the same type).
+     * @param check Shelf where to check the pattern.
+     * @return true if the number of occurrency is at least 6 (for the pattern with 2 tiles) or 4 (for the pattern with 4 tiles), false otherwise.
+     */
+    public boolean checkPattern(Shelf check){
         if(type == PatternType.VH_2TILES){
             int PATTERN1_TOT = 6;
             int PATTERN1_OCCURRENCE = 2;
@@ -115,8 +121,15 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         return false;
     }
 
-
-    private boolean checkSameType(Shelf check, int row, int column, int PATTERN) throws InvalidParameterException {
+    /**
+     * Check if the number of adjacent tiles is more than the requirement (PATTERN variable), and mark all the tiles already checked.
+     * @param check  Shelf where to check the pattern.
+     * @param row index of the row where to start checking
+     * @param column index of the column where to start checking
+     * @param PATTERN number of tiles to check (2 tiles of the same type or 4 tiles of the same type)
+     * @return true if the number of adjacent tiles is more than the requirement, false otherwise
+     */
+    private boolean checkSameType(Shelf check, int row, int column, int PATTERN){
         ArrayList<Coordinate> pairTrack = new ArrayList<>();
         pairTrack.add(new Coordinate(row, column));
         setPairTrack(check, pairTrack);
@@ -126,6 +139,13 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         return pairTrack.size() >= PATTERN;
     }
 
+    /**
+     * Run all the methods used in order to count the occurrency of the pattern, by iterating through the shelf "check"
+     * @param check Shelf where to check the pattern.
+     * @param PATTERN_TOT number of adjacent tiles to find in order to find a match.
+     * @param PATTERN_OCCURRENCE number of pattern's occurrency to find in order to verify the VerticalHorizontal pattern.
+     * @return true if the VerticalHorizontal pattern is verified, false otherwise.
+     */
     private boolean runPattern(Shelf check, int PATTERN_TOT, int PATTERN_OCCURRENCE) {
         int count =0;
         alreadyChecked = new boolean[check.ROWS][check.COLUMNS];
@@ -144,12 +164,22 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         return false;
     }
 
+    /**
+     * Mark all the tiles stored in "pairTrack" as already seen, in order to avoid waste of performance and time.
+         * @param pairTrack ArrayList containing the list of tiles that need to be marked.
+     */
     private void setChecked(ArrayList<Coordinate> pairTrack) {
         for (Coordinate coordinate : pairTrack) {
             alreadyChecked[coordinate.x()][coordinate.y()] = true;
         }
     }
 
+    /**
+     * Recursive method, it populate the ArrayList "pairTrack" (by using the methods CheckAdjacentColumn and CheckAdjacentRow), in order to see how many adjacent (and with the same type) tiles are in the shelf. It iterate though
+     * all the Coordinates stored in "pairTrack", in order to mark all the tiles (of the same type) connected.
+     * @param check Shelf where to check the pattern.
+     * @param pairTrack ArrayList of adjacent tiles, belonging to the same group of tiles.
+     */
     private void setPairTrack(Shelf check, ArrayList<Coordinate> pairTrack){
         if(indexPairTrack < pairTrack.size()) {
             TileType reference = check.getTile(pairTrack.get(indexPairTrack).x(), pairTrack.get(indexPairTrack).y()).getType();
@@ -174,6 +204,14 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
 
     }
 
+    /**
+     * Populate the ArrayList "pairTrack" by checking if the reference is equal to the tile with the same column, and different row
+     * @param check Shelf where to check the pattern.
+     * @param pairTrack  ArrayList of adjacent tiles, belonging to the same group of tiles.
+     * @param reference TileType used as reference for the group of tiles that we are checking.
+     * @param i index of the new row
+     * @return return true if there is no match between the reference and the tile in the position given. False otherwise.
+     */
     private boolean checkAdjacentRow(Shelf check, ArrayList<Coordinate> pairTrack, TileType reference, int i) {
         if (check.getTile(i, pairTrack.get(indexPairTrack).y()) != null && check.getTile(i, pairTrack.get(indexPairTrack).y()).getType().equals(reference)) {
             if (contains(pairTrack, i, pairTrack.get(indexPairTrack).y()))
@@ -183,7 +221,14 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         }
         return false;
     }
-
+    /**
+     * Populate the ArrayList "pairTrack" by checking if the reference is equal to the tile with the same row, and different column
+     * @param check Shelf where to check the pattern.
+     * @param pairTrack  ArrayList of adjacent tiles, belonging to the same group of tiles.
+     * @param reference TileType used as reference for the group of tiles that we are checking.
+     * @param i index of the new row
+     * @return return true if there is no match between the reference and the tile in the position given. False otherwise.
+     */
     private boolean checkAdjacentColumn(Shelf check, ArrayList<Coordinate> pairTrack, TileType reference, int i) {
         if (check.getTile(pairTrack.get(indexPairTrack).x(),i) != null && check.getTile(pairTrack.get(indexPairTrack).x(),i).getType().equals(reference)) {
             if (contains(pairTrack, pairTrack.get(indexPairTrack).x(), i))
@@ -193,6 +238,14 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
         }
         return false;
     }
+
+    /**
+     * Check if "pairTrack" already have a specific Coordinate (so a specific Tile)
+     * @param pairTrack ArrayList of adjacent tiles, belonging to the same group of tiles.
+     * @param row row of the tile we want to check
+     * @param column column of the tile we want to check
+     * @return false if the tile is already inside "pairTrack", true otherwise
+     */
     private boolean contains(ArrayList<Coordinate> pairTrack, int row, int column){
         for (Coordinate coordinate : pairTrack) {
             if (coordinate.x() == row && coordinate.y() == column)

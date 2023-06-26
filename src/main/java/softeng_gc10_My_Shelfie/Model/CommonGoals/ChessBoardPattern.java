@@ -42,6 +42,11 @@ public class ChessBoardPattern extends Shared {
         setSmallDescr(smallDesc);
     }
 
+    /**
+     * Iterates through the cells of the shelf, and calls the support method CheckSameType for the actual check.
+     * @param check Shelf where to check the pattern
+     * @return true if the pattern is verified, false otherwise
+     */
     @Override
     public boolean checkPattern(Shelf check) {
         for (int j = check.ROWS - 1; j >= (DIMENSION - 1); j--) {
@@ -57,6 +62,14 @@ public class ChessBoardPattern extends Shared {
     }
 
     //SUPPORT METHODS
+
+    /**
+     * Does the actual check of the patter, by checking if there are Five tiles of the same type forming an X.
+     * @param check Shelf where to check the pattern
+     * @param row index of the row where to start checking
+     * @param column index of the column where to start checking
+     * @return true if the pattern is verified, false otherwise
+     */
     private boolean checkSameType(Shelf check, int row, int column) {
         TileType reference = check.getTile(row, column).getType();
         for (int i = 0; i < DIMENSION; i++) {
