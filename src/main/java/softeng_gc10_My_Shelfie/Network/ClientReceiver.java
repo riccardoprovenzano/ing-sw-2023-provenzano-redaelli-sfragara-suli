@@ -16,6 +16,8 @@ import java.util.List;
 
 
 public class ClientReceiver {
+    private String [] playersNickname = null;
+    private String chat;
     private boolean iAmFirst;
     private final View view;
     private String nickname;
@@ -33,6 +35,7 @@ public class ClientReceiver {
     private boolean gameReady;
 
     public ClientReceiver(View view){
+        this.chat = "----------------CHAT----------------\n";
         iAmFirst = false;
         gameReady = false;
         turnState = ClientState.READY;
@@ -222,8 +225,26 @@ public class ClientReceiver {
             setState(ClientState.READY);
     }
 
+    public void addToChat(String s) {
+        chat += s;
+    }
+
+    public String getChat(){
+      return chat;
+    }
 
     public void updateToken(HashMap<String[], Token> token) {
         this.tokenInGame = token;
+    }
+    public String[] getAllNicknames(){
+        if(playersNickname == null) {
+            playersNickname = new String[shelfViews.size()];
+            int i = 0;
+            for (ShelfView sv : shelfViews) {
+                playersNickname[i] = sv.getNickname();
+                i++;
+            }
+        }
+        return playersNickname;
     }
 }

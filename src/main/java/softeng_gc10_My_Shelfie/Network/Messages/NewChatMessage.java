@@ -5,10 +5,14 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class NewChatMessage extends Message{
+    String s;
+    public NewChatMessage(String s){
+        this.s = s;
+    }
     @Override
     public void execute(Client client) {
         try {
-            client.notifyNewMessage();
+            client.notifyNewMessage(s);
         } catch (RemoteException e) {
             e.printStackTrace();
         }

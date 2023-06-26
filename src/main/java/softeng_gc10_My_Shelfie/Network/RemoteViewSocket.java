@@ -217,9 +217,9 @@ public class RemoteViewSocket extends Thread implements ClientListener
     }
 
     @Override
-    public void newMessage() {
+    public void newMessage(String s) {
         try {
-            out.writeObject(new NewChatMessage());
+            out.writeObject(new NewChatMessage(s));
             out.reset();
             out.flush();
         } catch (IOException e) {
@@ -284,8 +284,8 @@ public class RemoteViewSocket extends Thread implements ClientListener
         controller.insertInShelf(column, listOfIndex);
     }
 
-    public void receiveChatMessage(String message) {
-        controller.receiveChatMessage(message, nickname);
+    public void receiveChatMessage(String message, String sendTo) {
+        controller.receiveChatMessage(message, nickname, sendTo);
     }
 
     @Override
@@ -297,9 +297,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }catch(IOException e){
             e.printStackTrace();
         }
-    }
-    public void showChat(String nickname){
-            controller.showChat(nickname);
     }
 
     @Override
@@ -326,15 +323,5 @@ public class RemoteViewSocket extends Thread implements ClientListener
 
     }
 
-    @Override
-    public void sendChat(String chat) {
-        try {
-            out.writeObject(new ShowChatMessage(chat, ""));
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
 }

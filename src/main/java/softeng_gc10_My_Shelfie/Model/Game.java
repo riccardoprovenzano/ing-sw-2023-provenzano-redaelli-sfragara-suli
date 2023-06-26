@@ -238,12 +238,16 @@ public class Game implements Serializable {
         gameBoard.sendBoard();
     }
 
-    public void receiveChatMessage(String s, String nickname){
+    public void receiveChatMessage(String s, String nickname, String sendTo){
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
-        chat += dtf.format(now) + " "+ nickname + ": " + s + "\n";
+        if(sendTo == null)
+            s = dtf.format(now) + " "+ nickname + ": " + s + "\n";
+        else
+            s = dtf.format(now) + " "+ nickname +" --> "+ sendTo + ": " + s + "\n";
+        chat += s;
         System.out.println(chat);
-        notifyNewChatMessage(nickname);
+        notifyNewChatMessage(nickname, sendTo, s);
     }
 
 
@@ -259,10 +263,18 @@ public class Game implements Serializable {
         }
     }
 
-    private void notifyNewChatMessage(String nickname) {
-        for(ClientListener listener : listeners) {
-            if(!listener.getNickname().equals(nickname))
-                listener.newMessage();
+    private void notifyNewChatMessage(String nickname, String sendTo, String s) {
+        if (sendTo == null) {
+            for (ClientListener listener : listeners) {
+                if(!listener.getNickname().equals(nickname))
+                    listener.newMessage(s);
+            }
+        } else {
+            for (ClientListener listener : listeners) {
+                if (listener.getNickname().equals(sendTo))
+                    listener.newMessage(s);
+            }
+
         }
     }
 
@@ -293,13 +305,6 @@ public class Game implements Serializable {
     public void sendToken() {
         for(Shared sharedName: playersShared.keySet())
             setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
-    }
-
-    public void showChat(String nickname) {
-        for(ClientListener listener : listeners){
-           if(listener.getNickname().equals(nickname))
-               listener.sendChat(chat);
-        }
     }
 
     public void sendShelves(){

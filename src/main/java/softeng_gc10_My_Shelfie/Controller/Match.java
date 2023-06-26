@@ -79,6 +79,7 @@ public class Match implements Serializable {
         model.sendShared();
         model.sendBoard();
         model.setTurn(model.getTurn());
+
     }
 
     public boolean areYouFirst(String nickname){
@@ -164,8 +165,8 @@ public class Match implements Serializable {
 
     }
 
-    public void receiveChatMessage(String m, String nickname) {
-        model.receiveChatMessage(m,nickname);
+    public void receiveChatMessage(String m, String nickname, String sendTo) {
+        model.receiveChatMessage(m,nickname, sendTo);
 
     }
 
@@ -176,9 +177,6 @@ public class Match implements Serializable {
                 model.addPlayersShared(playerTurn, shared);
             }
         }
-    }
-    public void showChat(String nickname){
-        model.showChat(nickname);
     }
     public Player getTurn(){
         return model.getTurn();

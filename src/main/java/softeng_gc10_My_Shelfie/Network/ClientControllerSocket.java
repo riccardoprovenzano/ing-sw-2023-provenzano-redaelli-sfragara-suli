@@ -17,6 +17,8 @@ import java.io.ObjectOutputStream;
 import java.net.Socket;
 import java.rmi.NotBoundException;
 import java.rmi.RemoteException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -263,7 +265,8 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void notifyNewMessage() throws RemoteException {
+    public void notifyNewMessage(String s) throws RemoteException {
+        clientReceiver.addToChat(s);
         view.receiveNewMessage();
     }
 
@@ -332,30 +335,28 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     @Override
-    public void sendChatMessage(String s) {
-        try {
-            out.writeObject(new RequestChatMessage(s));
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
-            e.printStackTrace();
+    public void sendChatMessage(String s, String sendTo) {
+        String newMessage;
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
+        LocalDateTime now = LocalDateTime.now();
+            if (sendTo == null)
+                newMessage = dtf.format(now) + " " + clientReceiver.getNickname() + ": " + s + "\n";
+            else
+                newMessage = dtf.format(now) + " " + clientReceiver.getNickname() + " --> " + sendTo + ": " + s + "\n";
+            clientReceiver.addToChat(newMessage);
+            try {
+                out.writeObject(new RequestChatMessage(s, sendTo));
+                out.reset();
+                out.flush();
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
         }
-    }
 
     public void showChat() {
-        try {
-            out.writeObject(new ShowChatMessage(getNickname()));
-            out.reset();
-            out.flush();
-        }catch (IOException e){
-            e.printStackTrace();
-        }
+      view.showChat(clientReceiver.getChat());
     }
 
-
-    public void sendChat(String chat){
-       view.showChat(chat);
-    }
 
 
     //verifico se client è connesso
@@ -384,6 +385,10 @@ public class ClientControllerSocket implements ClientController, Client {
     @Override
     public void disconnect() {
         System.exit(0);
+    }
+
+    public String[] getAllNicknames(){
+        return clientReceiver.getAllNicknames();
     }
 
 }
