@@ -35,7 +35,7 @@ public interface ClientController {
     List<ShelfView> getShelf();
     void setPersonalPoints(int personalPoints);
     int getPersonalPoints();
-    void sendChatMessage(String s);
+    void sendChatMessage(String s, String name);
     HashMap<String[] , Token> getTokenInGame();
     void resetState(ClientState state);
     void showChat();
@@ -43,4 +43,5 @@ public interface ClientController {
     void disconnect();
 
     boolean getGameReady();
+    String[] getAllNicknames();
 }

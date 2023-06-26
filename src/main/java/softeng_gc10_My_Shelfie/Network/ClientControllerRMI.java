@@ -18,6 +18,8 @@ import java.rmi.RemoteException;
 import java.rmi.registry.LocateRegistry;
 import java.rmi.registry.Registry;
 import java.rmi.server.UnicastRemoteObject;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -253,31 +255,33 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     @Override
-    public void notifyNewMessage() {
+    public void notifyNewMessage(String s) {
+        clientReceiver.addToChat(s);
         view.receiveNewMessage();
     }
 
-    public void sendChatMessage(String s) {
+    public void sendChatMessage(String s, String sendTo) {
+        String newMessage;
+        DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
+        LocalDateTime now = LocalDateTime.now();
         try {
-            rvc.receiveChatMessage(s);
+            if(sendTo == null)
+                newMessage = dtf.format(now) + " "+ clientReceiver.getNickname() + ": " + s + "\n";
+            else
+                newMessage = dtf.format(now) + " "+ clientReceiver.getNickname() +" --> "+ sendTo + ": " + s + "\n";
+            clientReceiver.addToChat(newMessage);
+            rvc.receiveChatMessage(s, sendTo);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
     public void showChat() {
-        try {
-             rvc.showChat(clientReceiver.getNickname());
-        } catch (RemoteException e) {
-            e.printStackTrace();
-        }
+       view.showChat(clientReceiver.getChat());
     }
     public void receiveException(String s, String nickname){
         view.showException(s,nickname);
     }
 
-    public void sendChat(String chat) {
-        view.showChat(chat);
-    }
 
     public void resetState(ClientState s){
        clientReceiver.resetState(s);
@@ -299,6 +303,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public void disconnect(){
         System.exit(0);
     }
+
 
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException{
@@ -322,6 +327,10 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
                 throw new RuntimeException(e);
             }
         }
+    }
+
+    public String[] getAllNicknames(){
+        return clientReceiver.getAllNicknames();
     }
 
 }

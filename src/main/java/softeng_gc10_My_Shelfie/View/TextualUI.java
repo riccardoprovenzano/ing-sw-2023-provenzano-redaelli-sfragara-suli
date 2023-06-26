@@ -59,7 +59,7 @@ public class TextualUI extends View {
         System.out.println("\u001b[1m-g" + RESET + ": Show common goals and their description.");
         System.out.println("\u001b[1m-s" + RESET + ": Show your current score.");
         System.out.println("\u001b[1m-c" + RESET + ": Show Chat");
-        System.out.println("\u001b[1m-t [text message]" + RESET + ": Send a message");
+        System.out.println("\u001b[1m-t [text message][player name(default : all)]" + RESET + ": Send a message");
         System.out.println("\u001b[1m-h" + RESET + ": Show full list of commands");
         System.out.println("\u001b[1m-e" + RESET + ": Exit");
 
@@ -220,9 +220,21 @@ public class TextualUI extends View {
                                   System.out.print(">");}
                     case "-c" -> {requestChat();
                                   System.out.print(">");}
-                    case "-t" -> {String msg = s.substring(4,s.length()-1);
-                                  client.sendChatMessage(msg);
-                                  requestChat();
+                    case "-t" -> {String [] msg =  s.split("]");
+                                 msg[0] = msg[0].substring(4);
+                             if(msg.length == 2){
+                                  msg[1] = msg[1].substring(1);
+                                  if(checkValidMessage(msg[1])) {
+                                      client.sendChatMessage(msg[0], msg[1]);
+                                      System.out.println("Message sent");
+                                  }
+                                  else{
+                                      System.err.println("Nickname unavailable");
+                                  }
+                                  }else{
+                                 client.sendChatMessage(msg[0], null);
+                                 System.out.println("Message sent");
+                             }
                                   System.out.print(">");}
                     case "-h" -> {gameMenu();
                                   System.out.print(">");}
@@ -650,5 +662,14 @@ public class TextualUI extends View {
             System.out.println(i + "° : " + c.getKey() + " with " + c.getValue());
         }
         isGameOver = true;
+    }
+
+    public boolean checkValidMessage(String nicknameToValid){
+        String [] playersNickname = client.getAllNicknames();
+        for(String nickname : playersNickname){
+            if(nickname.equals(nicknameToValid) && !nickname.equals(client.getNickname()))
+                return true;
+        }
+        return false;
     }
 }

@@ -25,7 +25,7 @@ public interface ClientListener {
     void sendPersonalPoints(int personalPoints);
     void sendShared(String[] shareds);
     void updateToken(HashMap<String[],Token> token);
-    void newMessage();
+    void newMessage(String s);
     void receiveShelf(ShelfView shelfView, int np);
     void receiveException(String s, String nickname);
 
@@ -33,5 +33,4 @@ public interface ClientListener {
     void notifyDisconnection();
     void notifyClassification(LinkedHashMap<String, Integer> classification);
 
-    void sendChat(String chat);
 }

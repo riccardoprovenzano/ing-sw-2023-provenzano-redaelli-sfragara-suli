@@ -57,8 +57,8 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     @Override
-    public void receiveChatMessage(String message) {
-        controller.receiveChatMessage(message, nickname);
+    public void receiveChatMessage(String message, String sendTo) {
+        controller.receiveChatMessage(message, nickname, sendTo);
     }
 
     @Override
@@ -185,26 +185,14 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     @Override
-    public void newMessage() {
+    public void newMessage(String s) {
         try {
-            client.notifyNewMessage();
+            client.notifyNewMessage(s);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
     }
-    @Override
-    public void showChat(String nickname){
-        controller.showChat(nickname);
-    }
 
-    @Override
-    public void sendChat(String chat) {
-        try {
-            client.sendChat(chat);
-        } catch (RemoteException e) {
-            throw new RuntimeException(e);
-        }
-    }
 
     public void receiveException(String s, String nickname){
         try{

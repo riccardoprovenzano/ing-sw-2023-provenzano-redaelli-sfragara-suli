@@ -428,7 +428,7 @@ public class GameController {
     @FXML
     public void sendMessage() {
         String msg = msgToSend.getText();
-        client.sendChatMessage(msg);
+        client.sendChatMessage(msg, null); //null se va mandata a tutti, nome del giocatore a cui mandare il messaggio altrimenti
         msgToSend.setText(null);
         client.showChat();
     }
