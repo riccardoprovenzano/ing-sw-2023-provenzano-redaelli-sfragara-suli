@@ -142,7 +142,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
 
     public void setupMatch(int numOfPlayers) {
         try {
-            serverRMI.setupMatch(this, numOfPlayers);
+            serverRMI.setupMatch(numOfPlayers);
         } catch (RemoteException e) {
             e.printStackTrace();
         }
