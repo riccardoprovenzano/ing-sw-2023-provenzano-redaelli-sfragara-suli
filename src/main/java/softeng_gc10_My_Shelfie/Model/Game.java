@@ -294,17 +294,19 @@ public class Game implements Serializable {
 
     private void notifyListenersToken(Token t) {
         for(ClientListener listener : listeners) {
-            if (listener.getNickname().equals(getTurn().getNickname())) {
-                listener.youMadeNewGoal(t);
-            }else{
-                listener.theyMadeNewGoal(t, getTurn().getNickname());
+            if (listener != null) {
+                if (listener.getNickname().equals(getTurn().getNickname())) {
+                    listener.youMadeNewGoal(t);
+                }else{
+                    listener.theyMadeNewGoal(t, getTurn().getNickname());
+                }
             }
         }
     }
     private void notifyEndGame() {
         for(ClientListener listener : listeners) {
-            listener.notifyClassification(classification);
-            //listener.theWinnerIs(winner.getNickname());
+            if(listener!=null)
+                listener.notifyClassification(classification);
         }
     }
 
