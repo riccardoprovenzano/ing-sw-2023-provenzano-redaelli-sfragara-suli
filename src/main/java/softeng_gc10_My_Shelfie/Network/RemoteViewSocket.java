@@ -258,6 +258,21 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     *
+     * @param token
+     */
+    @Override
+    public void updateToken(HashMap<String[], Token> token) {
+        try {
+            out.writeObject(new UpdateTokenMessage(token));
+            out.reset();
+            out.flush();
+        } catch (IOException e) {
+            e.printStackTrace();
+            System.exit(1);
+        }
+    }
 
     @Override
     public void newMessage(String s) {
