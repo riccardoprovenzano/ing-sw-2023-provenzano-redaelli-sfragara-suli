@@ -207,7 +207,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Notifies the user that he has done a new Goal
+     * Notifies the user that he has done a new common Goal
      * @param t type of goal he made
      */
     @Override
@@ -220,7 +220,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Notifies the user that someone else has done a new Goal
+     * Notifies the user that someone else has done a new common Goal
      * @param t type of goal someone else made
      * @param player nickname of the player who made the Gaol
      */
@@ -232,6 +232,11 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+
+    /**
+     * Used to update the points given by a common Goal after someone did it
+     * @param token  map of common goal updated
+     */
     @Override
     public void updateToken(HashMap<String[], Token> token) {
         try {
@@ -240,6 +245,11 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+
+    /**
+     * Used at the beginning of the game, to send the player his personal goal
+     * @param pGoal personal goal that the player has to do
+     */
     @Override
     public void sendPersonalGoal(Personal pGoal) {
         try {
@@ -249,6 +259,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     * Points sent at the end of a turn, if the player made his personal goal
+     * @param personalPoints number of points done
+     */
     public void sendPersonalPoints(int personalPoints) {
         try {
             client.receivePersonalPoints(personalPoints);
@@ -257,6 +271,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     * Used to send at the beginning of the game the list of common goal (name + description)
+     * @param shareds list of common goal
+     */
     @Override
     public void sendShared(String[] shareds) {
         try {
@@ -266,7 +284,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
-
+    /**
+     * Used to notify to the client that he received a new message
+     * @param s string of the message received
+     */
     @Override
     public void newMessage(String s) {
         try {
@@ -276,7 +297,11 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
-
+    /**
+     * Notifies the client for a bad request (ex. picked more tiles than he can)
+     * @param s descritpion of the bad request
+     * @param nickname nickname of the player that made that request
+     */
     public void receiveException(String s, String nickname){
         try{
             client.receiveException(s,nickname);
@@ -287,6 +312,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
 
     }
 
+    /**
+     * Used to check if a client is still connected
+     * @return true, if still connected, false otherwise
+     */
     public boolean iAmConnected(){
         try{
             client.iAmConnected();
@@ -296,6 +325,9 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     * Notify a disconnection, and disconnect the client himself
+     */
     @Override
     public void notifyDisconnection() {
         try {
@@ -305,6 +337,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     *  Notify the leaderboard at the end of the game
+     * @param classification ordered map of nickname - points received
+     */
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) {
         try {
