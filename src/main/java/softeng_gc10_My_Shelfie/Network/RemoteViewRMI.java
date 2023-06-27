@@ -220,9 +220,9 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * No
-     * @param t
-     * @param player
+     * Notifies the user that someone else has done a new Goal
+     * @param t type of goal someone else made
+     * @param player nickname of the player who made the Gaol
      */
     @Override
     public void theyMadeNewGoal(Token t, String player) {
@@ -232,7 +232,14 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
-
+    @Override
+    public void updateToken(HashMap<String[], Token> token) {
+        try {
+            client.updateToken(token);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
     @Override
     public void sendPersonalGoal(Personal pGoal) {
         try {
