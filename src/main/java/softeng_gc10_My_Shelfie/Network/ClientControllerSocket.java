@@ -26,14 +26,13 @@ import java.util.List;
 
 
 public class ClientControllerSocket implements ClientController, Client {
-    private boolean iAmFirst = false;
-    private String address;
-    private int port;
+    private final String address;
+    private final int port;
     private Socket socket = null;
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
-    private View view;
-    private ClientReceiver clientReceiver;
+    private final View view;
+    private final ClientReceiver clientReceiver;
 
     public ClientControllerSocket(String address, int port, ViewType typeView , GUIManager viewGui) {
         this.address = address;
@@ -129,9 +128,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     @Override
     public boolean isNotMyTurn() {
-        if(clientReceiver.getCurrentTurn().equals(clientReceiver.getNickname()))
-            return false;
-        return true;
+        return !clientReceiver.getCurrentTurn().equals(clientReceiver.getNickname());
     }
 
     @Override
@@ -185,112 +182,218 @@ public class ClientControllerSocket implements ClientController, Client {
         }
     }
 
+    /**
+     * Set current turn in clientReceiver
+     * @param gameView safe copy of Game
+     */
     @Override
     public void receiveCurrentTurn(GameView gameView) {
         clientReceiver.receiveCurrentTurn(gameView);
     }
 
+    /**
+     * Return the client nickname
+     * @return client nickname
+     */
     @Override
     public String getNickname() {
         return clientReceiver.getNickname();
     }
 
+    /**
+     * Set the updated board in clientReceiver
+     * @param boardView safe copy of Board
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveBoard(BoardView boardView) throws RemoteException {
         clientReceiver.receiveBoard(boardView);
     }
 
+    /**
+     * Set previous selected tiles in clientReceiver
+     * @param tiles Array of Tiles picked
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveSelectedTiles(Tile[] tiles) throws RemoteException {
         clientReceiver.receiveSelectedTiles(tiles);
     }
 
+    /**
+     * Set updated shelf in clientReceiver
+     * @param shelfView safe copy of Shelf
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveUpdatedShelf(ShelfView shelfView) throws RemoteException {
         clientReceiver.receiveUpdatedShelf(shelfView);
     }
 
+    /**
+     * Return if the Game has reached the first turn
+     * @return if the game is ready
+     */
     public boolean getGameReady(){
         return clientReceiver.getGameReady();
     }
 
+    /**
+     * Set updated personal points il clientReceiver
+     * @param points amount of points
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receivePoints(int points) throws RemoteException {
         clientReceiver.receivePoints(points);
     }
 
+    /**
+     * Add the final points at the score
+     * @param points amount of points
+     * @param type PERSONAL, ADJACENT, COMPLETESHELF;
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveFinalPoints(int points, PointsType type) throws RemoteException {
         clientReceiver.receiveFinalPoints(points, type);
     }
 
+    /**
+     * Add a new achieved token to clientReceiver
+     * @param newToken Token to add
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void addToken(Token newToken) throws RemoteException {
         clientReceiver.addToken(newToken);
     }
 
+    /**
+     * Set if another player takes the token
+     * @param t Token lost
+     * @param player Player that achieved
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void lostToken(Token t, String player) throws RemoteException {
         clientReceiver.lostToken(t,player);
     }
 
+    /**
+     * Set personal goal in clientReceiver
+     * @param pGoal Personal Goal
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receivePersonalGoal(Personal pGoal) throws RemoteException {
         clientReceiver.receivePersonalGoal(pGoal);
     }
 
+    /**
+     * Set personal points in clientReceiver
+     * @param personalPoints amount of points achieved
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receivePersonalPoints(int personalPoints) throws RemoteException {
        clientReceiver.receivePersonalPoints(personalPoints);
     }
 
+    /**
+     * Set shared goal in clientReceiver
+     * @param shareds description of shared goals
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveSharedGoals(String[] shareds) throws RemoteException {
         clientReceiver.receiveSharedGoals(shareds);
     }
 
+    /**
+     * Update the shared top token after someone achieve it token
+     * @param token mall description and relative token to be updated
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void updateToken(HashMap<String[], Token> token) throws RemoteException {
        clientReceiver.updateToken(token);
     }
 
+    /**
+     * Return token in game
+     * @return token in game
+     */
     @Override
     public HashMap<String[], Token> getTokenInGame() {
         return clientReceiver.getTokenInGame();
     }
 
+    /**
+     * Reset state after the end of the turn
+     * @param state Client State
+     */
     @Override
     public void resetState(ClientState state) {
        clientReceiver.resetState(state);
     }
 
+    /**
+     * Add the new message to local chat and notify the arrival of the new message to the user
+     * @param s Message text arrived
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void notifyNewMessage(String s) throws RemoteException {
         clientReceiver.addToChat(s);
         view.receiveNewMessage();
     }
 
+    /**
+     * Set the updated shelf in clientReceiver
+     * @param shelfView safe copy of Shelf
+     * @param np number of player
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveNewShelf(ShelfView shelfView, int np) throws RemoteException {
         clientReceiver.receiveNewShelf(shelfView, np);
 
     }
 
+    /**
+     *
+     * @param s Description of the exception
+     * @param nickname Nickname of player that rise the exception
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void receiveException(String s, String nickname) throws RemoteException {
         view.showException(s,nickname);
     }
 
+    /**
+     * Return board from clientReceiver
+     * @return Board
+     */
     @Override
     public BoardView getBoard() {
         return clientReceiver.getBoard();
     }
 
+    /**
+     * Set personal goal in clientReceiver
+     * @param pGoal personal goal
+     */
     @Override
     public void setPGoal(Personal pGoal) {
         clientReceiver.setPGoal(pGoal);
     }
 
+    /**
+     * Return personal goal from clientReceiver
+     * @return personal goal
+     */
     @Override
     public Personal getPGoal() {
         return clientReceiver.getPGoal();
