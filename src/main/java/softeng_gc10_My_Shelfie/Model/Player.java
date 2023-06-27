@@ -113,14 +113,15 @@ public class Player implements Serializable {
     }
 
     /**
-     * Set the correct points achieved by completing the personal goal
+     * Set the correct points achieved by completing the personal goal:
+     * search how many tiles in the correct place were placed by player
      */
     public void setPersonalPoints(){
         this.personalPoints = pGoal.matchingTile(pShelf);
     }
 
     /**
-     * Send to client his personal points
+     * Send to client his personal points after have checked how many tiles were in the correct place for personal goal
      */
     public void sendPersonalPoints() {
         setPersonalPoints();

@@ -24,7 +24,6 @@ public interface ClientListener {
     void sendPersonalGoal(Personal pGoal);
     void sendPersonalPoints(int personalPoints);
     void sendShared(String[] shareds);
-    void updateToken(HashMap<String[],Token> token);
     void newMessage(String s);
     void receiveShelf(ShelfView shelfView, int np);
     void receiveException(String s, String nickname);

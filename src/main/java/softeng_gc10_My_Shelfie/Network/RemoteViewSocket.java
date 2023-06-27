@@ -19,12 +19,12 @@ import java.util.LinkedHashMap;
 
 public class RemoteViewSocket extends Thread implements ClientListener
 {
-    private Match controller;
-    private Socket socket;
+    private final Match controller;
+    private final Socket socket;
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
     private String nickname;
-    private ServerSocketImpl serverSocket;
+    private final ServerSocketImpl serverSocket;
     private boolean clientDeprecated;
 
     /**
@@ -95,7 +95,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
     }
 
     /**
-     * Send to the client the updated board via socket
+     * Send to client the updated board via socket
      * @param boardView safe copy of Board
      */
     @Override
@@ -110,6 +110,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Send to client the new Turn notification
+     * @param gameView safe copy of Game
+     */
     @Override
     public void newTurn(GameView gameView) {
         try{
@@ -122,7 +126,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
-
+    /**
+     * Send to client the Updated Shelf after an insertion
+     * @param shelfView safe copy of Shelf
+     */
     @Override
     public void insertInShelf(ShelfView shelfView) {
         try{
@@ -135,11 +142,18 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * @return Player nickname
+     */
     @Override
     public String getNickname() {
         return nickname;
     }
 
+    /**
+     * Send client the amount of point to add to his scoreboard
+     * @param points how many points to add
+     */
     @Override
     public void addPoints(int points) {
         try {
@@ -151,6 +165,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Send client the amount of point to add at the end of the game
+     * @param points how many points to add
+     * @param type PERSONAL, ADJACENT, COMPLETESHELF
+     */
     @Override
     public void addFinalPoints(int points, PointsType type) {
         try {
@@ -162,6 +181,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Notify the client for completing a Goal (assigning him the corresponding token)
+     * @param t Token picked from shared goal card
+     */
     @Override
     public void youMadeNewGoal(Token t) {
         try {
@@ -173,6 +196,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Notify the client that someone else has done a common Goal
+     * @param t Token that other player took
+     * @param player Player that made the goal
+     */
     @Override
     public void theyMadeNewGoal(Token t, String player) {
         try{
@@ -184,6 +212,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Send to client his personal goal
+     * @param pGoal Personal Object
+     */
     @Override
     public void sendPersonalGoal(Personal pGoal) {
         try{
@@ -195,6 +227,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Send to client his entirely score
+     * @param personalPoints player's amount of points
+     */
     @Override
     public void sendPersonalPoints(int personalPoints) {
         try{
@@ -206,6 +242,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Send to client the name and description of the shared cards in game
+     * @param shareds Name + Description of shared
+     */
     @Override
     public void sendShared(String[] shareds) {
         try{
@@ -218,17 +258,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
-    @Override
-    public void updateToken(HashMap<String[], Token> token) {
-        try {
-            out.writeObject(new UpdateTokenMessage(token));
-            out.reset();
-            out.flush();
-        } catch (IOException e) {
-            e.printStackTrace();
-            System.exit(1);
-        }
-    }
 
     @Override
     public void newMessage(String s) {
