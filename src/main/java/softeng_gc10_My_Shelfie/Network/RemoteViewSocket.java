@@ -259,8 +259,8 @@ public class RemoteViewSocket extends Thread implements ClientListener
     }
 
     /**
-     *
-     * @param token
+     * Update the shared top token after someone achieve it
+     * @param token Small description and relative token to be updated
      */
     @Override
     public void updateToken(HashMap<String[], Token> token) {
@@ -274,6 +274,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Notify that a new chat message has arrived
+     * @param s Actual String message sent from a Player
+     */
     @Override
     public void newMessage(String s) {
         try {
@@ -286,6 +290,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Send to client at the beginning of the game the empty shelf
+     * @param shelfView safe copy of Shelf
+     * @param np Number of players
+     */
     @Override
     public void receiveShelf(ShelfView shelfView, int np) {
         try {
@@ -298,6 +307,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Notify client for a bad client request
+     * @param s String of error
+     * @param nickname How made the request
+     */
     @Override
     public void receiveException(String s, String nickname) {
         try {
@@ -310,6 +324,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Check if the nickname is already in use (in this case send 0),
+     * otherwise save him as a new player and if he is the first send 2, else 1
+     * @param nickname Nickname chose by player
+     */
     public void setNickname(String nickname) {
         this.nickname = nickname;
         try {
@@ -330,22 +349,48 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Set only the number of players for the game
+     * @param numOfPlayers number of player selected
+     */
     public void setupMatch(int numOfPlayers) {
         controller.setupMatch(numOfPlayers);
     }
+
+    /**
+     * Communicate with controller the user choice in picking tiles
+     * @param x coordinate x
+     * @param y coordinate y
+     * @param direction direction starting from coordinate selected by user (N, S, E, W)
+     * @param num how many tiles to pick
+     */
     public void pickTiles(int x, int y, char direction, int num) {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
     }
 
+    /**
+     * Communicate with controller where to insert tiles in personal shelf
+     * @param column shelf's column
+     * @param listOfIndex tiles order
+     */
     public void selectedOrder(int column, int[] listOfIndex){
         controller.insertInShelf(column, listOfIndex);
     }
 
+    /**
+     * Communicate with controller that the player's has sent a message
+     * @param message Message body
+     * @param sendTo Sender nickname (null for broadcast)
+     */
     public void receiveChatMessage(String message, String sendTo) {
         controller.receiveChatMessage(message, nickname, sendTo);
     }
 
+    /**
+     * Send to client the message with the tiles he picked
+     * @param gameView safe copy of Game
+     */
     @Override
     public void getNewSelectedTiles(GameView gameView) {
         try {
@@ -357,6 +402,9 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Notify to client that someone disconnected
+     */
     @Override
     public void notifyDisconnection() {
         try {
@@ -368,6 +416,10 @@ public class RemoteViewSocket extends Thread implements ClientListener
         }
     }
 
+    /**
+     * Notify the leaderboard at the end of the game
+     * @param classification ordered map of nickname - points received
+     */
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) {
         try{
