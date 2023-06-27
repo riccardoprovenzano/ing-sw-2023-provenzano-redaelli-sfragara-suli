@@ -6,6 +6,10 @@ import java.rmi.RemoteException;
 
 public class NotifyDisconnectionMessage extends Message{
 
+    /**
+     * Notify to client that someone has disconnected
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

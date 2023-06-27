@@ -11,6 +11,10 @@ public class ChooseOrderMessage extends Message{
         this.listOfIndex = listOfIndex;
     }
 
+    /**
+     * Send to Server the column and order of the tiles to be inserted in shelf
+     * @param remoteView Remote View
+     */
     @Override
     public void execute(RemoteViewSocket remoteView) {
         remoteView.selectedOrder(column, listOfIndex);

@@ -12,6 +12,10 @@ public class NewTurnMessage extends Message{
         this.gameView = gameView;
     }
 
+    /**
+     * Send to client the current turn
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

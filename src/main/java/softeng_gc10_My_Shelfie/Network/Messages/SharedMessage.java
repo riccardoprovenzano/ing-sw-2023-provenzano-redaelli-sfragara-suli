@@ -11,6 +11,10 @@ public class SharedMessage extends Message{
         this.shared = shared;
     }
 
+    /**
+     * Send to client shared Goals
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

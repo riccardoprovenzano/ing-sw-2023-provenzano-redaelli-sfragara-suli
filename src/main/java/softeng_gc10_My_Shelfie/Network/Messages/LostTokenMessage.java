@@ -6,13 +6,17 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class LostTokenMessage extends Message{
-    private Token t;
-    private String player;
+    private final Token t;
+    private final String player;
     public LostTokenMessage(Token t, String player){
         this.t = t;
         this.player = player;
     }
 
+    /**
+     * Notify to client who made the shared achievement and what token he picked
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

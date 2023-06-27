@@ -14,6 +14,10 @@ public class FinalPointsMessage extends Message{
 
     }
 
+    /**
+     * Send to client the final points (PERSONAL, ADJACENT, COMPLETESHELF)
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

@@ -10,6 +10,9 @@ public class RequestChatMessage extends Message{
         this.msg = msg;
         this.nickname = nickname;
     }
+    /**
+     * Client send the message to Server
+     */
     @Override
     public void execute(RemoteViewSocket remoteView) {
         remoteView.receiveChatMessage(msg, nickname);

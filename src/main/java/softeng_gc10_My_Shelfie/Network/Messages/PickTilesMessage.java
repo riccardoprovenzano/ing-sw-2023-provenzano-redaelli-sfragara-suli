@@ -20,11 +20,19 @@ public class PickTilesMessage extends Message{
         this.tiles = tiles;
     }
 
+    /**
+     * Send to server the pick request from client
+     * @param remoteView Remote View
+     */
     @Override
     public void execute(RemoteViewSocket remoteView) {
         remoteView.pickTiles(this.x, this.y, this.direction, this.num);
     }
 
+    /**
+     * Send to client the actual tiles taken from the board
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
             try {
