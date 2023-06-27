@@ -11,6 +11,10 @@ public class WinnerMessage extends Message{
         this.classification = classification;
     }
 
+    /**
+     * Send to client the final leaderboard
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

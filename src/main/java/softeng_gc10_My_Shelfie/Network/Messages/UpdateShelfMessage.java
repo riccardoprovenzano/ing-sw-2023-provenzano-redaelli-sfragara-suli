@@ -12,6 +12,10 @@ public class UpdateShelfMessage extends Message{
         this.shelfView = shelfView;
     }
 
+    /**
+     * Send to client the updated shelf
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

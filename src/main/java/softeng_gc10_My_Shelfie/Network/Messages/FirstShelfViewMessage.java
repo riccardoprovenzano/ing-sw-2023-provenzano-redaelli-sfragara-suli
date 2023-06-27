@@ -14,6 +14,10 @@ public class FirstShelfViewMessage extends Message{
         this.np = np;
     }
 
+    /**
+     * Send shelf at the beginning of the game for setting the visual structure
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

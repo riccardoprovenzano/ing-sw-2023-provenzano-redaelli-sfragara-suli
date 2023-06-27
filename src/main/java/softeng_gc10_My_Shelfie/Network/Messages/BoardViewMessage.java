@@ -12,6 +12,10 @@ public class BoardViewMessage extends Message{
         this.boardView = boardView;
     }
 
+    /**
+     * Save in client the updated Board
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

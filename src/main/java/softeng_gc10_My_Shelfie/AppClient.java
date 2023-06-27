@@ -34,23 +34,25 @@ public class AppClient {
             }
             System.out.println();
         }
-        System.out.println(letterColor[5] + "--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--" + RESET);
-        System.out.println("""
+        String s;
+        do {
+            System.out.println(letterColor[5] + "--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--" + RESET);
+            System.out.println("""
                 \u001b[1;4mChoose your connection\u001b[0m:
                 \u001b[1m1\u001b[0m: RMI
                 \u001b[1m2\u001b[0m: Socket""");
-        System.out.print('>');
-        String s = in.nextLine();
+            System.out.print('>');
+            s = in.nextLine();
+        } while(!s.equals("1") && !s.equals("2"));
+
         System.out.println("Insert server's ip address");
         String ip = in.nextLine();
         if(s.equals("1")){
             new ClientControllerRMI(ViewType.CLI,null, ip);
         }
-
-        else if(s.equals("2"))
-            new ClientControllerSocket(ip,5000, ViewType.CLI, null);
         else
-            new ClientControllerRMI(ViewType.CLI,null, ip);
+            new ClientControllerSocket(ip,5000, ViewType.CLI, null);
+
     }
 
 }

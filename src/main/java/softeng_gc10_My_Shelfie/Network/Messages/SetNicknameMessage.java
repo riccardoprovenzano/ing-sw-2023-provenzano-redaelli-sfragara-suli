@@ -8,6 +8,11 @@ public class SetNicknameMessage extends Message{
         super();
         this.nickname = nickname;
     }
+
+    /**
+     * Forward the set nickname request to Server
+     * @param remoteView Remote View
+     */
     @Override
     public void execute(RemoteViewSocket remoteView) {
         remoteView.setNickname(nickname);
