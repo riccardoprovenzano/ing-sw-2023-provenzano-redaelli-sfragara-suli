@@ -32,45 +32,90 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         this.controller = controller;
     }
 
+    /**
+     * Inizialise the variable Client
+     * @param client used to connect each Client to his RemoteView
+     */
     public void setClient(Client client){
         this.client = client;
     }
+
+    /**
+     * Check if you are the first player
+     * @return return true if you are the first player, false otherwise
+     */
     @Override
     public boolean areYouFirst(){
         return controller.areYouFirst(nickname);
     }
 
+    /**
+     * Check who is the player in turn
+     * @return return the nickname of the player in turn
+     */
     @Override
     public String getTurn() {
         return controller.getTurn().getNickname();
     }
 
+    /**
+     * Picking board tiles from a minimum of 1 to a maximum of 3.
+     * Accepts only correct spaces: cells with a tile on it
+     * @param x row of the tile where to start picking
+     * @param y column of the tile where to start picking
+     * @param direction Selection direction ('N','S','E','W')
+     * @param num number of tiles you want to pick
+     */
     @Override
     public void pickTiles(int x, int y, char direction, int num) {
         Coordinate c = new Coordinate(x,y);
         controller.pickTiles(c, direction, num);
     }
 
+    /**
+     * Insert the tiles in the shelf in the order you want (and also in a specific column)
+     * @param column column where to insert the tiles
+     * @param listOfIndex order of the tiles you want to insert.
+     */
     @Override
     public void selectedOrder(int column, int[] listOfIndex) {
         controller.insertInShelf(column, listOfIndex);
     }
 
+    /**
+     * Receive a message from his client, and notify the controller
+     * @param message message sent from the client
+     * @param sendTo name of the client to which the message is addressed (if null, the message is sent to all the clients)
+     */
     @Override
     public void receiveChatMessage(String message, String sendTo) {
         controller.receiveChatMessage(message, nickname, sendTo);
     }
 
+    /**
+     * Retrieve the nickname of a specific pair Client-RemoteView
+     * @return return the nickname of the RemoteView.
+     */
     @Override
     public String getNickname(){
         return nickname;
     }
+
+    /**
+     * Used in startup phase, to set the nickname (that must be unique) of a pair of Client-RemoteView
+     * @param nickname nickname chosen by the client
+     */
     public void setNickname(String nickname) {
         this.nickname = nickname;
         RemoteViewRMI rmr = this;
         controller.setupPlayer(nickname, rmr);
         controller.checkStartGame();
     }
+
+    /**
+     * Used to send the new Board to the clients (after each pick done)
+     * @param boardView new state of the board
+     */
     @Override
     public void removeTiles(BoardView boardView) {
         try {
@@ -80,6 +125,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     * Used to send the new shelf (of a specific user) after an insertion
+     * @param shelfView new state of the shelf (of a specific user)
+     */
     @Override
     public void insertInShelf(ShelfView shelfView)  {
         try {
@@ -90,6 +139,12 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             throw new RuntimeException(e);
         }
     }
+
+    /**
+     * Used to send the shelf at the beginning of the game
+     * @param shelfView clean shelf to send to the player
+     * @param np number of players
+     */
     public void receiveShelf(ShelfView shelfView, int np){
         try {
             client.receiveNewShelf(shelfView, np);
@@ -98,6 +153,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     * Used to add points to a specific user, after he gains them
+     * @param points number points to be added
+     */
     @Override
     public void addPoints(int points) {
         try {
@@ -106,6 +165,12 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+
+    /**
+     * Used to add points to a specific user (those points are checked and gived just at the end of the game)
+     * @param points number of points to be added
+     * @param type type of the points (PERSONAL, ADJACENT, COMPLETESHELF)
+     */
     @Override
     public void addFinalPoints(int points, PointsType type) {
         try {
@@ -114,6 +179,11 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+
+    /**
+     *  Notify the beginning of a new turn
+     * @param gameView keeps information about player in turn, selected tiles
+     */
     @Override
     public void newTurn(GameView gameView) {
         try {
@@ -122,6 +192,11 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+
+    /**
+     * Used after a pick from the board, to give the user the tiles he picked
+     * @param gameView keeps information about player in turn, selected tiles
+     */
     @Override
     public void getNewSelectedTiles(GameView gameView) {
         try {
@@ -131,6 +206,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
+    /**
+     * Notifies the user that he has done a new Goal
+     * @param t type of goal he made
+     */
     @Override
     public void youMadeNewGoal(Token t) {
         try {
@@ -139,6 +218,12 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             e.printStackTrace();
         }
     }
+
+    /**
+     * No
+     * @param t
+     * @param player
+     */
     @Override
     public void theyMadeNewGoal(Token t, String player) {
         try {
@@ -174,15 +259,6 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }
     }
 
-
-    @Override
-    public void updateToken(HashMap<String[], Token> token) {
-        try {
-            client.updateToken(token);
-        } catch (RemoteException e) {
-            e.printStackTrace();
-        }
-    }
 
     @Override
     public void newMessage(String s) {
