@@ -219,7 +219,7 @@ public class ClientControllerSocket implements ClientController, Client {
      * Accepts only correct spaces: cells with a tile on it
      * @param x coordinate x
      * @param y coordinate y
-     * @param direction Selection of direction ('N','S','E','W')
+     * @param direction  Selection of direction ('N','S','E','W')
      * @param num How many tiles to pick
      */
     @Override
@@ -308,7 +308,7 @@ public class ClientControllerSocket implements ClientController, Client {
     /**
      * Add the final points at the score
      * @param points amount of points
-     * @param type PERSONAL, ADJACENT, COMPLETESHELF;
+     * @param type PERSONAL, ADJACENT, COMPLETESHELF
      * @throws RemoteException If an error occurred in RMI connection
      */
     @Override
@@ -369,7 +369,7 @@ public class ClientControllerSocket implements ClientController, Client {
 
     /**
      * Update the shared top token after someone achieve it token
-     * @param token mall description and relative token to be updated
+     * @param token small description and relative token to be updated
      * @throws RemoteException If an error occurred in RMI connection
      */
     @Override
