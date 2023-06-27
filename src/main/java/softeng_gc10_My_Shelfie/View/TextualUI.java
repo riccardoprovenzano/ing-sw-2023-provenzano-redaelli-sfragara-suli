@@ -40,6 +40,10 @@ public class TextualUI extends View {
     }
 
     //MENU's
+
+    /**
+     * Menu with basic commands
+     */
     public void InitialMenu(){
         System.out.println("\u001b[1;4m" +
                            "Commands" +
@@ -51,6 +55,9 @@ public class TextualUI extends View {
         System.out.print(">");
     }
 
+    /**
+     * Menu with in-game commands
+     */
     public void gameMenu(){
         System.out.println("\u001b[1;4mCommands" + RESET);
         System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
@@ -66,7 +73,9 @@ public class TextualUI extends View {
         System.out.println('>');
     }
 
-    //GAME FLOW management
+    /**
+     * Game flow management, it runs the initial phase of the game (join, set nickname), and the main phase (pick tiles, select order)
+     */
     public void run() {
         boolean connected = false;
         boolean isServerReady = true;
@@ -250,7 +259,9 @@ public class TextualUI extends View {
     }
 
 
-    //SCREEN management
+    /**
+     * Screen management, it clear the screen, show the updated scene of the game
+     */
     public void updateScene(){
         clearScreen();
         showTitle();
@@ -259,6 +270,10 @@ public class TextualUI extends View {
         System.out.println("Player in turn: \u001b[1;4m"+ client.getCurrentTurn().toUpperCase() + RESET);
         smallMenu();
     }
+
+    /**
+     * Clear the screen
+     */
     public void clearScreen() {
             try{
                 if(System.getProperty("os.name").contains("Windows")){
@@ -275,7 +290,9 @@ public class TextualUI extends View {
     }
 
 
-    //SCREEN'S TEXTS
+    /**
+     * Title text of the game "My Shelfie"
+     */
     public void showTitle(){
         System.out.println();
         String CLIGHT = "\u001B[38;2;94;93;90m";
@@ -303,6 +320,10 @@ public class TextualUI extends View {
         }
         System.out.println(letterColor[5] + "--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--<>--" + RESET);
     }
+
+    /**
+     * Shorter version of the main game menu
+     */
     private void smallMenu(){
         System.out.println("\u001b[1;4mCommands" + RESET);
         System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
@@ -310,6 +331,10 @@ public class TextualUI extends View {
         System.out.println("\u001b[1m-h" + RESET + ": Show list of commands");
         System.out.println("\u001b[1m-e" + RESET + ": Exit");
     }
+
+    /**
+     * Command in order to show the board on the scene
+     */
     private void showBoard(){
         //BOARD PRINT
         if(client.getBoard() == null)
@@ -379,6 +404,10 @@ public class TextualUI extends View {
 
     }
 
+    /**
+     * Command to show all the shelves view on the screen
+     * @param shelfView list of all the shelves of all players
+     */
     public void printShelf(List<ShelfView> shelfView){
         Tile[][] grill = new Tile[6][5];
         int personalPoints = client.getPersonalPoints();
@@ -496,6 +525,10 @@ public class TextualUI extends View {
         System.out.println();
     }
 
+    /**
+     * Command used to show the number of points that the player currently have
+     * @param personalPoints number of points
+     */
     private void showPersonalPoints(int personalPoints){
         int[] personalTiles = {0,1,2,4,6,9,12};
         int index = 0;
@@ -541,23 +574,41 @@ public class TextualUI extends View {
         System.out.println(C_SHELF + "╚══════╩═╩═╩═╩═╩═╩══╝" + RESET);
     }
 
+    /**
+     * On screen text, that tells the player he have a new message from the chat
+     */
     public void receiveNewMessage(){
         System.out.println("\u001B[32m You received a new message \u001B[0m");
     }
+
+    /**
+     * Command used to show on screen all the text messages sent and received
+     * @param chat messages
+     */
     public void showChat(String chat) {
         System.out.println(chat);
     }
 
+    /**
+     * Command used to retrieve the chat from the client state
+     */
     private void requestChat(){
         client.showChat();
     }
 
-    //COMMON GOALS
+    /**
+     * Command used to print on the screen all the common goals
+     * @param shareds Array of string containing name and description of the common goals
+     */
     public void showSharedGoals(String[] shareds){
         for(String s: shareds){
             System.out.println(s);
         }
     }
+
+    /**
+     * Command used to show all the goals currently done from the player
+     */
     private void showGoalsDone() {
         ArrayList<Token> achievement = client.getGoalsDone();
         System.out.println("Your goals done are: ");
@@ -566,13 +617,22 @@ public class TextualUI extends View {
         }
     }
 
-    //POINTS
+    /**
+     * Command used to show all the points that the player currently have
+     */
     private void showCurrentPoints() {
         System.out.println("Your current points are: " + client.getCurrentPoints());
     }
     public void showPoints(int points){
         System.out.println("Your current points are: " + points+"\n");
     }
+
+    /**
+     * Command used to show the final points gained at the end of the game, and the total ammount of points
+     * @param additionalPoints final points
+     * @param type type of points gained at the end of the game
+     * @param totalPoints total ammount of points
+     */
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints){
         if(type.equals(PointsType.ADJACENT))
             System.out.println("You achieved "+ additionalPoints+ " points thanks to adjacent tiles in your shelf");
@@ -583,14 +643,22 @@ public class TextualUI extends View {
         showPoints(totalPoints);
     }
 
-    //TOKENS
+    /**
+     * Tells the user that someone else took the token
+     * @param newToken Token lost
+     * @param player Player that achieved
+     */
     @Override
     public void lostToken(Token newToken, String player){
         System.out.println(player + " made this common goal: " + newToken.getTokenType());
     }
 
 
-    //UTIL COLORS
+    /**
+     * util colors
+     * @param color
+     * @return color selected
+     */
     private String bgColor(Colors color){
         if (color.equals(Colors.LIGHTBLUE))
             return BG_PRIZE;
@@ -607,6 +675,12 @@ public class TextualUI extends View {
         else
             return null;
     }
+
+    /**
+     * text colors
+     * @param color
+     * @return color selected
+     */
     private String txtColor(Colors color){
         if (color.equals(Colors.LIGHTBLUE))
             return TXT_PRIZE;
@@ -625,7 +699,10 @@ public class TextualUI extends View {
     }
 
 
-    //OTHER
+    /**
+     * Show the tiles selected from the user
+     * @param tiles Array of tiles selected from the user
+     */
     public void showSelectedTiles(Tile[] tiles){
         System.out.println("Here you have your tiles picked: ");
         for(Tile tile : tiles){
@@ -635,10 +712,18 @@ public class TextualUI extends View {
     }
 
 
-    //WARNINGS
+    /**
+     * Print the warning in case of "Unavailable Service"
+     */
     private void printUnavailableService(){
         System.out.println("Unavailable Service.");
     }
+
+    /**
+     * Prints on screen the exception
+     * @param s Error text
+     * @param nickname nickname of the player that made an error
+     */
     public void showException(String s, String nickname) {
         if(nickname.equals(client.getNickname())){
             System.err.println(s);
@@ -648,11 +733,19 @@ public class TextualUI extends View {
         }
     }
 
+    /**
+     * Print on screen the disconnection of a player
+     */
     @Override
     public void notifyDisconnection() {
         System.err.println( "Someone disconnected. Game over.");
     }
 
+    /**
+     * Print on screen the leaderboard at the end of the game
+     * @param classification ordered map of nickname - points received
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
         updateScene();
@@ -664,6 +757,11 @@ public class TextualUI extends View {
         isGameOver = true;
     }
 
+    /**
+     * Used to check if the message we are sending, is directed to a current player
+     * @param nicknameToValid nickname of the player the message is directed to
+     * @return true if the player exists, false otherwise
+     */
     public boolean checkValidMessage(String nicknameToValid){
         String [] playersNickname = client.getAllNicknames();
         for(String nickname : playersNickname){
