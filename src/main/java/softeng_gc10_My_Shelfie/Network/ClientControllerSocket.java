@@ -34,6 +34,13 @@ public class ClientControllerSocket implements ClientController, Client {
     private final View view;
     private final ClientReceiver clientReceiver;
 
+    /**
+     * Start the view, as a new thread, and create an instance of Client Receiver (that is the state of the client)
+     * @param address ip address of the Server
+     * @param port port of the Server
+     * @param typeView can be GUI or CLI
+     * @param viewGui object manager of the GUI
+     */
     public ClientControllerSocket(String address, int port, ViewType typeView , GUIManager viewGui) {
         this.address = address;
         this.port = port;
@@ -52,6 +59,9 @@ public class ClientControllerSocket implements ClientController, Client {
 
     }
 
+    /**
+     * Always waiting for a message, when a message arrives it is executed with his execute() method
+     */
     public void run(){
         while(true){
             try {
@@ -64,16 +74,33 @@ public class ClientControllerSocket implements ClientController, Client {
         }
     }
 
+    /**
+     * Set the state of the client
+     * @param state (can be READY or POP). Represent the phase of the client turn
+     */
     @Override
     public void setState(ClientState state) {
         clientReceiver.setState(state);
     }
 
+    /**
+     * Return the state of the client
+     * @return (can be READY or POP)
+     */
     @Override
     public ClientState getState() {
         return clientReceiver.getState();
     }
 
+    /**
+     * Used to join the game, by creating a socket to the Server.
+     * Check the state of the creation of the game, and return that to the view
+     * outcome: 1 (client registered), 0 (someone else is creating the lobby), -2 (game already started)
+     * @return true, if client has been correctly registered, false if someone else is creating the game
+     * @throws NotBoundException if unable to create the connection (invalid address or port)
+     * @throws FullGameException if the game already started this exception is thrown to tell the client
+     * that the game is full.
+     */
     @Override
     public boolean sendJoinRequest() throws NotBoundException, FullGameException {
         try {
@@ -107,6 +134,11 @@ public class ClientControllerSocket implements ClientController, Client {
         return false;
     }
 
+    /**
+     * Used to send a client's nickname request. If nickname is accepted, and the player is the first one, user is setted as "first player"
+     * @param nickname client's nickname (chosen by the user)
+     * @return return true if the nickname is available
+     */
     @Override
     public boolean setNickname(String nickname) {
         clientReceiver.setLocalNickname(nickname);
@@ -125,18 +157,29 @@ public class ClientControllerSocket implements ClientController, Client {
         return true;
     }
 
-
+    /**
+     * Check if it's player's turn
+     * @return true, if the user is the player in turn, false otherwise
+     */
     @Override
     public boolean isNotMyTurn() {
         return !clientReceiver.getCurrentTurn().equals(clientReceiver.getNickname());
     }
 
+    /**
+     * Check if the client is the first player, and start a thread for accepting all the messages from the Server
+     * @return true if the client is the first player, false otherwise
+     */
     @Override
     public boolean iAmFirst() {
         new Thread(this::run).start();
         return clientReceiver.getIAmFirst();
     }
 
+    /**
+     * Send a setup message to the server in order to create the lobby
+     * @param numOfPlayers number of players that will play this match
+     */
     @Override
     public void setupMatch(int numOfPlayers) {
         try {
@@ -150,6 +193,12 @@ public class ClientControllerSocket implements ClientController, Client {
 
     }
 
+    /**
+     * Send a message to the server, telling the order of the tiles selected, and the column of the shelf where to insert the tiles.
+     * @param column column of the shelf where to insert the tiles
+     * @param listOfIndex list containing the order of the tiles selected
+     * @return true if number of tiles selected is right, false otherwise
+     */
     @Override
     public boolean selectedOrder(int column, int[] listOfIndex) {
         if(clientReceiver.getSelectedTilesLength() == listOfIndex.length) {
@@ -165,6 +214,14 @@ public class ClientControllerSocket implements ClientController, Client {
         return false;
     }
 
+    /**
+     * Picking board tiles from a minimum of 1 to a maximum of 3.
+     * Accepts only correct spaces: cells with a tile on it
+     * @param x coordinate x
+     * @param y coordinate y
+     * @param direction Selection of direction ('N','S','E','W')
+     * @param num How many tiles to pick
+     */
     @Override
     public void pickTiles(int x, int y, char direction, int num) {
         Message pickTilesMessage = new PickTilesMessage(x, y, direction, num);
@@ -399,44 +456,82 @@ public class ClientControllerSocket implements ClientController, Client {
         return clientReceiver.getPGoal();
     }
 
+    /**
+     * Retrieve name and the description of each common goal of the match
+     * @return  array of string, containing the name and the description of each common goal of the match
+     */
     @Override
     public String[] getSharedGoals() {
         return clientReceiver.getSharedGoals();
     }
 
+    /**
+     * Set (in the clientReceiver) the common goals that all players have to complete
+     * @param sharedGoals array of string, containing the name and the description of each common goal of the match
+     */
     @Override
     public void setSharedGoals(String[] sharedGoals) {
         clientReceiver.setSharedGoals(sharedGoals);
     }
 
+    /**
+     * Retrieve the number of (total) points that the user currently have
+     * @return number of points
+     */
     @Override
     public int getCurrentPoints() {
         return clientReceiver.getPoints();
     }
+
+    /**
+     * Retrieve the current player in turn of the game
+     * @return the nickname of the player currently in turn
+     */
     public String getCurrentTurn(){
         return clientReceiver.getCurrentTurn();
     }
 
+    /**
+     * Retrieve all the Goals already done from the user
+     * @return all the goals done
+     */
     @Override
     public ArrayList<Token> getGoalsDone() {
         return clientReceiver.getAchievement();
     }
 
+    /**
+     * Retrieve the shelf from the clientReceiver
+     * @return the shelf retrieved
+     */
     @Override
     public List<ShelfView> getShelf() {
         return clientReceiver.getShelfViews();
     }
 
+    /**
+     * Set a new value of the personal points of a client
+     * @param personalPoints number of points
+     */
     @Override
     public void setPersonalPoints(int personalPoints) {
         clientReceiver.setPersonalPoints(personalPoints);
     }
 
+    /**
+     * Retrieve the number of personal points that the user currently have
+     * @return number of points
+     */
     @Override
     public int getPersonalPoints() {
         return clientReceiver.getPersonalPoints();
     }
 
+    /**
+     * When the client want to communicate with another client, a chat message is created and sent to the server
+     * @param s message that the client wants to send
+     * @param sendTo player that the client wants to communicate with. (if null, all the players receive the message)
+     */
     @Override
     public void sendChatMessage(String s, String sendTo) {
         String newMessage;
@@ -456,24 +551,39 @@ public class ClientControllerSocket implements ClientController, Client {
             }
         }
 
+    /**
+     * Used to show the user the chat
+     */
     public void showChat() {
       view.showChat(clientReceiver.getChat());
     }
 
 
-
-    //verifico se client è connesso
+    /**
+     * Used to verify if a client is still connected to the game
+     * @return true
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public boolean iAmConnected() throws RemoteException {
         return true;
     }
-    //disconnessione di un client: notifico
+
+    /**
+     * Used to notify the disconnection of a client
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void notifyDisconnection() throws RemoteException {
         System.err.println("Someone disconnected.");
         disconnect();
     }
 
+    /**
+     *  Notify the leaderboard at the end of the game
+     * @param classification ordered map of nickname - points received
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     @Override
     public void notifyClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
         view.showClassification(classification);
@@ -484,12 +594,18 @@ public class ClientControllerSocket implements ClientController, Client {
 
     }
 
-    //disconnetto client
+    /**
+     * Used to disconnect a client
+     */
     @Override
     public void disconnect() {
         System.exit(0);
     }
 
+    /**
+     * Retrieve the nicknames of all the clients
+     * @return An array of string, containing all the nicknames of all the clients
+     */
     public String[] getAllNicknames(){
         return clientReceiver.getAllNicknames();
     }

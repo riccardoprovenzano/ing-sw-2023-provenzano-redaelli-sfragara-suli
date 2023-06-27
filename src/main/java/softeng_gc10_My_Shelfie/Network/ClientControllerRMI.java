@@ -33,6 +33,14 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     private RemoteViewForClient rvc;
     private final ClientReceiver clientReceiver;
 
+    /**
+     * Start the view, create an instance of Client Receiver (that is the state of the client),
+     * and start a thread used to check the disconnection
+     * @param viewType can be GUI or CLI
+     * @param viewGUI object manager of the GUI
+     * @param ip ip address of the Server
+     * @throws RemoteException If an error occurred in RMI connection
+     */
     public ClientControllerRMI(ViewType viewType, GUIManager viewGUI, String ip) throws RemoteException {
         super();
         this.ip = ip;
@@ -55,23 +63,43 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
         run();
     }
 
+    /**
+     * Start the view
+     */
     public void run() {
         view.run();
     }
-
+    /**
+     * Return the client nickname
+     * @return client nickname
+     */
     @Override
     public String getNickname() {
         return clientReceiver.getNickname();
     }
-
+    /**
+     * Set the state of the client
+     * @param state (can be READY or POP). Represent the phase of the client turn
+     */
     public void setState(ClientState state){
         clientReceiver.setState(state);
     }
-
+    /**
+     * Return the state of the client
+     * @return (can be READY or POP)
+     */
     public ClientState getState(){
         return clientReceiver.getState();
     }
 
+    /**
+     * Used to join the game, by creating an RMI registry.
+     * Check the state of the creation of the game, and return that to the view
+     * @return true, if client has been correctly registered, false if someone else is creating the game
+     * @throws NotBoundException if unable to create the connection
+     * @throws FullGameException if the game already started this exception is thrown to tell the client
+     * that the game is full.
+     */
     public boolean sendJoinRequest() throws NotBoundException, FullGameException{
         Registry registry;
         try {
