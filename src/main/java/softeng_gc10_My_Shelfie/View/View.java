@@ -5,7 +5,6 @@ import softeng_gc10_My_Shelfie.Model.PointsType;
 import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.Token;
 
-import java.io.IOException;
 import java.rmi.RemoteException;
 import java.util.LinkedHashMap;
 import java.util.List;

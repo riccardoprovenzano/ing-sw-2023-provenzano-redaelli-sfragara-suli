@@ -10,7 +10,7 @@ public class ShelfView implements Serializable {
     private final Tile[][] grill;
     private final Token endPoint;
     private final String nickname;
-    private boolean isFirst;
+    private final boolean isFirst;
 
     private final List<Token> sharedTokens;
 

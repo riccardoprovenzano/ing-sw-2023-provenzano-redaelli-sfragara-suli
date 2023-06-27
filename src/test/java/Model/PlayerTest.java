@@ -6,8 +6,6 @@ import softeng_gc10_My_Shelfie.Model.*;
 
 import javax.naming.InsufficientResourcesException;
 
-import java.rmi.RemoteException;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class PlayerTest {

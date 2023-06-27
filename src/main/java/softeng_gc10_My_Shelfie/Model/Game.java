@@ -74,16 +74,25 @@ public class Game implements Serializable {
 
         playersShared.put(allCGoal[index1], new ArrayList<>());
         playersShared.put(allCGoal[index2], new ArrayList<>());
-
     }
 
     public void endGame() {
         classification();
         notifyEndGame();
     }
-    public Board getGameBoard(){ //per MatchTest
+
+    //per Test
+    public Board getGameBoard(){
         return this.gameBoard;
     }
+    public HashMap<String,Integer> getClassification(){
+        return classification;
+    }
+
+    public String getChat(){
+        return chat;
+    }
+
     public boolean lastRound(){
         return lastRound;
     }
@@ -124,9 +133,6 @@ public class Game implements Serializable {
     public void addPlayer(Player player){
         this.players.add(player);
     }
-
-
-
 
     //SHARED related methods
     public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
@@ -248,9 +254,9 @@ public class Game implements Serializable {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
         if(sendTo == null)
-            s = dtf.format(now) + " "+ nickname + ": " + s + "\n";
+            s = dtf.format(now) + " From "+ nickname + " to Everyone " + s + "\n";
         else
-            s = dtf.format(now) + " "+ nickname +" --> "+ sendTo + ": " + s + "\n";
+            s = dtf.format(now) + " From "+ nickname +" to "+ sendTo + ": " + s + "\n";
         chat += s;
         System.out.println(chat);
         notifyNewChatMessage(nickname, sendTo, s);
@@ -345,5 +351,4 @@ public class Game implements Serializable {
         turn.getPlayerShelf().setEndPoint(endPoint);
         notifyShelf();
     }
-
 }

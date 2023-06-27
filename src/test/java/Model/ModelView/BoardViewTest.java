@@ -1,12 +1,11 @@
-package softeng_gc10_My_Shelfie.Model.ModelView;
+package Model.ModelView;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import softeng_gc10_My_Shelfie.Model.Bag;
 import softeng_gc10_My_Shelfie.Model.Board;
-
-import static org.junit.jupiter.api.Assertions.*;
+import softeng_gc10_My_Shelfie.Model.ModelView.BoardView;
 
 class BoardViewTest {
 
