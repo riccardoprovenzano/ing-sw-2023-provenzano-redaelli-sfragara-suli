@@ -28,7 +28,7 @@ import java.util.concurrent.TimeUnit;
 
 public class ClientControllerRMI extends UnicastRemoteObject implements Client, Runnable, ClientController {
     private Server serverRMI;
-    private String ip;
+    private final String ip;
     private final View view;
     private RemoteViewForClient rvc;
     private final ClientReceiver clientReceiver;
@@ -129,7 +129,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     /**
      * Add the final points at the score
      * @param p amount of points
-     * @param type PERSONAL, ADJACENT, COMPLETESHELF
+     * @param type PERSONAL, ADJACENT, COMPLETE SHELF
      */
     public void receiveFinalPoints(int p, PointsType type){
             clientReceiver.receiveFinalPoints(p, type);
@@ -169,7 +169,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     /**
-     * Used to send a client's nickname request. If nickname is accepted, and the player is the first one, user is setted as "first player"
+     * Used to send a client's nickname request. If nickname is accepted, and the player is the first one, user is set as "first player"
      * @param nickname client's nickname (chosen by the user)
      * @return return true if the nickname is available
      */
@@ -480,8 +480,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
        clientReceiver.resetState(s);
     }
 
-    //metodo per verificare che un client sia ancora connesso, lancia RemoteException altrimenti
-
     /**
      * Used to verify if a client is still connected to the game
      * @return true
@@ -504,7 +502,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     /**
      * Used to disconnect a client
      */
-    //disconnetto client
     public void disconnect(){
         System.exit(0);
     }

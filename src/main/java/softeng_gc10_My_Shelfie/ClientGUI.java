@@ -14,6 +14,11 @@ import java.io.InputStream;
 import java.util.Objects;
 
 public class ClientGUI extends Application {
+    /**
+     * Method main that launches ClientGUI
+     *
+     * @param args of type String[]
+     */
     public static void main(String[] args) {
         launch(args);
     }

@@ -14,6 +14,9 @@ import java.rmi.RemoteException;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
+/**
+ * Client class defines an interface for both RMI and Socket client
+ */
 public interface Client extends Remote {
 
     String getNickname() throws RemoteException;

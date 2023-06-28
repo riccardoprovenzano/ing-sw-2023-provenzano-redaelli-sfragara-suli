@@ -11,12 +11,16 @@ import java.util.List;
 
 
 public abstract class View {
+    /**
+     * View abstract class defines for both CLI and GUI
+     */
+
     //TEXTUAL UI
-    public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
-    }
+    public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {}
     public void notifyDisconnection() {}
     public void showSelectedTiles(Tile[] tiles) {}
     public void updateScene(){}
+    public void showPoints(int points){}
 
     //GUI MANAGER
     public void createScene(){}
@@ -30,7 +34,6 @@ public abstract class View {
     public abstract void run();
     public abstract void showChat(String chat);
     public abstract void receiveNewMessage();
-    public abstract void showPoints(int points);
     public abstract void lostToken(Token newToken, String player);
     public abstract void showClassification(LinkedHashMap<String,Integer> classification) throws RemoteException;
 }

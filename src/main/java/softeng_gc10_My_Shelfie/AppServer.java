@@ -2,7 +2,6 @@ package softeng_gc10_My_Shelfie;
 
 import softeng_gc10_My_Shelfie.Controller.Match;
 import softeng_gc10_My_Shelfie.Model.Game;
-import softeng_gc10_My_Shelfie.Network.Server;
 import softeng_gc10_My_Shelfie.Network.ServerRMIImpl;
 import softeng_gc10_My_Shelfie.Network.ServerSocketImpl;
 
@@ -12,15 +11,21 @@ import java.rmi.registry.Registry;
 import java.util.Scanner;
 
 public class AppServer {
+
+    /**
+     * Method main that creates the Server.
+     *
+     * @param args of type String[]
+     */
     public static void main(String[] args) throws RemoteException {
         Scanner s = new Scanner(System.in);
         Game model = new Game();
         Match controller = new Match(model);
 
 
-        Server serverRMI = new ServerRMIImpl(controller);
+        ServerRMIImpl serverRMI = new ServerRMIImpl(controller);
 
-        //Thread per controllare ogni 2 secondi se un client si è disconnesso
+        //Thread to check every 2 seconds if the client is disconnected
         new Thread(() -> {
             try {
                 serverRMI.disconnectedClient();
@@ -34,7 +39,7 @@ public class AppServer {
         Registry registry = LocateRegistry.createRegistry(1100);
         registry.rebind("server", serverRMI);
 
-        ServerSocketImpl server = new ServerSocketImpl(controller, 5000, (ServerRMIImpl) serverRMI);
+        new ServerSocketImpl(controller, 5000,serverRMI);
         System.out.println("Server started...");
     }
 }

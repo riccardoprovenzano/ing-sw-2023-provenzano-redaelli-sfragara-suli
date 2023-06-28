@@ -80,6 +80,7 @@ public class GameController {
     SceneController sceneController;
     HashMap<Coordinate,Tile> selectedTiles;
     int assignOrder = 0;
+    int[] refX= {27,96};
     int[] listIndex;
     int[] tokenI;
     String[] idSelect = {"First","Second","Third"};
@@ -95,6 +96,9 @@ public class GameController {
         selectedTiles = new HashMap<>();
         errorFlag = false;
     }
+    /**
+     * Initialize comboBoxes with default options
+     * **/
     @FXML
     public void initialize() {
         numOfPlayers.getItems().addAll(2,3,4);
@@ -109,6 +113,27 @@ public class GameController {
         this.client = client;
     }
 
+    /**
+     *  Setups the match with the number of player obtained by client input
+     **/
+    public void setupMatch() {
+        Integer numP;
+        do{
+            numP = numOfPlayers.getValue();
+            if(numP == null)
+                System.err.println("Insert a number please");
+        }while(numP == null);
+
+        client.setupMatch(numP);
+        sceneController.changePane(numberPlayers,loadingPane);
+    }
+
+    //EXCEPTION
+    /**
+     * Displays through alert the error that was made to all the players
+     * @param error error that was made
+     * @param nickError player's nickname who did the error
+     * **/
     public void showException(String error, String nickError){
         errorFlag = true;
         if(nickError.equals(client.getNickname())){
@@ -119,16 +144,44 @@ public class GameController {
             showAlert(nickError + " made a mistake.");
     }
 
+    /**
+     * Launches an alert containing messageError
+     * @param messageError text to show in the alert
+     * **/
+    public void showAlert(String messageError){
+        Platform.runLater(()->{
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Warning");
+            alert.setHeaderText(messageError);
+            alert.showAndWait();
+        });
+    }
+
+    //BOARD
+    /**
+     * Changes pane from loading pane to game pane and fills the board grid
+     **/
     public void updateBoard(){
         sceneController.changePane(loadingPane,gamePane);
         newBoard();
     }
+    /**
+     *
+     * Clears and refills boardGrid
+     **/
+    public void reDoBoard(){
+        Platform.runLater(() -> boardGrid.getChildren().clear());
+        newBoard();
+    }
 
+    /**
+     * Fills the board grid and adds a click event to selectable tiles
+     * **/
     public void newBoard(){
         Tile[][] matrix = client.getBoard().getMatrix();
-        for(int i=0;i<9;i++) {
-            for(int j=0;j<9;j++) {
-                if(matrix[i][j] != null && matrix[i][j].isSettable()) {
+        for (int i = 0; i < 9; i++) {
+            for (int j = 0; j < 9; j++) {
+                if (matrix[i][j] != null && matrix[i][j].isSettable()) {
                     Image image = new Image(matrix[i][j].getImage());
                     ImageView imageView = new ImageView(image);
                     imageView.setFitWidth(54);
@@ -137,20 +190,20 @@ public class GameController {
 
                     Platform.runLater(() -> boardGrid.add(imageView, finalJ, finalI));
 
-                    boolean isInvalidCell = (i<8 && matrix[i + 1][j] == null) || (i<8 && !matrix[i + 1][j].isSettable())
-                            || (i > 0 && matrix[i - 1][j] == null) || (i>0 && !matrix[i - 1][j].isSettable())
-                            || (j<8 && matrix[i][j + 1] == null) || (j<8 && !matrix[i][j + 1].isSettable())
-                            || (j>0 && matrix[i][j - 1] == null) || (j>0 && !matrix[i][j - 1].isSettable());
+                    boolean isInvalidCell = (i < 8 && matrix[i + 1][j] == null) || (i < 8 && !matrix[i + 1][j].isSettable())
+                            || (i > 0 && matrix[i - 1][j] == null) || (i > 0 && !matrix[i - 1][j].isSettable())
+                            || (j < 8 && matrix[i][j + 1] == null) || (j < 8 && !matrix[i][j + 1].isSettable())
+                            || (j > 0 && matrix[i][j - 1] == null) || (j > 0 && !matrix[i][j - 1].isSettable());
 
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
                         imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                            if(imageView.getOpacity() == 0.5){
+                            if (imageView.getOpacity() == 0.5) {
                                 selectedTiles.remove(new Coordinate(finalI, finalJ));
                                 imageView.setOpacity(1);
-                            }else{
+                            } else {
                                 imageView.setOpacity(0.5);
-                                manageSelection(imageView,matrix, finalI, finalJ);
+                                manageSelection(imageView, matrix, finalI, finalJ);
                             }
                             event.consume();
                         });
@@ -158,7 +211,7 @@ public class GameController {
                 }
             }
         }
-        if(client.getBoard().getEndPoint() == null){
+        if (client.getBoard().getEndPoint() == null) {
             endToken.setVisible(false);
         }
     }
@@ -205,6 +258,49 @@ public class GameController {
         }
     }
 
+    /**
+     * Updates all players' shelves and show the end token near the shelf if player achieved it
+     **/
+    public void fillShelf(){
+        for(GridPane shelf : shelvesGrid){
+            ShelfView shelfView = null;
+            for(ShelfView s : client.getShelf()){
+                if(s.getNickname().equals(shelf.getId())) {
+                    shelfView = s;
+                    break;
+                }
+            }
+            assert shelfView != null;
+            Tile[][] matrix = shelfView.getGrill();
+
+            for(int i=0; i<6; i++){
+                for(int j=0; j<5; j++){
+                    if(matrix[i][j] != null) {
+                        Image image = new Image(matrix[i][j].getImage());
+                        ImageView imageView = new ImageView(image);
+                        imageView.setFitWidth(42);
+                        imageView.setFitHeight(42);
+                        int finalI = i, finalJ = j;
+                        Platform.runLater(() -> shelf.add(imageView, finalJ, finalI));
+                    }
+                }
+            }
+            if(shelfView.getEndPoint()!=null){
+                Image imageToken = new Image(shelfView.getEndPoint().getImage());
+                ImageView imageViewToken = new ImageView(imageToken);
+                imageViewToken.setFitHeight(40);
+                imageViewToken.setFitWidth(40);
+                imageViewToken.setY(273);
+                imageViewToken.setX(shelf.getLayoutX() + 165);
+                Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
+            }
+        }
+
+    }
+
+    /**
+     * Adds the couch's image to the first player's visual shelf
+     * **/
     private void addCouch(){
         for(ShelfView s : client.getShelf()){
             if(s.isFirst()){
@@ -242,6 +338,57 @@ public class GameController {
         return loadingPane;
     }
 
+
+    //SELECTION AND INSERTION METHODS
+    /**
+     * Manages the selected tiles checking the validity of its coordinates and checks if it's client's turn
+     * @param image imageView that was clicked
+     * @param matrix matrix that represents board
+     * @param x row of the selected tile
+     * @param y column of the selected tile
+     **/
+    private void manageSelection(ImageView image,Tile[][] matrix,int x, int y){
+        if(!client.isNotMyTurn()) {
+            if(selectedTiles.size() == 0) {
+                selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
+
+            }
+            else if(selectedTiles.size() == 1){
+                for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
+                    boolean check = (tile.getKey().x() == x && (tile.getKey().y() == y+1 || tile.getKey().y() == y-1)) || ((tile.getKey().x() == x+1 || tile.getKey().x() == x-1) && tile.getKey().y() == y);
+                    if(check)
+                        selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
+                    else{
+                        showAlert("This tile can't be selected.");
+                        image.setOpacity(1);
+                    }
+                }
+            } else if (selectedTiles.size() == 2) {
+                Coordinate[] coords = new Coordinate[2];
+                int i=0;
+                for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
+                    coords[i] = tile.getKey();
+                    i++;
+                }
+                boolean check = (coords[0].x() == coords[1].x() && coords[1].x() == x && (coords[0].y() == y+1 || coords[0].y() == y-1 || coords[1].y() == y+1 || coords[1].y() == y-1)) || (coords[0].y() == coords[1].y() && coords[1].y() == y && (coords[0].x() == x+1 || coords[0].x() == x-1 || coords[1].x() == x+1 || coords[1].x() == x-1));
+                if(check)
+                    selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
+                else{
+                    showAlert("This tile can't be selected.");
+                    image.setOpacity(1);
+                }
+            }
+        } else {
+            Alert alert = new Alert(Alert.AlertType.INFORMATION);
+            alert.setTitle("Information");
+            alert.setHeaderText("Pick tiles error");
+            alert.setContentText("It's not your turn.");
+            alert.showAndWait();
+        }
+    }
+    /**
+     * Builds the right parameters for the method that pops the tiles from the board
+     * **/
     public void showSelectedTiles(){
         int dim = selectedTiles.size();
         int xCoord = -1, yCoord = -1;
@@ -324,91 +471,12 @@ public class GameController {
             j++;
         }
     }
-    public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
-        String[] pathShared = new String[2], pathToken = new String[2];
-        int i = 0;
-        for (Map.Entry<String[], Token> token : tokenInGame.entrySet()) {
-            pathShared[i] = token.getKey()[8].substring(1, token.getKey()[8].length() - 1);
-            pathShared[i] = pathShared[i].replaceAll("\\s", "");
-            pathShared[i] = "Elements/common goal cards/" + pathShared[i].toLowerCase() + ".jpg";
-            if(token.getValue() != null)
-                pathToken[i] = token.getValue().getImage();
-            else
-                pathShared[i] = "Elements/common goal cards/back.jpg";
-            i++;
-        }
-        sharedOne.setImage(new Image(pathShared[0]));
-        if(!pathShared[0].equals("Elements/common goal cards/back.jpg"))
-            tokenOne.setImage(new Image(pathToken[0]));
-        else
-            tokenOne.setVisible(false);
-        sharedTwo.setImage(new Image(pathShared[1]));
-        if(!pathShared[1].equals("Elements/common goal cards/back.jpg"))
-            tokenTwo.setImage(new Image(pathToken[1]));
-        else
-            tokenTwo.setVisible(false);
-    }
-    public void addPersonalGoals(Personal pGoal) {
-        personalGoal.setImage(new Image(pGoal.getFrontImage()));
-    }
 
-    @FXML
-    public void requestChat() {
-        chatButton.setStyle("-fx-background-color: #ffffff;");
-
-        if(!chatPane.isVisible() && chatPane.isDisable()) {
-            client.showChat();
-            chatPane.setVisible(true);
-            chatPane.setDisable(false);
-        } else {
-            chatPane.setDisable(true);
-            chatPane.setVisible(false);
-            chatContent.setText(null);
-        }
-    }
     /**
-     * Shows chat to player
-     * @param chat chat to show
-     **/
-    public void showChat(String chat){
-        Platform.runLater(() -> chatContent.setText(chat));
-    }
-
-    @FXML
-    public void sendMessage() {
-        String msg = msgToSend.getText();
-        String msgTo = sendTo.getValue();
-        if(msgTo.equals("Everyone"))
-            client.sendChatMessage(msg, null); //null se va mandata a tutti, nome del giocatore a cui mandare il messaggio altrimenti
-        else
-            client.sendChatMessage(msg, msgTo);
-        msgToSend.setText(null);
-        client.showChat();
-    }
-    /**
-     * Notifies new message sent to client
-     * Changes chat button's color to green if chat is close
-     * otherwise shows the updated chat
-     **/
-    public void receiveNewMessage(){
-        if(!chatPane.isVisible())
-            chatButton.setStyle("-fx-background-color: #2EF000;");
-        else
-            client.showChat();
-    }
-
-    public void turnMusic() {
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Information");
-        alert.setHeaderText("Music communication");
-        alert.setContentText("This feature is not ready yet, hold on a little longer.");
-        alert.showAndWait();
-    }
-
-    public void disconnect() {
-        client.disconnect();
-    }
-
+     * Obtains insertion order from event and prepares client's shelf to switch to insertPane where
+     * the insertion column will be chosen
+     * @param actionEvent event necessary to get the number on the tile clicked
+     * **/
     public void buildOrder(ActionEvent actionEvent) {
         confirmOrder.setVisible(false);
         listIndex = new int[selectedTiles.size()];
@@ -441,6 +509,11 @@ public class GameController {
         sceneController.changePane(orderPane,insertPane);
     }
 
+    /**
+     * Manages the insertion tiles' event, in case of no exceptions changes definitely from insert pane to game pane
+     * otherwise goes back to insertPane
+     * @param actionEvent selection column's event
+     **/
     public void insertInShelf(ActionEvent actionEvent) {
         errorFlag = false;
         client.setState(ClientState.READY);
@@ -473,6 +546,146 @@ public class GameController {
     }
 
 
+    //COMMON GOALS METHODS
+    /**
+     * Fills and updates the section dedicated to the common goals with its image and the first token achievable
+     * @param tokenInGame contains the common goal's name and its achievable token
+     * **/
+    public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
+        String[] pathShared = new String[2], pathToken = new String[2];
+        int i = 0;
+        for (Map.Entry<String[], Token> token : tokenInGame.entrySet()) {
+            pathShared[i] = token.getKey()[8].substring(1, token.getKey()[8].length() - 1);
+            pathShared[i] = pathShared[i].replaceAll("\\s", "");
+            pathShared[i] = "Elements/common goal cards/" + pathShared[i].toLowerCase() + ".jpg";
+            if(token.getValue() != null)
+                pathToken[i] = token.getValue().getImage();
+            else
+                pathShared[i] = "Elements/common goal cards/back.jpg";
+            i++;
+        }
+        sharedOne.setImage(new Image(pathShared[0]));
+        if(!pathShared[0].equals("Elements/common goal cards/back.jpg"))
+            tokenOne.setImage(new Image(pathToken[0]));
+        else
+            tokenOne.setVisible(false);
+        sharedTwo.setImage(new Image(pathShared[1]));
+        if(!pathShared[1].equals("Elements/common goal cards/back.jpg"))
+            tokenTwo.setImage(new Image(pathToken[1]));
+        else
+            tokenTwo.setVisible(false);
+    }
+
+    /**
+     *Adds the image of personal goal in the scene
+     * @param pGoal personal goal to show
+     * **/
+    public void addPersonalGoals(Personal pGoal) {
+        personalGoal.setImage(new Image(pGoal.getFrontImage()));
+    }
+
+    /**
+     * Updates token below the shelf and adds shared goals obtained by player
+     * @param t new token to show
+     * @param nickname player's nickname achieved a new token
+     **/
+    public void updateToken(Token t, String nickname) {
+        int i=0;
+        for(GridPane shelf : shelvesGrid){
+            if(nickname.equals(shelf.getId())){
+                Image imageToken = new Image(t.getImage());
+                ImageView imageViewToken = new ImageView(imageToken);
+                imageViewToken.setFitHeight(40);
+                imageViewToken.setFitWidth(40);
+                imageViewToken.setY(273);
+                imageViewToken.setX(shelf.getLayoutX() + refX[tokenI[i]]);
+                Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
+                tokenI[i]++;
+                break;
+            }
+            i++;
+        }
+        if(!t.getTokenType().equals("endPoint"))
+            addSharedGoals(client.getTokenInGame());
+    }
+
+
+    //CHAT METHODS
+    /**
+     * Called on chat button click and displays the content of the chat
+     * **/
+    @FXML
+    public void requestChat() {
+        chatButton.setStyle("-fx-background-color: #ffffff;");
+
+        if(!chatPane.isVisible() && chatPane.isDisable()) {
+            client.showChat();
+            chatPane.setVisible(true);
+            chatPane.setDisable(false);
+        } else {
+            chatPane.setDisable(true);
+            chatPane.setVisible(false);
+            chatContent.setText(null);
+        }
+    }
+    /**
+     * Shows chat to player
+     * @param chat chat to show
+     **/
+    public void showChat(String chat){
+        Platform.runLater(() -> chatContent.setText(chat));
+    }
+
+    /**
+     * Called on button click, sends the message obtained through text area
+     * **/
+    @FXML
+    public void sendMessage() {
+        String msg = msgToSend.getText();
+        String msgTo = sendTo.getValue();
+        if(msgTo.equals("Everyone"))
+            //null if the message is to be sent to everyone, otherwise nickname
+            client.sendChatMessage(msg, null);
+        else
+            client.sendChatMessage(msg, msgTo);
+        msgToSend.setText(null);
+        client.showChat();
+    }
+    /**
+     * Notifies new message sent to client
+     * Changes chat button's color to green if chat is close
+     * otherwise shows the updated chat
+     **/
+    public void receiveNewMessage(){
+        if(!chatPane.isVisible())
+            chatButton.setStyle("-fx-background-color: #2EF000;");
+        else
+            client.showChat();
+    }
+
+    /**
+     * Handles the enter key event to send a new message
+     * @param keyEvent key event received from GUI
+     **/
+    public void handleKeyPressed(KeyEvent keyEvent) {
+        if(keyEvent.getCode().getName().equals("Enter")){
+            String msg = msgToSend.getText();
+            String msgTo = sendTo.getValue();
+            if(msgTo.equals("Everyone"))
+                //null if it has to be sent to everyone
+                client.sendChatMessage(msg, null);
+            else
+                client.sendChatMessage(msg, msgTo);
+            msgToSend.setText(null);
+            client.showChat();
+        }
+    }
+
+
+    //TURN METHODS
+    /**
+     * Resets the parameters preparing the client for the next turn
+     * **/
     private void resetParameters(){
         selectedTiles.clear();
         assignOrder = 0;
@@ -490,6 +703,11 @@ public class GameController {
         });
     }
 
+    //END GAME
+    /**
+     * Checks the first place in order to choose if the client won or lost
+     * @param classification contains players' nicknames and points they have achieved
+     * **/
     public void endGame(LinkedHashMap<String,Integer> classification) {
         sceneController.changePane(gamePane,endPane);
         Map.Entry<String, Integer> firstPlace = classification.entrySet().iterator().next();

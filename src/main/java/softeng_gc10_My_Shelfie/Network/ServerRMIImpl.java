@@ -81,7 +81,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
 
     /**
      * Check if someone is creating the game
-     * @return true if the someone is still creating the game, false otherwise
+     * @return true if someone is still creating the game, false otherwise
      */
     @Override
     public boolean isLocked() throws RemoteException{
@@ -133,7 +133,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     }
 
     /**
-     * Method use to close the server, it disconnect all the clients, and then disconnect itself
+     * Method use to close the server, it disconnects all the clients, and then disconnect itself
      */
     public void close() {
         for(Client client: clients){

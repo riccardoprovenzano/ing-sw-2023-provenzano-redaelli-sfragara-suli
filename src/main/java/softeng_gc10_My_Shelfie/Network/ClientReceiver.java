@@ -237,10 +237,14 @@ public class ClientReceiver {
         view.updateTokenShared(t,player);
     }
 
+
     public void receivePersonalPoints(int personalPoints) {
         this.personalPoints = personalPoints;
     }
 
+    /**
+     * @param shareds
+     * **/
     public void receiveSharedGoals(String[] shareds) {
         this.sharedGoals = shareds;
     }

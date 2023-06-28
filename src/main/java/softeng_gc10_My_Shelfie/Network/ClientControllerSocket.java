@@ -53,7 +53,7 @@ public class ClientControllerSocket implements ClientController, Client {
         clientReceiver = new ClientReceiver(view);
 
         if(typeView.equals(ViewType.CLI)){
-            new Thread(() ->view.run()).start();
+            new Thread(view::run).start();
         }else
             view.run();
 
@@ -135,7 +135,7 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     /**
-     * Used to send a client's nickname request. If nickname is accepted, and the player is the first one, user is setted as "first player"
+     * Used to send a client's nickname request. If nickname is accepted, and the player is the first one, user is set as "first player"
      * @param nickname client's nickname (chosen by the user)
      * @return return true if the nickname is available
      */
@@ -230,8 +230,6 @@ public class ClientControllerSocket implements ClientController, Client {
             out.reset();
             out.flush();
         }catch (IOException e){
-            //try {
-                //out.writeObject(new NotifyDisconnectionMessage());
                 e.printStackTrace();
         }
     }

@@ -56,6 +56,9 @@ public class GUIManager extends View {
         created = false;
     }
 
+    /**
+     * Initialize comboBox with default options
+     * **/
     @FXML
     public void initialize() {
         connectionBox.getItems().addAll("RMI","SOCKET");
@@ -72,10 +75,17 @@ public class GUIManager extends View {
         gameController.showException(s,nickname);
     }
 
+    /**
+     * Sets isServerReady true
+     * **/
     public void run(){
         isServerReady = true;
     }
 
+    /**
+     * Creates new client with RMI connection
+     * @param ip the server's ip address
+     * **/
     //CONNECTION Methods
     public void createRMIClient(String ip) {
         try{
@@ -163,22 +173,22 @@ public class GUIManager extends View {
         }
         boolean flag = client.setNickname(nickname);
 
-         if(!flag){
-             errorLabel.setText("Nickname already used. Choose another one.");
-             return;
+        if(!flag){
+            errorLabel.setText("Nickname already used. Choose another one.");
+            return;
          }
-
-
         if(!startGame){
             nextScene();
             if(!client.iAmFirst() )
                 sceneController.changePane(gameController.getNumberPlayers(), gameController.getLoadingPane());
         }
-
-
     }
 
     //SETUP
+    /**
+     * Sets startGame to true and calls all the necessary methods that build the game scene, called
+     * at the beginning of the game
+     * **/
     public void createScene(){
         startGame = true;
         if(gameController == null) {
@@ -197,6 +207,10 @@ public class GUIManager extends View {
     public void updateBoard(){
         gameController.reDoBoard();
     }
+
+    /**
+     * Notifies the advance in turn
+     * **/
     public void notifyTurn(){
         gameController.notifyTurn();
     }
@@ -216,10 +230,18 @@ public class GUIManager extends View {
         gameController.updateToken(t, nickname);
     }
 
+    /**
+     * Displays chat
+     * @param chat the chat to be shown
+     * **/
     @Override
     public void showChat(String chat) {
         gameController.showChat(chat);
     }
+
+    /**
+     * Notifies new Message sent to client
+     * **/
     @Override
     public void receiveNewMessage(){
         gameController.receiveNewMessage();
@@ -233,6 +255,10 @@ public class GUIManager extends View {
     }
 
     //GO TO GAME SCENE
+
+    /**
+     * Changes the scene and gets its controller
+     * **/
     public void nextScene(){
         try{
             gameController = (GameController) sceneController.switchScene(currentScene,"/Scenes/GameScene.fxml");
@@ -253,11 +279,10 @@ public class GUIManager extends View {
         gameController.showAlert(player + " made this common goal: " + newToken.getTokenType());
     }
 
-    //FUNCTION FOR THE FRONT
-    @Override
-    public void showPoints(int points) {
-
-    }
+    /**
+     * Shows the leaderboard at the ending of the game
+     * @param classification contains leaderboard with nicknames and points made
+     * **/
     @Override
     public void showClassification(LinkedHashMap<String,Integer> classification) {
         gameController.endGame(classification);

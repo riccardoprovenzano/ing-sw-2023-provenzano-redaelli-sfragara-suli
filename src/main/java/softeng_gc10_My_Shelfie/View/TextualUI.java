@@ -76,7 +76,8 @@ public class TextualUI extends View {
     }
 
     /**
-     * Game flow management, it runs the initial phase of the game (join, set nickname), and the main phase (pick tiles, select order)
+     * Game flow management, it runs the initial phase of the game (join, set nickname),
+     * and the main phase (pick tiles, select order)
      */
     public void run() {
         boolean connected = false;
@@ -117,7 +118,6 @@ public class TextualUI extends View {
             }
         }while (s.isEmpty());
 
-        //faccio in modo che la remoteview venga passata prima del setNickname
         while (!client.setNickname(s)) {
             System.out.println("Nickname already used. Choose another one.");
             System.out.println("Insert nickname: ");
@@ -173,7 +173,6 @@ public class TextualUI extends View {
                             printUnavailableService();
                             break;
                         }
-                        //sarebbe da controllare lato server
                         else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
                             System.out.print(">");
@@ -214,10 +213,7 @@ public class TextualUI extends View {
                                 System.out.println("Invalid selected tiles.");
                                 System.out.print(">");
                                 client.setState(ClientState.POP);
-                                break;
                             }
-                            //if (client.getState().equals(ClientState.READY))
-                                //client.endTurn();
                         } catch (NumberFormatException e) {
                             System.out.println("Error in the format.");
                             System.out.print(">");
@@ -262,7 +258,7 @@ public class TextualUI extends View {
 
 
     /**
-     * Screen management, it clear the screen, show the updated scene of the game
+     * Screen management, it clears the screen and shows the updated scene of the game
      */
     public void updateScene(){
         clearScreen();
@@ -274,7 +270,7 @@ public class TextualUI extends View {
     }
 
     /**
-     * Clear the screen
+     * Clears the screen
      */
     public void clearScreen() {
             try{
@@ -294,11 +290,11 @@ public class TextualUI extends View {
 
     /**
      * Title text of the game "My Shelfie"
-     */
+     **/
     public void showTitle(){
         System.out.println();
-        String CLIGHT = "\u001B[38;2;94;93;90m";
         String CDARK = "\u001B[38;2;88;36;0m";
+        String CLIGHT = "\u001B[38;2;94;93;90m";
         String[] letterColor = new String[]{"\u001B[38;2;239;224;181m","\u001B[38;2;241;224;178m","\u001B[38;2;235;213;164m","\u001B[38;2;226;201;147m","\u001B[38;2;222;197;140m","\u001B[38;2;212;184;121m"};
         String[] title = new String[]{"███╗░░░███╗██╗░░░██╗  ░██████╗██╗░░██╗███████╗██╗░░░░░███████╗██╗███████╗",
                                       "████╗░████║╚██╗░██╔╝  ██╔════╝██║░░██║██╔════╝██║░░░░░██╔════╝██║██╔════╝",
@@ -335,7 +331,7 @@ public class TextualUI extends View {
     }
 
     /**
-     * Command in order to show the board on the scene
+     * Command in order to show the board and common goals on the scene
      */
     private void showBoard(){
         //BOARD PRINT
@@ -577,7 +573,7 @@ public class TextualUI extends View {
     }
 
     /**
-     * On screen text, that tells the player he have a new message from the chat
+     * On screen text, notifies to the player a new message from the chat
      */
     public void receiveNewMessage(){
         System.out.println("\u001B[32m You received a new message \u001B[0m");
@@ -630,10 +626,10 @@ public class TextualUI extends View {
     }
 
     /**
-     * Command used to show the final points gained at the end of the game, and the total ammount of points
+     * Command used to show the final points gained at the end of the game, and the total amount of points
      * @param additionalPoints final points
      * @param type type of points gained at the end of the game
-     * @param totalPoints total ammount of points
+     * @param totalPoints total amount of points
      */
     public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints){
         if(type.equals(PointsType.ADJACENT))
@@ -658,7 +654,7 @@ public class TextualUI extends View {
 
     /**
      * util colors
-     * @param color
+     * @param color associated to tile type
      * @return color selected
      */
     private String bgColor(Colors color){
@@ -715,7 +711,7 @@ public class TextualUI extends View {
 
 
     /**
-     * Print the warning in case of "Unavailable Service"
+     * Prints the warning in case of "Unavailable Service"
      */
     private void printUnavailableService(){
         System.out.println("Unavailable Service.");
@@ -751,7 +747,7 @@ public class TextualUI extends View {
     public void showClassification(LinkedHashMap<String, Integer> classification) {
         updateScene();
         int i=0;
-        for(Map.Entry c : classification.entrySet()){
+        for(Map.Entry<String,Integer> c : classification.entrySet()){
             i++;
             System.out.println(i + "° : " + c.getKey() + " with " + c.getValue());
         }

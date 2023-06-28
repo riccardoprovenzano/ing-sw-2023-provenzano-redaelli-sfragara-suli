@@ -4,6 +4,12 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 public class Main {
+
+    /**
+     * Method main selects CLI, GUI or Server based on the arguments provided.
+     *
+     * @param args of type String[]
+     */
     public static void main(String[] args ) throws Exception {
         System.out.println("Hi! Welcome to MyShelfie!\nWhat do you want to launch?");
         System.out.println("0. SERVER\n1. CLIENT (CLI INTERFACE)\n2. CLIENT (GUI INTERFACE)");
