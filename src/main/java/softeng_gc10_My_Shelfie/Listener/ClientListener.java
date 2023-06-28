@@ -10,6 +10,9 @@ import softeng_gc10_My_Shelfie.Model.Token;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 
+/**
+ * ClientListener class defines an interface for both RMI and Socket RemoteView
+ */
 public interface ClientListener {
     void removeTiles(BoardView boardView);
     //rendere new turn un metodo che aggiorna tutte le info sul game

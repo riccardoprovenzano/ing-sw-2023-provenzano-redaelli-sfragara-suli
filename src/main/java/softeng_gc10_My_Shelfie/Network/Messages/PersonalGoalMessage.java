@@ -6,8 +6,11 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class PersonalGoalMessage extends Message{
-    private Personal personal;
-
+    private final Personal personal;
+    /**
+     * Class constructors
+     * @param personal Personal
+     */
     public PersonalGoalMessage(Personal personal){
         this.personal = personal;
     }

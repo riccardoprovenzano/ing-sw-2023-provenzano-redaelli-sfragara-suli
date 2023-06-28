@@ -6,8 +6,12 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class BoardViewMessage extends Message{
-    private BoardView boardView;
+    private final BoardView boardView;
 
+    /**
+     * Class constructors
+     * @param boardView BoardView
+     */
     public BoardViewMessage(BoardView boardView){
         this.boardView = boardView;
     }

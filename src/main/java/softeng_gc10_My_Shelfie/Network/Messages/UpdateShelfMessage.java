@@ -6,8 +6,12 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.io.IOException;
 
 public class UpdateShelfMessage extends Message{
-    private ShelfView shelfView;
+    private final ShelfView shelfView;
 
+    /**
+     * Class constructors
+     * @param shelfView ShelfView
+     */
     public UpdateShelfMessage(ShelfView shelfView){
         this.shelfView = shelfView;
     }

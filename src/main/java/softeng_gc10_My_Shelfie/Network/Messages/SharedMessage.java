@@ -5,8 +5,12 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class SharedMessage extends Message{
-    private String[] shared;
+    private final String[] shared;
 
+    /**
+     * Class constructors
+     * @param shared array of string
+     */
     public SharedMessage(String[] shared){
         this.shared = shared;
     }

@@ -3,8 +3,12 @@ package softeng_gc10_My_Shelfie.Network.Messages;
 import softeng_gc10_My_Shelfie.Network.RemoteViewSocket;
 
 public class SetupGameMessage extends Message{
-    private int numOfPlayers;
+    private final int numOfPlayers;
 
+    /**
+     * Class constructors
+     * @param numOfPlayers int
+     */
     public SetupGameMessage(int numOfPlayers) {
         super();
         this.numOfPlayers = numOfPlayers;

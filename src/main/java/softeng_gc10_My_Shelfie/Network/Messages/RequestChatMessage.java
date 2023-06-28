@@ -3,9 +3,13 @@ package softeng_gc10_My_Shelfie.Network.Messages;
 import softeng_gc10_My_Shelfie.Network.RemoteViewSocket;
 
 public class RequestChatMessage extends Message{
-    private String msg;
-    private String nickname;
+    private final String msg;
+    private final String nickname;
 
+    /**
+     * Class constructors
+     * @param msg string
+     */
     public RequestChatMessage(String msg, String nickname){
         this.msg = msg;
         this.nickname = nickname;

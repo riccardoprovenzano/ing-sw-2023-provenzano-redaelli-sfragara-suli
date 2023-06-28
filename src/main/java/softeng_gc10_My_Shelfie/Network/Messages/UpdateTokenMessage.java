@@ -7,8 +7,12 @@ import java.rmi.RemoteException;
 import java.util.HashMap;
 
 public class UpdateTokenMessage extends Message{
-    private HashMap<String[], Token> token;
+    private final HashMap<String[], Token> token;
 
+    /**
+     * Class constructors
+     * @param token hashmap of array of strings and token
+     */
     public UpdateTokenMessage(HashMap<String[], Token> token){
         this.token = token;
     }

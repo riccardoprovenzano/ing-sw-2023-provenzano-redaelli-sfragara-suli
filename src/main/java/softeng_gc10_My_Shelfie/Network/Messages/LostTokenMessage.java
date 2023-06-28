@@ -8,6 +8,11 @@ import java.rmi.RemoteException;
 public class LostTokenMessage extends Message{
     private final Token t;
     private final String player;
+    /**
+     * Class constructors
+     * @param t token
+     * @param player string
+     */
     public LostTokenMessage(Token t, String player){
         this.t = t;
         this.player = player;

@@ -9,6 +9,12 @@ import java.io.IOException;
 public class FirstShelfViewMessage extends Message{
     ShelfView shelfView;
     int np;
+
+    /**
+     * Class constructors
+     * @param shelfView ShelfView
+     * @param np int
+     */
     public FirstShelfViewMessage(ShelfView shelfView, int np){
         this.shelfView = shelfView;
         this.np = np;

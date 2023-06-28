@@ -6,6 +6,10 @@ import java.rmi.RemoteException;
 
 public class NewChatMessage extends Message{
     String s;
+    /**
+     * Class constructors
+     * @param s string
+     */
     public NewChatMessage(String s){
         this.s = s;
     }

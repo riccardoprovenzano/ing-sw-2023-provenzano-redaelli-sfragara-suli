@@ -6,8 +6,14 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class FinalPointsMessage extends Message{
-    private int points;
-    private PointsType type;
+    private final int points;
+    private final PointsType type;
+
+    /**
+     * Class constructors
+     * @param points int
+     * @param type PointsType
+     */
     public FinalPointsMessage(int points, PointsType type){
         this.points = points;
         this.type = type;

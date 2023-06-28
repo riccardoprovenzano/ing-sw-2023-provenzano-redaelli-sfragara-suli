@@ -5,9 +5,12 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class AddTokenMessage extends Message {
-    private Token t;
+    private final Token t;
 
-
+    /**
+     * Class constructors
+     * @param t token
+     */
     public AddTokenMessage(Token t){
         this.t = t;
     }

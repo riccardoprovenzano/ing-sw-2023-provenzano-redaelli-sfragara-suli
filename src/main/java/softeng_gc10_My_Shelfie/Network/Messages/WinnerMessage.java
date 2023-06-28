@@ -6,7 +6,11 @@ import java.rmi.RemoteException;
 import java.util.LinkedHashMap;
 
 public class WinnerMessage extends Message{
-    private LinkedHashMap<String, Integer> classification;
+    private final LinkedHashMap<String, Integer> classification;
+    /**
+     * Class constructors
+     * @param classification linked hashmap of strings and integer
+     */
     public WinnerMessage(LinkedHashMap<String, Integer> classification){
         this.classification = classification;
     }

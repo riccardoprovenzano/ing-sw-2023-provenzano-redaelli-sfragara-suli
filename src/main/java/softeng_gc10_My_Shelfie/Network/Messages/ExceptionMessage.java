@@ -5,8 +5,13 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class ExceptionMessage extends Message{
-    private String s;
-    private String nickname;
+    private final String s;
+    private final String nickname;
+    /**
+     * Class constructors
+     * @param s string
+     * @param nickname string
+     */
     public ExceptionMessage(String s, String nickname){
         this.s = s;
         this.nickname = nickname;

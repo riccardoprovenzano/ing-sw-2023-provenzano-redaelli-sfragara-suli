@@ -3,7 +3,12 @@ package softeng_gc10_My_Shelfie.Network.Messages;
 import softeng_gc10_My_Shelfie.Network.RemoteViewSocket;
 
 public class SetNicknameMessage extends Message{
-    private String nickname;
+    private final String nickname;
+
+    /**
+     * Class constructors
+     * @param nickname string
+     */
     public SetNicknameMessage(String nickname){
         super();
         this.nickname = nickname;

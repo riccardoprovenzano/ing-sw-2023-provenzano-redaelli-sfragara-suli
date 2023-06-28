@@ -5,8 +5,11 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class PersonalPointsMessage extends Message{
-    private int personalPoints;
-
+    private final int personalPoints;
+    /**
+     * Class constructors
+     * @param personalPoints int
+     */
     public PersonalPointsMessage(int personalPoints){
         this.personalPoints = personalPoints;
     }

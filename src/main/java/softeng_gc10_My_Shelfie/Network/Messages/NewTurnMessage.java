@@ -6,8 +6,12 @@ import softeng_gc10_My_Shelfie.Network.Client;
 import java.rmi.RemoteException;
 
 public class NewTurnMessage extends Message{
-    private GameView gameView;
+    private final GameView gameView;
 
+    /**
+     * Class constructors
+     * @param gameView GameView
+     */
     public NewTurnMessage(GameView gameView){
         this.gameView = gameView;
     }
