@@ -7,7 +7,6 @@ import softeng_gc10_My_Shelfie.Model.Personal;
 import softeng_gc10_My_Shelfie.Model.Token;
 
 import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;

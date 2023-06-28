@@ -98,7 +98,7 @@ public class GameController {
     }
     /**
      * Initialize comboBoxes with default options
-     * **/
+     */
     @FXML
     public void initialize() {
         numOfPlayers.getItems().addAll(2,3,4);
@@ -108,14 +108,14 @@ public class GameController {
     /**
      * Sets client
      * @param client client controller to set
-     **/
+     */
     public void setClient(ClientController client){
         this.client = client;
     }
 
     /**
      *  Setups the match with the number of player obtained by client input
-     **/
+     */
     public void setupMatch() {
         Integer numP;
         do{
@@ -133,7 +133,7 @@ public class GameController {
      * Displays through alert the error that was made to all the players
      * @param error error that was made
      * @param nickError player's nickname who did the error
-     * **/
+     */
     public void showException(String error, String nickError){
         errorFlag = true;
         if(nickError.equals(client.getNickname())){
@@ -147,7 +147,7 @@ public class GameController {
     /**
      * Launches an alert containing messageError
      * @param messageError text to show in the alert
-     * **/
+     */
     public void showAlert(String messageError){
         Platform.runLater(()->{
             Alert alert = new Alert(Alert.AlertType.WARNING);
@@ -160,7 +160,7 @@ public class GameController {
     //BOARD
     /**
      * Changes pane from loading pane to game pane and fills the board grid
-     **/
+     */
     public void updateBoard(){
         sceneController.changePane(loadingPane,gamePane);
         newBoard();
@@ -168,7 +168,7 @@ public class GameController {
     /**
      *
      * Clears and refills boardGrid
-     **/
+     */
     public void reDoBoard(){
         Platform.runLater(() -> boardGrid.getChildren().clear());
         newBoard();
@@ -176,7 +176,7 @@ public class GameController {
 
     /**
      * Fills the board grid and adds a click event to selectable tiles
-     * **/
+     */
     public void newBoard(){
         Tile[][] matrix = client.getBoard().getMatrix();
         for (int i = 0; i < 9; i++) {
@@ -220,7 +220,7 @@ public class GameController {
     /**
      * Creates the shelves and their grid for each player
      * @param numP number of players in the match
-     * **/
+     */
     public void createShelves(int numP){
         int dim=300,dx;
         if(numP != 0)
@@ -260,7 +260,7 @@ public class GameController {
 
     /**
      * Updates all players' shelves and show the end token near the shelf if player achieved it
-     **/
+     */
     public void fillShelf(){
         for(GridPane shelf : shelvesGrid){
             ShelfView shelfView = null;
@@ -300,7 +300,7 @@ public class GameController {
 
     /**
      * Adds the couch's image to the first player's visual shelf
-     * **/
+     */
     private void addCouch(){
         for(ShelfView s : client.getShelf()){
             if(s.isFirst()){
@@ -326,14 +326,14 @@ public class GameController {
     /**
      * Returns pane showed to first player to choose number of player
      * @return numberPlayers pane
-     **/
+     */
     public Pane getNumberPlayers() {
         return numberPlayers;
     }
     /**
      * Returns pane showed to players waiting for the game start
      * @return loadingPane pane
-     **/
+     */
     public Pane getLoadingPane() {
         return loadingPane;
     }
@@ -346,7 +346,7 @@ public class GameController {
      * @param matrix matrix that represents board
      * @param x row of the selected tile
      * @param y column of the selected tile
-     **/
+     */
     private void manageSelection(ImageView image,Tile[][] matrix,int x, int y){
         if(!client.isNotMyTurn()) {
             if(selectedTiles.size() == 0) {
@@ -388,7 +388,7 @@ public class GameController {
     }
     /**
      * Builds the right parameters for the method that pops the tiles from the board
-     * **/
+     */
     public void showSelectedTiles(){
         int dim = selectedTiles.size();
         int xCoord = -1, yCoord = -1;
@@ -426,7 +426,7 @@ public class GameController {
     /**
      * Switches from game pane to order pane and adds click event to tiles aimed to decide the insertion order
      * @param tiles selected tiles
-     **/
+     */
     public void fillSelectedTilesPane(Tile[] tiles){
         sceneController.addOverlayScene(gamePane,orderPane);
 
@@ -476,7 +476,7 @@ public class GameController {
      * Obtains insertion order from event and prepares client's shelf to switch to insertPane where
      * the insertion column will be chosen
      * @param actionEvent event necessary to get the number on the tile clicked
-     * **/
+     */
     public void buildOrder(ActionEvent actionEvent) {
         confirmOrder.setVisible(false);
         listIndex = new int[selectedTiles.size()];
@@ -513,7 +513,7 @@ public class GameController {
      * Manages the insertion tiles' event, in case of no exceptions changes definitely from insert pane to game pane
      * otherwise goes back to insertPane
      * @param actionEvent selection column's event
-     **/
+     */
     public void insertInShelf(ActionEvent actionEvent) {
         errorFlag = false;
         client.setState(ClientState.READY);
@@ -550,7 +550,7 @@ public class GameController {
     /**
      * Fills and updates the section dedicated to the common goals with its image and the first token achievable
      * @param tokenInGame contains the common goal's name and its achievable token
-     * **/
+     */
     public void addSharedGoals(HashMap<String[], Token> tokenInGame) {
         String[] pathShared = new String[2], pathToken = new String[2];
         int i = 0;
@@ -579,7 +579,7 @@ public class GameController {
     /**
      *Adds the image of personal goal in the scene
      * @param pGoal personal goal to show
-     * **/
+     */
     public void addPersonalGoals(Personal pGoal) {
         personalGoal.setImage(new Image(pGoal.getFrontImage()));
     }
@@ -588,7 +588,7 @@ public class GameController {
      * Updates token below the shelf and adds shared goals obtained by player
      * @param t new token to show
      * @param nickname player's nickname achieved a new token
-     **/
+     */
     public void updateToken(Token t, String nickname) {
         int i=0;
         for(GridPane shelf : shelvesGrid){
@@ -613,7 +613,7 @@ public class GameController {
     //CHAT METHODS
     /**
      * Called on chat button click and displays the content of the chat
-     * **/
+     */
     @FXML
     public void requestChat() {
         chatButton.setStyle("-fx-background-color: #ffffff;");
@@ -631,14 +631,14 @@ public class GameController {
     /**
      * Shows chat to player
      * @param chat chat to show
-     **/
+     */
     public void showChat(String chat){
         Platform.runLater(() -> chatContent.setText(chat));
     }
 
     /**
      * Called on button click, sends the message obtained through text area
-     * **/
+     */
     @FXML
     public void sendMessage() {
         String msg = msgToSend.getText();
@@ -655,7 +655,7 @@ public class GameController {
      * Notifies new message sent to client
      * Changes chat button's color to green if chat is close
      * otherwise shows the updated chat
-     **/
+     */
     public void receiveNewMessage(){
         if(!chatPane.isVisible())
             chatButton.setStyle("-fx-background-color: #2EF000;");
@@ -666,7 +666,7 @@ public class GameController {
     /**
      * Handles the enter key event to send a new message
      * @param keyEvent key event received from GUI
-     **/
+     */
     public void handleKeyPressed(KeyEvent keyEvent) {
         if(keyEvent.getCode().getName().equals("Enter")){
             String msg = msgToSend.getText();
@@ -685,7 +685,7 @@ public class GameController {
     //TURN METHODS
     /**
      * Resets the parameters preparing the client for the next turn
-     * **/
+     */
     private void resetParameters(){
         selectedTiles.clear();
         assignOrder = 0;
@@ -695,7 +695,7 @@ public class GameController {
 
     /**
      * Changes label content when the turn changes
-     * **/
+     */
     public void notifyTurn(){
         Platform.runLater(() -> {
             turnLabel.setText("Player in turn: " + client.getCurrentTurn());
@@ -707,7 +707,7 @@ public class GameController {
     /**
      * Checks the first place in order to choose if the client won or lost
      * @param classification contains players' nicknames and points they have achieved
-     * **/
+     */
     public void endGame(LinkedHashMap<String,Integer> classification) {
         sceneController.changePane(gamePane,endPane);
         Map.Entry<String, Integer> firstPlace = classification.entrySet().iterator().next();
@@ -719,7 +719,7 @@ public class GameController {
     /**
      * Builds leaderboard to show at the game's ending
      * @param classification contains players' nicknames and points they have achieved
-     **/
+     */
     private void buildLeaderboard(LinkedHashMap<String,Integer> classification){
         StringBuilder labelContent = new StringBuilder();
         int i = 0;

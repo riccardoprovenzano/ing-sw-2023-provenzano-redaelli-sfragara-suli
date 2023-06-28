@@ -26,7 +26,7 @@ public class ClientGUI extends Application {
     /**
      * Loads primary stage with the first scene and launches the window
      * @param primaryStage primary stage to load
-     **/
+     */
     @Override
     public void start(Stage primaryStage) throws Exception{
         primaryStage.setOnCloseRequest(e -> {

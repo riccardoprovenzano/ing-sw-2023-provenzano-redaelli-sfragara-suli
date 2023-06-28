@@ -34,6 +34,10 @@ public class ClientReceiver {
     private final List<ShelfView> shelfViews;
     private boolean gameReady;
 
+
+    /**
+     * Constructor ClientReceiver creates a new ClientReceiver instance.
+     */
     public ClientReceiver(View view){
         this.chat = "----------------CHAT----------------\n";
         iAmFirst = false;
@@ -44,11 +48,17 @@ public class ClientReceiver {
         this.shelfViews = new ArrayList<>();
         this.view = view;
     }
-
+    /**
+     * Sets client's nickname
+     * @param nickname client's nickname
+     */
     public void setLocalNickname(String nickname){
         this.nickname = nickname;
     }
-
+    /**
+     * Returns client's nickname
+     * @return client's nickname
+     */
     public String getNickname(){
         return this.nickname;
     }
@@ -56,14 +66,20 @@ public class ClientReceiver {
     public void setIAmFirst(boolean iAmFirst){
         this.iAmFirst = iAmFirst;
     }
-
+    /**
+     * Returns true if client is the first player, otherwise false
+     * @return true or false if the client is first player or not
+     */
     public boolean getIAmFirst(){
         return this.iAmFirst;
     }
     public void setState(ClientState state) {
         this.turnState = state;
     }
-
+    /**
+     * Returns selected tiles' length
+     * @return selected tiles' length
+     */
     public int getSelectedTilesLength(){
         return this.selectedTilesLength;
     }
@@ -71,20 +87,30 @@ public class ClientReceiver {
     public String getCurrentTurn(){
         return this.currentTurn;
     }
+    /**
+     * Returns true if the game is ready, otherwise false
+     * @return true or false if the game is ready or not
+     */
     public boolean getGameReady(){
         return gameReady;
     }
     public ClientState getState() {
         return this.turnState;
     }
-
+    /**
+     * Sets client's personal goal
+     * @param pGoal client's personal goal
+     */
     public void setPGoal(Personal pGoal) {
         this.pGoal = pGoal;
     }
     public Personal getPGoal() {
         return this.pGoal;
     }
-
+    /**
+     * Returns game board
+     * @return game boardView
+     */
     public BoardView getBoard() {
         return board;
     }
@@ -92,11 +118,17 @@ public class ClientReceiver {
     public ArrayList<Token> getAchievement() {
         return achievement;
     }
-
+    /**
+     * Set the common goals that all players have to complete
+     * @return array of string, containing the name and the description of each common goal of the match
+     */
     public String[] getSharedGoals() {
         return sharedGoals;
     }
-
+    /**
+     * Sets the common goals that all players have to complete
+     * @param sharedGoals array of string, containing the name and the description of each common goal of the match
+     */
     public void setSharedGoals(String[] sharedGoals) {
         this.sharedGoals = sharedGoals;
     }
@@ -108,11 +140,17 @@ public class ClientReceiver {
     public void setPoints(int points) {
         this.points = points;
     }
-
+    /**
+     * Retrieve the number of personal points that the user currently have
+     * @return number of points
+     */
     public int getPersonalPoints() {
         return personalPoints;
     }
-
+    /**
+     * Set a new value of the personal points of a client
+     * @param personalPoints number of points
+     */
     public void setPersonalPoints(int personalPoints) {
         this.personalPoints = personalPoints;
     }
@@ -136,7 +174,10 @@ public class ClientReceiver {
             view.updateBoard();
         }
     }
-
+    /**
+     * Sets client's points
+     * @param points points to set
+     */
     public void receivePoints(int points)  {
         this.points = points;
     }
@@ -196,7 +237,6 @@ public class ClientReceiver {
             else
                 shelfViews.add(shelfView);
         }
-
     }
 
     /**
@@ -243,8 +283,9 @@ public class ClientReceiver {
     }
 
     /**
-     * @param shareds
-     * **/
+     * Sets sharedGoal with the common goals in game
+     * @param shareds common goals
+     */
     public void receiveSharedGoals(String[] shareds) {
         this.sharedGoals = shareds;
     }
@@ -273,8 +314,8 @@ public class ClientReceiver {
     }
 
     /**
-     *
-     * @return return player's chat
+     *Return player's chat
+     * @return player's chat
      */
     public String getChat(){
       return chat;
@@ -290,7 +331,7 @@ public class ClientReceiver {
 
     /**
      * Retrieve the nicknames of all the clients
-     * @return An array of string, containing all the nicknames of all the clients
+     * @return an array of string, containing all the nicknames of all the clients
      */
     public String[] getAllNicknames(){
         if(playersNickname == null) {

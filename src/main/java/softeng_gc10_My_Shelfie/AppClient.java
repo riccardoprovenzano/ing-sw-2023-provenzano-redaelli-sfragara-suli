@@ -11,7 +11,7 @@ public class AppClient {
     /**
      * Print my shelfie title and ask for connection type and IP address
      * @param args main arguments
-     * @throws RemoteException
+     * @throws RemoteException exception that can be thrown by "new ClientControllerRMI()" or "new ClientControllerSocket()"
      */
     public static void main(String[] args) throws RemoteException {
         Scanner in = new Scanner(System.in);

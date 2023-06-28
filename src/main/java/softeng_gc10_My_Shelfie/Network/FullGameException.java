@@ -9,7 +9,10 @@ public class FullGameException extends Exception{
         super(errorMsg);
         this.errorMsg = errorMsg;
     }
-
+    /**
+     * Returns a message with the exception
+     * @return string containing message
+     */
     public String getMsg(){
         return errorMsg;
     }

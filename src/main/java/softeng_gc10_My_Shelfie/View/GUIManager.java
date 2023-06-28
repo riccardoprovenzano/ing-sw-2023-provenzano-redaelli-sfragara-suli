@@ -58,7 +58,7 @@ public class GUIManager extends View {
 
     /**
      * Initialize comboBox with default options
-     * **/
+     */
     @FXML
     public void initialize() {
         connectionBox.getItems().addAll("RMI","SOCKET");
@@ -77,7 +77,7 @@ public class GUIManager extends View {
 
     /**
      * Sets isServerReady true
-     * **/
+     */
     public void run(){
         isServerReady = true;
     }
@@ -85,7 +85,7 @@ public class GUIManager extends View {
     /**
      * Creates new client with RMI connection
      * @param ip the server's ip address
-     * **/
+     */
     //CONNECTION Methods
     public void createRMIClient(String ip) {
         try{
@@ -97,7 +97,7 @@ public class GUIManager extends View {
     /**
      * Creates new client with Socket connection
      * @param ip the server's ip address
-     * **/
+     */
     public void createSocketClient(String ip) {
         client = new ClientControllerSocket(ip,5000, ViewType.GUI, this);
     }
@@ -106,7 +106,7 @@ public class GUIManager extends View {
     /**
      * Handles the game's setup, reading all the necessary(nickname, connection type, ip address) input from initial scene
      * Manages input exceptions
-     * **/
+     */
     public void joinGame() {
         //CONNECTION
         String connectionType;
@@ -188,7 +188,7 @@ public class GUIManager extends View {
     /**
      * Sets startGame to true and calls all the necessary methods that build the game scene, called
      * at the beginning of the game
-     * **/
+     */
     public void createScene(){
         startGame = true;
         if(gameController == null) {
@@ -203,21 +203,21 @@ public class GUIManager extends View {
     }
     /**
      *  Called by ClientReceiver when board changes its status
-     **/
+     */
     public void updateBoard(){
         gameController.reDoBoard();
     }
 
     /**
      * Notifies the advance in turn
-     * **/
+     */
     public void notifyTurn(){
         gameController.notifyTurn();
     }
     /**
      *  Called by ClientReceiver when shelf changes its status
      * @param shelfViews all players' shelves to show
-     **/
+     */
     public void updateShelf(List<ShelfView> shelfViews){
         gameController.fillShelf();
     }
@@ -225,7 +225,7 @@ public class GUIManager extends View {
      *  Called by ClientReceiver when someone achieves a new token
      * @param t token achieved by player
      * @param nickname player's nickname obtained a new token
-     **/
+     */
     public void updateTokenShared(Token t, String nickname){
         gameController.updateToken(t, nickname);
     }
@@ -233,7 +233,7 @@ public class GUIManager extends View {
     /**
      * Displays chat
      * @param chat the chat to be shown
-     * **/
+     */
     @Override
     public void showChat(String chat) {
         gameController.showChat(chat);
@@ -241,7 +241,7 @@ public class GUIManager extends View {
 
     /**
      * Notifies new Message sent to client
-     * **/
+     */
     @Override
     public void receiveNewMessage(){
         gameController.receiveNewMessage();
@@ -249,7 +249,7 @@ public class GUIManager extends View {
     /**
      *  Called by ClientReceiver once the tiles were popped from the board
      * @param tiles tiles selected by player from the board
-     **/
+     */
     public void showSelectedTiles(Tile[] tiles){
         gameController.fillSelectedTilesPane(tiles);
     }
@@ -258,7 +258,7 @@ public class GUIManager extends View {
 
     /**
      * Changes the scene and gets its controller
-     * **/
+     */
     public void nextScene(){
         try{
             gameController = (GameController) sceneController.switchScene(currentScene,"/Scenes/GameScene.fxml");
@@ -273,7 +273,7 @@ public class GUIManager extends View {
      *Notifies all clients that a player made a new token
      * @param newToken token achieved
      * @param player player that made the new token
-     **/
+     */
     @Override
     public void lostToken(Token newToken, String player) {
         gameController.showAlert(player + " made this common goal: " + newToken.getTokenType());
@@ -282,7 +282,7 @@ public class GUIManager extends View {
     /**
      * Shows the leaderboard at the ending of the game
      * @param classification contains leaderboard with nicknames and points made
-     * **/
+     */
     @Override
     public void showClassification(LinkedHashMap<String,Integer> classification) {
         gameController.endGame(classification);

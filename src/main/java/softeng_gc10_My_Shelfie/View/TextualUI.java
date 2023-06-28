@@ -290,7 +290,7 @@ public class TextualUI extends View {
 
     /**
      * Title text of the game "My Shelfie"
-     **/
+     */
     public void showTitle(){
         System.out.println();
         String CDARK = "\u001B[38;2;88;36;0m";
