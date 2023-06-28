@@ -408,7 +408,7 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     /**
-     * Update the shared top token after someone achieve it token
+     * Update the shared top token after someone achieve it
      * @param token  small description and relative token to be updated
      * @throws RemoteException If an error occurred in RMI connection
      */

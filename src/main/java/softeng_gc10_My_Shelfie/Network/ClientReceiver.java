@@ -125,6 +125,10 @@ public class ClientReceiver {
         return tokenInGame;
     }
 
+    /**
+     * When a board is received, this method update the scene
+     * @param boardView safe copy of board
+     */
     public void receiveBoard(BoardView boardView) {
         this.board = boardView;
         if(gameReady) {
@@ -137,16 +141,29 @@ public class ClientReceiver {
         this.points = points;
     }
 
+    /**
+     * When the game reach the end, final points are added and shown to the player
+     * @param points number of points to add
+     * @param type type of points to add
+     */
     public void receiveFinalPoints(int points, PointsType type) {
         this.points += points;
         view.showFinalPoints(points, type, this.points);
     }
 
+    /**
+     * Used to show the player the tiles he selected
+     * @param tiles array of tiles selected
+     */
     public void receiveSelectedTiles(Tile[] tiles) {
         selectedTilesLength = tiles.length;
         view.showSelectedTiles(tiles);
     }
 
+    /**
+     * Update the shelfview of the player after an edit
+     * @param shelfView shelfview to be updated
+     */
     public void receiveUpdatedShelf(ShelfView shelfView) {
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){
@@ -158,6 +175,11 @@ public class ClientReceiver {
         }
     }
 
+    /**
+     * Used to set the shelf at the beginning of the game
+     * @param shelfView empty shelf of the player
+     * @param np number of players
+     */
     public void receiveNewShelf(ShelfView shelfView, int np) {
         boolean flag = false;
         if(shelfView != null)
@@ -177,6 +199,10 @@ public class ClientReceiver {
 
     }
 
+    /**
+     * Used to set the name of the player currently in turn
+     * @param gameView safe copy of the game
+     */
     public void receiveCurrentTurn(GameView gameView) {
         this.currentTurn = gameView.getPlayerInTurn();
         //GUI
@@ -189,7 +215,10 @@ public class ClientReceiver {
         view.updateScene();
 
     }
-
+    /**
+     * Add a new achieved token
+     * @param newToken Token to add
+     */
     public void addToken(Token newToken) {
         achievement.add(newToken);
         if(gameReady) {
@@ -197,6 +226,12 @@ public class ClientReceiver {
         }
     }
 
+
+    /**
+     * Set if another player takes the token
+     * @param t Token lost
+     * @param player Player that achieved
+     */
     public void lostToken(Token t, String player) {
         view.lostToken(t, player);
         view.updateTokenShared(t,player);
@@ -214,6 +249,10 @@ public class ClientReceiver {
         this.pGoal = pGoal;
     }
 
+    /**
+     * Reset state after the end of the turn
+     * @param state Client State
+     */
     public void resetState(ClientState state) {
         if(state.equals(ClientState.READY))
             setState(ClientState.POP);
@@ -221,17 +260,34 @@ public class ClientReceiver {
             setState(ClientState.READY);
     }
 
+    /**
+     * add the message to the chat
+     * @param s message
+     */
     public void addToChat(String s) {
         chat += s;
     }
 
+    /**
+     *
+     * @return return player's chat
+     */
     public String getChat(){
       return chat;
     }
 
+    /**
+     * Update the shared top token after someone achieve it
+     * @param token small description and relative token to be updated
+     */
     public void updateToken(HashMap<String[], Token> token) {
         this.tokenInGame = token;
     }
+
+    /**
+     * Retrieve the nicknames of all the clients
+     * @return An array of string, containing all the nicknames of all the clients
+     */
     public String[] getAllNicknames(){
         if(playersNickname == null) {
             playersNickname = new String[shelfViews.size()];
