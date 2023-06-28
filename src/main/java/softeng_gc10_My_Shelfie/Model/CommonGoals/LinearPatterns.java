@@ -18,16 +18,20 @@ public class LinearPatterns extends Shared {
     private final char direction;
 
     //constructor
-    public LinearPatterns(int maxDiffTiles, int minLines, char direction, String imagePath) {
+
+    /**
+     * Constructor LinearPatterns creates a new LinearPatterns instance.
+     * @param maxDiffTiles int
+     * @param minLines int
+     * @param direction char
+     */
+    public LinearPatterns(int maxDiffTiles, int minLines, char direction) {
         super();
-        setImagePath(imagePath);
         this.maxDiffTiles = maxDiffTiles;
         this.minLines = minLines;
         this.direction = direction;
-        String dir;
 
         if (direction=='v'){
-            dir = "vertical";
             if(minLines==3){
                 setDescription("""
 
@@ -101,7 +105,6 @@ public class LinearPatterns extends Shared {
             }
         }
         else {
-            dir = "horizontal";
             if(minLines == 4){
                 setDescription("""
 
@@ -176,6 +179,12 @@ public class LinearPatterns extends Shared {
 
     }
 
+    /**
+     * Checks if the player did the common goal
+     * @param check shelf to be checked
+     * @return common goal achieved? true : false
+     * @throws IllegalArgumentException functional programming to transform rows and columns in arrays
+     */
     @Override
     public boolean checkPattern(Shelf check) throws IllegalArgumentException {
         int countLines = 0;
@@ -221,9 +230,12 @@ public class LinearPatterns extends Shared {
         return false;
     }
 
-
-    //method to check different tiles, if maximum different type tiles is respected, return true
-    //in any other case, return false
+    /**
+     * check different tiles, if maximum different type tiles is respected, return true
+     * in any other case, return false
+     * @param matrixRow row to check
+     * @return Is maximum different type tiles respected? true : false
+     */
     private boolean areMaxDiff(Tile[] matrixRow) {
         //counts different tile types
         long countDiff = Arrays.stream(matrixRow)

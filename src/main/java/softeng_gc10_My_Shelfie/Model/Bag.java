@@ -8,7 +8,7 @@ public class Bag implements Serializable {
     int[][] numTiles = new int[6][3];
 
     /**
-     * Initialize Bag by creating all the tiles, linked with the correct image path.
+     * Constructor that creates all the tiles and assigns correct image path.
      */
     public Bag() {
         String[][] paths = new String[6][3];
@@ -48,7 +48,7 @@ public class Bag implements Serializable {
     //BOARD FILL
 
     /**
-     * Pick a random tile from bag and delete it from the unplacedTiles list.
+     * Picks a random tile from bag and deletes it from the unplacedTiles list.
      * If there's no tiles left return null
      * @return Tile picked
      */

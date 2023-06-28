@@ -19,10 +19,10 @@ public class ChessBoardTest {
     @Before
     public void setUp() throws Exception {
         s = new Shelf();
-        cb = new ChessBoardPattern("");
+        cb = new ChessBoardPattern();
 
         s1 = new Shelf();
-        cb1 = new ChessBoardPattern("");
+        cb1 = new ChessBoardPattern();
 
         Tile[] column1 = new Tile[6];
         column1[0] = new Tile(TileType.TOY, "");

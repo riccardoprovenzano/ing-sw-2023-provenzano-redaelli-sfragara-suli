@@ -13,9 +13,12 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     private int indexPairTrack;
     private boolean[][] alreadyChecked;
 
-    public VerticalHorizontalPattern(PatternType type, String imagePath) {
+    /**
+     * Constructor VerticalHorizontal creates a new VerticalHorizontal instance.
+     * @param type pattern type
+     */
+    public VerticalHorizontalPattern(PatternType type) {
         super();
-        setImagePath(imagePath);
         if(type.equals(PatternType.VH_2TILES)){
             setName("Six groups of two:");
             setDescription(": six groups each containing at least 2 tiles of the same type (not necessarily in the depicted shape). \n" +
@@ -102,10 +105,10 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     }
 
     /**
-     * Count the number of occurrency of the pattern selected (six groups each containing at least 2 tiles of the same type
+     * Count the number of occurrence of the pattern selected (six groups each containing at least 2 tiles of the same type
      * or four groups each containing at least 4 tiles of the same type).
-     * @param check Shelf where to check the pattern.
-     * @return true if the number of occurrency is at least 6 (for the pattern with 2 tiles) or 4 (for the pattern with 4 tiles), false otherwise.
+     * @param check Shelf to be checked
+     * @return true if the number of occurrence is at least 6 (for the pattern with 2 tiles) or 4 (for the pattern with 4 tiles), false otherwise.
      */
     public boolean checkPattern(Shelf check){
         if(type == PatternType.VH_2TILES){
@@ -139,10 +142,10 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     }
 
     /**
-     * Run all the methods used in order to count the occurrency of the pattern, by iterating through the shelf "check"
+     * Run all the methods used in order to count the occurrence of the pattern, by iterating through the shelf "check"
      * @param check Shelf where to check the pattern.
      * @param PATTERN_TOT number of adjacent tiles to find in order to find a match.
-     * @param PATTERN_OCCURRENCE number of pattern's occurrency to find in order to verify the VerticalHorizontal pattern.
+     * @param PATTERN_OCCURRENCE number of pattern's occurrence to find in order to verify the VerticalHorizontal pattern.
      * @return true if the VerticalHorizontal pattern is verified, false otherwise.
      */
     private boolean runPattern(Shelf check, int PATTERN_TOT, int PATTERN_OCCURRENCE) {
@@ -165,7 +168,7 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
 
     /**
      * Mark all the tiles stored in "pairTrack" as already seen, in order to avoid waste of performance and time.
-         * @param pairTrack ArrayList containing the list of tiles that need to be marked.
+     * @param pairTrack ArrayList containing the list of tiles that need to be marked.
      */
     private void setChecked(ArrayList<Coordinate> pairTrack) {
         for (Coordinate coordinate : pairTrack) {
@@ -174,8 +177,9 @@ public class VerticalHorizontalPattern extends Shared implements Serializable {
     }
 
     /**
-     * Recursive method, it populate the ArrayList "pairTrack" (by using the methods CheckAdjacentColumn and CheckAdjacentRow), in order to see how many adjacent (and with the same type) tiles are in the shelf. It iterate though
-     * all the Coordinates stored in "pairTrack", in order to mark all the tiles (of the same type) connected.
+     * Recursive method, it populates the ArrayList "pairTrack" (by using the methods CheckAdjacentColumn and CheckAdjacentRow),
+     * in order to see how many adjacent (and with the same type) tiles there are. It iterates
+     * all the Coordinates stored in "pairTrack" in order to mark all the tiles (of the same type) connected.
      * @param check Shelf where to check the pattern.
      * @param pairTrack ArrayList of adjacent tiles, belonging to the same group of tiles.
      */

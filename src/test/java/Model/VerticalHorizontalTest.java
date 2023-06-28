@@ -16,14 +16,12 @@ public class VerticalHorizontalTest {
     Shelf s1;
     VerticalHorizontalPattern vh;
     VerticalHorizontalPattern vh1;
-    VerticalHorizontalPattern vh2;
-    VerticalHorizontalPattern vh3;
 
     @Before
     public void setUp() throws Exception {
         s = new Shelf();
-        vh = new VerticalHorizontalPattern(PatternType.VH_4TILES,"r");
-        vh1 = new VerticalHorizontalPattern(PatternType.VH_2TILES,"g");
+        vh = new VerticalHorizontalPattern(PatternType.VH_4TILES);
+        vh1 = new VerticalHorizontalPattern(PatternType.VH_2TILES);
         s1 = new Shelf();
 
         Tile[] column1 = new Tile[6];

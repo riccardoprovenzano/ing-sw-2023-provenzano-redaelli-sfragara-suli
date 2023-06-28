@@ -11,7 +11,6 @@ public class Player implements Serializable {
     private final Shelf pShelf;
     private final Personal pGoal;
     private int personalPoints;
-    private String couch;
     ClientListener listener;
 
     /**
@@ -30,7 +29,6 @@ public class Player implements Serializable {
     }
 
     //NICKNAME
-
     /**
      * @return Nickname
      */
@@ -40,9 +38,8 @@ public class Player implements Serializable {
     }
 
     //FIRST PLAYER
-
     /**
-     * @return if he's the first player
+     * @return the player is the first one? true : false
      */
     public boolean isFirstPlayer()
     {
@@ -52,11 +49,6 @@ public class Player implements Serializable {
      * Set player as the first player of the game
      */
     public void setFirstPlayer(){this.firstPlayer = true;}
-
-    /**
-     * Set path for couch image
-     */
-    public void setCouch(){this.couch = "Elements/misc/firstplayertoken.png";}
 
     //POINTS
 
@@ -121,7 +113,7 @@ public class Player implements Serializable {
     }
 
     /**
-     * Send to client his personal points after have checked how many tiles were in the correct place for personal goal
+     * Sends to client his personal points after checking how many tiles were in the correct place for personal goal
      */
     public void sendPersonalPoints() {
         setPersonalPoints();
@@ -140,7 +132,7 @@ public class Player implements Serializable {
     }
 
     /**
-     * Notify the point addition to the client
+     * Notify the score increase to the client
      */
     private void notifyUpdatedPoints() {
         if(listener!=null){
@@ -150,7 +142,7 @@ public class Player implements Serializable {
 
     /**
      * Notify the final point at the end of the game
-     * @param addPoints points to be added at the score
+     * @param addPoints points to be added to the score
      * @param type Type of extra point
      */
     private void notifyFinalPoints(int addPoints, PointsType type){

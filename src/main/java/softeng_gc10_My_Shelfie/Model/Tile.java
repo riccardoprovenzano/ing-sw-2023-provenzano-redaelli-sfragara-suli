@@ -36,24 +36,52 @@ public class Tile implements Serializable {
     }
 
     //TYPE
+    /**
+     * @return this tile type
+     */
     public TileType getType() {
         return this.type;
     }
     //IMAGE
+
+    /**
+     * @return this image path
+     */
     public String getImage() {
         return this.imagePath;
     }
     //FLAG
+
+    /**
+     * Sets "flag" to true
+     */
     public void setTrueFlag(){
         this.flag = true;
     }
+
+    /**
+     * @return this inverted flag
+     */
     public boolean getFlag(){
         return !this.flag;
     }
     //SETTABLE
+
+    /**
+     * @return isSettable
+     */
     public boolean isSettable() {return this.isSettable;}
+
+    /**
+     * Sets isSettable to settable
+     * @param settable boolean
+     */
     public void setIsSettable(boolean settable){ this.isSettable = settable;}
     //COLOR
+
+    /**
+     * @return this color
+     */
     public Colors getColor(){
         return color;
     }

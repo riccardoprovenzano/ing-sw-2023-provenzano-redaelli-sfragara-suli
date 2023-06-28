@@ -13,11 +13,9 @@ public class FirstShelfViewMessage extends Message{
     /**
      * Class constructors
      * @param shelfView ShelfView
-     * @param np int
      */
-    public FirstShelfViewMessage(ShelfView shelfView, int np){
+    public FirstShelfViewMessage(ShelfView shelfView){
         this.shelfView = shelfView;
-        this.np = np;
     }
 
     /**

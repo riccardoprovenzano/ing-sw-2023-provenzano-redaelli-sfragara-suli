@@ -15,7 +15,6 @@ import java.util.LinkedHashMap;
  */
 public interface ClientListener {
     void removeTiles(BoardView boardView);
-    //rendere new turn un metodo che aggiorna tutte le info sul game
     void newTurn(GameView gameView);
     void getNewSelectedTiles(GameView gameView);
     void insertInShelf(ShelfView shelfView);

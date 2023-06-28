@@ -45,7 +45,7 @@ public class Game implements Serializable {
     }
 
     /**
-     * Setup of Board (based on the num of players chosen) and the two random Shared Goals
+     * Setup of Board (based on the num of players chosen) and the two random common goals
      * @param numOfPlayers number of players for the game
      */
     public void createGame(int numOfPlayers) {
@@ -53,18 +53,18 @@ public class Game implements Serializable {
         this.gameBoard.setBag(gameBag);
         this.gameBoard.refill();
         Shared[] allCGoal = new Shared[12];
-        allCGoal[0] = new CornersPattern("Elements/common goal cards/samecorners.jpg");
-        allCGoal[1] = new DiagonalPattern("Elements/common goal cards/diagonal.jpg");
-        allCGoal[2] = new EightTilesPattern("Elements/common goal cards/eighttiles.jpg");
-        allCGoal[3] = new ScalePattern("Elements/common goal cards/stairs.jpg");
-        allCGoal[4] = new SquarePattern("Elements/common goal cards/twosquareoffour.jpg");
-        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES, "Elements/common goal cards/sixgroupsoftwo.jpg");
-        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES, "Elements/common goal cards/fourgroupsoffour.jpg");
-        allCGoal[7] = new LinearPatterns(3,3,'v', "Elements/common goal cards/columnsmax3diff.jpg");
-        allCGoal[8] = new LinearPatterns(6,2,'v', "Elements/common goal cards/columnswithalldiff.jpg");
-        allCGoal[9] = new LinearPatterns(3,4,'h', "Elements/common goal cards/rowsmax3diff.jpg");
-        allCGoal[10] = new LinearPatterns(5,2,'h', "Elements/common goal cards/rowswithalldiff.jpg");
-        allCGoal[11] = new ChessBoardPattern("Elements/common goal cards/chessboardpattern.jpg");
+        allCGoal[0] = new CornersPattern();
+        allCGoal[1] = new DiagonalPattern();
+        allCGoal[2] = new EightTilesPattern();
+        allCGoal[3] = new ScalePattern();
+        allCGoal[4] = new SquarePattern();
+        allCGoal[5] = new VerticalHorizontalPattern(PatternType.VH_2TILES);
+        allCGoal[6] = new VerticalHorizontalPattern(PatternType.VH_4TILES);
+        allCGoal[7] = new LinearPatterns(3,3,'v');
+        allCGoal[8] = new LinearPatterns(6,2,'v');
+        allCGoal[9] = new LinearPatterns(3,4,'h');
+        allCGoal[10] = new LinearPatterns(5,2,'h');
+        allCGoal[11] = new ChessBoardPattern();
         int index1 = (int) (Math.random() * allCGoal.length);
         int index2;
         do{
@@ -78,6 +78,10 @@ public class Game implements Serializable {
         playersShared.put(allCGoal[index2], new ArrayList<>());
     }
 
+    /**
+     * Calls method to build the leaderboard
+     * Notifies the game ending
+     */
     public void endGame() {
         classification();
         notifyEndGame();
@@ -106,9 +110,16 @@ public class Game implements Serializable {
         return chat;
     }
 
+    /**
+     * @return is the last round? true : false
+     */
     public boolean lastRound(){
         return lastRound;
     }
+
+    /**
+     * Sets lastRound to true
+     */
     public void setLastRound(){
         this.lastRound = true;
     }
@@ -123,6 +134,11 @@ public class Game implements Serializable {
     public Player getTurn() {
         return turn;
     }
+
+    /**
+     * Sets the turn to player and notifies all clients
+     * @param player to set in turn
+     */
     public void setTurn(Player player) {
         this.turn = player;
         notifyAllListeners();
@@ -143,9 +159,17 @@ public class Game implements Serializable {
 
 
     //PLAYERS LIST related methods
+
+    /**
+     * @return list of the players in game
+     */
     public List<Player> getPlayers(){
         return players;
     }
+
+    /**
+     * @return the size of the players' list
+     */
     public int numPlayers() {
         return players.size();
 
@@ -160,6 +184,10 @@ public class Game implements Serializable {
     }
 
     //SHARED related methods
+
+    /**
+     * @return set of common goals and lists of the players that achieved them
+     */
     public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
         return this.playersShared;
     }
@@ -172,12 +200,18 @@ public class Game implements Serializable {
     public ArrayList<Player> getPlayersShared(Shared s){
         return this.playersShared.get(s);
     }
+
+    /**
+     * When a player achieves the common goal s, it adds the said player to playersShared
+     * @param player who achieved the goal
+     * @param s the common goal achieved
+     */
     public void addPlayersShared(Player player, Shared s) {
-        this.playersShared.get(s).add(player); //aggiungo giocatore che ha realizzato lo shared
-        Token t = s.getToken(); //token vinto dal player
+        this.playersShared.get(s).add(player);
+        Token t = s.getToken();
         player.getPlayerShelf().addSharedToken(t);
-        setGameToken(s.getSmallDescr(),s.getLastToken()); //aggiorno token in gioco e lo notifico
-        notifyListenersToken(t); //notifico che il player ha realizzato lo shared
+        setGameToken(s.getSmallDescr(),s.getLastToken());
+        notifyListenersToken(t);
         notifyShelf();
         player.addPoints(t.getPoint());
     }
@@ -199,6 +233,12 @@ public class Game implements Serializable {
     }
 
     //TOKEN related methods
+
+    /**
+     * Saves the common goals and corresponding token and notifies everyone with the last
+     * @param smallDesc array of string that describes the common goal
+     * @param token obtained
+     */
     public void setGameToken(String[] smallDesc, Token token) {
         this.token.put(smallDesc, token);
         notifyUpdateToken();
@@ -215,6 +255,14 @@ public class Game implements Serializable {
     }
 
     //PICK TILES related methods
+
+    /**
+     * Checks if the number of picked tiles are more than the actual available ones
+     * Saves the selected tile obtained by popping the board
+     * @param coordinate from the picking started
+     * @param dir the direction
+     * @param num number of tiles picked
+     */
     public void popBoard(Coordinate coordinate, char dir, int num) {
         if(num > turn.getPlayerShelf().getAvailableSpaces()){
             notifyException("Please pick less tiles, you don't have enough space in your shelf.", turn.getNickname());
@@ -227,8 +275,6 @@ public class Game implements Serializable {
         }catch (NullPointerException e){
             notifyException(e.getMessage(), turn.getNickname());
         }
-
-
     }
 
     /**
@@ -267,6 +313,9 @@ public class Game implements Serializable {
         return winner;
     }
 
+    /**
+     * Builds classification adding the players and their achieved points
+     */
     public void classification(){
         while(players.size()>0){
             Player player = winner();
@@ -276,6 +325,11 @@ public class Game implements Serializable {
 
 
     //PERSONAL related methods
+
+    /**
+     * Sends to the player the points achieved through the personal goal
+     * @param player who achieved said points
+     */
     public void sendPersonalPoints(Player player) {
         player.sendPersonalPoints();
     }
@@ -326,6 +380,11 @@ public class Game implements Serializable {
 
 
     //LISTENERS related methods
+
+    /**
+     * Adds clientListener to the listeners list
+     * @param clientListener ClientListener
+     */
     public void addListener(ClientListener clientListener){
         listeners.add(clientListener);
     }
@@ -340,6 +399,12 @@ public class Game implements Serializable {
         }
     }
 
+    /**
+     * Notifies everyone or one player of a new message in chat
+     * @param nickname who sent the message
+     * @param sendTo who can receive it
+     * @param s the message
+     */
     private void notifyNewChatMessage(String nickname, String sendTo, String s) {
         if (sendTo == null) {
             for (ClientListener listener : listeners) {
@@ -381,6 +446,10 @@ public class Game implements Serializable {
             }
         }
     }
+
+    /**
+     * Notifies the game ending
+     */
     private void notifyEndGame() {
         for(ClientListener listener : listeners) {
             if(listener!=null)
@@ -388,6 +457,9 @@ public class Game implements Serializable {
         }
     }
 
+    /**
+     * Sets the common goals and their token for the first time
+     */
     public void sendToken() {
         for(Shared sharedName: playersShared.keySet())
             setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
@@ -432,6 +504,10 @@ public class Game implements Serializable {
         return true;
     }
 
+    /**
+     * Sets the endPoint to who finished the shelf first
+     * @param endPoint token
+     */
     public void setEndPoint(Token endPoint){
         turn.getPlayerShelf().setEndPoint(endPoint);
         notifyShelf();

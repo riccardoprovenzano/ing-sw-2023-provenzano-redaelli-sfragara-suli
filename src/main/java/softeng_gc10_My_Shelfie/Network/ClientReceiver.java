@@ -191,8 +191,8 @@ public class ClientReceiver {
     }
 
     /**
-     * Returns list of all players' shelfviews
-     * @return all players' shelfviews
+     * Returns list of all players' shelf views
+     * @return all players' shelf views
      */
     public List<ShelfView> getShelfViews() {
         return shelfViews;
@@ -245,8 +245,8 @@ public class ClientReceiver {
     }
 
     /**
-     * Update the shelfview of the player after an edit
-     * @param shelfView shelfview to be updated
+     * Update the shelf view of the player after an edit
+     * @param shelfView shelf view to be updated
      */
     public void receiveUpdatedShelf(ShelfView shelfView) {
         if(shelfView != null)

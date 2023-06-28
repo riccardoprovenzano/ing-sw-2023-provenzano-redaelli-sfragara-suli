@@ -8,14 +8,13 @@ import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.TileType;
 
 import javax.naming.InsufficientResourcesException;
-import java.rmi.RemoteException;
 
 class LinearPatternsTest {
 
-     LinearPatterns lp1 = new LinearPatterns(3,3,'v'," ");
-     LinearPatterns lp2 = new LinearPatterns(6,2,'v', " ");
-     LinearPatterns lp3 = new LinearPatterns(3,4,'h', " ");
-     LinearPatterns lp4 = new LinearPatterns(5,2,'h', " ");
+     LinearPatterns lp1 = new LinearPatterns(3,3,'v');
+     LinearPatterns lp2 = new LinearPatterns(6,2,'v');
+     LinearPatterns lp3 = new LinearPatterns(3,4,'h');
+     LinearPatterns lp4 = new LinearPatterns(5,2,'h');
 
      private final Shelf shelf1 = new Shelf();
      private final Shelf shelf2 = new Shelf();
@@ -23,7 +22,7 @@ class LinearPatternsTest {
      private final Shelf shelf4 = new Shelf();
 
      @Test
-     public void init1() throws InsufficientResourcesException, RemoteException {
+     public void init1() throws InsufficientResourcesException {
 
           Tile[] column1= new Tile[6];
           column1[0]= new Tile(TileType.BOOK,"");
@@ -70,7 +69,7 @@ class LinearPatternsTest {
      }
 
      @Test
-     public void init2() throws InsufficientResourcesException, RemoteException {
+     public void init2() throws InsufficientResourcesException {
 
           Tile[] column1 = new Tile[6];
           Tile[] column2 = new Tile[6];
@@ -121,7 +120,7 @@ class LinearPatternsTest {
      }
 
      @Test
-     public void init3() throws InsufficientResourcesException, RemoteException {
+     public void init3() throws InsufficientResourcesException {
 
 
           Tile[] column1 = new Tile[6];
@@ -169,7 +168,7 @@ class LinearPatternsTest {
      }
 
      @Test
-     public void init4() throws InsufficientResourcesException, RemoteException {
+     public void init4() throws InsufficientResourcesException {
 
           Tile[] column1 = new Tile[6];
           column1[0] = new Tile(TileType.PLANT, "");

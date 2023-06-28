@@ -145,22 +145,6 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     }
 
     /**
-     * Method use to close the server, it disconnects all the clients, and then disconnect itself
-     */
-    public void close() {
-        for(Client client: clients){
-            try{
-                clients.remove(client);
-                client.disconnect();
-            }catch (RemoteException e){
-                if(clients.size()==0){
-                    System.exit(0);
-                }
-            }
-        }
-    }
-
-    /**
      * Method used to check if a client is still connected
      * @return true
      * @throws RemoteException if an error occurred in RMI connection

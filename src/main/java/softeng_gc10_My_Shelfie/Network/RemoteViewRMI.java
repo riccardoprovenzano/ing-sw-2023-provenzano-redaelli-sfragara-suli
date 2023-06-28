@@ -32,7 +32,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Inizialise the variable Client
+     * Initialise the variable client
      * @param client used to connect each Client to his RemoteView
      */
     public void setClient(Client client){
@@ -82,7 +82,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Receive a message from his client, and notify the controller
+     * Sends message from "nickname" to "sendTo"
      * @param message message sent from the client
      * @param sendTo name of the client to which the message is addressed (if null, the message is sent to all the clients)
      */
@@ -101,7 +101,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used in startup phase, to set the nickname (that must be unique) of a pair of Client-RemoteView
+     * Used in setup phase to set the nickname (that must be unique) of a pair of Client-RemoteView
      * @param nickname nickname chosen by the client
      */
     public void setNickname(String nickname) {
@@ -152,7 +152,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used to add points to a specific user, after he gains them
+     * Adds achieved points to player
      * @param points number points to be added
      */
     @Override
@@ -165,7 +165,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used to add points to a specific user (those points are checked and gived just at the end of the game)
+     * Used to add points to a specific user (those points are checked and gave just at the end of the game)
      * @param points number of points to be added
      * @param type type of the points (PERSONAL, ADJACENT, COMPLETESHELF)
      */
@@ -179,7 +179,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     *  Notify the beginning of a new turn
+     * Notify the advance of the turn
      * @param gameView keeps information about player in turn, selected tiles
      */
     @Override
@@ -192,7 +192,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used after a pick from the board, to give the user the tiles he picked
+     * Sends to the user the tiles picked previously from the board
      * @param gameView keeps information about player in turn, selected tiles
      */
     @Override
@@ -205,7 +205,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Notifies the user that he has done a new common Goal
+     * Notify the new common goal achieved to the user
      * @param t type of goal he made
      */
     @Override
@@ -218,9 +218,9 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Notifies the user that someone else has done a new common Goal
+     * Notify the user that someone else has done a new common goal
      * @param t type of goal someone else made
-     * @param player nickname of the player who made the Gaol
+     * @param player nickname of the player who made the goal
      */
     @Override
     public void theyMadeNewGoal(Token t, String player) {
@@ -232,7 +232,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used to update the points given by a common Goal after someone did it
+     * Used to update the points given by a common goal after someone did it
      * @param token  map of common goal updated
      */
     @Override
@@ -245,7 +245,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used at the beginning of the game, to send the player his personal goal
+     * Used to send the player his personal goal at the beginning of the game
      * @param pGoal personal goal that the player has to do
      */
     @Override
@@ -258,7 +258,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Points sent at the end of a turn, if the player made his personal goal
+     * Points sent at the end of a turn for client's personal goal
      * @param personalPoints number of points done
      */
     public void sendPersonalPoints(int personalPoints) {
@@ -270,7 +270,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used to send at the beginning of the game the list of common goal (name + description)
+     * Used to send the list of common goal (name + description) at the beginning of the game
      * @param shareds list of common goal
      */
     @Override
@@ -283,7 +283,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Used to notify to the client that he received a new message
+     * Used to notify the client a new message from chat
      * @param s string of the message received
      */
     @Override
@@ -296,8 +296,8 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     }
 
     /**
-     * Notifies the client for a bad request (ex. picked more tiles than he can)
-     * @param s descritpion of the bad request
+     * Notifies the client for a bad request (i.e. picked more tiles than possible)
+     * @param s description of the bad request
      * @param nickname nickname of the player that made that request
      */
     public void receiveException(String s, String nickname){
@@ -306,8 +306,6 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
         }catch (RemoteException e){
             e.printStackTrace();
         }
-
-
     }
 
     /**
@@ -320,18 +318,6 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
             return true;
         }catch (RemoteException e){
             return false;
-        }
-    }
-
-    /**
-     * Notify a disconnection, and disconnect the client himself
-     */
-    @Override
-    public void notifyDisconnection() {
-        try {
-            client.notifyDisconnection();
-        }catch (RemoteException e){
-            e.printStackTrace();
         }
     }
 

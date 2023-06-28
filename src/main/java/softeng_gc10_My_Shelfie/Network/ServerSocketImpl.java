@@ -17,9 +17,9 @@ public class ServerSocketImpl {
     private ServerRMIImpl serverRMI;
 
     /**
-     * Create a new ServerSocket on the specified port and remain listening for new connections.
-     * For every accept() connection it creates a new RemoteViewSocket (Thread) that handle that specify connection.
-     * After that the server return listening for new connection
+     * Creates a new ServerSocket on the specified port and stays on listening for a new connections.
+     * For every accept() connection it creates a new RemoteViewSocket (Thread) that handles the specific connection.
+     * Right after the server returns to listen for a new connection
      * @param controller controller reference
      * @param port socket port
      * @param serverRMI RMI server reference

@@ -28,10 +28,8 @@ public interface ClientController {
     void receiveCurrentTurn(GameView gameView);
     String getCurrentTurn();
     BoardView getBoard();
-    void setPGoal(Personal pGoal);
     Personal getPGoal();
     String[] getSharedGoals();
-    void setSharedGoals(String[] sharedGoals);
     int getCurrentPoints();
     ArrayList<Token> getGoalsDone();
     List<ShelfView> getShelf();
@@ -44,6 +42,5 @@ public interface ClientController {
 
     void disconnect();
 
-    boolean getGameReady();
     String[] getAllNicknames();
 }

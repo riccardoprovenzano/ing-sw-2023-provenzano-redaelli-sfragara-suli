@@ -283,14 +283,6 @@ public class ClientControllerSocket implements ClientController, Client {
     }
 
     /**
-     * Return if the Game has reached the first turn
-     * @return if the game is ready
-     */
-    public boolean getGameReady(){
-        return clientReceiver.getGameReady();
-    }
-
-    /**
      * Set updated personal points il clientReceiver
      * @param points amount of points
      * @throws RemoteException If an error occurred in RMI connection
@@ -448,15 +440,6 @@ public class ClientControllerSocket implements ClientController, Client {
     @Override
     public String[] getSharedGoals() {
         return clientReceiver.getSharedGoals();
-    }
-
-    /**
-     * Set (in the clientReceiver) the common goals that all players have to complete
-     * @param sharedGoals array of string, containing the name and the description of each common goal of the match
-     */
-    @Override
-    public void setSharedGoals(String[] sharedGoals) {
-        clientReceiver.setSharedGoals(sharedGoals);
     }
 
     /**

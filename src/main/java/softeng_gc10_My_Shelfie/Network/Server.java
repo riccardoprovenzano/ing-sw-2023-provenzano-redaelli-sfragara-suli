@@ -14,7 +14,6 @@ public interface Server extends Remote {
     boolean isLocked() throws RemoteException;
     void disconnectedClient() throws RemoteException;
     void notifyAllClients() throws RemoteException;
-    void close() throws RemoteException;
     boolean connected() throws RemoteException;
 
 }

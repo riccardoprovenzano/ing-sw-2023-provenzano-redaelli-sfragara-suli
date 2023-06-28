@@ -71,6 +71,11 @@ public class Shelf implements Serializable {
     }
 
     //GRILL
+    /**
+     * @param row coordinate x
+     * @param column coordinate y
+     * @return Tile placed in (x,y) coordinate
+     */
     public Tile getTile(int row, int column) {
         return grill[row][column];
     }

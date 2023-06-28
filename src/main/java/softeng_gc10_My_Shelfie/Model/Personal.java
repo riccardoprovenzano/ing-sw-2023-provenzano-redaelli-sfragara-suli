@@ -19,7 +19,6 @@ public class Personal implements Serializable {
     public Personal(int randomIndex) {
         this.pattern = new HashMap<>();
 
-
         String line;
         int currentIndex = 0;
 
@@ -58,6 +57,10 @@ public class Personal implements Serializable {
     public String getFrontImage() {
         return frontImage;
     }
+
+    /**
+     * @return set of coordinates and the correspondent tileType
+     */
     public HashMap<Coordinate, TileType> getPattern(){
         return this.pattern;
     }
@@ -69,11 +72,15 @@ public class Personal implements Serializable {
     public int getPoints(int counter){
         return this.PPOINTS[counter];
     }
+
+    /**
+     * Checks the shelf check and counts how many tiles match with the goal's pattern
+     * @param check Shelf that has to be checked
+     */
     //CHECK PATTERN
     public int matchingTile(Shelf check){
         int countMatching = 0;
         for (Map.Entry<Coordinate, TileType> cell : pattern.entrySet()) {
-
             Coordinate coordinate = cell.getKey();
             TileType type = cell.getValue();
             int x = coordinate.x();

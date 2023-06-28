@@ -293,12 +293,11 @@ public class RemoteViewSocket extends Thread implements ClientListener
     /**
      * Send to client at the beginning of the game the empty shelf
      * @param shelfView safe copy of Shelf
-     * @param np Number of players
      */
     @Override
-    public void receiveShelf(ShelfView shelfView, int np) {
+    public void receiveShelf(ShelfView shelfView) {
         try {
-            out.writeObject(new FirstShelfViewMessage(shelfView, np));
+            out.writeObject(new FirstShelfViewMessage(shelfView));
             out.reset();
             out.flush();
         }catch(IOException e){

@@ -270,14 +270,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     /**
-     * Return if the Game has reached the first turn
-     * @return if the game is ready
-     */
-    public boolean getGameReady(){
-        return clientReceiver.getGameReady();
-    }
-
-    /**
      * Return board from clientReceiver
      * @return Board
      */
@@ -319,14 +311,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     }
 
     /**
-     * Set personal goal in clientReceiver
-     * @param pGoal personal goal
-     */
-    public void setPGoal(Personal pGoal) {
-        clientReceiver.setPGoal(pGoal);
-    }
-
-    /**
      * Set personal points in clientReceiver
      * @param personalPoints amount of points achieved
      */
@@ -356,14 +340,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
      */
     public String[] getSharedGoals() {
         return clientReceiver.getSharedGoals();
-    }
-
-    /**
-     * Set (in the clientReceiver) the common goals that all players have to complete
-     * @param sharedGoals array of string, containing the name and the description of each common goal of the match
-     */
-    public void setSharedGoals(String[] sharedGoals) {
-       clientReceiver.setSharedGoals(sharedGoals);
     }
 
     /**

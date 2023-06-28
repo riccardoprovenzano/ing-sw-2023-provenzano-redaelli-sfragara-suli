@@ -18,7 +18,7 @@ public class Board implements Serializable {
     private final List<ClientListener> listeners;
 
     /**
-     * Initialize the Board based on how many players the game has
+     * Constructor that fills the board based on number of players
      * @param numOfPlayers number of players
      */
     public Board(int numOfPlayers) {
@@ -81,7 +81,7 @@ public class Board implements Serializable {
     }
 
     /**
-     * Refill the board when is empty (or only single tiles), picking tiles from Bag
+     * Refill the board when is empty (or only single tiles) picking tiles from Bag
      */
     public void refill() {
         if(bag == null){
