@@ -16,8 +16,6 @@ import java.rmi.RemoteException;
 import java.rmi.server.UnicastRemoteObject;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
 
 public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener, Serializable, RemoteViewForClient{
     String nickname;
@@ -147,7 +145,7 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
      */
     public void receiveShelf(ShelfView shelfView, int np){
         try {
-            client.receiveNewShelf(shelfView, np);
+            client.receiveNewShelf(shelfView);
         } catch (IOException | InterruptedException e) {
             e.printStackTrace();
         }

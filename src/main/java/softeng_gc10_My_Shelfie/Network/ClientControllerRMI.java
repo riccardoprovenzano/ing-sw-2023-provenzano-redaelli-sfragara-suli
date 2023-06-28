@@ -162,10 +162,9 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     /**
      * Set the updated shelf in clientReceiver
      * @param shelfView safe copy of Shelf
-     * @param np number of player
      */
-    public void receiveNewShelf(ShelfView shelfView, int np){
-            clientReceiver.receiveNewShelf(shelfView, np);
+    public void receiveNewShelf(ShelfView shelfView){
+            clientReceiver.receiveNewShelf(shelfView);
     }
 
     /**

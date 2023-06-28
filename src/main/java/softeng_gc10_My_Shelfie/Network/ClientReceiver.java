@@ -63,6 +63,10 @@ public class ClientReceiver {
         return this.nickname;
     }
 
+    /**
+     * Sets iAmFirst if it's first player
+     * @param iAmFirst true or false if the client is first player or not
+     */
     public void setIAmFirst(boolean iAmFirst){
         this.iAmFirst = iAmFirst;
     }
@@ -73,6 +77,11 @@ public class ClientReceiver {
     public boolean getIAmFirst(){
         return this.iAmFirst;
     }
+
+    /**
+     * Sets turnState with a client state
+     * @param state ClientState
+     */
     public void setState(ClientState state) {
         this.turnState = state;
     }
@@ -84,6 +93,10 @@ public class ClientReceiver {
         return this.selectedTilesLength;
     }
 
+    /**
+     * Returns the player in turn's nickname
+     * @return player in turn's nickname
+     */
     public String getCurrentTurn(){
         return this.currentTurn;
     }
@@ -94,6 +107,11 @@ public class ClientReceiver {
     public boolean getGameReady(){
         return gameReady;
     }
+
+    /**
+     * Returns client's turnState
+     * @return client's state
+     */
     public ClientState getState() {
         return this.turnState;
     }
@@ -104,6 +122,11 @@ public class ClientReceiver {
     public void setPGoal(Personal pGoal) {
         this.pGoal = pGoal;
     }
+
+    /**
+     * Returns client's personal goal
+     * @return client's personal goal
+     */
     public Personal getPGoal() {
         return this.pGoal;
     }
@@ -115,6 +138,10 @@ public class ClientReceiver {
         return board;
     }
 
+    /**
+     * Returns list with achieved token by client
+     * @return token achieved by client
+     */
     public ArrayList<Token> getAchievement() {
         return achievement;
     }
@@ -133,10 +160,18 @@ public class ClientReceiver {
         this.sharedGoals = sharedGoals;
     }
 
+    /**
+     * Returns client's points
+     * @return client's points
+     */
     public int getPoints() {
         return points;
     }
 
+    /**
+     * Sets client's points
+     * @param points amount of point to be set
+     */
     public void setPoints(int points) {
         this.points = points;
     }
@@ -155,10 +190,18 @@ public class ClientReceiver {
         this.personalPoints = personalPoints;
     }
 
+    /**
+     * Returns list of all players' shelfviews
+     * @return all players' shelfviews
+     */
     public List<ShelfView> getShelfViews() {
         return shelfViews;
     }
 
+    /**
+     * Returns hash map of common goals' description and first achievable token
+     * @return common goals and first achievable token
+     */
     public HashMap<String[], Token> getTokenInGame() {
         return tokenInGame;
     }
@@ -219,9 +262,8 @@ public class ClientReceiver {
     /**
      * Used to set the shelf at the beginning of the game
      * @param shelfView empty shelf of the player
-     * @param np number of players
      */
-    public void receiveNewShelf(ShelfView shelfView, int np) {
+    public void receiveNewShelf(ShelfView shelfView) {
         boolean flag = false;
         if(shelfView != null)
             for(ShelfView s : this.shelfViews){
@@ -290,6 +332,11 @@ public class ClientReceiver {
         this.sharedGoals = shareds;
     }
 
+    /**
+     * Sets pGoal with client's personal goal
+     * @param pGoal personal goal
+     * @throws RemoteException if an error occurred in RMI connection
+     */
     public void receivePersonalGoal(Personal pGoal) throws RemoteException {
         this.pGoal = pGoal;
     }

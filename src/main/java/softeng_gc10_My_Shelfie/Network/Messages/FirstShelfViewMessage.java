@@ -21,10 +21,8 @@ public class FirstShelfViewMessage extends Message{
     @Override
     public void execute(Client client) {
         try {
-            client.receiveNewShelf(shelfView, np);
-        }catch(IOException e){
-            e.printStackTrace();
-        }catch(InterruptedException e){
+            client.receiveNewShelf(shelfView);
+        }catch(IOException | InterruptedException e){
             e.printStackTrace();
         }
     }

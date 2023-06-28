@@ -28,7 +28,6 @@ import java.util.List;
 public class ClientControllerSocket implements ClientController, Client {
     private final String address;
     private final int port;
-    private Socket socket = null;
     private ObjectInputStream in = null;
     private ObjectOutputStream out = null;
     private final View view;
@@ -103,6 +102,7 @@ public class ClientControllerSocket implements ClientController, Client {
      */
     @Override
     public boolean sendJoinRequest() throws NotBoundException, FullGameException {
+        Socket socket;
         try {
             socket = new Socket(address, port);
 
@@ -404,13 +404,11 @@ public class ClientControllerSocket implements ClientController, Client {
     /**
      * Set the updated shelf in clientReceiver
      * @param shelfView safe copy of Shelf
-     * @param np number of player
      * @throws RemoteException If an error occurred in RMI connection
      */
     @Override
-    public void receiveNewShelf(ShelfView shelfView, int np) throws RemoteException {
-        clientReceiver.receiveNewShelf(shelfView, np);
-
+    public void receiveNewShelf(ShelfView shelfView) throws RemoteException {
+        clientReceiver.receiveNewShelf(shelfView);
     }
 
     /**

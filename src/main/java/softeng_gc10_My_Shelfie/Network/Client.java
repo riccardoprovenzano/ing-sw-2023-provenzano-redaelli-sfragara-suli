@@ -34,7 +34,7 @@ public interface Client extends Remote {
     void updateToken(HashMap<String[], Token> token) throws RemoteException;
     HashMap<String[],Token> getTokenInGame() throws RemoteException;
     void notifyNewMessage(String s) throws RemoteException;
-    void receiveNewShelf(ShelfView shelfView, int np) throws IOException, InterruptedException;
+    void receiveNewShelf(ShelfView shelfView) throws IOException, InterruptedException;
     void receiveException(String s, String nickname) throws RemoteException;
     void disconnect() throws RemoteException;
 

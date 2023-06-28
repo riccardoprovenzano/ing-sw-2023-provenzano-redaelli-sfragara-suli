@@ -5,6 +5,10 @@ package softeng_gc10_My_Shelfie.Network;
  */
 public class FullGameException extends Exception{
     String errorMsg;
+    /**
+     * Creates a full game exception
+     * @param errorMsg message of the exception
+     */
     public FullGameException(String errorMsg){
         super(errorMsg);
         this.errorMsg = errorMsg;
