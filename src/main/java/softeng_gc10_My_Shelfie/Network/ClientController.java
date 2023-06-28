@@ -12,6 +12,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+/**
+ * ClientController class defines an interface for both RMI and Socket ClientController
+ */
 public interface ClientController {
     String getNickname();
     void setState(ClientState state);

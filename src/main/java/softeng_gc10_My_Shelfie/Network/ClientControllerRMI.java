@@ -490,7 +490,6 @@ public class ClientControllerRMI extends UnicastRemoteObject implements Client, 
     public boolean iAmConnected() {
         return true;
     }
-    //notifca disconnessione e disconnette il client
 
     /**
      * Used to notify the disconnection of a client

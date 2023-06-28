@@ -14,9 +14,17 @@ import java.io.IOException;
 
 public class SceneController {
 
+    /**
+     * Constructor SceneController creates a new SceneController instance.
+     */
     public SceneController(){
     }
-    
+    /**
+     * Manages the scene's switch
+     * @param scene new scene to show
+     * @param newScene new scene's path
+     * @return loader.getController() scene's controller
+     **/
     public Object switchScene(Scene scene,String newScene) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(newScene));
         Parent root = loader.load();
@@ -28,6 +36,11 @@ public class SceneController {
         return loader.getController();
     }
 
+    /**
+     * Manages the pane's exchange
+     * @param previous the previous pane
+     * @param next the next pane
+     **/
     public void changePane(Pane previous, Pane next){
         previous.setDisable(true);
         previous.setVisible(false);
@@ -35,7 +48,11 @@ public class SceneController {
         next.setDisable(false);
         next.setVisible(true);
     }
-
+    /**
+     * Manages the label's exchange
+     * @param previous the previous label
+     * @param next the next label
+     **/
     public void changeLabel(Label previous, Label next){
         previous.setDisable(true);
         previous.setVisible(false);
@@ -43,7 +60,13 @@ public class SceneController {
         next.setDisable(false);
         next.setVisible(true);
     }
-
+    /**
+     * Creates gridPane for shelf
+     * @param x row to position gridPane
+     * @param y column to position gridPane
+     * @param dim dimension of gridPane
+     * @param nickname player's nickname for gridPane id
+     **/
     public GridPane createGridPane(int y, int x, int dim, String nickname) {
         GridPane shelfGrid = new GridPane();
         shelfGrid.setLayoutX(x);
@@ -65,14 +88,22 @@ public class SceneController {
 
         return shelfGrid;
     }
-
+    /**
+     * Adds overlay scene disabling the back pane
+     * @param front the front pane
+     * @param back the back pane
+     **/
     public void addOverlayScene(Pane back,Pane front){
         back.setDisable(true);
 
         front.setDisable(false);
         front.setVisible(true);
     }
-
+    /**
+     * Removes overlay scene enabling the exBack pane
+     * @param exBack the exBack pane
+     * @param exFront the exFront pane
+     **/
     public void removeOverlayScene(Pane exFront,Pane exBack){
         exBack.setDisable(false);
 

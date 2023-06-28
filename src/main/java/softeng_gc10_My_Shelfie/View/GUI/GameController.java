@@ -29,7 +29,6 @@ import java.util.*;
 
 public class GameController {
     //NUM OF PLAYERS PANE
-    //@FXML   Button submitButton;
     @FXML   Pane numberPlayers;
     @FXML   ComboBox<Integer> numOfPlayers;
 
@@ -86,6 +85,9 @@ public class GameController {
     String[] idSelect = {"First","Second","Third"};
     boolean errorFlag;
 
+    /**
+     * Constructor GameController creates a new GameController instance.
+     */
     public GameController(){
         this.numOfPlayers = new ComboBox<>();
         sceneController = new SceneController();
@@ -99,6 +101,10 @@ public class GameController {
         sendTo.getItems().addAll("Everyone");
         sendTo.setValue("Everyone");
     }
+    /**
+     * Sets client
+     * @param client client controller to set
+     **/
     public void setClient(ClientController client){
         this.client = client;
     }
@@ -157,51 +163,11 @@ public class GameController {
         }
     }
 
-    public void reDoBoard(){
-        Platform.runLater(() -> boardGrid.getChildren().clear());
-        newBoard();
-    }
-
-    private void manageSelection(ImageView image,Tile[][] matrix,int x, int y){
-        if(!client.isNotMyTurn()) {
-            if(selectedTiles.size() == 0) {
-                selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
-
-            }
-            else if(selectedTiles.size() == 1){
-                for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
-                    boolean check = (tile.getKey().x() == x && (tile.getKey().y() == y+1 || tile.getKey().y() == y-1)) || ((tile.getKey().x() == x+1 || tile.getKey().x() == x-1) && tile.getKey().y() == y);
-                    if(check)
-                        selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
-                    else{
-                        showAlert("This tile can't be selected.");
-                        image.setOpacity(1);
-                    }
-                }
-            } else if (selectedTiles.size() == 2) {
-                Coordinate[] coords = new Coordinate[2];
-                int i=0;
-                for(Map.Entry<Coordinate,Tile> tile : selectedTiles.entrySet()){
-                    coords[i] = tile.getKey();
-                    i++;
-                }
-                boolean check = (coords[0].x() == coords[1].x() && coords[1].x() == x && (coords[0].y() == y+1 || coords[0].y() == y-1 || coords[1].y() == y+1 || coords[1].y() == y-1)) || (coords[0].y() == coords[1].y() && coords[1].y() == y && (coords[0].x() == x+1 || coords[0].x() == x-1 || coords[1].x() == x+1 || coords[1].x() == x-1));
-                if(check)
-                    selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
-                else{
-                    showAlert("This tile can't be selected.");
-                    image.setOpacity(1);
-                }
-            }
-        } else {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Information");
-            alert.setHeaderText("Pick tiles error");
-            alert.setContentText("It's not your turn.");
-            alert.showAndWait();
-        }
-    }
-
+    //SHELF METHODS
+    /**
+     * Creates the shelves and their grid for each player
+     * @param numP number of players in the match
+     * **/
     public void createShelves(int numP){
         int dim=300,dx;
         if(numP != 0)
@@ -260,57 +226,18 @@ public class GameController {
         }
     }
 
-    public void fillShelf(){
-        for(GridPane shelf : shelvesGrid){
-            ShelfView shelfView = null;
-            for(ShelfView s : client.getShelf()){
-                if(s.getNickname().equals(shelf.getId())) {
-                    shelfView = s;
-                    break;
-                }
-            }
-            assert shelfView != null;
-            Tile[][] matrix = shelfView.getGrill();
-
-            for(int i=0; i<6; i++){
-                for(int j=0; j<5; j++){
-                    if(matrix[i][j] != null) {
-                        Image image = new Image(matrix[i][j].getImage());
-                        ImageView imageView = new ImageView(image);
-                        imageView.setFitWidth(42);
-                        imageView.setFitHeight(42);
-                        int finalI = i, finalJ = j;
-                        Platform.runLater(() -> shelf.add(imageView, finalJ, finalI));
-                    }
-                }
-            }
-            if(shelfView.getEndPoint()!=null){
-                Image imageToken = new Image(shelfView.getEndPoint().getImage());
-                ImageView imageViewToken = new ImageView(imageToken);
-                imageViewToken.setFitHeight(40);
-                imageViewToken.setFitWidth(40);
-                imageViewToken.setY(273);
-                imageViewToken.setX(shelf.getLayoutX() + 165);
-                Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
-            }
-        }
-
-    }
-
-    public void setupMatch() {
-        Integer numP;
-        do{
-            numP = numOfPlayers.getValue();
-            if(numP == null)
-                System.err.println("Insert a number please");
-        }while(numP == null);
-
-        client.setupMatch(numP);
-        sceneController.changePane(numberPlayers,loadingPane);
-    }
+    //SCENE METHODS
+    /**
+     * Returns pane showed to first player to choose number of player
+     * @return numberPlayers pane
+     **/
     public Pane getNumberPlayers() {
         return numberPlayers;
     }
+    /**
+     * Returns pane showed to players waiting for the game start
+     * @return loadingPane pane
+     **/
     public Pane getLoadingPane() {
         return loadingPane;
     }
@@ -349,6 +276,10 @@ public class GameController {
 
         client.pickTiles(xCoord,yCoord,dir,dim);
     }
+    /**
+     * Switches from game pane to order pane and adds click event to tiles aimed to decide the insertion order
+     * @param tiles selected tiles
+     **/
     public void fillSelectedTilesPane(Tile[] tiles){
         sceneController.addOverlayScene(gamePane,orderPane);
 
@@ -435,6 +366,10 @@ public class GameController {
             chatContent.setText(null);
         }
     }
+    /**
+     * Shows chat to player
+     * @param chat chat to show
+     **/
     public void showChat(String chat){
         Platform.runLater(() -> chatContent.setText(chat));
     }
@@ -450,6 +385,11 @@ public class GameController {
         msgToSend.setText(null);
         client.showChat();
     }
+    /**
+     * Notifies new message sent to client
+     * Changes chat button's color to green if chat is close
+     * otherwise shows the updated chat
+     **/
     public void receiveNewMessage(){
         if(!chatPane.isVisible())
             chatButton.setStyle("-fx-background-color: #2EF000;");
@@ -540,27 +480,9 @@ public class GameController {
             listIndex = null;
     }
 
-    int[] refX= {27,96};
-    public void updateToken(Token t, String nickname) {
-        int i=0;
-        for(GridPane shelf : shelvesGrid){
-            if(nickname.equals(shelf.getId())){
-                Image imageToken = new Image(t.getImage());
-                ImageView imageViewToken = new ImageView(imageToken);
-                imageViewToken.setFitHeight(40);
-                imageViewToken.setFitWidth(40);
-                imageViewToken.setY(273);
-                imageViewToken.setX(shelf.getLayoutX() + refX[tokenI[i]]);
-                Platform.runLater(() -> bottomPane.getChildren().add(imageViewToken));
-                tokenI[i]++;
-                break;
-            }
-            i++;
-        }
-        if(!t.getTokenType().equals("endPoint"))
-            addSharedGoals(client.getTokenInGame());
-    }
-
+    /**
+     * Changes label content when the turn changes
+     * **/
     public void notifyTurn(){
         Platform.runLater(() -> {
             turnLabel.setText("Player in turn: " + client.getCurrentTurn());
@@ -576,7 +498,10 @@ public class GameController {
         }
         buildLeaderboard(classification);
     }
-
+    /**
+     * Builds leaderboard to show at the game's ending
+     * @param classification contains players' nicknames and points they have achieved
+     **/
     private void buildLeaderboard(LinkedHashMap<String,Integer> classification){
         StringBuilder labelContent = new StringBuilder();
         int i = 0;
@@ -589,27 +514,5 @@ public class GameController {
         labelContent.append("\n");
         Platform.runLater(() -> leaderBoardLabel.setText(labelContent.toString()));
         leaderBoardLabel.setAlignment(Pos.CENTER);
-    }
-
-    private void showAlert(String messageError){
-        Platform.runLater(()->{
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Warning");
-            alert.setHeaderText(messageError);
-            alert.showAndWait();
-        });
-    }
-
-    public void handleKeyPressed(KeyEvent keyEvent) {
-        if(keyEvent.getCode().getName().equals("Enter")){
-            String msg = msgToSend.getText();
-            String msgTo = sendTo.getValue();
-            if(msgTo.equals("Everyone"))
-                client.sendChatMessage(msg, null); //null se va mandata a tutti, nome del giocatore a cui mandare il messaggio altrimenti
-            else
-                client.sendChatMessage(msg, msgTo);
-            msgToSend.setText(null);
-            client.showChat();
-        }
     }
 }

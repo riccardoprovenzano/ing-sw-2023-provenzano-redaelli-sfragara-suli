@@ -9,7 +9,6 @@ import softeng_gc10_My_Shelfie.Network.FullGameException;
 
 import java.io.IOException;
 import java.rmi.NotBoundException;
-import java.rmi.RemoteException;
 import java.util.*;
 
 public class TextualUI extends View {
@@ -33,6 +32,9 @@ public class TextualUI extends View {
     private static final String C_SHELF = "\u001b[38;2;171;90;29m";
 
 
+    /**
+     * Constructor TextualUI creates a new TextualUI instance.
+     */
     public TextualUI(ClientController client){
         this.client = client;
         in = new Scanner(System.in);
@@ -678,7 +680,7 @@ public class TextualUI extends View {
 
     /**
      * text colors
-     * @param color
+     * @param color color associated
      * @return color selected
      */
     private String txtColor(Colors color){
@@ -744,10 +746,9 @@ public class TextualUI extends View {
     /**
      * Print on screen the leaderboard at the end of the game
      * @param classification ordered map of nickname - points received
-     * @throws RemoteException If an error occurred in RMI connection
      */
     @Override
-    public void showClassification(LinkedHashMap<String, Integer> classification) throws RemoteException {
+    public void showClassification(LinkedHashMap<String, Integer> classification) {
         updateScene();
         int i=0;
         for(Map.Entry c : classification.entrySet()){

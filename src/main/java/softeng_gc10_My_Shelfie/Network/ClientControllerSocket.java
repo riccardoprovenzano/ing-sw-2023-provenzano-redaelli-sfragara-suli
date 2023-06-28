@@ -51,7 +51,7 @@ public class ClientControllerSocket implements ClientController, Client {
         }
 
         clientReceiver = new ClientReceiver(view);
-        //Client.clientSocket.add(this);
+
         if(typeView.equals(ViewType.CLI)){
             new Thread(() ->view.run()).start();
         }else
@@ -233,9 +233,6 @@ public class ClientControllerSocket implements ClientController, Client {
             //try {
                 //out.writeObject(new NotifyDisconnectionMessage());
                 e.printStackTrace();
-            //}catch (IOException ex){
-            //    System.exit(1);
-            //}
         }
     }
 

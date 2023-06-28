@@ -41,6 +41,10 @@ public class GUIManager extends View {
     @FXML   Pane initialPane;
     @FXML   Label errorLabel;
 
+
+    /**
+     * Constructor GUI Manager creates a new GUI Manager instance.
+     */
     public GUIManager(){
         //GENERAL
         sceneController = new SceneController();
@@ -57,6 +61,12 @@ public class GUIManager extends View {
         connectionBox.getItems().addAll("RMI","SOCKET");
     }
 
+    /**
+     * Displays an exception within the game using the specified nickname.
+     *
+     * @param s the exception message to be displayed
+     * @param nickname the nickname of the user to show the exception to
+     */
     @Override
     public void showException(String s,String nickname){
         gameController.showException(s,nickname);
@@ -74,11 +84,19 @@ public class GUIManager extends View {
                 System.err.println("Try again.");
             }
     }
+    /**
+     * Creates new client with Socket connection
+     * @param ip the server's ip address
+     * **/
     public void createSocketClient(String ip) {
         client = new ClientControllerSocket(ip,5000, ViewType.GUI, this);
     }
 
     //SET NICKNAME
+    /**
+     * Handles the game's setup, reading all the necessary(nickname, connection type, ip address) input from initial scene
+     * Manages input exceptions
+     * **/
     public void joinGame() {
         //CONNECTION
         String connectionType;
@@ -173,17 +191,27 @@ public class GUIManager extends View {
         gameController.addPersonalGoals(client.getPGoal());
         gameController.notifyTurn();
     }
-
+    /**
+     *  Called by ClientReceiver when board changes its status
+     **/
     public void updateBoard(){
         gameController.reDoBoard();
     }
     public void notifyTurn(){
         gameController.notifyTurn();
     }
+    /**
+     *  Called by ClientReceiver when shelf changes its status
+     * @param shelfViews all players' shelves to show
+     **/
     public void updateShelf(List<ShelfView> shelfViews){
         gameController.fillShelf();
     }
-
+    /**
+     *  Called by ClientReceiver when someone achieves a new token
+     * @param t token achieved by player
+     * @param nickname player's nickname obtained a new token
+     **/
     public void updateTokenShared(Token t, String nickname){
         gameController.updateToken(t, nickname);
     }
@@ -196,7 +224,10 @@ public class GUIManager extends View {
     public void receiveNewMessage(){
         gameController.receiveNewMessage();
     }
-
+    /**
+     *  Called by ClientReceiver once the tiles were popped from the board
+     * @param tiles tiles selected by player from the board
+     **/
     public void showSelectedTiles(Tile[] tiles){
         gameController.fillSelectedTilesPane(tiles);
     }
@@ -211,10 +242,15 @@ public class GUIManager extends View {
         }
     }
 
-    //FUNCTION FOR THE BACK
+    //FUNCTION FOR THE FRONT
+    /**
+     *Notifies all clients that a player made a new token
+     * @param newToken token achieved
+     * @param player player that made the new token
+     **/
     @Override
     public void lostToken(Token newToken, String player) {
-
+        gameController.showAlert(player + " made this common goal: " + newToken.getTokenType());
     }
 
     //FUNCTION FOR THE FRONT
