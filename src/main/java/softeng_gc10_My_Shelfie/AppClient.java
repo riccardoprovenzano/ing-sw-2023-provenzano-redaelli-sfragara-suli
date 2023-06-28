@@ -8,6 +8,11 @@ import java.rmi.RemoteException;
 import java.util.Scanner;
 
 public class AppClient {
+    /**
+     * Print my shelfie title and ask for connection type and IP address
+     * @param args main arguments
+     * @throws RemoteException
+     */
     public static void main(String[] args) throws RemoteException {
         Scanner in = new Scanner(System.in);
         String RESET = "\u001B[0m";
