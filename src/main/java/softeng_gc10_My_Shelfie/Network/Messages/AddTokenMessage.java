@@ -7,10 +7,15 @@ import java.rmi.RemoteException;
 public class AddTokenMessage extends Message {
     private Token t;
 
+
     public AddTokenMessage(Token t){
         this.t = t;
     }
 
+    /**
+     * Add achieved token in client
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

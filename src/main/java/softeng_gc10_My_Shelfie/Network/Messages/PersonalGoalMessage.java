@@ -12,6 +12,10 @@ public class PersonalGoalMessage extends Message{
         this.personal = personal;
     }
 
+    /**
+     * Send to client his personal goal
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

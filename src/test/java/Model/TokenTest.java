@@ -1,7 +1,8 @@
-package softeng_gc10_My_Shelfie.Model;
+package Model;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import softeng_gc10_My_Shelfie.Model.Token;
 
 import static org.junit.jupiter.api.Assertions.*;
 

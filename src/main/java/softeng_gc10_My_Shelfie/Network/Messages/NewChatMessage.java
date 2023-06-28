@@ -9,6 +9,11 @@ public class NewChatMessage extends Message{
     public NewChatMessage(String s){
         this.s = s;
     }
+
+    /**
+     * Send to client a new chat message
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

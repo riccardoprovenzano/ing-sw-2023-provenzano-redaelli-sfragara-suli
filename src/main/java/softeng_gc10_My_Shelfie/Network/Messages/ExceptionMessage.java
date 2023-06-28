@@ -12,6 +12,10 @@ public class ExceptionMessage extends Message{
         this.nickname = nickname;
     }
 
+    /**
+     * Notify an exception to client with a description and the nickname of who send a bad request
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

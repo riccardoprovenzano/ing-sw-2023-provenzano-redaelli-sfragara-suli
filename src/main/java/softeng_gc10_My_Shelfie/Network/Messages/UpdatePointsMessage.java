@@ -11,6 +11,10 @@ public class UpdatePointsMessage extends Message{
         this.points = points;
     }
 
+    /**
+     * Send client the personal score
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

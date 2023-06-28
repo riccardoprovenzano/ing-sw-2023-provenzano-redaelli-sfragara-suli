@@ -11,6 +11,10 @@ public class PersonalPointsMessage extends Message{
         this.personalPoints = personalPoints;
     }
 
+    /**
+     * Send to client his personal points
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {

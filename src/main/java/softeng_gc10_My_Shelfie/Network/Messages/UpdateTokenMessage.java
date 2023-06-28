@@ -13,6 +13,10 @@ public class UpdateTokenMessage extends Message{
         this.token = token;
     }
 
+    /**
+     * Send to Client the token he achieved
+     * @param client Client
+     */
     @Override
     public void execute(Client client) {
         try {
