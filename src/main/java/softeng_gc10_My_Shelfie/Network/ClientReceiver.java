@@ -21,7 +21,7 @@ public class ClientReceiver {
     private boolean iAmFirst;
     private final View view;
     private String nickname;
-    private ArrayList<Token> achievement;
+    private final ArrayList<Token> achievement;
     private BoardView board;
     private HashMap<String[], Token> tokenInGame;
     private ClientState turnState;
@@ -31,7 +31,7 @@ public class ClientReceiver {
     private int selectedTilesLength;
     private int points;
     private int personalPoints;
-    private  List<ShelfView> shelfViews;
+    private final List<ShelfView> shelfViews;
     private boolean gameReady;
 
     public ClientReceiver(View view){
@@ -91,10 +91,6 @@ public class ClientReceiver {
 
     public ArrayList<Token> getAchievement() {
         return achievement;
-    }
-
-    public void setAchievement(ArrayList<Token> achievement) {
-        this.achievement = achievement;
     }
 
     public String[] getSharedGoals() {
