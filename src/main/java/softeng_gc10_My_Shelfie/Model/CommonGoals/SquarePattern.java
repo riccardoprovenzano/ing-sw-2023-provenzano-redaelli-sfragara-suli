@@ -10,10 +10,11 @@ public class SquarePattern extends Shared implements Serializable {
     private final int DIMENSION = 2;
     private boolean[][] alreadyChecked;
     private int count;
-
-    public SquarePattern(String imagePath) {
+    /**
+     * Constructor SquarePattern creates a new SquarePattern instance.
+     */
+    public SquarePattern() {
         super();
-        setImagePath(imagePath);
         setName("Square Pattern:");
         setDescription("""
 
@@ -51,7 +52,7 @@ public class SquarePattern extends Shared implements Serializable {
     }
 
     /**
-     * Check the number of pattern's occurrency, if there are two groups each containing 4 tiles of
+     * Check the number of pattern's occurrence, if there are two groups each containing 4 tiles of
      * the same type in a 2x2 square (The tiles of one square can be different from those of the other square) the SquarePattern is verified.
      * @param check Shelf where to check the pattern
      * @return true if the pattern is verified, false otherwise

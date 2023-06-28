@@ -9,12 +9,11 @@ public abstract class Shared implements Serializable {
     private String description;
     private String[] smallDescr;
     private Stack<Token> sPoints;
-    private String imagePath;
     public Shared() {
     }
 
     /**
-     * Initialize reward tiles for completing the shared goal (2, 4, 6 or 8) depending on n° of players
+     * Initialize reward tiles for completing the shared goal (2, 4, 6 or 8) depending on number of players
      * @param numOfPlayers number of players
      * @param type Name of the shared goal
      */
@@ -35,14 +34,6 @@ public abstract class Shared implements Serializable {
             sPoints.push(new Token(6, type,"Elements/scoring tokens/scoring_6.jpg"));
             sPoints.push(new Token(8, type,"Elements/scoring tokens/scoring_8.jpg"));
         }
-    }
-
-    /**
-     * Set shared goal image path
-     * @param imagePath Image path
-     */
-    public void setImagePath(String imagePath) {
-        this.imagePath = imagePath;
     }
 
     /**

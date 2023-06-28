@@ -17,16 +17,30 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     int numOfPlayers;
     Match controller;
     ServerSocketImpl serverSocket;
+
+    /**
+     * Constructor ServerRMIImpl creates a new ServerRMIImpl instance.
+     * @param controller controller reference
+     */
     public ServerRMIImpl(Match controller) throws RemoteException {
         this.controller = controller;
         remoteViewRMIS = new ArrayList<>();
         clients = new ArrayList<>();
         clientRemote = new HashMap<>();
     }
-
+    /**
+     * Sets server socket
+     * @param serverSocket server socket
+     */
     public void setServerSocket(ServerSocketImpl serverSocket){
         this.serverSocket = serverSocket;
     }
+    /**
+     * Registers a new client, creating its remote view and adding the client to server's list client
+     * and both client and remote view to client remote
+     * @param client client to register
+     * @return true if the procedure ends successful, otherwise false
+     */
     @Override
     public boolean registerClient(Client client){
         if(clientRemote.keySet().size() + serverSocket.getRMVSize() == 0 || clientRemote.keySet().size() + serverSocket.getRMVSize() < controller.getNumberOfPlayers()){
@@ -46,8 +60,8 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     }
 
     /**
-     * Check if the nickname given is available, if it is, then is setted.
-     * @param nickname nickname choosen by the user
+     * Check if the nickname given is available, if it is, then is set.
+     * @param nickname nickname chosen by the user
      * @param client client to be connected to the nickname
      * @return null if the nickname is already taken, the RemoteView of the client otherwise.
      */
@@ -63,7 +77,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
 
     /**
      * Set the number of players
-     * @param numOfPlayers number of players to be setted for the game.
+     * @param numOfPlayers number of players to be set for the game.
      */
     public void setupMatch(int numOfPlayers){
         this.numOfPlayers = numOfPlayers;
@@ -88,8 +102,6 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
         return controller.isLocked();
     }
 
-    //DISCONNECTION MANAGEMENT: ogni 2 secondi controllo se qualche client si è disconnesso
-
     /**
      * Check if some client is disconnected, then return
      * @throws RemoteException exception that can be thrown by "notifyAllClients()"
@@ -100,7 +112,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
                 if (!clientRemote.get(client).iAmConnected()) {
                     clients.remove(client);
                     clientRemote.remove(client);
-                    serverSocket.close(); //chiudo Server Socket e tutti i client Socket
+                    serverSocket.close(); //close Server Socket and all socket clients
                     notifyAllClients();
                     return;
                 }
@@ -115,7 +127,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
 
     /**
      * Notify all the clients in case of a disconnection
-     * @throws RemoteException
+     * @throws RemoteException exception that can be thrown by "notifyDisconnection()"
      */
     public void notifyAllClients() throws RemoteException{
         while(clients.size()>0) {
@@ -151,7 +163,7 @@ public class ServerRMIImpl extends UnicastRemoteObject implements Server, Serial
     /**
      * Method used to check if a client is still connected
      * @return true
-     * @throws RemoteException
+     * @throws RemoteException if an error occurred in RMI connection
      */
     @Override
     public boolean connected() throws RemoteException {

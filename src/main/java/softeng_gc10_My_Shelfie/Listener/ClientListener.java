@@ -29,11 +29,9 @@ public interface ClientListener {
     void sendShared(String[] shareds);
     void updateToken(HashMap<String[],Token> token);
     void newMessage(String s);
-    void receiveShelf(ShelfView shelfView, int np);
+    void receiveShelf(ShelfView shelfView);
     void receiveException(String s, String nickname);
-
     default boolean iAmConnected(){return true;}
-    void notifyDisconnection();
     void notifyClassification(LinkedHashMap<String, Integer> classification);
 
 }

@@ -5,10 +5,11 @@ import softeng_gc10_My_Shelfie.Model.Shelf;
 import softeng_gc10_My_Shelfie.Model.TileType;
 public class ChessBoardPattern extends Shared {
     private final int DIMENSION = 3;
-
-    public ChessBoardPattern(String imagePath) {
+    /**
+     * Constructor ChessBoardPattern creates a new ChessBoardPattern instance.
+     */
+    public ChessBoardPattern() {
         super();
-        setImagePath(imagePath);
         setName("ChessBoard Pattern:");
         setDescription("""
 

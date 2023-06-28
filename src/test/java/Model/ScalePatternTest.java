@@ -25,7 +25,7 @@ public class ScalePatternTest {
 
     @Before
     public void setUp() throws InsufficientResourcesException, RemoteException {
-        sp = new ScalePattern("");
+        sp = new ScalePattern();
         s = new Shelf();
 
         s1 = new Shelf();

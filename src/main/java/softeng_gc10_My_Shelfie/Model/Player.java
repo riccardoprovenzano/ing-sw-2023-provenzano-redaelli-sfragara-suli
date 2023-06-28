@@ -16,7 +16,7 @@ public class Player implements Serializable {
 
     /**
      * Setup player
-     * @param name Nickname
+     * @param name player's nickname
      * @param pIndex Index of personal goal list
      */
     public Player(String name, int pIndex) {

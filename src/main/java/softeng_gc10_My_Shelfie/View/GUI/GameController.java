@@ -49,7 +49,6 @@ public class GameController {
         //RIGHT
         @FXML    ImageView personalGoal;
         @FXML    Button chatButton;
-        @FXML    Button soundButton;
         @FXML    Button exitButton;
         //CENTER
         @FXML    Button pickStop;

@@ -18,7 +18,6 @@ public class Game implements Serializable {
     private Player turn;
     private final LinkedHashMap<Shared, ArrayList<Player>> playersShared;
     private boolean lastRound;
-    private Player winner;
     private final ArrayList<Integer> pIndex;
     private Tile[] selectedTile;
     private final LinkedHashMap<String[],Token> token;
@@ -28,6 +27,10 @@ public class Game implements Serializable {
 
 
     //GAME related methods
+
+    /**
+     * Constructor  creates a new  instance.
+     */
     public Game() {
         listeners = new ArrayList<>();
         gameBag = new Bag();
@@ -37,7 +40,6 @@ public class Game implements Serializable {
         classification=new LinkedHashMap<>();
 
         lastRound = false;
-        winner = null;
         pIndex = new ArrayList<>();
         chat = "-------------------------CHAT-------------------------\n";
     }
@@ -81,14 +83,25 @@ public class Game implements Serializable {
         notifyEndGame();
     }
 
-    //per Test
+    //Game Test
+
+    /**
+     * Returns the game board
+     * @return the game board
+     */
     public Board getGameBoard(){
         return this.gameBoard;
     }
+    /**
+     * Returns the end game leaderboard
+     * @return the end game leaderboard
+     */
     public HashMap<String,Integer> getClassification(){
         return classification;
     }
-
+    /**
+     * @return chat
+     */
     public String getChat(){
         return chat;
     }
@@ -104,6 +117,9 @@ public class Game implements Serializable {
 
 
     //TURN related methods
+    /**
+     * @return the player in turn
+     */
     public Player getTurn() {
         return turn;
     }
@@ -111,8 +127,12 @@ public class Game implements Serializable {
         this.turn = player;
         notifyAllListeners();
     }
+
+    /**
+     * Manages the advancement of the turn, if it is the last player of the round, it restarts from the head of the list
+     * @return player in turn
+     */
     public Player advanceTurn(){
-        //if it is the last player of the round, it restarts from the head of the list
         if(players.indexOf(getTurn()) == numPlayers()-1)
             return players.get(0);
         else
@@ -130,6 +150,11 @@ public class Game implements Serializable {
         return players.size();
 
     }
+
+    /**
+     * Adds player to the players' list
+     * @param player player to add
+     */
     public void addPlayer(Player player){
         this.players.add(player);
     }
@@ -138,6 +163,12 @@ public class Game implements Serializable {
     public HashMap<Shared,ArrayList<Player>> getSharedGoal(){
         return this.playersShared;
     }
+
+    /**
+     * Returns players made the given common goal
+     * @param s common goal
+     * @return players' list that made the given common goal
+     */
     public ArrayList<Player> getPlayersShared(Shared s){
         return this.playersShared.get(s);
     }
@@ -150,6 +181,10 @@ public class Game implements Serializable {
         notifyShelf();
         player.addPoints(t.getPoint());
     }
+
+    /**
+     * Notify common goals to all listeners
+     */
     public void sendShared() {
         String[] sharedInfo = new String[2];
         int i=0;
@@ -169,6 +204,9 @@ public class Game implements Serializable {
         notifyUpdateToken();
     }
 
+    /**
+     * Notify all clients the latest obtainable token
+     */
     private void notifyUpdateToken() {
         for(ClientListener listener : listeners) {
             if(listener!=null)
@@ -193,6 +231,11 @@ public class Game implements Serializable {
 
     }
 
+    /**
+     * Notify all clients the exception that someone threw
+     * @param s error message
+     * @param nickname player's nickname that made a mistake
+     */
     private void notifyException(String s, String nickname) {
         for(ClientListener listener: listeners){
             if(listener!=null)
@@ -200,12 +243,19 @@ public class Game implements Serializable {
         }
     }
 
+    /**
+     * @return the last selected tiles
+     */
     public Tile[] getSelectedTile(){
         return this.selectedTile;
     }
 
 
     //WINNER related methods
+    /**
+     * Returns and removes the player with maximum points, if they have the same points returns the first occurrence.
+     * @return the player with maximum points
+     */
     public Player winner() {
         Player winner = players.get(0);
         for(Player player: players){
@@ -218,14 +268,9 @@ public class Game implements Serializable {
     }
 
     public void classification(){
-        int i=0;
         while(players.size()>0){
             Player player = winner();
-            if(i==0){
-                this.winner=player;
-            }
             classification.put(player.getNickname(), player.getPoints());
-            i++;
         }
     }
 
@@ -234,11 +279,19 @@ public class Game implements Serializable {
     public void sendPersonalPoints(Player player) {
         player.sendPersonalPoints();
     }
+
+    /**
+     * Notify all players each their personal goal
+     */
     public void sendPersonalGoal() {
         for(Player player : players){
             player.sendPersonalGoal();
         }
     }
+
+    /**
+     * @return list of already given personal goal's index
+     */
     public ArrayList<Integer> getPIndex(){
         return pIndex;
     }
@@ -246,10 +299,19 @@ public class Game implements Serializable {
         pIndex.add(Index);
     }
 
+    /**
+     * Notify all players the initial game board
+     */
     public void sendBoard() {
         gameBoard.sendBoard();
     }
 
+    /**
+     * Receives the message sent from a player and notifies all players or the selected player
+     * @param s sent message
+     * @param nickname player's nickname sent message
+     * @param sendTo selected player to send message, if null message is sent to all players
+     */
     public void receiveChatMessage(String s, String nickname, String sendTo){
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
@@ -268,6 +330,9 @@ public class Game implements Serializable {
         listeners.add(clientListener);
     }
 
+    /**
+     * Notify all listeners the new turn
+     */
     private void notifyAllListeners() {
         for(ClientListener listener : listeners){
             if(listener!=null)
@@ -290,6 +355,9 @@ public class Game implements Serializable {
         }
     }
 
+    /**
+     * Notify player in turn their selected tiles
+     */
     private void notifySingleListeners() {
         for(ClientListener listener : listeners) {
             if (listener!=null && listener.getNickname().equals(getTurn().getNickname())) {
@@ -298,6 +366,10 @@ public class Game implements Serializable {
         }
     }
 
+    /**
+     * Notify all players if they made or lost a token
+     * @param t lost or achieved token
+     */
     private void notifyListenersToken(Token t) {
         for(ClientListener listener : listeners) {
             if (listener != null) {
@@ -321,14 +393,20 @@ public class Game implements Serializable {
             setGameToken(sharedName.getSmallDescr(), sharedName.getLastToken());
     }
 
+    /**
+     * Notifies all players their initial shelves
+     */
     public void sendShelves(){
         for(Player p : players){
             for(ClientListener listener : listeners){
-                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),p.isFirstPlayer(),players.size());
+                p.getPlayerShelf().notifyShelf(listener,p.getNickname(),p.isFirstPlayer());
             }
         }
     }
 
+    /**
+     * Notify all listeners the shelf's changes after an insertion sending them a ShelfView
+     */
     private void notifyShelf(){
         for(ClientListener listener : listeners){
             if(listener!= null)
@@ -336,6 +414,13 @@ public class Game implements Serializable {
         }
     }
 
+    /**
+     * Returns the result after player in turn made an insertion in their shelf
+     * @param column selected column to insert tiles
+     * @param toBeInserted tiles' order
+     * @param playerTurn player in turn
+     * @return the result after an insertion in the shelf
+     */
     public boolean insertInShelf(int column, int[] toBeInserted, Player playerTurn) {
         try{
             playerTurn.getPlayerShelf().insert(column, toBeInserted, selectedTile);

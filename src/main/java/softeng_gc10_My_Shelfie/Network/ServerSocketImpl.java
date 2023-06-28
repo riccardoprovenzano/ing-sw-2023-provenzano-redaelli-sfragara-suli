@@ -70,7 +70,7 @@ public class ServerSocketImpl {
      */
     public void notifyServerRMI() {
         try {
-            serverRMI.notifyAllClients(); //notifica tutti i clientRMI
+            serverRMI.notifyAllClients(); //notify all RMI clients
         }catch (RemoteException e){
             e.printStackTrace();
         }

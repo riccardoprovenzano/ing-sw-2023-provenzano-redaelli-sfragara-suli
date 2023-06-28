@@ -6,9 +6,11 @@ import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.TileType;
 
 public class CornersPattern extends Shared {
-    public CornersPattern(String imagePath) {
+    /**
+     * Constructor CornersPattern creates a new CornersPattern instance.
+     */
+    public CornersPattern() {
         super();
-        setImagePath(imagePath);
         setName("Corners Pattern:");
         setDescription("""
 

@@ -304,7 +304,7 @@ public class Board implements Serializable {
     public Token takeEndPoint() {
         Token end = endPoint;
         this.endPoint = null;
-        notifyListeners(); //notifico che il token è stato tolto dalla board
+        notifyListeners(); //notify token was removed from board
         return end;
     }
 

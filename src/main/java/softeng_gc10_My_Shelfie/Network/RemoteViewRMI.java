@@ -22,9 +22,10 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     Match controller;
     Client client;
 
-
-
-
+    /**
+     * Constructor RemoteViewRMI creates a new RemoteViewRMI instance.
+     * @param controller controller reference
+     */
     public RemoteViewRMI(Match controller) throws RemoteException {
         super();
         this.controller = controller;
@@ -141,9 +142,8 @@ public class RemoteViewRMI extends UnicastRemoteObject implements ClientListener
     /**
      * Used to send the shelf at the beginning of the game
      * @param shelfView clean shelf to send to the player
-     * @param np number of players
      */
-    public void receiveShelf(ShelfView shelfView, int np){
+    public void receiveShelf(ShelfView shelfView){
         try {
             client.receiveNewShelf(shelfView);
         } catch (IOException | InterruptedException e) {

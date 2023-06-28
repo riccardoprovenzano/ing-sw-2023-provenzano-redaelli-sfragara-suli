@@ -83,7 +83,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
                 msg.execute(this);
             } catch (IOException e) {
                 if(!clientDeprecated) {
-                    serverSocket.notifyServerRMI(); //passo per il serverSocket e notifico serverRMI
+                    serverSocket.notifyServerRMI(); //notify server RMI through serverSocket
                     System.err.println("Someone disconnected. Game over.");
                     System.exit(1);
                 }
@@ -327,7 +327,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
     /**
      * Check if the nickname is already in use (in this case send 0),
      * otherwise save him as a new player and if he is the first send 2, else 1
-     * @param nickname Nickname chose by player
+     * @param nickname Nickname chosen by player
      */
     public void setNickname(String nickname) {
         this.nickname = nickname;
@@ -362,7 +362,7 @@ public class RemoteViewSocket extends Thread implements ClientListener
      * @param x coordinate x
      * @param y coordinate y
      * @param direction direction starting from coordinate selected by user (N, S, E, W)
-     * @param num how many tiles to pick
+     * @param num number of tiles to pick
      */
     public void pickTiles(int x, int y, char direction, int num) {
         Coordinate c = new Coordinate(x,y);
@@ -395,20 +395,6 @@ public class RemoteViewSocket extends Thread implements ClientListener
     public void getNewSelectedTiles(GameView gameView) {
         try {
             out.writeObject(new PickTilesMessage(gameView.getSelectedTiles()));
-            out.reset();
-            out.flush();
-        }catch(IOException e){
-            e.printStackTrace();
-        }
-    }
-
-    /**
-     * Notify to client that someone disconnected
-     */
-    @Override
-    public void notifyDisconnection() {
-        try {
-            out.writeObject(new NotifyDisconnectionMessage());
             out.reset();
             out.flush();
         }catch(IOException e){

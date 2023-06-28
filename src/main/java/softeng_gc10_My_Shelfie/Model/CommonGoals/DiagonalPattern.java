@@ -6,9 +6,11 @@ import softeng_gc10_My_Shelfie.Model.TileType;
 
 public class DiagonalPattern extends Shared {
 
-    public DiagonalPattern(String imagePath) {
+    /**
+     * Constructor DiagonalPattern creates a new DiagonalPattern instance.
+     */
+    public DiagonalPattern() {
         super();
-        setImagePath(imagePath);
         setName("Diagonal Pattern:");
         setDescription("""
 
@@ -44,6 +46,13 @@ public class DiagonalPattern extends Shared {
         setSmallDescr(smallDescr);
     }
 
+    /**
+     * Checks if five tiles of the same type forming a decreasing diagonal
+     * @param check shelf to check
+     * @param type tile's type to check
+     * @param x lowest starting point
+     * @return true if the pattern is verified, false otherwise
+     */
     private boolean checkDiagonalDec(Shelf check, TileType type, int x) {
         int j = 0;
         for (int i = x; i < check.ROWS - 1 + x; i++) {
@@ -58,6 +67,14 @@ public class DiagonalPattern extends Shared {
         }
         return true;
     }
+
+    /**
+     * Checks if five tiles of the same type forming an ascending diagonal
+     * @param check shelf to check
+     * @param type tile's type to check
+     * @param x lowest starting point
+     * @return true if the pattern is verified, false otherwise
+     */
     private boolean checkDiagonalAsc(Shelf check, TileType type, int x) {
         int j = 0;
         for (int i = x; i > x - check.ROWS + 1; i--) {
@@ -72,6 +89,12 @@ public class DiagonalPattern extends Shared {
         }
         return true;
     }
+
+    /**
+     * Checks if five tiles of the same type forming a diagonal using previous method
+     * @param check shelf to be checked
+     * @return true if the pattern is verified, false otherwise
+     */
     @Override
     public boolean checkPattern(Shelf check) {
         if (check.getTile(0, 0) != null) {

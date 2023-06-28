@@ -49,12 +49,20 @@ public class Match implements Serializable {
         return true;
     }
 
+    /**
+     * Start the game if the number of players is reached
+     */
     public void checkStartGame(){
         if(model.getPlayers().size() == numberOfPlayers){
             startGame();
         }
     }
 
+    /**
+     * Checks if the given nickname is already used by another player
+     * @param nickname nickname to check
+     * @return true if no one uses the same nickname, otherwise return false
+     */
     public boolean checkExistingPlayer(String nickname){
         for(Player p : model.getPlayers()) {
             if(p.getNickname().equals(nickname))
@@ -80,6 +88,11 @@ public class Match implements Serializable {
 
     }
 
+    /**
+     * Checks if the given nickname is equals to first player's nickname
+     * @param nickname nickname to check
+     * @return true if the first player has the given nickname, otherwise return false
+     */
     public boolean areYouFirst(String nickname){
         if(model.getPlayers().size()==0)
             return true;
@@ -109,6 +122,10 @@ public class Match implements Serializable {
         return numberOfPlayers != 0;
     }
 
+    /**
+     * Checks if the game is created and full
+     * @return true if game is created and full, otherwise return false
+     */
     public boolean isGameFull(){
         return numberOfPlayers == model.numPlayers() && isGameCreated();
     }
@@ -154,6 +171,10 @@ public class Match implements Serializable {
 
     }
 
+    /**
+     * Manages the advancement of the turn, if it is the last round and the next turn is the first player
+     * the game ends, otherwise it goes one with the next in turn
+     */
     public void advanceTurn() {
         if(model.lastRound() && model.advanceTurn().isFirstPlayer()){
             model.endGame();
@@ -163,11 +184,21 @@ public class Match implements Serializable {
 
     }
 
+    /**
+     * Receives message chat from player
+     * @param m sent message
+     * @param nickname player that sent message
+     * @param sendTo player's nickname to send message
+     */
     public void receiveChatMessage(String m, String nickname, String sendTo) {
         model.receiveChatMessage(m,nickname, sendTo);
-
     }
 
+    /**
+     * Checks if the player in turn made the given common goal, in this case calls model method to update
+     * game status
+     * @param shared common goal to check
+     */
     private void checkSharedGoal(Shared shared){
         Player playerTurn = model.getTurn();
         if(!model.getPlayersShared(shared).contains(playerTurn)){

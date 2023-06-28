@@ -431,14 +431,6 @@ public class ClientControllerSocket implements ClientController, Client {
         return clientReceiver.getBoard();
     }
 
-    /**
-     * Set personal goal in clientReceiver
-     * @param pGoal personal goal
-     */
-    @Override
-    public void setPGoal(Personal pGoal) {
-        clientReceiver.setPGoal(pGoal);
-    }
 
     /**
      * Return personal goal from clientReceiver

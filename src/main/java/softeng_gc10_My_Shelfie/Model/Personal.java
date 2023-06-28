@@ -12,6 +12,10 @@ public class Personal implements Serializable {
     private final int[] PPOINTS = {0, 1, 2, 4, 6, 9, 12};
     private String frontImage;
 
+    /**
+     * Constructor Personal creates a new Personal instance.
+     * Reads from file tiletypes coordinates of the goal's pattern
+     */
     public Personal(int randomIndex) {
         this.pattern = new HashMap<>();
 
@@ -46,6 +50,10 @@ public class Personal implements Serializable {
             System.err.println("Reading Error: " + e.getMessage());
         }
     }
+    /**
+     * Returns the front image of personal goal
+     * @return the front image's path
+     */
     //PATTERN
     public String getFrontImage() {
         return frontImage;
@@ -53,7 +61,10 @@ public class Personal implements Serializable {
     public HashMap<Coordinate, TileType> getPattern(){
         return this.pattern;
     }
-
+    /**
+     * Returns achieved point based on number of tiles matching
+     * @param counter number of tiles matching
+     */
     //POINTS
     public int getPoints(int counter){
         return this.PPOINTS[counter];

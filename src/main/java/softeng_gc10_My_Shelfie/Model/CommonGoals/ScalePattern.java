@@ -5,10 +5,11 @@ import softeng_gc10_My_Shelfie.Model.Shelf;
 
 public class ScalePattern extends Shared {
     private final int COLUMNS = 5;
-
-    public ScalePattern(String imagePath){
+    /**
+     * Constructor ScalePattern creates a new ScalePattern instance.
+     */
+    public ScalePattern(){
         super();
-        setImagePath(imagePath);
         setName("Stairs Pattern:");
         setDescription("""
 
@@ -44,7 +45,13 @@ public class ScalePattern extends Shared {
         };
         setSmallDescr(smallDescr);
     }
-
+    /**
+     * Checks if five columns of decreasing height. Starting from the first column on left, each next column must be
+     * made of exactly one more tile. Tile can be of any type
+     * @param check shelf to check
+     * @param firstTileFree first position free in the far left column
+     * @return true if the pattern is verified, false otherwise
+     */
     private boolean checkScaleDesc(Shelf check, int firstTileFree){
         for(int i = 1; i<COLUMNS; i++){
             if(check.getFirstFree(i) != firstTileFree +i){
@@ -53,7 +60,13 @@ public class ScalePattern extends Shared {
         }
         return true;
     }
-
+    /**
+     * Checks if five columns of increasing height. Starting from the first column on left, each next column must be
+     * made of exactly one more tile. Tile can be of any type
+     * @param check shelf to check
+     * @param firstTileFree first position free in the far left column
+     * @return true if the pattern is verified, false otherwise
+     */
     private boolean checkScaleAsc(Shelf check, int firstTileFree){
         for(int i = 1; i<COLUMNS; i++){
             if(check.getFirstFree(i) != firstTileFree -i){
@@ -62,7 +75,12 @@ public class ScalePattern extends Shared {
         }
         return true;
     }
-
+    /**
+     * Checks if five columns of increasing or decreasing height. Starting from the first column on left, each next column
+     * must be made of exactly one more tile. Tile can be of any type
+     * @param check shelf to check
+     * @return true if the pattern is verified, false otherwise
+     */
     @Override
     public boolean checkPattern(Shelf check) {
         if(check.getFirstFree(0) == -1 || check.getFirstFree(0) == 0){

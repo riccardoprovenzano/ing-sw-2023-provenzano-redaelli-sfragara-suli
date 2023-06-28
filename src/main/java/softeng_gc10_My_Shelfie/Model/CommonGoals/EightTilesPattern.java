@@ -6,10 +6,11 @@ import softeng_gc10_My_Shelfie.Model.TileType;
 
 public class EightTilesPattern extends Shared {
     private int count;
-
-    public EightTilesPattern(String imagePath) {
+    /**
+     * Constructor EightTilesPattern creates a new EightTilesPattern instance.
+     */
+    public EightTilesPattern() {
         super();
-        setImagePath(imagePath);
         count = 0;
         setName("Eight Tiles Pattern:");
         setDescription("""

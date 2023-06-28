@@ -3,6 +3,9 @@ package softeng_gc10_My_Shelfie.Network;
 import java.rmi.Remote;
 import java.rmi.RemoteException;
 
+/**
+ * Server class defines an interface for both RMI server
+ */
 public interface Server extends Remote {
     boolean registerClient(Client client) throws RemoteException;
     void setupMatch(int numOfPlayers) throws RemoteException;
