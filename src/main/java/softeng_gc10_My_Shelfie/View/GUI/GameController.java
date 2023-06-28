@@ -733,4 +733,11 @@ public class GameController {
         Platform.runLater(() -> leaderBoardLabel.setText(labelContent.toString()));
         leaderBoardLabel.setAlignment(Pos.CENTER);
     }
+
+    /**
+     * Disconnects client on button click
+     */
+    public void disconnect() {
+        client.disconnect();
+    }
 }

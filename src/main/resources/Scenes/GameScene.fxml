@@ -141,11 +141,6 @@
                               <Font size="15.0" />
                            </font>
                         </Button>
-                        <Button fx:id="soundButton" layoutX="206.0" layoutY="29.0" mnemonicParsing="false" onAction="#turnMusic" prefHeight="33.0" prefWidth="89.0" text="SOUND">
-                           <font>
-                              <Font size="15.0" />
-                           </font>
-                        </Button>
                         <Button fx:id="exitButton" layoutX="48.0" layoutY="29.0" mnemonicParsing="false" onAction="#disconnect" prefHeight="33.0" prefWidth="89.0" text="LEAVE">
                            <font>
                               <Font size="15.0" />
