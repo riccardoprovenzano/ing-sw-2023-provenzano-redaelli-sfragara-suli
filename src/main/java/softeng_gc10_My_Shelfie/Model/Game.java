@@ -254,9 +254,9 @@ public class Game implements Serializable {
         DateTimeFormatter dtf = DateTimeFormatter.ofPattern("HH:mm:ss");
         LocalDateTime now = LocalDateTime.now();
         if(sendTo == null)
-            s = dtf.format(now) + " From "+ nickname + " to Everyone " + s + "\n";
+            s = dtf.format(now) + " "+ nickname + ": " + s + "\n";
         else
-            s = dtf.format(now) + " From "+ nickname +" to "+ sendTo + ": " + s + "\n";
+            s = dtf.format(now) + " "+ nickname +" --> "+ sendTo + ": " + s + "\n";
         chat += s;
         System.out.println(chat);
         notifyNewChatMessage(nickname, sendTo, s);
