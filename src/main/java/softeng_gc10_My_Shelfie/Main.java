@@ -30,5 +30,4 @@ public class Main {
             default -> System.err.println("Invalid argument, please run the executable again with one of these options:\n0.server\n1.client");
         }
     }
-
 }
