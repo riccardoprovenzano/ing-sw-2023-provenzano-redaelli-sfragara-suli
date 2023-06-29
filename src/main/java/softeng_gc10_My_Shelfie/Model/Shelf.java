@@ -57,8 +57,8 @@ public class Shelf implements Serializable {
     }
 
     /**
-     * Returns the number of free spaces in the shelf
-     * @return the number of free spaces in the Shelf
+     * Returns the maximum number of free spaces in a column of shelf
+     * @return the maximum number of free spaces in a column of shelf
      */
     public int getAvailableSpaces() {
         int max=0;

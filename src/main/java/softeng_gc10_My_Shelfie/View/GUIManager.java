@@ -87,7 +87,7 @@ public class GUIManager extends View {
      * @param ip the server's ip address
      */
     //CONNECTION Methods
-    public void createRMIClient(String ip) {
+    private void createRMIClient(String ip) {
         try{
                 client = new ClientControllerRMI(ViewType.GUI,this, ip);
             }catch(RemoteException e){
@@ -98,7 +98,7 @@ public class GUIManager extends View {
      * Creates new client with Socket connection
      * @param ip the server's ip address
      */
-    public void createSocketClient(String ip) {
+    private void createSocketClient(String ip) {
         client = new ClientControllerSocket(ip,5000, ViewType.GUI, this);
     }
 
@@ -259,7 +259,7 @@ public class GUIManager extends View {
     /**
      * Changes the scene and gets its controller
      */
-    public void nextScene(){
+    private void nextScene(){
         try{
             gameController = (GameController) sceneController.switchScene(currentScene,"/Scenes/GameScene.fxml");
             gameController.setClient(client);

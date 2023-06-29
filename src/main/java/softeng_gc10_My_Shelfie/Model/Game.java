@@ -302,7 +302,7 @@ public class Game implements Serializable {
      * Returns and removes the player with maximum points, if they have the same points returns the first occurrence.
      * @return the player with maximum points
      */
-    public Player winner() {
+    private Player winner() {
         Player winner = players.get(0);
         for(Player player: players){
             if(player.getPoints()>=winner.getPoints()){
@@ -316,7 +316,7 @@ public class Game implements Serializable {
     /**
      * Builds classification adding the players and their achieved points
      */
-    public void classification(){
+    private void classification(){
         while(players.size()>0){
             Player player = winner();
             classification.put(player.getNickname(), player.getPoints());

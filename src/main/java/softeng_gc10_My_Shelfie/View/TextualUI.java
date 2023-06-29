@@ -46,7 +46,7 @@ public class TextualUI extends View {
     /**
      * Menu with basic commands
      */
-    public void InitialMenu(){
+    private void InitialMenu(){
         System.out.println("\u001b[1;4m" +
                            "Commands" +
                            RESET);
@@ -272,7 +272,7 @@ public class TextualUI extends View {
     /**
      * Clears the screen
      */
-    public void clearScreen() {
+    private void clearScreen() {
             try{
                 if(System.getProperty("os.name").contains("Windows")){
                 new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
@@ -291,7 +291,7 @@ public class TextualUI extends View {
     /**
      * Title text of the game "My Shelfie"
      */
-    public void showTitle(){
+    private void showTitle(){
         System.out.println();
         String CDARK = "\u001B[38;2;88;36;0m";
         String CLIGHT = "\u001B[38;2;94;93;90m";
@@ -406,7 +406,7 @@ public class TextualUI extends View {
      * Command to show all the shelves view on the screen
      * @param shelfView list of all the shelves of all players
      */
-    public void printShelf(List<ShelfView> shelfView){
+    private void printShelf(List<ShelfView> shelfView){
         Tile[][] grill = new Tile[6][5];
         int personalPoints = client.getPersonalPoints();
 
@@ -598,7 +598,7 @@ public class TextualUI extends View {
      * Command used to print on the screen all the common goals
      * @param shareds Array of string containing name and description of the common goals
      */
-    public void showSharedGoals(String[] shareds){
+    private void showSharedGoals(String[] shareds){
         for(String s: shareds){
             System.out.println(s);
         }
@@ -759,7 +759,7 @@ public class TextualUI extends View {
      * @param nicknameToValid nickname of the player the message is directed to
      * @return true if the player exists, false otherwise
      */
-    public boolean checkValidMessage(String nicknameToValid){
+    private boolean checkValidMessage(String nicknameToValid){
         String [] playersNickname = client.getAllNicknames();
         for(String nickname : playersNickname){
             if(nickname.equals(nicknameToValid) && !nickname.equals(client.getNickname()))

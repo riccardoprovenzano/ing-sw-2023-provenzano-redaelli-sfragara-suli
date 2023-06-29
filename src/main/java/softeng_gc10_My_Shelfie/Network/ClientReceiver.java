@@ -65,14 +65,14 @@ public class ClientReceiver {
 
     /**
      * Sets iAmFirst if it's first player
-     * @param iAmFirst true or false if the client is first player or not
+     * @param iAmFirst true if the client is first player, otherwise false
      */
     public void setIAmFirst(boolean iAmFirst){
         this.iAmFirst = iAmFirst;
     }
     /**
      * Returns true if client is the first player, otherwise false
-     * @return true or false if the client is first player or not
+     * @return true if the client is first player, otherwise false
      */
     public boolean getIAmFirst(){
         return this.iAmFirst;
@@ -100,13 +100,6 @@ public class ClientReceiver {
     public String getCurrentTurn(){
         return this.currentTurn;
     }
-    /**
-     * Returns true if the game is ready, otherwise false
-     * @return true or false if the game is ready or not
-     */
-    public boolean getGameReady(){
-        return gameReady;
-    }
 
     /**
      * Returns client's turnState
@@ -114,13 +107,6 @@ public class ClientReceiver {
      */
     public ClientState getState() {
         return this.turnState;
-    }
-    /**
-     * Sets client's personal goal
-     * @param pGoal client's personal goal
-     */
-    public void setPGoal(Personal pGoal) {
-        this.pGoal = pGoal;
     }
 
     /**

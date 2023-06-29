@@ -12,7 +12,7 @@ import java.util.List;
 
 public class Match implements Serializable {
     //attributes
-    public final Game model;
+    private final Game model;
     private int numberOfPlayers;
     private final ArrayList<ClientListener> waitingListeners;
     private boolean someoneHasFinished;
