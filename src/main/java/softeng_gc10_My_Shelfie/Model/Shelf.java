@@ -23,7 +23,6 @@ public class Shelf implements Serializable {
     public Shelf() {
         listeners = new ArrayList<>();
         grill = new Tile[ROWS][COLUMNS];
-
         sharedTokens = new ArrayList<>();
     }
 

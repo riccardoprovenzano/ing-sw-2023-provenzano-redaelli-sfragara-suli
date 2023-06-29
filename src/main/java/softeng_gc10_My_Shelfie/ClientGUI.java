@@ -39,7 +39,8 @@ public class ClientGUI extends Application {
 
         double screenWidth = screenBounds.getWidth();
         double screenHeight = screenBounds.getHeight();
-        screenHeight -= 10;
+        screenHeight -= 46;
+
         Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/Scenes/HomeScene.fxml")));
 
         ScrollPane scrollPane = new ScrollPane();

@@ -35,7 +35,7 @@ public class TextualUI extends View {
     /**
      * Constructor TextualUI creates a new TextualUI instance.
      */
-    public TextualUI(ClientController client){
+    public TextualUI(ClientController client) {
         this.client = client;
         in = new Scanner(System.in);
         isGameOver = false;
@@ -46,21 +46,21 @@ public class TextualUI extends View {
     /**
      * Menu with basic commands
      */
-    private void InitialMenu(){
+    private void InitialMenu() {
         System.out.println("\u001b[1;4m" +
-                           "Commands" +
-                           RESET);
+                "Commands" +
+                RESET);
         System.out.println("\u001b[1m" +
-                           "-j" +
-                           RESET +
-                           ": Join existing game or Create new one.");
+                "-j" +
+                RESET +
+                ": Join existing game or Create new one.");
         System.out.print(">");
     }
 
     /**
      * Menu with in-game commands
      */
-    public void gameMenu(){
+    public void gameMenu() {
         System.out.println("\u001b[1;4mCommands" + RESET);
         System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
         System.out.println("\u001b[1m-i [tiles order][column]" + RESET + ": Insert tiles in your shelf.");
@@ -82,13 +82,13 @@ public class TextualUI extends View {
     public void run() {
         boolean connected = false;
         boolean isServerReady = true;
-        int numOfPlayer=0;
+        int numOfPlayer = 0;
         InitialMenu();
         String s;
         do {
             do {
                 s = in.nextLine();
-                if(!s.equals("-j"))
+                if (!s.equals("-j"))
                     System.out.print(">");
             } while (!s.equals("-j"));
             clearScreen();
@@ -110,25 +110,25 @@ public class TextualUI extends View {
         clearScreen();
         showTitle();
         System.out.println("Write your nickname: ");
-        do{
+        do {
             System.out.print('>');
             s = in.nextLine();
-            if(s.isEmpty()){
+            if (s.isEmpty()) {
                 System.out.println("Insert a nickname please: ");
             }
-        }while (s.isEmpty());
+        } while (s.isEmpty());
 
         while (!client.setNickname(s)) {
             System.out.println("Nickname already used. Choose another one.");
             System.out.println("Insert nickname: ");
 
-            do{
+            do {
                 System.out.print('>');
                 s = in.nextLine();
-                if(s.isEmpty()){
+                if (s.isEmpty()) {
                     System.out.println("Insert a nickname please: ");
                 }
-            }while (s.isEmpty());
+            } while (s.isEmpty());
 
         }
 
@@ -136,12 +136,12 @@ public class TextualUI extends View {
             System.out.println("You're the first player. \n" +
                     "Please enter how many players will be");
 
-            while (numOfPlayer<2 || numOfPlayer>4 ) {
+            while (numOfPlayer < 2 || numOfPlayer > 4) {
                 System.out.print('>');
                 try {
                     s = in.nextLine();
                     numOfPlayer = Integer.parseInt(s);
-                    if(numOfPlayer<2 || numOfPlayer>4){
+                    if (numOfPlayer < 2 || numOfPlayer > 4) {
                         System.out.println("Please insert a number between 2 and 4: ");
                     }
                 } catch (NumberFormatException e) {
@@ -155,11 +155,11 @@ public class TextualUI extends View {
         while (true) {
             System.out.print(">");
             s = in.nextLine();
-            if(isGameOver){
+            if (isGameOver) {
                 System.out.println("The game is already over. Press -e to exit");
                 do {
                     s = in.nextLine();
-                    if(!s.equals("-e"))
+                    if (!s.equals("-e"))
                         System.out.print(">");
                 } while (!s.equals("-e"));
 
@@ -172,8 +172,7 @@ public class TextualUI extends View {
                         if (!client.getState().equals(ClientState.READY)) {
                             printUnavailableService();
                             break;
-                        }
-                        else if (client.isNotMyTurn()) {
+                        } else if (client.isNotMyTurn()) {
                             System.out.println("Is not your turn. But it's coming soon.");
                             System.out.print(">");
                             break;
@@ -184,7 +183,7 @@ public class TextualUI extends View {
                             char direction = s.charAt(8);
                             int num = Integer.parseInt(String.valueOf(s.charAt(10)));
                             client.setState(ClientState.POP);
-                            client.pickTiles(x,y,direction,num);
+                            client.pickTiles(x, y, direction, num);
                         } catch (NumberFormatException | StringIndexOutOfBoundsException e) {
                             System.out.println("Error in the format or in the values.");
                             System.out.print(">");
@@ -219,35 +218,48 @@ public class TextualUI extends View {
                             System.out.print(">");
                         }
                     }
-                    case "-a" -> {showGoalsDone();
-                                  System.out.print(">");}
-                    case "-g" -> {showSharedGoals(client.getSharedGoals());
-                                  System.out.print(">");}
-                    case "-s" -> {showCurrentPoints();
-                                  System.out.print(">");}
-                    case "-c" -> {requestChat();
-                                  System.out.print(">");}
-                    case "-t" -> {String [] msg =  s.split("]");
-                                 msg[0] = msg[0].substring(4);
-                             if(msg.length == 2){
-                                  msg[1] = msg[1].substring(1);
-                                  if(checkValidMessage(msg[1])) {
-                                      client.sendChatMessage(msg[0], msg[1]);
-                                      System.out.println("Message sent");
-                                  }
-                                  else{
-                                      System.err.println("Nickname unavailable");
-                                  }
-                                  }else{
-                                 client.sendChatMessage(msg[0], null);
-                                 System.out.println("Message sent");
-                             }
-                                  System.out.print(">");}
-                    case "-h" -> {gameMenu();
-                                  System.out.print(">");}
-                    case "-e"-> client.disconnect();
-                    default -> {System.out.println("Command not found. Try again.");
-                                System.out.print(">");}
+                    case "-a" -> {
+                        showGoalsDone();
+                        System.out.print(">");
+                    }
+                    case "-g" -> {
+                        showSharedGoals(client.getSharedGoals());
+                        System.out.print(">");
+                    }
+                    case "-s" -> {
+                        showCurrentPoints();
+                        System.out.print(">");
+                    }
+                    case "-c" -> {
+                        requestChat();
+                        System.out.print(">");
+                    }
+                    case "-t" -> {
+                        String[] msg = s.split("]");
+                        msg[0] = msg[0].substring(4);
+                        if (msg.length == 2) {
+                            msg[1] = msg[1].substring(1);
+                            if (checkValidMessage(msg[1])) {
+                                client.sendChatMessage(msg[0], msg[1]);
+                                System.out.println("Message sent");
+                            } else {
+                                System.err.println("Nickname unavailable");
+                            }
+                        } else {
+                            client.sendChatMessage(msg[0], null);
+                            System.out.println("Message sent");
+                        }
+                        System.out.print(">");
+                    }
+                    case "-h" -> {
+                        gameMenu();
+                        System.out.print(">");
+                    }
+                    case "-e" -> client.disconnect();
+                    default -> {
+                        System.out.println("Command not found. Try again.");
+                        System.out.print(">");
+                    }
                 }
             } catch (StringIndexOutOfBoundsException e) {
                 System.out.println();
@@ -260,12 +272,12 @@ public class TextualUI extends View {
     /**
      * Screen management, it clears the screen and shows the updated scene of the game
      */
-    public void updateScene(){
+    public void updateScene() {
         clearScreen();
         showTitle();
         showBoard();
         printShelf(client.getShelf());
-        System.out.println("Player in turn: \u001b[1;4m"+ client.getCurrentTurn().toUpperCase() + RESET);
+        System.out.println("Player in turn: \u001b[1;4m" + client.getCurrentTurn().toUpperCase() + RESET);
         smallMenu();
     }
 
@@ -273,15 +285,14 @@ public class TextualUI extends View {
      * Clears the screen
      */
     private void clearScreen() {
-            try{
-                if(System.getProperty("os.name").contains("Windows")){
+        try {
+            if (System.getProperty("os.name").contains("Windows")) {
                 new ProcessBuilder("cmd", "/c", "cls").inheritIO().start().waitFor();
-                }
-                else
-                    Runtime.getRuntime().exec("clear");
-            }catch(IOException | InterruptedException e){
-                e.printStackTrace();
-            }
+            } else
+                Runtime.getRuntime().exec("clear");
+        } catch (IOException | InterruptedException e) {
+            e.printStackTrace();
+        }
 
         System.out.print("\033[H\033[2J");
         System.out.flush();
@@ -291,20 +302,20 @@ public class TextualUI extends View {
     /**
      * Title text of the game "My Shelfie"
      */
-    private void showTitle(){
+    private void showTitle() {
         System.out.println();
         String CDARK = "\u001B[38;2;88;36;0m";
         String CLIGHT = "\u001B[38;2;94;93;90m";
-        String[] letterColor = new String[]{"\u001B[38;2;239;224;181m","\u001B[38;2;241;224;178m","\u001B[38;2;235;213;164m","\u001B[38;2;226;201;147m","\u001B[38;2;222;197;140m","\u001B[38;2;212;184;121m"};
+        String[] letterColor = new String[]{"\u001B[38;2;239;224;181m", "\u001B[38;2;241;224;178m", "\u001B[38;2;235;213;164m", "\u001B[38;2;226;201;147m", "\u001B[38;2;222;197;140m", "\u001B[38;2;212;184;121m"};
         String[] title = new String[]{"███╗░░░███╗██╗░░░██╗  ░██████╗██╗░░██╗███████╗██╗░░░░░███████╗██╗███████╗",
-                                      "████╗░████║╚██╗░██╔╝  ██╔════╝██║░░██║██╔════╝██║░░░░░██╔════╝██║██╔════╝",
-                                      "██╔████╔██║░╚████╔╝░  ╚█████╗░███████║█████╗░░██║░░░░░█████╗░░██║█████╗░░",
-                                      "██║╚██╔╝██║░░╚██╔╝░░  ░╚═══██╗██╔══██║██╔══╝░░██║░░░░░██╔══╝░░██║██╔══╝░░",
-                                      "██║░╚═╝░██║░░░██║░░░  ██████╔╝██║░░██║███████╗███████╗██║░░░░░██║███████╗",
-                                      "╚═╝░░░░░╚═╝░░░╚═╝░░░  ╚═════╝░╚═╝░░╚═╝╚══════╝╚══════╝╚═╝░░░░░╚═╝╚══════╝"
-                            };
-        for (int i=0;i<title.length;i++) {
-            for (int j=0; j < title[i].length(); j++) {
+                "████╗░████║╚██╗░██╔╝  ██╔════╝██║░░██║██╔════╝██║░░░░░██╔════╝██║██╔════╝",
+                "██╔████╔██║░╚████╔╝░  ╚█████╗░███████║█████╗░░██║░░░░░█████╗░░██║█████╗░░",
+                "██║╚██╔╝██║░░╚██╔╝░░  ░╚═══██╗██╔══██║██╔══╝░░██║░░░░░██╔══╝░░██║██╔══╝░░",
+                "██║░╚═╝░██║░░░██║░░░  ██████╔╝██║░░██║███████╗███████╗██║░░░░░██║███████╗",
+                "╚═╝░░░░░╚═╝░░░╚═╝░░░  ╚═════╝░╚═╝░░╚═╝╚══════╝╚══════╝╚═╝░░░░░╚═╝╚══════╝"
+        };
+        for (int i = 0; i < title.length; i++) {
+            for (int j = 0; j < title[i].length(); j++) {
                 if (title[i].charAt(j) == '█')
                     System.out.print(letterColor[i] + title[i].charAt(j) + RESET);
                 else if (title[i].charAt(j) == '░')
@@ -322,7 +333,7 @@ public class TextualUI extends View {
     /**
      * Shorter version of the main game menu
      */
-    private void smallMenu(){
+    private void smallMenu() {
         System.out.println("\u001b[1;4mCommands" + RESET);
         System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
         System.out.println("\u001b[1m-i [tiles order][column]" + RESET + ": Insert tiles in your shelf.");
@@ -333,24 +344,24 @@ public class TextualUI extends View {
     /**
      * Command in order to show the board and common goals on the scene
      */
-    private void showBoard(){
+    private void showBoard() {
         //BOARD PRINT
-        if(client.getBoard() == null)
+        if (client.getBoard() == null)
             return;
 
         //TOKEN
         String[][] sharedGoals = new String[12][2];
-        int n=0;
+        int n = 0;
         for (Map.Entry<String[], Token> token : client.getTokenInGame().entrySet()) {
-            for(int i=0; i<11; i++){
-                if(i<10)
+            for (int i = 0; i < 11; i++) {
+                if (i < 10)
                     sharedGoals[i][n] = token.getKey()[i];
                 else
-                    sharedGoals[i][n] = token.getKey()[i-1];
+                    sharedGoals[i][n] = token.getKey()[i - 1];
             }
-            if(token.getValue()!=null) {
+            if (token.getValue() != null) {
                 sharedGoals[10][n] = "         ║" + BG_TOKEN + " " + token.getValue().getPoint() + " " + RESET + "║         ";
-            }else{
+            } else {
                 sharedGoals[10][n] = "         ║   ║         ";
             }
             n++;
@@ -358,30 +369,29 @@ public class TextualUI extends View {
 
         System.out.print("╔ y 0  1  2  3  4  5  6  7  8 ");
         System.out.print("               ");
-        for(int k=0;k<2;k++){
+        for (int k = 0; k < 2; k++) {
             System.out.print(sharedGoals[0][k] + "   ");
         }
         System.out.print("\nx                             ");
         System.out.print("               ");
-        for(int k=0;k<2;k++){
+        for (int k = 0; k < 2; k++) {
             System.out.print(sharedGoals[1][k] + "   ");
         }
         System.out.println();
         Tile[][] spaces = client.getBoard().getMatrix();
-        for(int i=0; i<9; i++) {
+        for (int i = 0; i < 9; i++) {
             System.out.print(i + "  ");
             for (int j = 0; j < 9; j++) {
                 if (spaces[i][j] != null) {
                     if (spaces[i][j].isSettable())
                         System.out.print(bgColor(spaces[i][j].getColor()) + txtColor(spaces[i][j].getColor()) + ' ' + spaces[i][j].getType().toString().toUpperCase().charAt(0) + ' ' + RESET);
-                    else{
-                        if (i==8 && j==8){
-                            if(client.getBoard().getEndPoint() != null)
-                                System.out.print("\u001b[45m " + client.getBoard().getEndPoint().getPoint()+" \u001b[0;0m");
+                    else {
+                        if (i == 8 && j == 8) {
+                            if (client.getBoard().getEndPoint() != null)
+                                System.out.print("\u001b[45m " + client.getBoard().getEndPoint().getPoint() + " \u001b[0;0m");
                             else
                                 System.out.print("   ");
-                        }
-                        else
+                        } else
                             System.out.print("   ");
                     }
                 } else
@@ -389,11 +399,11 @@ public class TextualUI extends View {
             }
             System.out.print("               ");
 
-            for(int j=0;j<2;j++){
-                if(i==8){
-                    System.out.print(sharedGoals[i+2][j] + "   ");
+            for (int j = 0; j < 2; j++) {
+                if (i == 8) {
+                    System.out.print(sharedGoals[i + 2][j] + "   ");
                 } else
-                    System.out.print(sharedGoals[i+2][j] + "   ");
+                    System.out.print(sharedGoals[i + 2][j] + "   ");
             }
             System.out.println();
         }
@@ -404,14 +414,15 @@ public class TextualUI extends View {
 
     /**
      * Command to show all the shelves view on the screen
+     *
      * @param shelfView list of all the shelves of all players
      */
-    private void printShelf(List<ShelfView> shelfView){
+    private void printShelf(List<ShelfView> shelfView) {
         Tile[][] grill = new Tile[6][5];
         int personalPoints = client.getPersonalPoints();
 
-        for(Coordinate coord : client.getPGoal().getPattern().keySet()){
-            grill[coord.x()][coord.y()] = new Tile(client.getPGoal().getPattern().get(coord),"");
+        for (Coordinate coord : client.getPGoal().getPattern().keySet()) {
+            grill[coord.x()][coord.y()] = new Tile(client.getPGoal().getPattern().get(coord), "");
         }
 
         if (shelfView.isEmpty()) {
@@ -424,7 +435,7 @@ public class TextualUI extends View {
         System.out.print("      PERSONAL GOAL    ");
 
         for (ShelfView s : shelfView) {
-            int a = (21 - s.getNickname().length())/2;
+            int a = (21 - s.getNickname().length()) / 2;
             int b = 21 - (s.getNickname().length() + a);
             StringBuilder aSpace = new StringBuilder();
             StringBuilder bSpace = new StringBuilder();
@@ -466,57 +477,58 @@ public class TextualUI extends View {
             System.out.print(C_SHELF + "║  " + RESET);
             for (ShelfView s : shelfView) {
                 for (int j = 0; j < 5; j++) {
-                        if (s.getGrill()[i][j] != null) {
-                            System.out.print(C_SHELF + "║" + RESET + bgColor(s.getGrill()[i][j].getColor()) + txtColor(s.getGrill()[i][j].getColor()) + " " + s.getGrill()[i][j].getType().toString().toUpperCase().charAt(0) + " " + RESET);
-                        } else
-                            System.out.print(C_SHELF + "║   " + RESET);
-                    }
+                    if (s.getGrill()[i][j] != null) {
+                        System.out.print(C_SHELF + "║" + RESET + bgColor(s.getGrill()[i][j].getColor()) + txtColor(s.getGrill()[i][j].getColor()) + " " + s.getGrill()[i][j].getType().toString().toUpperCase().charAt(0) + " " + RESET);
+                    } else
+                        System.out.print(C_SHELF + "║   " + RESET);
+                }
                 System.out.print(C_SHELF + "║  " + RESET);
             }
 
             System.out.println();
 
-            if (i < 5){
+            if (i < 5) {
                 System.out.print(C_SHELF + "╠═══╬═══╬═══╬═══╬═══╣  " + RESET);
                 for (ShelfView ignored : shelfView) {
-                        System.out.print(C_SHELF + "╠═══╬═══╬═══╬═══╬═══╣  " + RESET);
+                    System.out.print(C_SHELF + "╠═══╬═══╬═══╬═══╬═══╣  " + RESET);
                 }
                 System.out.println();
-                }
-            else{
+            } else {
+                System.out.print(C_SHELF + "╠═══╩═══╩═══╩═══╩═══╣  " + RESET);
+                for (ShelfView ignored : shelfView) {
                     System.out.print(C_SHELF + "╠═══╩═══╩═══╩═══╩═══╣  " + RESET);
-                    for (ShelfView ignored : shelfView) {
-                        System.out.print(C_SHELF + "╠═══╩═══╩═══╩═══╩═══╣  " + RESET);}
-                    System.out.println();
-                    System.out.print(C_SHELF + "╠══════╦═╦═╦═╦═╦═╦══╣  " + RESET);
-                    for (ShelfView ignored : shelfView) {
-                        System.out.print(C_SHELF + "╚═══════════════════╝  " + RESET);}
-                    System.out.println();
-                    showPersonalPoints(personalPoints);
-                    System.out.println();
                 }
+                System.out.println();
+                System.out.print(C_SHELF + "╠══════╦═╦═╦═╦═╦═╦══╣  " + RESET);
+                for (ShelfView ignored : shelfView) {
+                    System.out.print(C_SHELF + "╚═══════════════════╝  " + RESET);
+                }
+                System.out.println();
+                showPersonalPoints(personalPoints);
+                System.out.println();
+            }
         }
 
         //Token printing
         System.out.print("                       ");
 
-        for(ShelfView s : shelfView){
-            int i=0;
-            if(s.getSharedTokens()!=null && !s.getSharedTokens().isEmpty()) {
+        for (ShelfView s : shelfView) {
+            int i = 0;
+            if (s.getSharedTokens() != null && !s.getSharedTokens().isEmpty()) {
                 for (Token t : s.getSharedTokens()) {
                     System.out.print("\u001b[30;41m " + t.getPoint() + " \u001b[0m  ");
                     i++;
                 }
-                if(i==1){
+                if (i == 1) {
                     System.out.print("   ");
                 }
                 if (s.getEndPoint() != null) {
                     System.out.print("\u001b[30;45m " + s.getEndPoint().getPoint() + " \u001b[0m");
-                }else{
+                } else {
                     System.out.print("   ");
                 }
                 System.out.print("          ");
-            }else{
+            } else {
                 System.out.print("                       ");
             }
         }
@@ -525,45 +537,45 @@ public class TextualUI extends View {
 
     /**
      * Command used to show the number of points that the player currently have
+     *
      * @param personalPoints number of points
      */
-    private void showPersonalPoints(int personalPoints){
-        int[] personalTiles = {0,1,2,4,6,9,12};
+    private void showPersonalPoints(int personalPoints) {
+        int[] personalTiles = {0, 1, 2, 4, 6, 9, 12};
         int index = 0;
-        for(int g=0;g<personalTiles.length;g++){
-            if(personalTiles[g] == personalPoints)
+        for (int g = 0; g < personalTiles.length; g++) {
+            if (personalTiles[g] == personalPoints)
                 index = g;
         }
-        System.out.print(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET );
+        System.out.print(C_SHELF + "╠" + RESET + "NTILES" + C_SHELF + "╣" + RESET);
 
-        for(int i=1;i<personalTiles.length;i++){
-            if(i <= index) {
+        for (int i = 1; i < personalTiles.length; i++) {
+            if (i <= index) {
                 System.out.print("\u001B[42m");
                 if (i == 6)
                     System.out.print(" " + i + RESET);
                 else
                     System.out.print(i + RESET);
-            }
-            else{
+            } else {
                 if (i == 6)
                     System.out.print(" " + i);
                 else
                     System.out.print(i);
             }
 
-            if(i!=6)
+            if (i != 6)
                 System.out.print(C_SHELF + "│" + RESET);
             else
                 System.out.print(C_SHELF + "║  \n" + RESET);
         }
 
-        System.out.print(C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET );
-        for(int i=1;i<personalTiles.length;i++){
-            if(i <= index)
+        System.out.print(C_SHELF + "╠" + RESET + "POINTS" + C_SHELF + "╣" + RESET);
+        for (int i = 1; i < personalTiles.length; i++) {
+            if (i <= index)
                 System.out.print("\u001B[42m" + personalTiles[i] + RESET);
             else
                 System.out.print(personalTiles[i]);
-            if(i!=6)
+            if (i != 6)
                 System.out.print(C_SHELF + "│" + RESET);
             else
                 System.out.print(C_SHELF + "║  \n" + RESET);
@@ -575,12 +587,13 @@ public class TextualUI extends View {
     /**
      * On screen text, notifies to the player a new message from the chat
      */
-    public void receiveNewMessage(){
+    public void receiveNewMessage() {
         System.out.println("\u001B[32m You received a new message \u001B[0m");
     }
 
     /**
      * Command used to show on screen all the text messages sent and received
+     *
      * @param chat messages
      */
     public void showChat(String chat) {
@@ -590,16 +603,17 @@ public class TextualUI extends View {
     /**
      * Command used to retrieve the chat from the client state
      */
-    private void requestChat(){
+    private void requestChat() {
         client.showChat();
     }
 
     /**
      * Command used to print on the screen all the common goals
+     *
      * @param shareds Array of string containing name and description of the common goals
      */
-    private void showSharedGoals(String[] shareds){
-        for(String s: shareds){
+    private void showSharedGoals(String[] shareds) {
+        for (String s : shareds) {
             System.out.println(s);
         }
     }
@@ -621,21 +635,23 @@ public class TextualUI extends View {
     private void showCurrentPoints() {
         System.out.println("Your current points are: " + client.getCurrentPoints());
     }
-    public void showPoints(int points){
-        System.out.println("Your current points are: " + points+"\n");
+
+    public void showPoints(int points) {
+        System.out.println("Your current points are: " + points + "\n");
     }
 
     /**
      * Command used to show the final points gained at the end of the game, and the total amount of points
+     *
      * @param additionalPoints final points
-     * @param type type of points gained at the end of the game
-     * @param totalPoints total amount of points
+     * @param type             type of points gained at the end of the game
+     * @param totalPoints      total amount of points
      */
-    public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints){
-        if(type.equals(PointsType.ADJACENT))
-            System.out.println("You achieved "+ additionalPoints+ " points thanks to adjacent tiles in your shelf");
+    public void showFinalPoints(int additionalPoints, PointsType type, int totalPoints) {
+        if (type.equals(PointsType.ADJACENT))
+            System.out.println("You achieved " + additionalPoints + " points thanks to adjacent tiles in your shelf");
         else if (type.equals(PointsType.PERSONAL))
-            System.out.println("You achieved "+ additionalPoints+ " points thanks to your personal goal");
+            System.out.println("You achieved " + additionalPoints + " points thanks to your personal goal");
         else if (type.equals(PointsType.COMPLETESHELF))
             System.out.println("Congratulation, you got 1 bonus point for first finishing the shelf!");
         showPoints(totalPoints);
@@ -643,21 +659,23 @@ public class TextualUI extends View {
 
     /**
      * Tells the user that someone else took the token
+     *
      * @param newToken Token lost
-     * @param player Player that achieved
+     * @param player   Player that achieved
      */
     @Override
-    public void lostToken(Token newToken, String player){
+    public void lostToken(Token newToken, String player) {
         System.out.println(player + " made this common goal: " + newToken.getTokenType());
     }
 
 
     /**
      * util colors
+     *
      * @param color associated to tile type
      * @return color selected
      */
-    private String bgColor(Colors color){
+    private String bgColor(Colors color) {
         if (color.equals(Colors.LIGHTBLUE))
             return BG_PRIZE;
         else if (color.equals(Colors.BLUE))
@@ -676,10 +694,11 @@ public class TextualUI extends View {
 
     /**
      * text colors
+     *
      * @param color color associated
      * @return color selected
      */
-    private String txtColor(Colors color){
+    private String txtColor(Colors color) {
         if (color.equals(Colors.LIGHTBLUE))
             return TXT_PRIZE;
         else if (color.equals(Colors.BLUE))
@@ -699,12 +718,13 @@ public class TextualUI extends View {
 
     /**
      * Show the tiles selected from the user
+     *
      * @param tiles Array of tiles selected from the user
      */
-    public void showSelectedTiles(Tile[] tiles){
+    public void showSelectedTiles(Tile[] tiles) {
         System.out.println("Here you have your tiles picked: ");
-        for(Tile tile : tiles){
-            System.out.print(bgColor(tile.getColor()) + " " + txtColor(tile.getColor()) + tile.getType().toString().toUpperCase().charAt(0) + " " + RESET +"\t");
+        for (Tile tile : tiles) {
+            System.out.print(bgColor(tile.getColor()) + " " + txtColor(tile.getColor()) + tile.getType().toString().toUpperCase().charAt(0) + " " + RESET + "\t");
         }
         System.out.println();
     }
@@ -713,20 +733,21 @@ public class TextualUI extends View {
     /**
      * Prints the warning in case of "Unavailable Service"
      */
-    private void printUnavailableService(){
+    private void printUnavailableService() {
         System.out.println("Unavailable Service.");
     }
 
     /**
      * Prints on screen the exception
-     * @param s Error text
+     *
+     * @param s        Error text
      * @param nickname nickname of the player that made an error
      */
     public void showException(String s, String nickname) {
-        if(nickname.equals(client.getNickname())){
+        if (nickname.equals(client.getNickname())) {
             System.err.println(s);
             client.resetState(client.getState());
-        }else{
+        } else {
             System.err.println(nickname + " made an error.");
         }
     }
@@ -736,33 +757,57 @@ public class TextualUI extends View {
      */
     @Override
     public void notifyDisconnection() {
-        System.err.println( "Someone disconnected. Game over.");
+        System.err.println("Someone disconnected. Game over.");
     }
 
     /**
      * Print on screen the leaderboard at the end of the game
+     *
      * @param classification ordered map of nickname - points received
      */
     @Override
     public void showClassification(LinkedHashMap<String, Integer> classification) {
-        updateScene();
-        int i=0;
-        for(Map.Entry<String,Integer> c : classification.entrySet()){
-            i++;
-            System.out.println(i + "° : " + c.getKey() + " with " + c.getValue());
+        clearScreen();
+        int i = 0;
+        Map.Entry<String, Integer> firstPlace = classification.entrySet().iterator().next();
+        if (firstPlace.getKey().equals(client.getNickname())) {
+            System.out.println("░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░██░░██████░░██░░░░██░░░░░██░░░░░██░░██████░░███░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░██░░██░░░░██░██░░░░██░░░░░██░░░░░██░██░░░░██░████░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░████░░░██░░░░██░██░░░░██░░░░░██░░█░░██░██░░░░██░██░██░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░██░░░░██░██░░░░██░░░░░██░███░██░██░░░░██░██░░██░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░░██████░░░██████░░░░░░░███░███░░░██████░░██░░░████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░");
+        } else {
+            System.out.println("░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░██░░██████░░██░░░░██░░░░░██░░░░░░░██████░░███████░████████░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░██░░██░░░░██░██░░░░██░░░░░██░░░░░░██░░░░██░██░░░░░░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ \n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░████░░░██░░░░██░██░░░░██░░░░░██░░░░░░██░░░░██░███████░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ \n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░██░░░░██░██░░░░██░░░░░██░░░░░░██░░░░██░░░░░░██░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ \n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░██░░░░░██████░░░██████░░░░░░███████░░██████░░███████░░░░██░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░\n" +
+                    "░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░");
         }
+        System.out.println("<>-LEADERBOARD-<>\n" +
+                "-<>--<>--<>-");
+        for (Map.Entry<String, Integer> c : classification.entrySet()) {
+            i++;
+            System.out.println(i + "°  " + c.getKey().toString().toUpperCase() + "  " + c.getValue());
+        }
+
         isGameOver = true;
     }
 
     /**
      * Used to check if the message we are sending, is directed to a current player
+     *
      * @param nicknameToValid nickname of the player the message is directed to
      * @return true if the player exists, false otherwise
      */
-    private boolean checkValidMessage(String nicknameToValid){
-        String [] playersNickname = client.getAllNicknames();
-        for(String nickname : playersNickname){
-            if(nickname.equals(nicknameToValid) && !nickname.equals(client.getNickname()))
+    private boolean checkValidMessage(String nicknameToValid) {
+        String[] playersNickname = client.getAllNicknames();
+        for (String nickname : playersNickname) {
+            if (nickname.equals(nicknameToValid) && !nickname.equals(client.getNickname()))
                 return true;
         }
         return false;

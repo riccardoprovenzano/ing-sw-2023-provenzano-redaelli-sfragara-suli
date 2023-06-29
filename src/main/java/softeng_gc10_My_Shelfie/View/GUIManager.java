@@ -276,7 +276,7 @@ public class GUIManager extends View {
      */
     @Override
     public void lostToken(Token newToken, String player) {
-        gameController.showAlert(player + " made this common goal: " + newToken.getTokenType());
+        gameController.showAlert(player + " made this common goal: " + newToken.getTokenType(),Alert.AlertType.INFORMATION);
     }
 
     /**

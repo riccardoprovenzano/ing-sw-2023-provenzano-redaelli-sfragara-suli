@@ -136,20 +136,20 @@ public class GameController {
     public void showException(String error, String nickError){
         errorFlag = true;
         if(nickError.equals(client.getNickname())){
-            showAlert(error);
+            showAlert(error,Alert.AlertType.WARNING);
             newBoard();
             selectedTiles.clear();
         }else
-            showAlert(nickError + " made a mistake.");
+            showAlert(nickError + " made a mistake.",Alert.AlertType.WARNING);
     }
 
     /**
      * Launches an alert containing messageError
      * @param messageError text to show in the alert
      */
-    public void showAlert(String messageError){
+    public void showAlert(String messageError, Alert.AlertType alertType){
         Platform.runLater(()->{
-            Alert alert = new Alert(Alert.AlertType.WARNING);
+            Alert alert = new Alert(alertType);
             alert.setTitle("Warning");
             alert.setHeaderText(messageError);
             alert.showAndWait();
@@ -358,7 +358,7 @@ public class GameController {
                     if(check)
                         selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
                     else{
-                        showAlert("This tile can't be selected.");
+                        showAlert("This tile can't be selected.",Alert.AlertType.WARNING);
                         image.setOpacity(1);
                     }
                 }
@@ -373,7 +373,7 @@ public class GameController {
                 if(check)
                     selectedTiles.put(new Coordinate(x,y),matrix[x][y]);
                 else{
-                    showAlert("This tile can't be selected.");
+                    showAlert("This tile can't be selected.",Alert.AlertType.WARNING);
                     image.setOpacity(1);
                 }
             }
@@ -457,6 +457,7 @@ public class GameController {
                 assignOrder++;
                 newLabel.setText(String.valueOf(assignOrder));
                 newLabel.setStyle("-fx-background-color: white;");
+                newLabel.setFont(Font.font(20));
                 orderPane.getChildren().add(newLabel);
                 imageView.setDisable(true);
                 if(assignOrder == selectedTiles.size())
