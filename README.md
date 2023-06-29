@@ -1,5 +1,5 @@
 <h1>MY SHELFIE</h1>
-<p>My Shelfie is the final test of <b>"Software Engineering"</b> course of <b>"Computer Science Engigneering"</b> (2022/2023)</p>
+<p>The project "My Shelfie" is the <b>"Software Engineering"</b> course's final exam in <b>"Computer Science Engigneering"</b> Major academic year 2022-2023</p>
 
 <h2>Project specification </h2>
 The final version includes:
@@ -20,8 +20,8 @@ The final version includes:
 <li>Socket</li>
 <li>1 FA (Chat)</li>
 <h2>Test coverage</h2>
-<img src="https://github.com/riccardoprovenzano/ing-sw-2023-provenzano-redaelli-sfragara-suli/blob/main/Test%20Coverage/Coverage1.jpg" style="width:600px"> 
-<img src="https://github.com/riccardoprovenzano/ing-sw-2023-provenzano-redaelli-sfragara-suli/blob/main/Test%20Coverage/Coverage2.jpg" style="width:600px"> 
+<img src="deliverables/Test Coverage/Coverage1.jpg" style="width:600px"> 
+<img src="deliverables/Test Coverage/Coverage2.jpg" style="width:600px"> 
 
 <h2>Instructions</h2>
 
