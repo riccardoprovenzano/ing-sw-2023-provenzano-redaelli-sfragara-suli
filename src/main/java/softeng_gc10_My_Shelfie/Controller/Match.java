@@ -2,7 +2,8 @@ package softeng_gc10_My_Shelfie.Controller;
 
 import softeng_gc10_My_Shelfie.Listener.ClientListener;
 import softeng_gc10_My_Shelfie.Model.*;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Shared;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 
 import java.io.Serializable;
 import java.util.ArrayList;

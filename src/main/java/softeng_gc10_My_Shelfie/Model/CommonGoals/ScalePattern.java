@@ -1,6 +1,5 @@
 package softeng_gc10_My_Shelfie.Model.CommonGoals;
 
-import softeng_gc10_My_Shelfie.Model.Shared;
 import softeng_gc10_My_Shelfie.Model.Shelf;
 
 public class ScalePattern extends Shared {

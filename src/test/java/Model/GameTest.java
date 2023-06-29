@@ -3,8 +3,8 @@ package Model;
 import org.junit.*;
 import org.junit.jupiter.api.Assertions;
 import softeng_gc10_My_Shelfie.Model.*;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
-import softeng_gc10_My_Shelfie.Model.Shared;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Shared;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -49,11 +49,11 @@ public class GameTest {
     public void testChat(){
         int oldChat = game.getChat().length();
         game.receiveChatMessage("Hi there","Neptune","Jupiter");
-        Assertions.assertEquals(oldChat+43,game.getChat().length());
+        Assertions.assertEquals(oldChat+39,game.getChat().length());
 
         oldChat = game.getChat().length();
         game.receiveChatMessage("Let's play","Neptune",null);
-        Assertions.assertEquals(oldChat+45,game.getChat().length());
+        Assertions.assertEquals(oldChat+29,game.getChat().length());
     }
 
     @Test

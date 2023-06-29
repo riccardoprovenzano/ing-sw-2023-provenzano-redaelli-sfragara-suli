@@ -3,7 +3,7 @@ package Model;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.Player;
 import softeng_gc10_My_Shelfie.Model.Tile;
 import softeng_gc10_My_Shelfie.Model.TileType;

@@ -2,12 +2,12 @@ package Model;
 
 import softeng_gc10_My_Shelfie.Model.*;
 import softeng_gc10_My_Shelfie.Model.CommonGoals.EightTilesPattern;
+import softeng_gc10_My_Shelfie.Model.CommonGoals.Shared;
 import softeng_gc10_My_Shelfie.Model.CommonGoals.SquarePattern;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
 import javax.naming.InsufficientResourcesException;
-import java.io.IOException;
 import java.util.*;
 
 class SharedTest {

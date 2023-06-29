@@ -1,4 +1,4 @@
-package softeng_gc10_My_Shelfie.Model.CommonGoals;
+package softeng_gc10_My_Shelfie.Model;
 
 import java.io.Serializable;
 

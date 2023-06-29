@@ -1,7 +1,5 @@
 package softeng_gc10_My_Shelfie.Model;
 
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
-
 import java.util.*;
 import java.io.*;
 import java.lang.*;

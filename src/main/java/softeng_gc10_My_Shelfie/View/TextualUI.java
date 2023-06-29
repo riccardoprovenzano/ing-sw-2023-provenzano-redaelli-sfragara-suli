@@ -1,7 +1,7 @@
 package softeng_gc10_My_Shelfie.View;
 
 import softeng_gc10_My_Shelfie.Model.*;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
 import softeng_gc10_My_Shelfie.Network.ClientController;
 import softeng_gc10_My_Shelfie.Network.ClientState;

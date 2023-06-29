@@ -2,7 +2,7 @@ package softeng_gc10_My_Shelfie.Network;
 
 import softeng_gc10_My_Shelfie.Controller.Match;
 import softeng_gc10_My_Shelfie.Listener.ClientListener;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.ModelView.BoardView;
 import softeng_gc10_My_Shelfie.Model.ModelView.GameView;
 import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;

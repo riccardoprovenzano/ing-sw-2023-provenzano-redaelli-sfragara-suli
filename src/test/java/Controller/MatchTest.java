@@ -4,7 +4,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import softeng_gc10_My_Shelfie.Controller.Match;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.Game;
 import softeng_gc10_My_Shelfie.Model.Shelf;
 import softeng_gc10_My_Shelfie.Model.Tile;

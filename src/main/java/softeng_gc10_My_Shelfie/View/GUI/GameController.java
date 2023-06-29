@@ -17,7 +17,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
 import javafx.scene.text.Font;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
 import softeng_gc10_My_Shelfie.Model.Personal;
 import softeng_gc10_My_Shelfie.Model.Tile;

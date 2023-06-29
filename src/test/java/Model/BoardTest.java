@@ -3,10 +3,9 @@ package Model;
 import org.junit.jupiter.api.Assertions;
 import softeng_gc10_My_Shelfie.Model.Bag;
 import softeng_gc10_My_Shelfie.Model.Board;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import org.junit.*;
 
-import javax.naming.InsufficientResourcesException;
 import java.rmi.RemoteException;
 
 import static org.junit.Assert.*;

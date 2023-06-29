@@ -2,7 +2,7 @@ package Model.ModelView;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import softeng_gc10_My_Shelfie.Model.CommonGoals.Coordinate;
+import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.Game;
 import softeng_gc10_My_Shelfie.Model.ModelView.GameView;
 import softeng_gc10_My_Shelfie.Model.Player;
