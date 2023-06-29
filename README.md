@@ -20,24 +20,27 @@ The final version includes:
 <li>Socket</li>
 <li>1 FA (Chat)</li>
 <h2>Test coverage</h2>
+<img src="https://github.com/riccardoprovenzano/ing-sw-2023-provenzano-redaelli-sfragara-suli/blob/main/Test%20Coverage/Coverage1.jpg" style="width:600px"> 
+<img src="https://github.com/riccardoprovenzano/ing-sw-2023-provenzano-redaelli-sfragara-suli/blob/main/Test%20Coverage/Coverage2.jpg" style="width:600px"> 
 
-Istruzioni per l'avvio:
-1. Posizionarsi nella directory del file jar
-2. Digitare "java -jar nomefile.jar"
-3. Digitare 0 per avviare il Server, 1 per avviare il Client in modalità CLI, 2 per avviare il Client in modalità GUI
+<h2>Instructions</h2>
+
+1. Open the terminal, point the file jar in its directory
+2. Digit <code>java -jar filename.jar</code>
+3. Digit <b>0</b> to launch the Server, <b>1</b> to launch the Client (CLI mode), <b>2</b> to launch the Client (GUI mode)
 
 
+<h2>CLI Annotation</h2>
+At the beginning, you are asked to set server's ip (either for Client and Server).
+Then, client side, you are aked to set the type of connection to use (RMI or Socket).
+The program waits until the user writes the command <code>-j</code> (if someone is creating the game, you have to write <code>-j</code> until you get accepted).
+Then the user is asked to set his/her in-game nickname.
+At the beginning of the gane, the user is able to see a shorter version of the commands list, by typing command <code>-h</code> the fullest version of commands list is shown.
+Strictly follow command's sintax.
+By using command <code> -p </code> (pick tiles) direction field only accepts the 4 cardinal directions(N, S, E, W)
 
-All'inizio viene chiesto l'indirizzo IP del server, sia per l'applicazione Client che Server
-
-Lato client una volta avviato va scelta la modalità di connessione a internet (RMI o Socket), successivamente si inserisce l'indirizzo IP.
-
-Il programma rimane in attesa del comando '-j', ovvero la richiesta esplicita di connesione al Server.
-
-Viene poi chiesto il nickname da usare in gioco (in caso di primo giocatore viene chiesto il numero di giocatori che possono partecipare alla partita).
-
-Una volta iniziato il gioco viene mostrata una porzione ridotta di comandi (i più utilizzzati), solo tramite il comando '-h' vengono illustrati tutti i comandi completi
-
-NOTA BENE: seguire con precisione la sintassi dei comandi.
-
-Nel caso di -p (ovvero pick tiles) il campo direzione accetta solo le 4 direzioni cardinali (N, S, E, W)
+<h2>Team</h2>
+<li><a href="https://github.com/riccardoprovenzano">Riccardo Provenzano</a></li>
+<li><a href="https://github.com/EmanueleRedaelli">Emanuele Redaelli</a></li>
+<li><a href="https://github.com/chiarasfragara">Chiara Rosaria Sfragara</a></li>
+<li><a href="https://github.com/alabilus">Alba Suli </a></li>
