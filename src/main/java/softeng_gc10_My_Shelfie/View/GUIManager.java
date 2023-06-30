@@ -115,51 +115,55 @@ public class GUIManager extends View {
         ip = ipAddressField.getText();
         if(ip.isEmpty()){
             errorLabel.setText("Insert ip address, please.");
+            errorLabel.setVisible(true);
             return;
         }
         connectionType = connectionBox.getValue();
+
         if(!created) {
             if(connectionType == null){
                 errorLabel.setText("Please select an option");
+                errorLabel.setVisible(true);
                 return;
-            }
-            if (connectionType.equals("RMI")){
+            } else if (connectionType.equals("RMI")){
                 createRMIClient(ip);
                 created = true;
-            }
-
-            else if (connectionType.equals("SOCKET")){
+            } else if (connectionType.equals("SOCKET")){
                 createSocketClient(ip);
                 created = true;
-            }
-
-            else {
+            } else {
                 errorLabel.setText("Please select an option");
+                errorLabel.setVisible(true);
                 return;
             }
             connectionBox.setVisible(false);
         }
+
         if(!connected) {
             try {
                 connected = client.sendJoinRequest();
-                if (!connected && isServerReady) {
-                    ipAddressField.setVisible(false);
+                if(!connected && isServerReady) {
                     errorLabel.setText("Waiting for creation of the game. Retry later...");
+                    errorLabel.setVisible(true);
                     return;
                 }
             } catch (NotBoundException e) {
-                errorLabel.setText("Server not found");
+                errorLabel.setText("Server not found.");
+                errorLabel.setVisible(true);
                 created = false;
                 isServerReady = false;
                 return;
-            }
-            catch(FullGameException e){
+            } catch(FullGameException e) {
                 connectionBox.setVisible(true);
-                errorLabel.setText("Come back for the next game");
+                created = false;
+                errorLabel.setText("Come back for the next game.");
+                errorLabel.setVisible(true);
                 return;
             }
-            ipAddressField.setVisible(false);
         }
+
+        ipAddressField.setVisible(false);
+
         //NEXT SCENE
         this.currentScene = joinButton.getScene();
 
@@ -169,17 +173,19 @@ public class GUIManager extends View {
         nickname = nicknameField.getText();
          if (nickname.isEmpty()) {
             errorLabel.setText("Insert a nickname please.");
+            errorLabel.setVisible(true);
             return;
         }
         boolean flag = client.setNickname(nickname);
 
         if(!flag){
             errorLabel.setText("Nickname already used. Choose another one.");
+            errorLabel.setVisible(true);
             return;
          }
         if(!startGame){
             nextScene();
-            if(!client.iAmFirst() )
+            if(!client.iAmFirst())
                 sceneController.changePane(gameController.getNumberPlayers(), gameController.getLoadingPane());
         }
     }

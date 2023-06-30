@@ -8,6 +8,7 @@ import javafx.scene.Cursor;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.effect.DropShadow;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
@@ -16,6 +17,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
+import javafx.scene.shape.Circle;
 import javafx.scene.text.Font;
 import softeng_gc10_My_Shelfie.Model.Coordinate;
 import softeng_gc10_My_Shelfie.Model.ModelView.ShelfView;
@@ -31,6 +33,7 @@ public class GameController {
     //NUM OF PLAYERS PANE
     @FXML   Pane numberPlayers;
     @FXML   ComboBox<Integer> numOfPlayers;
+    @FXML   Label errorLabel;
 
     //LOADING PANE
     @FXML    Pane loadingPane;
@@ -40,6 +43,7 @@ public class GameController {
     @FXML    GridPane boardGrid;
     @FXML    ImageView endToken;
     @FXML    Pane bottomPane;
+    @FXML    Circle notification;
         //LEFT
         @FXML    Pane leftPane;
         @FXML    ImageView sharedOne;
@@ -117,12 +121,12 @@ public class GameController {
      */
     public void setupMatch() {
         Integer numP;
-        do{
-            numP = numOfPlayers.getValue();
-            if(numP == null)
-                System.err.println("Insert a number please");
-        }while(numP == null);
-
+        numP = numOfPlayers.getValue();
+        if(numP == null) {
+            errorLabel.setText("Insert a number please");
+            errorLabel.setVisible(true);
+            return;
+        }
         client.setupMatch(numP);
         sceneController.changePane(numberPlayers,loadingPane);
     }
@@ -197,14 +201,27 @@ public class GameController {
                     if (isInvalidCell) {
                         imageView.setCursor(Cursor.HAND);
                         imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
-                            if (imageView.getOpacity() == 0.5) {
-                                selectedTiles.remove(new Coordinate(finalI, finalJ));
-                                imageView.setOpacity(1);
+                            if(!client.isNotMyTurn()) {
+                                if (imageView.getOpacity() == 0.5) {
+                                    if(selectedTiles.size()==1)
+                                        pickStop.setDisable(true);
+                                    selectedTiles.remove(new Coordinate(finalI, finalJ));
+                                    imageView.setOpacity(1);
+                                } else {
+                                    if(selectedTiles.size() == 0)
+                                        pickStop.setDisable(false);
+                                    imageView.setOpacity(0.5);
+                                    manageSelection(imageView, matrix, finalI, finalJ);
+                                }
                             } else {
-                                imageView.setOpacity(0.5);
-                                manageSelection(imageView, matrix, finalI, finalJ);
+                                Alert alert = new Alert(Alert.AlertType.INFORMATION);
+                                alert.setTitle("Information");
+                                alert.setHeaderText("Pick tiles error");
+                                alert.setContentText("It's not your turn.");
+                                alert.showAndWait();
                             }
                             event.consume();
+
                         });
                     }
                 }
@@ -347,7 +364,6 @@ public class GameController {
      * @param y column of the selected tile
      */
     private void manageSelection(ImageView image,Tile[][] matrix,int x, int y){
-        if(!client.isNotMyTurn()) {
             if(selectedTiles.size() == 0) {
                 selectedTiles.put(new Coordinate(x, y), matrix[x][y]);
 
@@ -377,13 +393,7 @@ public class GameController {
                     image.setOpacity(1);
                 }
             }
-        } else {
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Information");
-            alert.setHeaderText("Pick tiles error");
-            alert.setContentText("It's not your turn.");
-            alert.showAndWait();
-        }
+
     }
     /**
      * Builds the right parameters for the method that pops the tiles from the board
@@ -427,6 +437,7 @@ public class GameController {
      * @param tiles selected tiles
      */
     public void fillSelectedTilesPane(Tile[] tiles){
+        pickStop.setDisable(true);
         sceneController.addOverlayScene(gamePane,orderPane);
 
         int[] x = null;
@@ -455,9 +466,15 @@ public class GameController {
             imageView.setCursor(Cursor.HAND);
             imageView.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
                 assignOrder++;
+                Font font = new Font("Times New Roman", 30);
                 newLabel.setText(String.valueOf(assignOrder));
-                newLabel.setStyle("-fx-background-color: white;");
-                newLabel.setFont(Font.font(20));
+                newLabel.setFont(font);
+                DropShadow dropShadow = new DropShadow();
+                dropShadow.setColor(javafx.scene.paint.Color.WHITE);
+                dropShadow.setRadius(15);
+                dropShadow.setSpread(1);
+                newLabel.setEffect(dropShadow);
+
                 orderPane.getChildren().add(newLabel);
                 imageView.setDisable(true);
                 if(assignOrder == selectedTiles.size())
@@ -616,7 +633,7 @@ public class GameController {
      */
     @FXML
     public void requestChat() {
-        chatButton.setStyle("-fx-background-color: #ffffff;");
+        notification.setVisible(false);
 
         if(!chatPane.isVisible() && chatPane.isDisable()) {
             client.showChat();
@@ -658,7 +675,7 @@ public class GameController {
      */
     public void receiveNewMessage(){
         if(!chatPane.isVisible())
-            chatButton.setStyle("-fx-background-color: #2EF000;");
+            notification.setVisible(true);
         else
             client.showChat();
     }

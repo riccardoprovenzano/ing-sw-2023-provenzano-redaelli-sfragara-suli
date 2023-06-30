@@ -1,0 +1,79 @@
+.button, .text-field, .combo-box {
+  -fx-font-size: 18px;
+}
+
+#One, #Two, #Three, #Four, #Five {
+  -fx-font-size: 10px;
+}
+
+.text-area {
+  -fx-font-size: 12px;
+  -fx-wrap-text: true;
+}
+
+.button, .combo-box, .text-area, .text-field{
+  -fx-background-color: #F2E2BB;
+  -fx-effect: dropshadow(three-pass-box, #582400, 3, 3, 0, 0);
+  -fx-text-fill: #582400;
+  -fx-cursor: hand;
+  -fx-font-weight: 600;
+  -fx-alignment: center;
+  -fx-touch-action: manipulation;
+}
+
+.text-field, .combo-box{
+  -fx-prompt-text-fill: #CDAE74;
+}
+
+.combo-box{
+  -fx-font-size: 15px;
+}
+
+.button:hover {
+  -fx-background-color: #ffffff;
+}
+
+.button:pressed {
+  -fx-background-color: #582400;
+  -fx-text-fill: #F2E2BB;
+  -fx-translate-x: 2px;
+  -fx-translate-y: 2px;
+}
+
+#chatContent .scroll-pane .scroll-bar:vertical {
+  -fx-unit-increment: 10;
+  -fx-block-increment: 10;
+  -fx-pref-height: 0;
+  -fx-max-height: 1.0;
+}
+
+#chatContent .scroll-pane .scroll-bar:vertical .increment-arrow,
+#chatContent .scroll-pane .scroll-bar:vertical .decrement-arrow,
+#chatContent .scroll-pane .scroll-bar:vertical .thumb {
+  -fx-background-color: transparent;
+}
+
+#chatContent .scroll-pane .scroll-bar:vertical .thumb {
+  -fx-background-color: #AAAAAA;
+  -fx-background-radius: 5px;
+}
+
+#myTextArea .scroll-pane .scroll-bar:vertical .thumb:hover {
+  -fx-background-color: #888888;
+}
+
+#myTextArea .scroll-pane .scroll-bar:vertical .thumb:pressed {
+  -fx-background-color: #666666;
+}
+
+#errorLabel {
+  -fx-background-color: #F2E2BB;
+  -fx-font-size: 15px;
+  -fx-effect: dropshadow(gaussian, #F2E2BB, 10, 1, 0, 0);
+}
+
+#turnLabel{
+  -fx-alignment: center;
+  -fx-background-color: #F2E2BB;
+  -fx-prompt-text-fill: #582400;
+}

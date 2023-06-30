@@ -138,13 +138,6 @@ public class ClientReceiver {
     public String[] getSharedGoals() {
         return sharedGoals;
     }
-    /**
-     * Sets the common goals that all players have to complete
-     * @param sharedGoals array of string, containing the name and the description of each common goal of the match
-     */
-    public void setSharedGoals(String[] sharedGoals) {
-        this.sharedGoals = sharedGoals;
-    }
 
     /**
      * Returns client's points
@@ -241,6 +234,7 @@ public class ClientReceiver {
                     shelfViews.set(shelfViews.indexOf(s),shelfView);
             }
         if(gameReady){
+            view.updateScene();
             view.updateShelf(shelfViews);
         }
     }
