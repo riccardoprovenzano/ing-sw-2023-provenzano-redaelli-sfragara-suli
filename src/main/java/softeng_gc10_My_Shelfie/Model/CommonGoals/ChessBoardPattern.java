@@ -74,7 +74,7 @@ public class ChessBoardPattern extends Shared {
         TileType reference = check.getTile(row, column).getType();
         for (int i = 0; i < DIMENSION; i++) {
             if (i % 2 == 0) {
-                if (check.getTile(row - i, column + (DIMENSION - 1)) == null
+                if (check.getTile(row - i, column + (DIMENSION - 1)) == null || check.getTile(row - i, column) == null
                         || !check.getTile(row - i, column).getType().equals(check.getTile(row - i, column + (DIMENSION - 1)).getType())
                         || !reference.equals(check.getTile(row - i, column + (DIMENSION - 1)).getType())) {
                     return false;
