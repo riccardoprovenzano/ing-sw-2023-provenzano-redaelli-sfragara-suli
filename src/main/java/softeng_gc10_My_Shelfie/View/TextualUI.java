@@ -337,6 +337,8 @@ public class TextualUI extends View {
         System.out.println("\u001b[1;4mCommands" + RESET);
         System.out.println("\u001b[1m-p [x,y,direction,num_of_tiles]" + RESET + ": Pick tiles from board.");
         System.out.println("\u001b[1m-i [tiles order][column]" + RESET + ": Insert tiles in your shelf.");
+        System.out.println("\u001b[1m-c" + RESET + ": Show chat");
+        System.out.println("\u001b[1m-t [text message][player name(default : all)]" + RESET + ": Send message");
         System.out.println("\u001b[1m-h" + RESET + ": Show list of commands");
         System.out.println("\u001b[1m-e" + RESET + ": Exit");
     }
