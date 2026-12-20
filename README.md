@@ -1,6 +1,13 @@
 <img src="src/main/resources/Elements/HomeScene/Title 2000x618px.png" alt="Title MyShelfie"> 
 <p>The project "My Shelfie" is the <b>Software Engineering</b> course's final exam in <b>Computer Science Engineering</b> Major academic year 2022-2023</p>
 
+## Nota sui contenuti e sul copyright
+
+**My Shelfie** è un gioco da tavolo sviluppato ed edito da Cranio Creations Srl.
+I contenuti grafici di questo progetto riconducibili al prodotto editoriale da tavolo sono utilizzati previa approvazione di Cranio Creations Srl a solo scopo didattico.
+È vietata la distribuzione, la copia o la riproduzione dei contenuti e delle immagini in qualsiasi forma al di fuori del progetto, così come la redistribuzione e la pubblicazione dei contenuti e delle immagini a fini diversi da quello sopracitato.
+È inoltre vietato l'utilizzo commerciale di suddetti contenuti.
+
 <h2>Project specification </h2>
 The final version includes:
 <ul>
